@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-13 — Corrected continuation validation
+
+- Accept UX-02 shared primitives and ORG-01 native role setup after browser and database verification. Record the remaining contradictory-contract and typed-final document defects. [Executed validation](docs/acceptance/continuation-rerun-20261213.md).
+
+## 2026-12-07 — Continuation validation
+
+- Verify 0141 upgrade, recovery and access grants, and repeat the compact browser matrix. Record the API startup failure and outstanding native, Mission and role integration checks. [Executed validation](docs/acceptance/task-continuation-20261207.md).
+
 ## RUN-06 import-blocker hotfix (#150)
 
 - Restore the indentation of the existing fail-closed checkpoint rejection in `require_task_native_run_current`. The broken integrated candidate was `68f8423416ec81d581cfc3e6ba57b7b7ed39dce5`; Codex recorded the import failure in PR #151. No checkpoint, reservation, authority or execution behavior is intentionally changed beyond restoring the intended conditional rejection. See [rerun instructions](docs/plan/CODEX_RUN06_NATIVE_TASK_CONTINUATION_20261207.md). Source correction only; validation and all open acceptance decisions remain with Codex.

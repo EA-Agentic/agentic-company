@@ -1,0 +1,16 @@
+{
+  "sqlite": {
+    "junit_sha256": "17e361cfdc0db49700d662d4df05b9c7e064174ddc54dc747ab1781d52f7f03a",
+    "suite": "test_fresh_task_child_final_with_no_available_output",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "postgres": {
+    "junit_sha256": "68dae74e8cbf762e4e21ed9ad351dd95f5e3ad2642dfadc695a624bfb450a4fe",
+    "suite": "test_fresh_task_child_final_with_no_available_output",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  }
+}

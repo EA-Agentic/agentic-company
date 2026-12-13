@@ -13070,13 +13070,221 @@
       "notes": "Production journey baseline captured on source 49bda7f in CI run 46504186666: 56 intercepted read-only checks and 14 real Local API/SQLite/native-worker checks passed, with 54 hashed captures. The Local provider transport is deterministic. The 54 browser receipts group checks by captured context; the web/doc receipts identify their actual checkout and command counts. Source and tested-merge trees match. Six new Local frames were inspected by the implementing agent; this is baseline evidence, not human design approval or completion of other UX cards. Live provider, PostgreSQL, real OIDC, host recovery, real zoom and representative-user acceptance remain outside this result."
     },
     "UX-02": {
-      "status": "in_progress",
-      "branch": "feat/m0-m1-code-completion",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/34",
-      "commit": "e1ec9f3e5e0ae927c8b9a33fd521fded6e6ac34b",
+      "status": "done",
+      "branch": "codex/task-continuation-validation",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/151",
+      "commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Implementation complete: semantic light/dark palette and shared primitives; component sheet now exposes the complete semantic token set plus normal, focused, disabled, pending, error, empty, ready, loading, forbidden and stale states. Exact contrast/keyboard/zoom/browser evidence remains Codex-owned.\nBuilt component sheet passed button contrast, sequential keyboard focus and Escape focus return in light and dark on desktop and mobile. At 200% zoom the 390px mobile page scrolls to 640px in both themes. Reproduction attached to #114. See docs/acceptance/contract-input-20261207.md (PR #136).\nThe 390px overflow passed on both themes. At 320px and 200% zoom two heading words split in both themes. Short-height Assistant geometry also failed. Keep #114 open. See docs/acceptance/source-lock-reflow-20261207.md (PR #141).\nPR #143 fixes both PR #141 findings. The complete original browser suites pass. At 390 x 300 the focused edit field is occluded with three attachments in both themes (#114); full acceptance stays pending. See docs/acceptance/compact-thread-20261207.md (PR #144)."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "ux-02-theme-unit-20261213",
+          "gate": "web",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+          "source_tree": "e1dbc96b6191f2cc6d2abb18e2fd8738b4bfabfe",
+          "tested_commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+          "tested_tree": "e1dbc96b6191f2cc6d2abb18e2fd8738b4bfabfe",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/5f3ff5603374a629d7e61f155a10ef9994cc0f1f"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "theme-unit",
+            "roles": [
+              "synthetic_workspace_owner"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/continuation-rerun-20261213/results.json",
+          "checks": [
+            {
+              "id": "apps/web/tests/appearance.test.mjs::light and dark semantic text, status, action and navigation colors meet WCAG AA contrast",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/tests/appearance.test.mjs"
+              ]
+            }
+          ],
+          "selected_checks": [
+            "apps/web/tests/appearance.test.mjs::light and dark semantic text, status, action and navigation colors meet WCAG AA contrast"
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-02-sheet-light-20261213",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+          "source_tree": "e1dbc96b6191f2cc6d2abb18e2fd8738b4bfabfe",
+          "tested_commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+          "tested_tree": "e1dbc96b6191f2cc6d2abb18e2fd8738b4bfabfe",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/5f3ff5603374a629d7e61f155a10ef9994cc0f1f"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "sheet-light",
+            "roles": [
+              "component sheet visitor"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/continuation-rerun-20261213/results.json",
+          "checks": [
+            {
+              "id": "docs/acceptance/assets/source-lock-reflow-20261207/test_reflow.py::test_built_component_keyboard_reflow_and_contrast[1-320-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/source-lock-reflow-20261207/test_reflow.py"
+              ]
+            }
+          ],
+          "selected_checks": [
+            "docs/acceptance/assets/source-lock-reflow-20261207/test_reflow.py::test_built_component_keyboard_reflow_and_contrast[1-320-light]"
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "browser": {
+            "route": "/__design/components",
+            "entry_route": "/__design/components",
+            "fixture_id": "sheet-light",
+            "role": "component sheet visitor",
+            "viewport": {
+              "width": 320,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "sheet-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/continuation-rerun-20261213/component-320-light.png",
+              "sha256": "bbedff40f8cfdcf9efa9bfe48355dc4a9965a6d419b3a3a9698c15bf6f04403a",
+              "commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+              "source_tree": "e1dbc96b6191f2cc6d2abb18e2fd8738b4bfabfe",
+              "tested_commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+              "tested_tree": "e1dbc96b6191f2cc6d2abb18e2fd8738b4bfabfe",
+              "browser": {
+                "route": "/__design/components",
+                "entry_route": "/__design/components",
+                "fixture_id": "sheet-light",
+                "role": "component sheet visitor",
+                "viewport": {
+                  "width": 320,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "intercepted"
+              },
+              "source_binding_sha256": "6f02615bab2f98c60ebefb87021098d1718030c3cde864af67cb7276ecfae57f",
+              "check_ids": [
+                "docs/acceptance/assets/source-lock-reflow-20261207/test_reflow.py::test_built_component_keyboard_reflow_and_contrast[1-320-light]"
+              ]
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-02-sheet-dark-20261213",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+          "source_tree": "e1dbc96b6191f2cc6d2abb18e2fd8738b4bfabfe",
+          "tested_commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+          "tested_tree": "e1dbc96b6191f2cc6d2abb18e2fd8738b4bfabfe",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/5f3ff5603374a629d7e61f155a10ef9994cc0f1f"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "sheet-dark",
+            "roles": [
+              "component sheet visitor"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/continuation-rerun-20261213/results.json",
+          "checks": [
+            {
+              "id": "docs/acceptance/assets/source-lock-reflow-20261207/test_reflow.py::test_built_component_keyboard_reflow_and_contrast[1-320-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/source-lock-reflow-20261207/test_reflow.py"
+              ]
+            }
+          ],
+          "selected_checks": [
+            "docs/acceptance/assets/source-lock-reflow-20261207/test_reflow.py::test_built_component_keyboard_reflow_and_contrast[1-320-dark]"
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "browser": {
+            "route": "/__design/components",
+            "entry_route": "/__design/components",
+            "fixture_id": "sheet-dark",
+            "role": "component sheet visitor",
+            "viewport": {
+              "width": 320,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "sheet-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/continuation-rerun-20261213/component-320-dark.png",
+              "sha256": "60cc1ab303abc2b3cdb725ce3650e868239fcba88d5305afdbe518e544be4006",
+              "commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+              "source_tree": "e1dbc96b6191f2cc6d2abb18e2fd8738b4bfabfe",
+              "tested_commit": "5f3ff5603374a629d7e61f155a10ef9994cc0f1f",
+              "tested_tree": "e1dbc96b6191f2cc6d2abb18e2fd8738b4bfabfe",
+              "browser": {
+                "route": "/__design/components",
+                "entry_route": "/__design/components",
+                "fixture_id": "sheet-dark",
+                "role": "component sheet visitor",
+                "viewport": {
+                  "width": 320,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "mode": "intercepted"
+              },
+              "source_binding_sha256": "6f02615bab2f98c60ebefb87021098d1718030c3cde864af67cb7276ecfae57f",
+              "check_ids": [
+                "docs/acceptance/assets/source-lock-reflow-20261207/test_reflow.py::test_built_component_keyboard_reflow_and_contrast[1-320-dark]"
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": "Implementation complete: semantic light/dark palette and shared primitives; component sheet now exposes the complete semantic token set plus normal, focused, disabled, pending, error, empty, ready, loading, forbidden and stale states. Exact contrast/keyboard/zoom/browser evidence remains Codex-owned.\nBuilt component sheet passed button contrast, sequential keyboard focus and Escape focus return in light and dark on desktop and mobile. At 200% zoom the 390px mobile page scrolls to 640px in both themes. Reproduction attached to #114. See docs/acceptance/contract-input-20261207.md (PR #136).\nThe 390px overflow passed on both themes. At 320px and 200% zoom two heading words split in both themes. Short-height Assistant geometry also failed. Keep #114 open. See docs/acceptance/source-lock-reflow-20261207.md (PR #141).\nPR #143 fixes both PR #141 findings. The complete original browser suites pass. At 390 x 300 the focused edit field is occluded with three attachments in both themes (#114); full acceptance stays pending. See docs/acceptance/compact-thread-20261207.md (PR #144).\nAll original compact selectors pass, including center hits for the multiline composer with three attachments in both themes. Wider issue #114 remains open. See docs/acceptance/task-continuation-20261207.md (PR #151).\nAccepted the scoped shared primitives after the measured light/dark contrast, narrow reflow, populated and degraded Home typography, keyboard and compact thread checks. Broader design issue #114 remains separate. See docs/acceptance/assets/continuation-rerun-20261213/results.json."
     },
     "UX-03": {
       "status": "in_progress",
@@ -21629,13 +21837,312 @@
       "notes": "Partial: current QA proof is revalidated in Work summary/inbox, detail, criterion evidence and review admission; historical results distinguish recorded outcome from current functional success. Full delivery and release gates remain open; Codex acceptance pending."
     },
     "ORG-01": {
-      "status": "in_progress",
-      "branch": "feat/m2-run-04-native-decisions",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/54",
-      "commit": null,
-      "local_reason": "Integration source is tracked by this Git tree; exact remote commit is recorded by the integration ref.",
-      "evidence": [],
-      "notes": "Partial: two declarative native role presets and template guidance/setup preview; matching prior application can be reused. No automatic model mapping or grants. Full setup flow and acceptance remain open.\nFour core setup and authority checks passed on both databases. Four acceptance assertions failed per engine for blocked named presets and unavailable Skill preview (#146, #147). See docs/acceptance/compact-thread-20261207.md (PR #144)."
+      "status": "done",
+      "branch": "codex/task-continuation-validation",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/151",
+      "commit": "9a6cc8dac647972130f7e07e9c5c28b56fefe7df",
+      "local_reason": null,
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "org-01-role-presets-20261213",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "9a6cc8dac647972130f7e07e9c5c28b56fefe7df",
+          "source_tree": "2cae3932996020c038088b7a7b721f9ea977aaba",
+          "tested_commit": "9a6cc8dac647972130f7e07e9c5c28b56fefe7df",
+          "tested_tree": "2cae3932996020c038088b7a7b721f9ea977aaba",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9a6cc8dac647972130f7e07e9c5c28b56fefe7df"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "role-presets",
+            "roles": [
+              "synthetic_workspace_owner"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/continuation-rerun-20261213/results.json",
+          "checks": [
+            {
+              "id": "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_unready_named_model_preset_never_advertises_execution[unpriced]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_unready_named_model_preset_never_advertises_execution[disabled]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_template_preview_or_apply_identifies_unavailable_declared_skill[missing]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_template_preview_or_apply_identifies_unavailable_declared_skill[foreign-only]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_role_presets.py::test_reviewed_specialists_match_preview_and_replay_after_customization[research-writing-v1-presets0]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_role_presets.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_role_presets.py::test_reviewed_specialists_match_preview_and_replay_after_customization[engineering-verification-v1-presets1]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_role_presets.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_role_presets.py::test_suggested_preset_requires_scoped_authorized_explicit_binding",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_role_presets.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_role_presets.py::test_upgrade_preserves_specialist_customization_and_rejects_grant_metadata",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_role_presets.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[model-MODEL_DISABLED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[provider-CONNECTION_DISABLED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[credential-CREDENTIAL_UNAVAILABLE]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[quota-AGENT_MODEL_QUOTA_EXCEEDED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_scoped_preview_digest_reflects_activation_and_corruption",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py"
+              ]
+            }
+          ],
+          "selected_checks": [
+            "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_unready_named_model_preset_never_advertises_execution[unpriced]",
+            "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_unready_named_model_preset_never_advertises_execution[disabled]",
+            "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_template_preview_or_apply_identifies_unavailable_declared_skill[missing]",
+            "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_template_preview_or_apply_identifies_unavailable_declared_skill[foreign-only]",
+            "apps/api/tests/test_native_role_presets.py::test_reviewed_specialists_match_preview_and_replay_after_customization[research-writing-v1-presets0]",
+            "apps/api/tests/test_native_role_presets.py::test_reviewed_specialists_match_preview_and_replay_after_customization[engineering-verification-v1-presets1]",
+            "apps/api/tests/test_native_role_presets.py::test_suggested_preset_requires_scoped_authorized_explicit_binding",
+            "apps/api/tests/test_native_role_presets.py::test_upgrade_preserves_specialist_customization_and_rejects_grant_metadata",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[model-MODEL_DISABLED]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[provider-CONNECTION_DISABLED]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[credential-CREDENTIAL_UNAVAILABLE]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[quota-AGENT_MODEL_QUOTA_EXCEEDED]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_scoped_preview_digest_reflects_activation_and_corruption"
+          ],
+          "executed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0
+        },
+        {
+          "schema_version": 1,
+          "id": "org-01-role-scope-20261213",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "9a6cc8dac647972130f7e07e9c5c28b56fefe7df",
+          "source_tree": "2cae3932996020c038088b7a7b721f9ea977aaba",
+          "tested_commit": "9a6cc8dac647972130f7e07e9c5c28b56fefe7df",
+          "tested_tree": "2cae3932996020c038088b7a7b721f9ea977aaba",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9a6cc8dac647972130f7e07e9c5c28b56fefe7df"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "role-scope",
+            "roles": [
+              "synthetic_workspace_owner"
+            ]
+          },
+          "artifact": "docs/acceptance/assets/continuation-rerun-20261213/results.json",
+          "checks": [
+            {
+              "id": "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_unready_named_model_preset_never_advertises_execution[unpriced]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_unready_named_model_preset_never_advertises_execution[disabled]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_template_preview_or_apply_identifies_unavailable_declared_skill[missing]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_template_preview_or_apply_identifies_unavailable_declared_skill[foreign-only]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_role_presets.py::test_reviewed_specialists_match_preview_and_replay_after_customization[research-writing-v1-presets0]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_role_presets.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_role_presets.py::test_reviewed_specialists_match_preview_and_replay_after_customization[engineering-verification-v1-presets1]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_role_presets.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_role_presets.py::test_suggested_preset_requires_scoped_authorized_explicit_binding",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_role_presets.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_role_presets.py::test_upgrade_preserves_specialist_customization_and_rejects_grant_metadata",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_role_presets.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[model-MODEL_DISABLED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[provider-CONNECTION_DISABLED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[credential-CREDENTIAL_UNAVAILABLE]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[quota-AGENT_MODEL_QUOTA_EXCEEDED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_scoped_preview_digest_reflects_activation_and_corruption",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py"
+              ]
+            }
+          ],
+          "selected_checks": [
+            "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_unready_named_model_preset_never_advertises_execution[unpriced]",
+            "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_unready_named_model_preset_never_advertises_execution[disabled]",
+            "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_template_preview_or_apply_identifies_unavailable_declared_skill[missing]",
+            "docs/acceptance/assets/compact-thread-20261207/org/test_role_readiness.py::test_template_preview_or_apply_identifies_unavailable_declared_skill[foreign-only]",
+            "apps/api/tests/test_native_role_presets.py::test_reviewed_specialists_match_preview_and_replay_after_customization[research-writing-v1-presets0]",
+            "apps/api/tests/test_native_role_presets.py::test_reviewed_specialists_match_preview_and_replay_after_customization[engineering-verification-v1-presets1]",
+            "apps/api/tests/test_native_role_presets.py::test_suggested_preset_requires_scoped_authorized_explicit_binding",
+            "apps/api/tests/test_native_role_presets.py::test_upgrade_preserves_specialist_customization_and_rejects_grant_metadata",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[model-MODEL_DISABLED]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[provider-CONNECTION_DISABLED]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[credential-CREDENTIAL_UNAVAILABLE]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_named_readiness_tracks_live_setup_without_spend[quota-AGENT_MODEL_QUOTA_EXCEEDED]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_api.py::test_scoped_preview_digest_reflects_activation_and_corruption"
+          ],
+          "executed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0
+        }
+      ],
+      "notes": "Partial: two declarative native role presets and template guidance/setup preview; matching prior application can be reused. No automatic model mapping or grants. Full setup flow and acceptance remain open.\nFour core setup and authority checks passed on both databases. Four acceptance assertions failed per engine for blocked named presets and unavailable Skill preview (#146, #147). See docs/acceptance/compact-thread-20261207.md (PR #144).\nDestination Skill integrity passed independently. Original and extended role/template API tests are blocked by #150; portable setup and upgrade behavior still require verification. See docs/acceptance/task-continuation-20261207.md (PR #151).\nAccepted native specialist setup, explicit scoped model binding, destination Skill integrity and readiness, replay and preservation of customization. Separate portable import and concurrent upgrade tests also passed. See docs/acceptance/assets/continuation-rerun-20261213/results.json."
     },
     "RUN-03": {
       "status": "done",
@@ -25579,7 +26086,7 @@
           }
         }
       ],
-      "notes": "Continuation lineage and call checkpoint ORM mappings now match migration 0110; model worker can record exact tool-call checkpoint columns but cannot modify parent lineage. Resume security and migration acceptance pending.\nPR #57: Correct call context availability and last-call sequence checks, require identical harness profile on continuation, import SQLAlchemy Session and compare the current attempt request key to the mutable Turn request key. This fixes identified source defects; resume and migration acceptance pending. PR #91: Shared Run linker recognizes the exact compacted transcript for reviewed long-history admission. No acceptance. No new acceptance evidence.\nPR #107: Corrected trailing not-sent call comparison using the composite Run/sequence identity. Read-only parent revalidation can resolve the sole exact relinked Turn of a paused Run via a scoped child and current matching durable policies. Resume requires unchanged authority and non-increased allowance, with exact checkpoint present in sent context. Repeated resume, broad recovery and actual evidence remain open.\nParallel validation 2026-12-06: Both ordinary pause positions preserved exact history and yielded one child. A paused Run with one exhausted grant and another usable grant cannot obtain a resume quote. Reserved production change is handed to the M2 owner. RUN-05 remains unaccepted.\nPR #111 follow-up: both pause positions, reduced and exhausted allowance, text-only child, both cost units, exact concurrent replay, revoked/unknown denial, and a pending proposal without a receipt passed. RUN-05 remains unaccepted and the remaining cross-scope checkpoint cases are open.\nCross-Turn/Workspace denial, rejected changed receipt manifest and price, and existing reduced-budget replay passed. Two continuation lifecycle failures and the RUN-05 predecessor remain open under issue #121. See docs/acceptance/native-gates-20261206.md.\nVerified no-call pause/resume, exact checkpoint denial, fail-closed contradictory reservation generations and retained USD/Codex-credit allowance. RUN-05 and full Task-linked authority remain open. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\nContinuation scope, idempotency, corrupt checkpoint and reduced allowance revalidated. RUN-05 predecessor is open. See docs/acceptance/contract-input-20261207.md (PR #136).\nRUN-05 predecessor passed. Conversation continuation, scoped checkpoint refusal and reduced reservations passed. Same-attempt Task checkpoint continuation is outside the implemented contract; full Task-linked resume acceptance remains open. See docs/acceptance/contract-input-20261207.md (PR #136)."
+      "notes": "Continuation lineage and call checkpoint ORM mappings now match migration 0110; model worker can record exact tool-call checkpoint columns but cannot modify parent lineage. Resume security and migration acceptance pending.\nPR #57: Correct call context availability and last-call sequence checks, require identical harness profile on continuation, import SQLAlchemy Session and compare the current attempt request key to the mutable Turn request key. This fixes identified source defects; resume and migration acceptance pending. PR #91: Shared Run linker recognizes the exact compacted transcript for reviewed long-history admission. No acceptance. No new acceptance evidence.\nPR #107: Corrected trailing not-sent call comparison using the composite Run/sequence identity. Read-only parent revalidation can resolve the sole exact relinked Turn of a paused Run via a scoped child and current matching durable policies. Resume requires unchanged authority and non-increased allowance, with exact checkpoint present in sent context. Repeated resume, broad recovery and actual evidence remain open.\nParallel validation 2026-12-06: Both ordinary pause positions preserved exact history and yielded one child. A paused Run with one exhausted grant and another usable grant cannot obtain a resume quote. Reserved production change is handed to the M2 owner. RUN-05 remains unaccepted.\nPR #111 follow-up: both pause positions, reduced and exhausted allowance, text-only child, both cost units, exact concurrent replay, revoked/unknown denial, and a pending proposal without a receipt passed. RUN-05 remains unaccepted and the remaining cross-scope checkpoint cases are open.\nCross-Turn/Workspace denial, rejected changed receipt manifest and price, and existing reduced-budget replay passed. Two continuation lifecycle failures and the RUN-05 predecessor remain open under issue #121. See docs/acceptance/native-gates-20261206.md.\nVerified no-call pause/resume, exact checkpoint denial, fail-closed contradictory reservation generations and retained USD/Codex-credit allowance. RUN-05 and full Task-linked authority remain open. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\nContinuation scope, idempotency, corrupt checkpoint and reduced allowance revalidated. RUN-05 predecessor is open. See docs/acceptance/contract-input-20261207.md (PR #136).\nRUN-05 predecessor passed. Conversation continuation, scoped checkpoint refusal and reduced reservations passed. Same-attempt Task checkpoint continuation is outside the implemented contract; full Task-linked resume acceptance remains open. See docs/acceptance/contract-input-20261207.md (PR #136).\nMigration 0141 upgrades and restores on both engines. Restricted role checks pass. API import fails on the integrated candidate (#150), blocking same-attempt dispatch, replay protection, settlement and delivery acceptance. See docs/acceptance/task-continuation-20261207.md (PR #151).\nSame-attempt child lifecycle, settled rework, sent/unknown protection and input resolution now pass on both engines. Positive typed final delivery remains open in #153; creation from a withheld typed final returned HTTP 201 on both databases (#154). See docs/acceptance/assets/continuation-rerun-20261213/results.json."
     },
     "RUN-07": {
       "status": "done",

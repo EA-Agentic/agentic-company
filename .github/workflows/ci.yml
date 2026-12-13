@@ -40,6 +40,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -e './apps/api[dev]'
+      - name: Fetch the pinned disposable PostgreSQL image
+        env:
+          PYTHONPATH: apps/api:scripts
+        run: |
+          image=$(python -c 'from ci_postgres_roles import postgres_image; print(postgres_image())')
+          docker pull "$image" || { sleep 5 && docker pull "$image"; }
       - run: python scripts/ci_postgres_roles.py --report "$RUNNER_TEMP/postgres-roles.json"
       - name: Retain sanitized role evidence
         if: always()
