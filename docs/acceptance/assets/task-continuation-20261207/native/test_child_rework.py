@@ -2,6 +2,7 @@
 import pytest
 
 from agentic_company.db import MissionTaskRow, ModelBudgetRow
+from agentic_company.task_native_models import TaskNativeAdmissionRow
 from test_chat_tool_dispatch import answer
 from test_model_connections import master_key  # noqa: F401
 from test_same_attempt import confirmation, dispatch, prepare, response
@@ -38,7 +39,8 @@ def test_delegation_parent_change_invalidates_child_confirmation(native_task):
     api, factory, _, wid, _, _, _, _ = native_task
     path, root, body = paused_quote(native_task)
     with factory.begin() as s:
-        parent = s.get(MissionTaskRow, root["parent_task_id"])
+        admission = s.query(TaskNativeAdmissionRow).filter_by(workspace_id=wid, run_id=root["run_id"]).one()
+        parent = s.get(MissionTaskRow, admission.parent_task_id)
         parent.version += 1
     assert api.post(path, json=body).status_code == 409
     current = response(api.get(path), 200)
