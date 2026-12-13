@@ -64,3 +64,40 @@ def require_consistent_output_cardinality(contract) -> None:
                 f"({low_id}, {high_id}). Clarify the requested output and submit a revised contract.",
             )
         bounds[item] = (low, high, low_id, high_id)
+
+
+# Compare explicit exclusive formats of the same single final deliverable.
+# No inference across per-file, alternative or conditional prose.
+_EXCLUSIVE_FORMAT = re.compile(
+    r"(?:the\s+)?(?:same\s+)?(?:single\s+)?final\s+"
+    r"(?:delivery|output|deliverable)\s+must\s+be\s+"
+    r"(?:(?:exclusively|only)\s+)?(?:in\s+)?(?:an?\s+)?"
+    r"(?P<format>pdf|csv|json|xml|markdown|md|plain text|txt|docx|xlsx|html|png|jpeg|jpg)"
+    r"(?:\s+(?:file|document|format))?(?:\s+(?P<suffix>only|exclusively))?\s*[.!]?"
+)
+_FORMAT_ALIASES = {"md": "markdown", "txt": "plain text", "jpg": "jpeg"}
+
+
+def require_consistent_output_formats(contract) -> None:
+    """An explicitly exclusive final format cannot have two distinct values."""
+    entries = [
+        *[(item.id, item.statement) for item in contract.requirements if item.mandatory],
+        *[(item.id, item.description) for item in contract.criteria if item.mandatory],
+        *[(item.id, item.statement) for item in contract.decisions if item.mandatory],
+    ]
+    first = None
+    for identity, statement in entries:
+        normalized = " ".join(unicodedata.normalize("NFKC", statement).casefold().split())
+        match = _EXCLUSIVE_FORMAT.fullmatch(normalized)
+        if match is None or not (
+                match.group("suffix") or re.search(r"\bmust be (?:only|exclusively)\b", normalized)):
+            continue
+        name = match.group("format")
+        name = _FORMAT_ALIASES.get(name, name)
+        if first is not None and first[0] != name:
+            raise HTTPException(
+                409,
+                f"Conflicting mandatory exclusive final-delivery formats ({first[1]}, {identity}). "
+                "Clarify the requested output and submit a revised contract.",
+            )
+        first = (name, identity)

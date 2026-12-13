@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 — Native output eligibility and exclusive format consistency
+
+- Enforce current native final-output availability at the shared document source snapshot boundary (#154), with exact scoped output resolution and bounded transitive dependency checks. Reject explicitly contradictory mandatory exclusive final-delivery formats before approval (#145). [Codex handoff](docs/plan/CODEX_NATIVE_DELIVERY_CONSISTENCY_20261213.md). Source corrections only; RUN-06 and A-04 remain open.
+
 ## 2026-12-13 — Corrected continuation validation
 
 - Accept UX-02 shared primitives and ORG-01 native role setup after browser and database verification. Record the remaining contradictory-contract and typed-final document defects. [Executed validation](docs/acceptance/continuation-rerun-20261213.md).

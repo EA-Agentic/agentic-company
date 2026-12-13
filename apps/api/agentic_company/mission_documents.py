@@ -254,6 +254,23 @@ def _context_snapshot(session, turn: ConversationTurnRow, run: ModelRunRow, acto
     from agentic_company.context_manifest import admitted_context_manifest
     from agentic_company.model_run_calls import call_rows
 
+    # The read projection can withhold an immutable completed decision even
+    # when its raw Turn has no persisted blocker. Every document source path
+    # must enforce the same live referenced-output eligibility before exposing
+    # bytes or creating an artifact. Do not change historical snapshot shape.
+    from agentic_company.native_decisions import (
+        NativeDecisionError, parse_persisted_decision, resolve_output_references,
+    )
+    receipt = session.get(NativeDecisionRow, (run.workspace_id, turn.id), populate_existing=True)
+    if receipt is not None:
+        try:
+            decision = parse_persisted_decision(receipt, run, turn, session=session)
+            if decision.kind != "final":
+                raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
+            resolve_output_references(session, run.workspace_id, actor, turn.conversation_id, decision.output_refs)
+        except NativeDecisionError:
+            raise HTTPException(409, "Native response output is unavailable for document delivery") from None
+
     initial = admitted_context_manifest(session, run.workspace_id, turn, run, actor)
     calls = call_rows(session, run)
     call_contexts = authorized_call_contexts(session, run, calls, initial)
