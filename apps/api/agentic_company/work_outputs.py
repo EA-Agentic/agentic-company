@@ -160,6 +160,48 @@ def _origin_matches(session, task, scope):
         return False
 
 
+def _native_task_scope_link(scope, mission_id, task_id=None):
+    """The immutable root identifies one exact private Task conversation."""
+    from agentic_company.task_native_models import TaskNativeAdmissionRow
+
+    root = TaskNativeAdmissionRow
+    statement = select(root.run_id).where(
+        root.workspace_id == scope.workspace_id,
+        root.conversation_id == scope.conversation_id,
+        root.actor == scope.actor, root.mission_id == mission_id,
+    )
+    if task_id is not None:
+        statement = statement.where(root.task_id == task_id)
+    return statement
+
+
+def _native_task_document_link(scope, document):
+    """Allow only documents actually attached to the bound root/current child.
+
+    This is not a Mission-wide conversation grant. The existing document
+    projection independently reauthorizes source, artifact and review.
+    """
+    from agentic_company.task_native_models import TaskNativeAdmissionRow, TaskNativeContinuationRow
+
+    root, child, turn = TaskNativeAdmissionRow, TaskNativeContinuationRow, ConversationTurnRow
+    child_match = select(child.run_id).where(
+        child.workspace_id == root.workspace_id, child.root_run_id == root.run_id,
+        child.run_id == document.run_id,
+    ).correlate(root, document).exists()
+    current_turn = select(turn.id).where(
+        turn.workspace_id == root.workspace_id, turn.id == root.turn_id,
+        turn.conversation_id == root.conversation_id, turn.run_id == document.run_id,
+    ).correlate(root, document).exists()
+    return select(root.run_id).where(
+        root.workspace_id == scope.workspace_id, root.actor == scope.actor,
+        root.conversation_id == scope.conversation_id,
+        root.workspace_id == document.workspace_id, root.mission_id == document.mission_id,
+        root.task_id == document.task_id, root.turn_id == document.turn_id,
+        root.conversation_id == document.conversation_id, document.created_by == scope.actor,
+        or_(root.run_id == document.run_id, child_match), current_turn,
+    ).correlate(document).exists()
+
+
 def _validate_scope(session, scope):
     if not session.get(WorkspaceRow, scope.workspace_id):
         raise HTTPException(404, "Workspace not found")
@@ -179,7 +221,8 @@ def _validate_scope(session, scope):
         if linked_mission:
             linked = session.scalar(_conversation_missions(scope).where(
                 AssistantActionReceiptRow.target_id == linked_mission).limit(1))
-            if not linked:
+            if not linked and not session.scalar(_native_task_scope_link(
+                    scope, linked_mission, task.id if task else None).limit(1)):
                 raise HTTPException(404, "Conversation work link not found")
         elif task and not _origin_matches(session, task, scope):
             raise HTTPException(404, "Conversation work link not found")
@@ -249,7 +292,10 @@ def _mission_conditions(scope, model):
     if scope.mission_id:
         conditions.append(model.mission_id == scope.mission_id)
     if scope.conversation_id:
-        conditions.append(model.mission_id.in_(_conversation_missions(scope)))
+        linked = model.mission_id.in_(_conversation_missions(scope))
+        if model is MissionDocumentOutputRow:
+            linked = or_(linked, _native_task_document_link(scope, model))
+        conditions.append(linked)
     return conditions
 
 

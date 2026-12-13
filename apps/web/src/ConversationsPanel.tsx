@@ -904,7 +904,7 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
               <p>The source or its access changed during the request. Usage was recorded and the reply was withheld.</p>}
             {turn.state === 'completed' && ['RUN_CANCELLED', 'TOOL_CONTINUATION_STOPPED', 'TOOL_CALL_REPEATED'].includes(turn.blocked_reason) &&
               <p>The run stopped between model calls. Recorded usage was charged to the budget.</p>}
-            {turn.state === 'completed' && turn.response_available && <div className="conversation-agent-response" tabIndex={-1}><small>{turn.decision?.kind === 'input_required' ? 'Waiting for your input' : turn.decision?.kind === 'final' ? 'Native result · output references' : turn.response_origin === 'workspace' ? 'Workspace update' : assistantDesk ? 'Assistant' : 'Agent response'}</small>
+            {turn.state === 'completed' && turn.response_available && <div className="conversation-agent-response" tabIndex={-1}><small>{turn.decision?.kind === 'input_required' ? 'Waiting for your input' : turn.decision?.kind === 'final' ? (turn.decision.text_delivery ? 'Native Task text deliverable' : 'Native result · output references') : turn.response_origin === 'workspace' ? 'Workspace update' : assistantDesk ? 'Assistant' : 'Agent response'}</small>
             {turn.decision?.kind === 'input_required' ? <section className="conversation-native-decision" aria-label="Required input">
               <p>{turn.decision.question}</p>
               {Object.entries(turn.decision.answer_schema.properties).map(([key, field]) => <p key={key} className="conversation-native-decision-field">
@@ -918,8 +918,13 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
               {turn.grounding_state === 'no_answer' && <p>No answer was found in the selected references.</p>}
               {turn.grounding_state === 'conflicting_sources' && <p role="status">The model reported conflicting sources. Compare the cited passages before using this reply.</p>}
               {!!reply && <div className="conversation-response-text safe-markdown" dir="auto" lang={persianSpeechLanguage(reply)}><Suspense fallback={<p>{reply}</p>}><SafeMarkdown text={reply}/></Suspense></div>}
-              {turn.decision?.kind === 'final' && <p className="quiet">Output reference integrity is separate from task review, functional QA and publication.</p>}
-              {turn.decision?.kind === 'final' && <ul className="conversation-native-output-list">
+              {turn.decision?.kind === 'final' && turn.decision.text_delivery && <p className="quiet">
+                Recorded text · SHA-256 <code>{turn.decision.text_delivery.content_sha256.slice(0,12)}</code>.
+                {turn.task_native_target && <> <a href={taskPath(workspaceId, turn.task_native_target.mission_id, turn.task_native_target.task_id)}>Open Task to attach and review the document</a>.</>}
+                {' '}Not independently reviewed or published.
+              </p>}
+              {turn.decision?.kind === 'final' && !turn.decision.text_delivery && <p className="quiet">Output reference integrity is separate from task review, functional QA and publication.</p>}
+              {turn.decision?.kind === 'final' && turn.decision.output_refs.length > 0 && <ul className="conversation-native-output-list">
                 {turn.decision.output_refs.map(output => <li key={output.output_ref}>
                   <strong>{output.title ?? output.output_ref}</strong>
                   <code>{output.output_ref}</code>

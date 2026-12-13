@@ -23,7 +23,7 @@ from agentic_company.model_run_results import finalize_conversation_run, record_
 from agentic_company.model_budgets import lock_workspace_budget
 from agentic_company.task_native_admission import require_task_native_run_current, task_native_run_bound
 from agentic_company.native_decisions import (
-    NATIVE_DECISION_SYSTEM_PROMPT, NativeDecisionError, parse_native_decision,
+    NATIVE_DECISION_SYSTEM_PROMPT, TASK_TEXT_DECISION_SUFFIX, NativeDecisionError, parse_native_decision,
 )
 from agentic_company.native_continuations import ResumeBoundaryError, resume_context_message
 from agentic_company.model_runs import (ModelRunError, cancel_unstarted_model_run, mark_model_outcome_unknown,
@@ -61,11 +61,15 @@ def frame_chat_text_messages(session, run, messages, per_call_input, *, project_
             raise ModelRunError("RESUME_REVIEW_REQUIRED") from None
     if skills is None:
         skills = checked_run_prompt_skills(session, run)
-    prompt_reserve = max(128, (len(NATIVE_DECISION_SYSTEM_PROMPT.encode("utf-8")) + 3) // 4)
+    from agentic_company.task_native_admission import task_text_delivery_enabled
+    decision_prompt = NATIVE_DECISION_SYSTEM_PROMPT
+    if task_text_delivery_enabled(session, run):
+        decision_prompt += TASK_TEXT_DECISION_SUFFIX
+    prompt_reserve = max(128, (len(decision_prompt.encode("utf-8")) + 3) // 4)
     messages = list(skills.messages(messages, max(1, per_call_input - prompt_reserve)))
     system_index = next((index for index, item in enumerate(messages)
                          if item.get("role") != "system"), len(messages))
-    messages.insert(system_index, {"role": "system", "content": NATIVE_DECISION_SYSTEM_PROMPT})
+    messages.insert(system_index, {"role": "system", "content": decision_prompt})
     request_size = len(json.dumps(messages, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     if request_size > max(0, per_call_input * 4 - 512):
         raise ModelRunError("NATIVE_DECISION_CONTEXT_TOO_LARGE")
@@ -124,6 +128,7 @@ def dispatch_reserved_chat_run(factory: sessionmaker, settings: SecuritySettings
     grant_ids = {}
     image_input = False
     task_native = False
+    allow_task_text = False
     try:
         with factory.begin() as session:
             task_native = task_native_run_bound(session, workspace_id, run_id)
@@ -147,6 +152,9 @@ def dispatch_reserved_chat_run(factory: sessionmaker, settings: SecuritySettings
             from agentic_company.routine_admission import require_routine_run_current
             require_routine_run_current(session, settings, run, turn, conversation)
             task_native = require_task_native_run_current(session, settings, run, turn, conversation)
+            if task_native:
+                from agentic_company.task_native_admission import task_text_delivery_enabled
+                allow_task_text = task_text_delivery_enabled(session, run)
             actor, conversation_id, message_id = conversation.owner_principal_id, conversation.id, turn.message_id
             grant = None
             bundle_policy = checked_native_work_policy(run, turn=turn, require_current=True)
@@ -377,7 +385,7 @@ def dispatch_reserved_chat_run(factory: sessionmaker, settings: SecuritySettings
         native_decision_invalid = False
         if not has_references:
             try:
-                native_decision = parse_native_decision(result.content)
+                native_decision = parse_native_decision(result.content, allow_task_text=allow_task_text)
             except NativeDecisionError:
                 native_decision_invalid = True
         with factory.begin() as session:
@@ -396,6 +404,8 @@ def dispatch_reserved_chat_run(factory: sessionmaker, settings: SecuritySettings
                         session, settings, actor, workspace_id, conversation_id, message_id)
                     if current.sha256 != run.context_sha256 or not require_task_native_run_current(
                             session, settings, run, turn, conversation):
+                        raise ModelRunError("TASK_NATIVE_CHANGED")
+                    if allow_task_text and not task_text_delivery_enabled(session, run):
                         raise ModelRunError("TASK_NATIVE_CHANGED")
                 except (ModelRunError, ProjectScopeError, ConversationContextError, ChatTranscriptError):
                     withheld = "TASK_NATIVE_CHANGED"

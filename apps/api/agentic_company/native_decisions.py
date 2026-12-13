@@ -32,7 +32,25 @@ AGENTIC_COMPANY_DECISION_V1
 - Never include chain-of-thought, hidden reasoning, credentials, raw tool arguments, or unrelated fields in an envelope. The schema version is 1."""
 
 
+# The marker belongs to the reviewed, immutable Task prompt. Existing Runs
+# without it retain their original framing and decision contract.
+TASK_TEXT_DELIVERY_MARKER = "Task inline text delivery contract v1 is enabled."
+TASK_TEXT_DECISION_SUFFIX = """
+- Exception for this explicitly admitted native text Task only: if the full
+  deliverable is new text, return the following exact alternate final envelope:
+AGENTIC_COMPANY_DECISION_V1
+{"schema_version":1,"kind":"final","text_deliverable":"The complete text or Markdown deliverable"}
+- The text_deliverable is the actual work, not a summary, file reference,
+  tool result, review or release receipt. Do not mix it with output_refs.
+  Do not invent references. The operator separately attaches and reviews it.
+- Ordinary plain text and the existing input_required contract remain valid.
+"""
+
 MAX_DECISION_BYTES = 16000
+# Reserve room for the server-owned origin in the immutable receipt before
+# accepting provider text. A known paid response must not fail persistence
+# merely because adding the Task/Run/Turn identities exceeds the byte bound.
+TASK_TEXT_ORIGIN_RESERVE = 1024
 MAX_OUTPUT_REFS = 8
 MAX_INPUT_REQUESTS_PER_KEY = 2
 MAX_INPUT_DECISION_HISTORY = 10
@@ -68,6 +86,18 @@ class NativeDecision:
     output_refs: tuple[OutputReference, ...] = ()
     input_key: str | None = None
     origin: dict | None = None
+
+    @property
+    def is_task_text(self) -> bool:
+        return self.kind == "final" and "text_deliverable" in self.provider_payload
+
+    def text_delivery_identity(self) -> dict:
+        if not self.is_task_text:
+            raise NativeDecisionError()
+        raw = self.display_text.encode("utf-8")
+        return {"content_sha256": hashlib.sha256(raw).hexdigest(),
+                "size_bytes": len(raw), "verification": "recorded_native_task_text",
+                "delivery_verified": False}
 
 
 def _unique_object(pairs):
@@ -202,11 +232,28 @@ def _parse_answer_schema(value) -> tuple[dict, str]:
     }, key
 
 
-def _parse_payload(payload: dict) -> NativeDecision:
+def _parse_payload(payload: dict, *, allow_task_text=False) -> NativeDecision:
     kind = payload.get("kind")
     if type(payload.get("schema_version")) is not int or payload["schema_version"] != 1:
         raise NativeDecisionError()
     if kind == "final":
+        if "text_deliverable" in payload:
+            if not allow_task_text or set(payload) != {"schema_version", "kind", "text_deliverable"}:
+                raise NativeDecisionError()
+            content = payload["text_deliverable"]
+            # Preserve the admitted deliverable bytes, including meaningful
+            # Markdown whitespace. The enclosing JSON also has a byte bound.
+            if (not isinstance(content, str) or not 1 <= len(content) <= 10000 or
+                    not content.strip() or "\x00" in content):
+                raise NativeDecisionError()
+            try:
+                content.encode("utf-8")
+            except UnicodeError:
+                raise NativeDecisionError() from None
+            normalized = {"schema_version": 1, "kind": "final", "text_deliverable": content}
+            if len(_canonical_json(normalized).encode("utf-8")) > MAX_DECISION_BYTES - TASK_TEXT_ORIGIN_RESERVE:
+                raise NativeDecisionError()
+            return NativeDecision("final", content, normalized)
         if set(payload) != {"schema_version", "kind", "summary", "output_refs"}:
             raise NativeDecisionError()
         summary = _text(payload.get("summary"), minimum=1, maximum=10000)
@@ -241,7 +288,7 @@ def _parse_payload(payload: dict) -> NativeDecision:
     raise NativeDecisionError()
 
 
-def parse_native_decision(content: str) -> NativeDecision | None:
+def parse_native_decision(content: str, *, allow_task_text=False) -> NativeDecision | None:
     """Parse only the reserved envelope; ordinary text remains ordinary text."""
     if not isinstance(content, str) or not content.startswith(NATIVE_DECISION_PREFIX):
         return None
@@ -250,7 +297,7 @@ def parse_native_decision(content: str) -> NativeDecision | None:
     raw = content[len(NATIVE_DECISION_PREFIX) + 1:]
     if not raw or len(raw.encode("utf-8")) > MAX_DECISION_BYTES:
         raise NativeDecisionError()
-    return _parse_payload(_load_json(raw))
+    return _parse_payload(_load_json(raw), allow_task_text=allow_task_text)
 
 
 def task_decision_binding(session, run, turn):
@@ -302,11 +349,27 @@ def validate_input_answer(decision: NativeDecision, answer: dict) -> dict:
     return {key: value}
 
 
+def _task_text_allowed(session, run) -> bool:
+    from agentic_company.model_runs import ModelRunError
+    from agentic_company.task_native_admission import task_text_delivery_enabled
+
+    try:
+        return task_text_delivery_enabled(session, run)
+    except (ModelRunError, ValueError, TypeError, UnicodeError):
+        return False
+
+
 def persist_native_decision(decision: NativeDecision, run, turn, *, session=None) -> tuple[str, str]:
     """Bind the model decision to the exact completed Run and source context."""
     if decision.kind not in {"final", "input_required"} or run.context_sha256 is None:
         raise NativeDecisionError()
     task = task_decision_binding(session, run, turn)
+    if decision.is_task_text:
+        if task is None or not _task_text_allowed(session, run):
+            raise NativeDecisionError()
+        checked = _parse_payload(decision.provider_payload, allow_task_text=True)
+        if checked.display_text != decision.display_text or decision.output_refs or decision.input_key is not None:
+            raise NativeDecisionError()
     origin = {
         "workspace_id": run.workspace_id,
         "conversation_id": turn.conversation_id,
@@ -355,7 +418,14 @@ def parse_persisted_decision(row: NativeDecisionRow, run: ModelRunRow, turn: Con
         if (binding is None or origin["task_id"] != binding.task_id or
                 type(origin["task_version"]) is not int or origin["task_version"] != binding.task_version):
             raise NativeDecisionError()
-    decision = _parse_payload(payload)
+    allow_task_text = False
+    if "text_deliverable" in payload:
+        if binding is None or not _task_text_allowed(session, run):
+            raise NativeDecisionError()
+        if origin["task_id"] != binding.task_id or origin["task_version"] != binding.task_version:
+            raise NativeDecisionError()
+        allow_task_text = True
+    decision = _parse_payload(payload, allow_task_text=allow_task_text)
     if decision.kind != row.kind or decision.display_text != turn.response_text:
         raise NativeDecisionError()
     return NativeDecision(decision.kind, decision.display_text, decision.provider_payload,

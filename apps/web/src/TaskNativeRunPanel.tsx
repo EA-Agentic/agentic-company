@@ -202,7 +202,10 @@ export default function TaskNativeRunPanel({ workspaceId, missionId, task, refre
         <div><dt>Run</dt><dd>{status.state} · Attempt {status.task_attempt} · Task v{status.task_version}</dd></div>
         <div><dt>Reservation</dt><dd>{status.reservation_amount} millionths of {status.budget_unit} · {status.settlement_state}</dd></div>
         {status.blocker && <div><dt>Blocker</dt><dd>{status.blocker}</dd></div>}
-        {status.response_sha256 && <div><dt>Output</dt><dd>Recorded response. Attach and independently review it in Task Documents; delivery is not yet verified.</dd></div>}
+        {status.response_sha256 && <div><dt>Output</dt><dd>
+          {status.text_delivery ? <>Recorded Task text · {status.text_delivery.size_bytes} bytes · SHA-256 <code>{status.text_delivery.content_sha256.slice(0,12)}</code>. </> : 'Recorded response. '}
+          Attach and independently review it in Task Documents; delivery is not yet verified.
+        </dd></div>}
       </dl>
       <a href={conversationPath(workspaceId, status.conversation_id)}>Open exact private Run conversation</a>
       {status.resume_checkpoint_sha256 && <p>Continued the same Task attempt from Run <code>{status.root_run_id?.slice(0, 12)}</code> · checkpoint <code>{status.resume_checkpoint_sha256.slice(0, 12)}</code>.</p>}
