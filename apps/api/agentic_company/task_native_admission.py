@@ -632,7 +632,7 @@ def _admit(session, request, wid, mid, tid, actor, payload):
     session.flush()
     _, turn = prepared_message(session, conversation, actor, conversation_key, prompt)
     session.flush()
-    run, _ = prepare_linked_chat_run(session, request.app.state.security.settings, actor, wid,
+    run, transcript = prepare_linked_chat_run(session, request.app.state.security.settings, actor, wid,
         conversation.id, turn.id, quote.input_token_bound, quote.output_token_bound, quote.capacity_revision_id,
         selection_preset=payload.model_preset)
     if not _run_matches(run, values):
@@ -641,6 +641,11 @@ def _admit(session, request, wid, mid, tid, actor, payload):
                                  request_key=key, request_sha256=request_sha, quote_sha256=digest, **values)
     session.add(row)
     session.flush()
+    # Check the real versioned system framing and Skill packet before the
+    # transaction commits a reservation. The dispatcher will recheck it.
+    from agentic_company.chat_dispatch import frame_chat_text_messages
+    messages = [{"role": item.role, "content": item.content} for item in transcript.items]
+    frame_chat_text_messages(session, run, messages, quote.input_token_bound, project_id=None)
     return _view(session, row, actor)
 
 
