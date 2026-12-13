@@ -8,15 +8,15 @@ The owner has requested a comprehensive UI/UX and brand-quality redesign. The [d
 
 The [complete Native Memory program](docs/plan/memory/README.md) records 14 phases, 80 development cards and 14 separate Codex acceptance gates, informed by Hindsight, Mem0, Zep/Graphiti, Letta, Cognee and GBrain. It includes architecture, exact implementation contracts, dependency-aware cards, a machine-readable catalog/ledger and an [agent execution guide](docs/plan/memory/AGENT_EXECUTION_GUIDE.md). All new cards are planned; no new implementation or acceptance is claimed. This supplemental work breakdown preserves the original 171-card denominator and historical evidence. Implementation is explicitly paused while the original M0–M9 program continues; do not activate any MEM card without a new owner assignment.
 
-## Execution snapshot — 2026-12-06
+## Execution snapshot — 2026-12-13
 
 Derived from program.json and both progress ledgers. **Done** means accepted evidence. *Development coverage is the share of accepted or in-progress cards; it is not the percentage of finished implementation.*
 
 | Milestone | Total | Done | In progress | Not started | Untracked | Development coverage* | Accepted |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | M0 — Foundation | 14 | 12 | 2 | 0 | 0 | 100.0% | 85.7% |
-| M1 — Workspace UX | 11 | 3 | 7 | 1 | 0 | 90.9% | 27.3% |
-| M2 — Verified Execution | 36 | 12 | 23 | 1 | 0 | 97.2% | 33.3% |
+| M1 — Workspace UX | 11 | 4 | 6 | 1 | 0 | 90.9% | 36.4% |
+| M2 — Verified Execution | 36 | 13 | 22 | 1 | 0 | 97.2% | 36.1% |
 | M3 — Team & Identity | 19 | 7 | 10 | 2 | 0 | 89.5% | 36.8% |
 | M4 — Automation | 15 | 0 | 13 | 2 | 0 | 86.7% | 0.0% |
 | M5 — Workspace GitOps | 18 | 4 | 12 | 0 | 2 | 88.9% | 22.2% |
@@ -24,7 +24,9 @@ Derived from program.json and both progress ledgers. **Done** means accepted evi
 | M7 — Evaluation & Memory | 12 | 0 | 11 | 0 | 1 | 91.7% | 0.0% |
 | M8 — Production Readiness | 23 | 4 | 16 | 3 | 0 | 87.0% | 17.4% |
 | M9 — Release & Adoption | 5 | 0 | 2 | 3 | 0 | 40.0% | 0.0% |
-| **Total** | 171 | 42 | 113 | 12 | 4 | 90.6% | 24.6% |
+| **Total** | 171 | 44 | 111 | 12 | 4 | 90.6% | 25.7% |
+
+- Source follow-up after the latest acceptance: PR #155 addresses the known unavailable-output document eligibility and exclusive-format contradiction; PR #156 adds the strict prompt-versioned native text delivery path. [Task text contract](docs/plan/NATIVE_TASK_TEXT_DELIVERY_20261213.md). The optional [reviewed release requirement](docs/plan/TASK_RELEASE_BINDING_20261213.md) matches live Task admission to exact validation-release dependencies, not runtime activation. All these source changes await independent verification; no additional acceptance is asserted.
 
 - [Corrected continuation and acceptance rerun](docs/acceptance/continuation-rerun-20261213.md): UX-02 and ORG-01 accepted. A-04 and RUN-06 retain reproduced production gaps.
 - [Native Task continuation and compact regression results](docs/acceptance/task-continuation-20261207.md): migration and restricted role checks pass, as do the original compact browser selectors. Integrated API validation of PRs #148 and #149 is blocked by #150. Acceptance remains 42/171.

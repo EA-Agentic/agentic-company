@@ -119,3 +119,14 @@ def require_task_release(session, security, wid, agent_id, skills, *, selection=
     if inherited is not None and identity != inherited:
         raise HTTPException(409, "Original Task release identity changed")
     return identity
+
+
+def require_recorded_release_match(session, run, release):
+    """Cross-check the actual immutable admission pin before committing work."""
+    if release is None:
+        return
+    from agentic_company.config_run_pins import inspect_admission_pin
+
+    pin = inspect_admission_pin(session, run)
+    if not pin or pin["identity"]["agent"] != release["agent_revision"]:
+        raise HTTPException(409, "Actual Run admission differs from the reviewed release")

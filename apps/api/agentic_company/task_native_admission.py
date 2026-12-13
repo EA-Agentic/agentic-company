@@ -673,6 +673,8 @@ def _admit(session, request, wid, mid, tid, actor, payload):
     session.flush()
     # Check the real versioned system framing and Skill packet before the
     # transaction commits a reservation. The dispatcher will recheck it.
+    from agentic_company.config_task_release import release_from_prompt, require_recorded_release_match
+    require_recorded_release_match(session, run, release_from_prompt(prompt))
     from agentic_company.chat_dispatch import frame_chat_text_messages
     messages = [{"role": item.role, "content": item.content} for item in transcript.items]
     frame_chat_text_messages(session, run, messages, quote.input_token_bound, project_id=None)
@@ -957,6 +959,8 @@ def _admit_resume(session, request, wid, mid, tid, actor, payload, key, request_
         raise HTTPException(409, error.code) from None
     record_admission_pin(session, run, skills)
     session.flush()
+    from agentic_company.config_task_release import task_root_release, require_recorded_release_match
+    require_recorded_release_match(session, run, task_root_release(session, root))
     # Existing link owner verifies reservation, membership and paused lineage.
     # Neither the immutable root nor the Task version/attempt is changed.
     link_queued_run(session, request.app.state.security.settings, actor, wid,
