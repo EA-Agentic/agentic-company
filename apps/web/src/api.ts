@@ -165,7 +165,8 @@ export type NativeOutputReference = {
   download?: {route_key: string; params: Record<string,string|null>} | null;
 };
 export type NativeDecision =
-  | {schema_version:1; kind:'final'; output_refs:NativeOutputReference[]; origin:NativeDecisionOrigin}
+  | {schema_version:1; kind:'final'; output_refs:NativeOutputReference[]; origin:NativeDecisionOrigin;
+     text_delivery?: {content_sha256:string;size_bytes:number;verification:'recorded_native_task_text';delivery_verified:false}}
   | {schema_version:1; kind:'input_required'; question:string;
      answer_schema:{type:'object';properties:Record<string,{type:'string'|'integer'|'number'|'boolean';title:string;description:string;minLength?:number;maxLength?:number;minimum?:number;maximum?:number;enum?:string[]}>;required:string[];additionalProperties:false};
      origin:NativeDecisionOrigin};

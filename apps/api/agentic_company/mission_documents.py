@@ -191,8 +191,19 @@ def _task_delivery_pin(session, task, turn, run, actor, *, attached_version=None
     elif (type(attached_version) is not int or
             not start.version <= attached_version <= task.version):
         raise HTTPException(409, "Task attachment generation changed")
-    if creating and native_admission is not None and native_admission["task_version"] != attached_version:
-        raise HTTPException(409, "Task-native response belongs to a different admitted generation")
+    if creating and native_admission is not None:
+        if native_admission["task_version"] != attached_version:
+            raise HTTPException(409, "Task-native response belongs to a different admitted generation")
+        # A document creation must not bypass the Task status projection's
+        # active authority and current delegation checks.
+        from agentic_company.task_native_admission import _scope, task_native_root_for_run
+        root = task_native_root_for_run(session, run)
+        _, _, _, current_scope = _scope(
+            session, task.workspace_id, task.mission_id, task.id, actor,
+            expected_version=attached_version, active_only=True,
+        )
+        if root is None or any(getattr(root, key) != value for key, value in current_scope.items()):
+            raise HTTPException(409, "Native Task authority changed")
     require_task_contract(session, task, task.plan_sha256)
     agent_or_409(session, task.workspace_id, task.owner_agent_id)
     projects = delegation_projects(session, task)
@@ -262,12 +273,16 @@ def _context_snapshot(session, turn: ConversationTurnRow, run: ModelRunRow, acto
         NativeDecisionError, parse_persisted_decision, resolve_output_references,
     )
     receipt = session.get(NativeDecisionRow, (run.workspace_id, turn.id), populate_existing=True)
+    text_identity = None
     if receipt is not None:
         try:
             decision = parse_persisted_decision(receipt, run, turn, session=session)
             if decision.kind != "final":
                 raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
             resolve_output_references(session, run.workspace_id, actor, turn.conversation_id, decision.output_refs)
+            if decision.is_task_text:
+                text_identity = {"decision_sha256": receipt.decision_sha256,
+                                 **decision.text_delivery_identity()}
         except NativeDecisionError:
             raise HTTPException(409, "Native response output is unavailable for document delivery") from None
 
@@ -285,6 +300,7 @@ def _context_snapshot(session, turn: ConversationTurnRow, run: ModelRunRow, acto
         "context_sha256": run.context_sha256,
         "initial": initial,
         "calls": call_contexts,
+        **({"native_text_delivery": text_identity} if text_identity is not None else {}),
     }
     raw = _canonical(result)
     if len(raw) > MAX_SOURCE_REFS_BYTES:

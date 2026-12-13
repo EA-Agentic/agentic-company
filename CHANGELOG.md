@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 — Typed native Task text delivery (#153)
+
+- Enable an explicit, prompt-versioned inline text final decision for new native text-only Task admissions and their one exact checkpoint child. Keep ordinary referenced finals strict, preserve older prompt framing, persist the exact text/decision/Run origin, require explicit document attachment and independent review, and expose attached documents through the exact Task conversation link. [Source contract](docs/plan/NATIVE_TASK_TEXT_DELIVERY_20261213.md). Source-only; RUN-06 remains open.
+
 ## 2026-12-13 — Native output eligibility and exclusive format consistency
 
 - Enforce current native final-output availability at the shared document source snapshot boundary (#154), with exact scoped output resolution and bounded transitive dependency checks. Reject explicitly contradictory mandatory exclusive final-delivery formats before approval (#145). [Codex handoff](docs/plan/CODEX_NATIVE_DELIVERY_CONSISTENCY_20261213.md). Source corrections only; RUN-06 and A-04 remain open.

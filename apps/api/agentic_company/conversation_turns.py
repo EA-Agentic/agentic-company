@@ -92,6 +92,7 @@ def view(row, *, session=None, actor: str | None = None):
                 'schema_version': 1,
                 'kind': 'final',
                 'output_refs': output_refs,
+                **({'text_delivery': decision.text_delivery_identity()} if decision.is_task_text else {}),
                 'origin': decision.origin,
             }
         else:
