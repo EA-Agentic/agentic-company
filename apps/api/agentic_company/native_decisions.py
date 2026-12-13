@@ -428,40 +428,40 @@ def resolve_output_references(session: Session, workspace_id: str, actor: str,
     if root:
         session.info[key] = {"active": set(), "remaining": 64, "depth": 0}
     state = session.info[key]
-    nodes = {(workspace_id, actor, conversation_id, ref) for ref in wanted}
-    if (state["active"].intersection(nodes) or state["depth"] >= 8 or
-            len(nodes) > state["remaining"]):
-        if root:
-            session.info.pop(key, None)
-        raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
-    state["active"].update(nodes)
-    state["remaining"] -= len(nodes)
-    state["depth"] += 1
+    scope = OutputScope(workspace_id, actor, None, None, conversation_id)
+    resolved = []
     try:
-        items = collect_referenced_outputs(
-            session, OutputScope(workspace_id, actor, None, None, conversation_id), tuple(wanted),
-        )
-        resolved = {}
-        for item in items:
-            ref = item.get("output_ref")
-            if ref not in wanted:
-                continue
-            if (item.get("availability") != "available" or
-                    item.get("content_sha256") != wanted[ref] or
-                    item.get("verification") in (None, "not_verified")):
+        # Keep only ancestors active. Two sibling references can legitimately
+        # share a dependency or refer to one another in an acyclic order.
+        for reference in references:
+            ref = reference.output_ref
+            node = (workspace_id, actor, conversation_id, ref)
+            if (node in state["active"] or state["depth"] >= 8 or
+                    state["remaining"] < 1):
                 raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
-            resolved[ref] = {field: item.get(field) for field in (
-                "output_ref", "title", "content_sha256", "media_type", "size_bytes",
-                "availability", "verification", "release_ready", "revision",
-                "detail", "download", "preview", "review", "links",
-            ) if field in item}
-        if len(resolved) != len(wanted):
-            raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
-        return [resolved[item.output_ref] for item in references]
+            state["active"].add(node)
+            state["remaining"] -= 1
+            state["depth"] += 1
+            try:
+                items = collect_referenced_outputs(session, scope, (ref,))
+                if len(items) != 1:
+                    raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
+                item = items[0]
+                if (item.get("output_ref") != ref or item.get("availability") != "available" or
+                        item.get("content_sha256") != wanted[ref] or
+                        item.get("verification") in (None, "not_verified")):
+                    raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
+                resolved.append({field: item[field] for field in (
+                    "output_ref", "title", "content_sha256", "media_type", "size_bytes",
+                    "availability", "verification", "release_ready", "revision",
+                    "detail", "download", "preview", "review", "links",
+                ) if field in item})
+            finally:
+                state["active"].remove(node)
+                state["depth"] -= 1
+        return resolved
     except HTTPException:
         raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE") from None
     finally:
-        state["active"].difference_update(nodes)
-        state["depth"] -= 1
         if root:
             session.info.pop(key, None)
