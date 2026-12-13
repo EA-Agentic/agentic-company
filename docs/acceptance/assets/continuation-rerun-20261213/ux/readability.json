@@ -1,0 +1,109 @@
+{
+  "production_commit": "1af478f9cf10694eb26e4bd12640fff0fb11bb6a",
+  "tested_commit": "acbf454d4f9749178d81bce764170c20655bb726",
+  "frontend_tree": "12d401b9b718f958974f854630b0e232e088b5e6",
+  "command": "CHROMIUM_EXECUTABLE=/opt/google/chrome/chrome COMPACT_PREVIEW=http://127.0.0.1:46151 PYTHONPATH=apps/api:scripts python -m pytest -q -o junit_family=legacy --junitxml=/tmp/r151-home-readability.xml docs/acceptance/assets/continuation-rerun-20261213/ux/test_home_readability.py",
+  "duration_seconds": 30.319,
+  "passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "junit_sha256": "6f0b3d12660f221355631cc44f1b3c8035d1a44e876c07770153d686fa4f9dfa",
+  "cases": [
+    {
+      "name": "test_home_status_readability[populated-1366-768-light]",
+      "outcome": "passed",
+      "contrast": 5.462288939430986,
+      "documentWidth": 1366,
+      "fontPx": 14,
+      "viewportWidth": 1366
+    },
+    {
+      "name": "test_home_status_readability[populated-1366-768-dark]",
+      "outcome": "passed",
+      "contrast": 8.580896166188372,
+      "documentWidth": 1366,
+      "fontPx": 14,
+      "viewportWidth": 1366
+    },
+    {
+      "name": "test_home_status_readability[populated-390-844-light]",
+      "outcome": "passed",
+      "contrast": 5.462288939430986,
+      "documentWidth": 390,
+      "fontPx": 14,
+      "viewportWidth": 390
+    },
+    {
+      "name": "test_home_status_readability[populated-390-844-dark]",
+      "outcome": "passed",
+      "contrast": 8.580896166188372,
+      "documentWidth": 390,
+      "fontPx": 14,
+      "viewportWidth": 390
+    },
+    {
+      "name": "test_home_status_readability[populated-320-844-light]",
+      "outcome": "passed",
+      "contrast": 5.462288939430986,
+      "documentWidth": 320,
+      "fontPx": 14,
+      "viewportWidth": 320
+    },
+    {
+      "name": "test_home_status_readability[populated-320-844-dark]",
+      "outcome": "passed",
+      "contrast": 8.580896166188372,
+      "documentWidth": 320,
+      "fontPx": 14,
+      "viewportWidth": 320
+    },
+    {
+      "name": "test_home_status_readability[partial-failure-1366-768-light]",
+      "outcome": "passed",
+      "contrast": 5.462288939430986,
+      "documentWidth": 1366,
+      "fontPx": 14,
+      "viewportWidth": 1366
+    },
+    {
+      "name": "test_home_status_readability[partial-failure-1366-768-dark]",
+      "outcome": "passed",
+      "contrast": 8.580896166188372,
+      "documentWidth": 1366,
+      "fontPx": 14,
+      "viewportWidth": 1366
+    },
+    {
+      "name": "test_home_status_readability[partial-failure-390-844-light]",
+      "outcome": "passed",
+      "contrast": 5.462288939430986,
+      "documentWidth": 390,
+      "fontPx": 14,
+      "viewportWidth": 390
+    },
+    {
+      "name": "test_home_status_readability[partial-failure-390-844-dark]",
+      "outcome": "passed",
+      "contrast": 8.580896166188372,
+      "documentWidth": 390,
+      "fontPx": 14,
+      "viewportWidth": 390
+    },
+    {
+      "name": "test_home_status_readability[partial-failure-320-844-light]",
+      "outcome": "passed",
+      "contrast": 5.462288939430986,
+      "documentWidth": 320,
+      "fontPx": 14,
+      "viewportWidth": 320
+    },
+    {
+      "name": "test_home_status_readability[partial-failure-320-844-dark]",
+      "outcome": "passed",
+      "contrast": 8.580896166188372,
+      "documentWidth": 320,
+      "fontPx": 14,
+      "viewportWidth": 320
+    }
+  ]
+}
