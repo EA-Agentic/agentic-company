@@ -410,42 +410,58 @@ def repeated_input_request(session: Session, workspace_id: str, conversation_id:
 
 def resolve_output_references(session: Session, workspace_id: str, actor: str,
                               conversation_id: str, references: tuple[OutputReference, ...]) -> list[dict]:
-    """Resolve only current, authorized, hash-matched work outputs in this conversation."""
+    """Resolve only current, authorized, hash-matched work outputs in this conversation.
+
+    A document may depend on another native decision. Limit the entire
+    transitive check and reject cycles rather than treating a reference as
+    proof of its own availability. State is local to this Session call stack.
+    """
     if not references:
         return []
-    from agentic_company.work_outputs import OutputScope, collect_work_outputs
+    from agentic_company.work_outputs import OutputScope, collect_referenced_outputs
 
     wanted = {item.output_ref: item.content_sha256 for item in references}
-    resolved = {}
-    cursor = None
+    if not 1 <= len(wanted) <= MAX_OUTPUT_REFS or len(wanted) != len(references):
+        raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
+    key = "_native_output_resolution"
+    root = key not in session.info
+    if root:
+        session.info[key] = {"active": set(), "remaining": 64, "depth": 0}
+    state = session.info[key]
+    scope = OutputScope(workspace_id, actor, None, None, conversation_id)
+    resolved = []
     try:
-        for _ in range(MAX_OUTPUT_SCAN_PAGES):
-            page = collect_work_outputs(
-                session,
-                OutputScope(workspace_id, actor, None, None, conversation_id),
-                limit=100,
-                after=cursor,
-            )
-            for item in page.get("items", []):
-                ref = item.get("output_ref")
-                if ref not in wanted:
-                    continue
-                if (item.get("availability") != "available" or
+        # Keep only ancestors active. Two sibling references can legitimately
+        # share a dependency or refer to one another in an acyclic order.
+        for reference in references:
+            ref = reference.output_ref
+            node = (workspace_id, actor, conversation_id, ref)
+            if (node in state["active"] or state["depth"] >= 8 or
+                    state["remaining"] < 1):
+                raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
+            state["active"].add(node)
+            state["remaining"] -= 1
+            state["depth"] += 1
+            try:
+                items = collect_referenced_outputs(session, scope, (ref,))
+                if len(items) != 1:
+                    raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
+                item = items[0]
+                if (item.get("output_ref") != ref or item.get("availability") != "available" or
                         item.get("content_sha256") != wanted[ref] or
                         item.get("verification") in (None, "not_verified")):
                     raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
-                resolved[ref] = {key: item.get(key) for key in (
+                resolved.append({field: item[field] for field in (
                     "output_ref", "title", "content_sha256", "media_type", "size_bytes",
                     "availability", "verification", "release_ready", "revision",
                     "detail", "download", "preview", "review", "links",
-                ) if key in item}
-            if len(resolved) == len(wanted):
-                break
-            cursor = page.get("next_cursor")
-            if not cursor:
-                break
+                ) if field in item})
+            finally:
+                state["active"].remove(node)
+                state["depth"] -= 1
+        return resolved
     except HTTPException:
         raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE") from None
-    if len(resolved) != len(wanted):
-        raise NativeDecisionError("NATIVE_OUTPUT_UNAVAILABLE")
-    return [resolved[item.output_ref] for item in references]
+    finally:
+        if root:
+            session.info.pop(key, None)

@@ -299,7 +299,7 @@ def _private_project_predicate(scope):
     return or_(and_(no_project, no_binding), project.correlate(t).exists())
 
 
-def _candidates(session, scope, task, after, limit):
+def _candidates(session, scope, task, after, limit, *, only_refs=None):
     r, p, e, q, j, t = (MissionTaskWorkReportRow, MissionPatchDraftRow,
                          MissionExecutionRow, QAAuditRow, TaskQAJobRow, ConversationTurnRow)
     report = select(r.id, r.created_at).where(*_mission_conditions(scope, r),
@@ -373,6 +373,11 @@ def _candidates(session, scope, task, after, limit):
         (research, "research_brief", t.id, t.created_at),
         (documents, "document", d.id, d.created_at),
     ):
+        if only_refs is not None:
+            ids = only_refs.get(kind)
+            if not ids:
+                continue
+            statement = statement.where(id_col.in_(ids))
         result.extend(_stream(session, statement, kind, id_col, time_col, after, limit))
     return sorted(result, key=lambda item: item.key, reverse=True)[:limit + 1]
 
@@ -727,17 +732,12 @@ def research_output_for_run(session: Session, workspace_id: str, turn, run, acto
     return output if output and output["availability"] == "available" else None
 
 
-def collect_work_outputs(session: Session, scope: OutputScope, *, limit=25, after=None) -> dict:
-    if type(limit) is not int or not 1 <= limit <= MAX_PAGE:
-        raise HTTPException(422, "Invalid output limit")
-    task = _validate_scope(session, scope)
-    cursor = _decode_cursor(scope, after)
-    candidates = _candidates(session, scope, task, cursor, limit)
+def _project_candidates(session, scope, task, candidates):
     items = []
     adapters = {"task_report": _report_view, "code_proposal": _patch_view,
                 "applied_edit": _edit_view, "static_qa": _static_view,
                 "functional_qa": _functional_view, "document": _document_view}
-    for candidate in candidates[:limit]:
+    for candidate in candidates:
         row = _scoped(session, MODELS[candidate.kind], candidate.source_id, scope.workspace_id)
         if row is None:
             continue
@@ -751,6 +751,41 @@ def collect_work_outputs(session: Session, scope: OutputScope, *, limit=25, afte
             out = adapters[candidate.kind](session, scope, candidate, row)
         if out is not None:
             items.append(out)
+    return items
+
+
+def collect_referenced_outputs(session: Session, scope: OutputScope, references: tuple[str, ...]) -> list[dict]:
+    """Resolve a bounded exact set through the same candidate and authority checks.
+
+    Do not enumerate unrelated documents when resolving a decision's
+    dependencies. This prevents recursive projection of the current output
+    merely because it appears on the same list page.
+    """
+    if not 1 <= len(references) <= 8 or len(set(references)) != len(references):
+        raise HTTPException(422, "Invalid referenced output set")
+    by_kind = {}
+    for reference in references:
+        kind, separator, source_id = reference.partition(":")
+        if not separator or kind not in KINDS:
+            raise HTTPException(422, "Invalid output reference")
+        try:
+            if str(UUID(source_id)) != source_id:
+                raise ValueError()
+        except (ValueError, TypeError):
+            raise HTTPException(422, "Invalid output reference") from None
+        by_kind.setdefault(kind, []).append(source_id)
+    task = _validate_scope(session, scope)
+    candidates = _candidates(session, scope, task, None, len(references), only_refs=by_kind)
+    return _project_candidates(session, scope, task, candidates)
+
+
+def collect_work_outputs(session: Session, scope: OutputScope, *, limit=25, after=None) -> dict:
+    if type(limit) is not int or not 1 <= limit <= MAX_PAGE:
+        raise HTTPException(422, "Invalid output limit")
+    task = _validate_scope(session, scope)
+    cursor = _decode_cursor(scope, after)
+    candidates = _candidates(session, scope, task, cursor, limit)
+    items = _project_candidates(session, scope, task, candidates[:limit])
     # Cursor advances over the bounded scan, including a row invalidated since
     # selection; a short page does not claim that all outputs have been read.
     return {"schema_version": SCHEMA_VERSION, "items": items,
