@@ -34,3 +34,5 @@ docs/acceptance/assets/task-continuation-20261207/contract-roles/test_followup_a
 ```
 
 The added selectors are in [child rework](assets/task-continuation-20261207/native/test_child_rework.py), [exclusive formats](assets/continuation-rerun-20261213/test_contradictory_format.py) and [typed final](assets/continuation-rerun-20261213/typed/test_typed_final.py). Reuse the [browser commands](assets/task-continuation-20261207/browser/README.md) with a loopback-only production preview. The expected failures for #145 and #154 are retained as ordinary assertions.
+
+[Hosted run 330 and local role receipts](assets/continuation-rerun-20261213/hosted-gates.json) include 1,240 API passes and 180 skips, 305 script passes and one skip, and successful installation, recovery and browser jobs. The hosted role harness stopped at fixture startup twice, before any assertion. The same pinned role suite passed all 27 checks locally. The role job now fetches the exact manifest-pinned image as a separate logged step with one bounded pull retry. Every existing role, migration, isolation and test assertion remains in the subsequent gate.
