@@ -4,6 +4,10 @@
 
 - Verify 0141 upgrade, recovery and access grants, and repeat the compact browser matrix. Record the API startup failure and outstanding native, Mission and role integration checks. [Executed validation](docs/acceptance/task-continuation-20261207.md).
 
+## RUN-06 import-blocker hotfix (#150)
+
+- Restore the indentation of the existing fail-closed checkpoint rejection in `require_task_native_run_current`. The broken integrated candidate was `68f8423416ec81d581cfc3e6ba57b7b7ed39dce5`; Codex recorded the import failure in PR #151. No checkpoint, reservation, authority or execution behavior is intentionally changed beyond restoring the intended conditional rejection. See [rerun instructions](docs/plan/CODEX_RUN06_NATIVE_TASK_CONTINUATION_20261207.md). Source correction only; validation and all open acceptance decisions remain with Codex.
+
 ## 2026-12-07 — Compact focus, contract consistency and role setup follow-up
 
 - Address #114 extreme-height Assistant focus obstruction without hiding navigation; reject provably inconsistent mandatory final-delivery cardinalities before Mission approval (#145); use real admission readiness for named model presets (#146); expose scoped unavailable Skill setup warnings in initial team preview (#147). [Codex handoff](docs/plan/CODEX_COMPACT_CONTRACT_ROLE_FOLLOWUP_20261207.md). Source-only candidate; no card acceptance change.

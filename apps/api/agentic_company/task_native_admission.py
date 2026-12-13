@@ -682,7 +682,7 @@ def require_task_native_run_current(session, settings, run, turn, conversation, 
             from agentic_company.native_continuations import verify_resume_boundary
             checkpoint = verify_resume_boundary(session, run)
             if checkpoint.receipts or checkpoint.pending_tool or any(call.state != "not_sent" for call in checkpoint.calls):
-            raise ValueError()
+                raise ValueError()
         message = session.get(ConversationMessageRow, turn.message_id, populate_existing=True)
         if (not message or message.workspace_id != row.workspace_id or message.conversation_id != conversation.id or
                 message.author_principal_id != row.actor or message.sequence != 1 or message.attachments_json or
