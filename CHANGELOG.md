@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 — Corrected continuation validation
+
+- Accept UX-02 shared primitives and ORG-01 native role setup after browser and database verification. Record the remaining contradictory-contract and typed-final document defects. [Executed validation](docs/acceptance/continuation-rerun-20261213.md).
+
 ## 2026-12-07 — Continuation validation
 
 - Verify 0141 upgrade, recovery and access grants, and repeat the compact browser matrix. Record the API startup failure and outstanding native, Mission and role integration checks. [Executed validation](docs/acceptance/task-continuation-20261207.md).
