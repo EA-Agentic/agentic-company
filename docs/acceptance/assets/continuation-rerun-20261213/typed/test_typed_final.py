@@ -11,7 +11,7 @@ from test_native_decisions import envelope
 from test_task_native_execution import native_task, start_task  # noqa: F401
 
 
-def test_fresh_task_child_final_with_no_available_output(native_task):
+def run_final_with_unavailable_output(native_task):
     api, factory, worker, wid, task_url, task, _, model = native_task
     path = task_url + "/native-run"
     _, root = start_task(api, factory, wid, path, task)
@@ -62,3 +62,27 @@ def test_fresh_task_child_final_with_no_available_output(native_task):
     turn = next(item for item in turns.json()["items"] if item["id"] == child["turn_id"])
     assert turn["blocked_reason"] == "NATIVE_OUTPUT_UNAVAILABLE"
     assert turn["response_text"] is None and not turn["response_available"]
+
+    return child
+
+
+def test_fresh_task_child_final_with_no_available_output(native_task):
+    run_final_with_unavailable_output(native_task)
+
+
+def test_document_creation_respects_task_output_readiness(native_task):
+    api, _, _, _, _, task, documents, _ = native_task
+    child = run_final_with_unavailable_output(native_task)
+    candidates = api.get(documents + "/sources", params={"task_id": task["id"]})
+    assert candidates.status_code == 200
+    offered = [item for item in candidates.json()["items"] if item["turn_id"] == child["turn_id"]]
+    if offered:
+        source, = offered
+        created = api.post(documents, json={
+            "request_id": str(uuid4()), "task_id": task["id"], "expected_task_version": source["task_version"],
+            "confirm_task_delivery": True, "turn_id": source["turn_id"],
+            "expected_response_sha256": source["response_sha256"], "title": "Synthetic decision summary",
+            "filename": "summary.md", "visibility": "private",
+        })
+        assert created.status_code == 409, f"Unavailable Task output produced HTTP {created.status_code}"
+    assert not offered, "Unavailable Task output was offered as a document source"
