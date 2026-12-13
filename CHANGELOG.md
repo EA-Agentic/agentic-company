@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 — Reviewed release requirement for native Tasks
+
+- Add explicit exact validation-release selection matching in native Task quote/confirmation, immutable Task prompt provenance, original release preservation for checkpoint/input continuation, and Task UI selection/inspection. Current live Agent/Skill, permission and budget fences remain authoritative; no global release activation. [Source contract](docs/plan/TASK_RELEASE_BINDING_20261213.md). Source-only M5 development.
+
 ## 2026-12-13 — Typed native Task text delivery (#153)
 
 - Enable an explicit, prompt-versioned inline text final decision for new native text-only Task admissions and their one exact checkpoint child. Keep ordinary referenced finals strict, preserve older prompt framing, persist the exact text/decision/Run origin, require explicit document attachment and independent review, and expose attached documents through the exact Task conversation link. [Source contract](docs/plan/NATIVE_TASK_TEXT_DELIVERY_20261213.md). Source-only; RUN-06 remains open.
