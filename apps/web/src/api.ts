@@ -641,10 +641,19 @@ export type TaskNativeInputRequest = {
   answer_schema: Extract<NativeDecision, {kind: 'input_required'}>['answer_schema'];
   output_token_bound: number; model_preset: TaskNativeQuoteRequest['model_preset']; can_answer: boolean;
 };
+export type TaskReleaseSelection = {
+  channel:'sandbox'|'staging';expected_generation:number;release_id:string;manifest_sha256:string;
+};
+export type TaskConfigurationRelease = {
+  schema_version:1;workspace_id:string;channel:'sandbox'|'staging';channel_generation:number;
+  channel_event_id:string;release_id:string;manifest_sha256:string;commit_id:string;commit_sha256:string;
+  tag:string;agent_revision:ResourceRevisionRef;skill_dependency_sha256:string;
+};
 export type TaskNativeQuoteRequest = {
   expected_task_version: number; output_tokens: number;
   model_preset: 'default' | 'economy' | 'balanced' | 'vision' | 'tool_use' | 'structured_output';
   input_resolution?: TaskNativeInputResolution;
+  release_selection?: TaskReleaseSelection;
   resume_from_run_id?: string;
 };
 export type TaskNativeQuote = {
@@ -653,6 +662,7 @@ export type TaskNativeQuote = {
   reservation_amount: number; budget_unit: 'USD' | 'codex_credit';
   input_token_bound: number; output_token_bound: number; model_preset: string; model_call_limit: 1;
   resume_from_run_id?: string; resume_checkpoint_sha256?: string; parent_settled_amount?: number;
+  configuration_release?: TaskConfigurationRelease | null;
 };
 export type TaskNativeConfirmation = TaskNativeQuoteRequest & {
   request_id: string; expected_quote_sha256: string; confirm_reservation_amount: number;
@@ -667,6 +677,7 @@ export type TaskNativeRun = {
   response_sha256: string | null; delivery_verified: false;
   decision_kind?: 'input_required' | 'final' | 'plain_text' | null;
   text_delivery?: NativeTextDelivery;
+  configuration_release?: TaskConfigurationRelease;
   input_request?: TaskNativeInputRequest | null;
   root_run_id?: string; resume_checkpoint_sha256?: string | null; historical_only?: boolean;
   can_pause?: boolean;

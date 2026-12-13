@@ -58,3 +58,8 @@ Migration 0123 creates immutable release, selection-event and admission-pin tabl
 [PR #67](https://github.com/ehsanasadi72/agentic-company/pull/67), base `075d0863e4cd98494aee4817a04c937985350270`, source `2842e227b59bfa790311062354f37af4c0c29840`. Optional actual offline Git bridge: trusted local bare repository, explicit export/import-proof, dedicated single-file ref and fast-forward CAS, exact commit/tree/blob digest verification for SHA-1/SHA-256, native import preview and unprotected-branch CAS commit carrying external source identity. Same-workspace reference-only manifest; no remote fetching/pushing, automatic activation, credentials in API or signature/remote-origin trust inferred. External Git transport is operator-owned; UI integration and Codex acceptance remain open.
 
 No database migration. Exact object proof is separate from native content digest, current workspace authorization, author identity and review. Dedicated protected main still requires normal reviewed merge; release/activation are separate. See [Git bridge guide](CONFIG_GIT_BRIDGE.md). M5 source coverage 16/16; canonical coverage 16/18. No acceptance or implementation completion is inferred.
+
+
+## 2026-12-13 — Explicit native Task release matching
+
+Added a quote-bound, opt-in bridge from the current reviewed Sandbox/Staging validation selection to matching live native text Task admission and exact continuation provenance. [Source contract](TASK_RELEASE_BINDING_20261213.md). Existing selection remains non-activating. No live configuration mutations, new worker grants or full activation/rollback are claimed. Acceptance remains unchanged.

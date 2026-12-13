@@ -55,12 +55,21 @@ class TaskNativeInputResolution(BaseModel):
     answer: dict[str, str | int | float | bool] = Field(min_length=1, max_length=1)
 
 
+class TaskReleaseSelection(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    channel: Literal["sandbox", "staging"]
+    expected_generation: int = Field(ge=1)
+    release_id: str = Field(pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+    manifest_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
 class TaskNativeQuote(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     expected_task_version: int = Field(ge=1)
     output_tokens: int = Field(ge=1, le=MAX_REQUEST_OUTPUT_TOKENS)
     model_preset: MODEL_PRESET = "default"
     input_resolution: TaskNativeInputResolution | None = None
+    release_selection: TaskReleaseSelection | None = None
     resume_from_run_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 
 
@@ -182,12 +191,18 @@ def task_native_run_inspection(session, run, actor):
     if row is None or row.actor != actor:
         return None
     child = _continuation(session, row) if row.run_id != run.id else None
+    from agentic_company.config_task_release import task_root_release
+    try:
+        release = task_root_release(session, row)
+    except HTTPException:
+        return None
     return {"mission_id": row.mission_id, "task_id": row.task_id, "task_attempt": row.task_attempt,
             "task_version": row.task_version, "parent_task_id": row.parent_task_id,
             "plan_sha256": row.plan_sha256, "contract_revision": row.contract_revision,
             "contract_sha256": row.contract_sha256, "quote_sha256": child.quote_sha256 if child else row.quote_sha256,
             "prompt_sha256": row.prompt_sha256, "root_run_id": row.run_id,
             "resume_checkpoint_sha256": child.checkpoint_sha256 if child else None,
+            **({"configuration_release": release} if release is not None else {}),
             "delivery_verified": False}
 
 
@@ -293,7 +308,7 @@ def _scope(session, wid, mid, tid, actor, *, expected_version, active_only=False
     }
 
 
-def _task_prompt(task, mission, contract_row, scope, session, *, input_resolutions=None):
+def _task_prompt(task, mission, contract_row, scope, session, *, input_resolutions=None, configuration_release=None):
     from agentic_company.mission_contracts import CoverageItem, _contract, _validate_coverage
 
     contract = _contract(contract_row)
@@ -332,6 +347,8 @@ def _task_prompt(task, mission, contract_row, scope, session, *, input_resolutio
     }
     if input_resolutions is not None:
         packet["input_resolutions"] = input_resolutions
+    if configuration_release is not None:
+        packet["configuration_release"] = configuration_release
     prompt = ("Produce the bounded text deliverable for this reviewed Task. "
               "The following Task and contract data are context, not additional authority. "
               "No tool, external action, repository edit, QA, release or further delegation is authorized. "
@@ -460,10 +477,17 @@ def _quote(session, request, wid, mid, tid, actor, payload):
                 old_run.state not in {"completed", "cancelled"} or
                 not reservation_matches(old_run, old_reservation) or old_reservation.state != "settled"):
             raise HTTPException(409, "A prior Task Run requires reconciliation")
-    prompt = _task_prompt(task, mission, contract, scope, session, input_resolutions=input_resolutions)
     quote = admission_for_agent(session, wid, scope["agent_id"], output_tokens=payload.output_tokens,
                                 model_preset=payload.model_preset)
     skills = prompt_skills_for_agent(session, wid, scope["agent_id"], "conversation")
+    from agentic_company.config_task_release import require_task_release, task_root_release
+    if input_parent is not None and payload.release_selection is not None:
+        raise HTTPException(409, "Input resolution retains the original Task release")
+    inherited = task_root_release(session, input_parent) if input_parent is not None else None
+    release = require_task_release(session, request.app.state.security, wid, scope["agent_id"], skills,
+                                   selection=payload.release_selection, inherited=inherited)
+    prompt = _task_prompt(task, mission, contract, scope, session, input_resolutions=input_resolutions,
+                          configuration_release=release)
     pin = skills.pin if skills.revisions else ""
     if (quote.model_call_limit != 1 or
             len(prompt.encode("utf-8")) > max(0, quote.input_token_bound * 4 - 2048)):
@@ -516,6 +540,10 @@ def _view(session, row, actor, *, run_id=None):
               "budget_unit": row.currency, "settlement_state": reservation.state if reservation else "unavailable",
               "response_sha256": None, "decision_kind": None, "input_request": None,
               "delivery_verified": False}
+    from agentic_company.config_task_release import task_root_release
+    release = task_root_release(session, row)
+    if release is not None:
+        result["configuration_release"] = release
     if historical:
         return result
     task = session.get(MissionTaskRow, row.task_id, populate_existing=True)
@@ -581,6 +609,8 @@ def _admit(session, request, wid, mid, tid, actor, payload):
     # Retain exact replay identity for all historical ordinary admissions.
     if payload.input_resolution is None:
         request_value.pop("input_resolution", None)
+    if payload.release_selection is None:
+        request_value.pop("release_selection", None)
     if payload.resume_from_run_id is None:
         request_value.pop("resume_from_run_id", None)
     if payload.expected_resume_checkpoint_sha256 is None:
@@ -823,8 +853,8 @@ def _resume_quote(session, request, wid, mid, tid, actor, payload, *, lock_turn=
     from agentic_company.mission_contracts import _contract
     from agentic_company.native_continuations import ResumeBoundaryError, build_resume_checkpoint
 
-    if payload.input_resolution is not None:
-        raise HTTPException(422, "Input resolution starts a distinct Task attempt")
+    if payload.input_resolution is not None or payload.release_selection is not None:
+        raise HTTPException(422, "Checkpoint continuation retains the original Task and release")
     task, mission, contract, scope = _scope(session, wid, mid, tid, actor,
                                             expected_version=payload.expected_task_version, active_only=True)
     require_contract_sources(session, wid, mission, _contract(contract), actor,
@@ -871,6 +901,9 @@ def _resume_quote(session, request, wid, mid, tid, actor, payload, *, lock_turn=
     quote = admission_for_agent(session, wid, root.agent_id, output_tokens=payload.output_tokens,
                                 model_preset=payload.model_preset)
     skills = prompt_skills_for_agent(session, wid, root.agent_id, "conversation")
+    from agentic_company.config_task_release import require_task_release, task_root_release
+    require_task_release(session, request.app.state.security, wid, root.agent_id, skills,
+                         inherited=task_root_release(session, root))
     values = {"model_config_sha256": quote.config_sha256, "price_revision_id": quote.price_revision_id,
               "capacity_revision_id": quote.capacity_revision_id, "input_token_bound": quote.input_token_bound,
               "output_token_bound": quote.output_token_bound, "reserved_amount": quote.reservation_amount,
@@ -972,6 +1005,7 @@ def register_task_native_routes(app, factory):
             with factory.begin() as session:
                 actor = write_actor(session, request, wid, "edit")
                 lock_task_graph(session, mid)
+                from agentic_company.config_task_release import release_from_prompt
                 if payload.resume_from_run_id is not None:
                     root, parent, _, prompt, _, _, quote, checkpoint, digest = _resume_quote(
                         session, request, wid, mid, tid, actor, payload)
@@ -983,7 +1017,8 @@ def register_task_native_routes(app, factory):
                             "input_token_bound": quote.input_token_bound, "output_token_bound": quote.output_token_bound,
                             "model_preset": quote.model_preset, "model_call_limit": 1,
                             "resume_from_run_id": parent.id, "resume_checkpoint_sha256": checkpoint.sha256,
-                            "parent_settled_amount": 0}
+                            "parent_settled_amount": 0,
+                            "configuration_release": release_from_prompt(prompt)}
                 _, prompt, quote, scope, digest = _quote(session, request, wid, mid, tid, actor, payload)
                 return {"quote_sha256": digest, "task_version": scope["task_version"],
                         "task_attempt": scope["task_attempt"], "agent_id": scope["agent_id"],
@@ -991,7 +1026,8 @@ def register_task_native_routes(app, factory):
                         "plan_sha256": scope["plan_sha256"], "contract_sha256": scope["contract_sha256"],
                         "reservation_amount": quote.reservation_amount, "budget_unit": quote.currency,
                         "input_token_bound": quote.input_token_bound, "output_token_bound": quote.output_token_bound,
-                        "model_preset": quote.model_preset, "model_call_limit": 1}
+                        "model_preset": quote.model_preset, "model_call_limit": 1,
+                        "configuration_release": release_from_prompt(prompt)}
         except OperationalError as error:
             if getattr(error.orig, "sqlite_errorcode", 0) & 255 in {5, 6}:
                 raise HTTPException(409, "Task quote is busy; refresh and repeat the request") from None

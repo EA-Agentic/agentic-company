@@ -39,6 +39,7 @@ export default function TaskNativeRunPanel({ workspaceId, missionId, task, refre
   const [status, setStatus] = useState<TaskNativeRun | null | undefined>();
   const [draft, setDraft] = useState<Draft | null>(null);
   const [outputTokens, setOutputTokens] = useState('128');
+  const [releaseChannel, setReleaseChannel] = useState<'live'|'sandbox'|'staging'>('live');
   const [consent, setConsent] = useState(false);
   const [note, setNote] = useState('');
   const [answerText, setAnswerText] = useState('');
@@ -76,11 +77,11 @@ export default function TaskNativeRunPanel({ workspaceId, missionId, task, refre
     // Every exact Task generation/access boundary invalidates its quote.
     ++epoch.current; pending.current = false;
     setStatus(undefined); setDraft(null); setConsent(false); setNote(''); setAnswerText('');
-    setUncertain(false); setError(''); setBusy(false);
+    setUncertain(false); setError(''); setBusy(false); setReleaseChannel('live');
     const invalidate = () => {
       ++epoch.current; pending.current = false;
       setStatus(undefined); setDraft(null); setConsent(false); setUncertain(false);
-      setNote(''); setAnswerText(''); setError(''); setBusy(false);
+      setNote(''); setAnswerText(''); setError(''); setBusy(false); setReleaseChannel('live');
     };
     window.addEventListener('agentic_company:permissions-refresh', invalidate);
     window.addEventListener('agentic_company:session-expired', invalidate);
@@ -161,6 +162,15 @@ export default function TaskNativeRunPanel({ workspaceId, missionId, task, refre
         expected_task_version: task.version, output_tokens: tokens, model_preset: 'default',
       };
       if ((canAnswer && !request.input_resolution) || (canResume && !request.resume_from_run_id)) return;
+      if (!request.input_resolution && !request.resume_from_run_id && releaseChannel !== 'live') {
+        const channel = await api.configChannel(workspaceId, releaseChannel);
+        if (!current()) return;
+        if (!channel.release_id || channel.generation < 1) throw new Error('Select a reviewed validation release in Settings first.');
+        const release = await api.configRelease(workspaceId, channel.release_id);
+        if (!current()) return;
+        request.release_selection = {channel: releaseChannel, expected_generation: channel.generation,
+          release_id: release.id, manifest_sha256: release.manifest_sha256};
+      }
       const result = await api.taskNativeQuote(workspaceId, missionId, task.id, request);
       if (!current()) return;
       setDraft({ quote: result, confirmation: { ...request, request_id: crypto.randomUUID(),
@@ -202,6 +212,10 @@ export default function TaskNativeRunPanel({ workspaceId, missionId, task, refre
         <div><dt>Run</dt><dd>{status.state} · Attempt {status.task_attempt} · Task v{status.task_version}</dd></div>
         <div><dt>Reservation</dt><dd>{status.reservation_amount} millionths of {status.budget_unit} · {status.settlement_state}</dd></div>
         {status.blocker && <div><dt>Blocker</dt><dd>{status.blocker}</dd></div>}
+        {status.configuration_release && <div><dt>Reviewed configuration</dt><dd>
+          {status.configuration_release.tag} · {status.configuration_release.channel} generation {status.configuration_release.channel_generation}
+          {' '}· <code>{status.configuration_release.manifest_sha256.slice(0,12)}</code>
+        </dd></div>}
         {status.response_sha256 && <div><dt>Output</dt><dd>
           {status.text_delivery ? <>Recorded Task text · {status.text_delivery.size_bytes} bytes · SHA-256 <code>{status.text_delivery.content_sha256.slice(0,12)}</code>. </> : 'Recorded response. '}
           Attach and independently review it in Task Documents; delivery is not yet verified.
@@ -257,6 +271,13 @@ export default function TaskNativeRunPanel({ workspaceId, missionId, task, refre
       <small>Resume is a new bounded Run in the same Task attempt, not a new Task attempt.</small>
     </div>}
     {canQuote && !draft && !uncertain && access.edit && <>
+      <label>Configuration requirement <select value={releaseChannel} disabled={busy}
+        onChange={event => setReleaseChannel(event.target.value as 'live'|'sandbox'|'staging')}>
+        <option value="live">Current live Agent configuration</option>
+        <option value="sandbox">Require match with selected Sandbox release</option>
+        <option value="staging">Require match with selected Staging release</option>
+      </select></label>
+      {releaseChannel !== 'live' && <small>The live text Run must match the reviewed candidate. This does not activate a release or create an isolated environment.</small>}
       <label>Maximum output tokens <input type="number" min={1} max={2048} step={1} value={outputTokens}
         onChange={event => setOutputTokens(event.target.value)} disabled={busy}/></label>
       <ActionButton type="button" permission="edit" disabled={busy || !Number.isInteger(tokens) || tokens < 1 || tokens > 2048}
@@ -266,6 +287,11 @@ export default function TaskNativeRunPanel({ workspaceId, missionId, task, refre
       <p>Attempt {draft.quote.task_attempt} · Task v{draft.quote.task_version} · {draft.quote.input_token_bound} input / {draft.quote.output_token_bound} output tokens.</p>
       {draft.confirmation.input_resolution && <p>Continue the same Task using the validated answer in a new bounded Run. The original question Run remains settled and unchanged.</p>}
       {draft.confirmation.resume_from_run_id && <p>Same Task attempt and original context. Parent Run <code>{draft.confirmation.resume_from_run_id.slice(0, 12)}</code> · checkpoint <code>{draft.quote.resume_checkpoint_sha256?.slice(0, 12)}</code> · settled parent cost {draft.quote.parent_settled_amount} millionths of {draft.quote.budget_unit}. One new reservation of the unused allowance; no change to Task version.</p>}
+      {draft.quote.configuration_release && <div>
+        <p>Required reviewed release: <strong>{draft.quote.configuration_release.tag}</strong> · {draft.quote.configuration_release.channel} generation {draft.quote.configuration_release.channel_generation}</p>
+        <p>Manifest <code>{draft.quote.configuration_release.manifest_sha256}</code></p>
+        <small>Exact matching configuration only. No deployment, new permissions or isolated environment is implied.</small>
+      </div>}
       <label>Exact Task context to send <textarea readOnly rows={7} value={draft.quote.prompt} dir="auto"/></label>
       <p>Maximum reservation: {draft.quote.reservation_amount} millionths of {draft.quote.budget_unit}.</p>
       <label><input type="checkbox" checked={consent} disabled={busy}
