@@ -13903,10 +13903,10 @@
       "notes": "Implementation complete: workspace-scoped command menu with keyboard search and live capability filtering; create actions are suppressed for archived workspaces, project records are restricted to the current workspace and route authorization is rechecked server-side. Keyboard/permission/archive browser evidence remains Codex-owned."
     },
     "API-03": {
-      "status": "in_progress",
-      "branch": "feat/m2-native-task-document-delivery",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/109",
-      "commit": "c5e14ed403063ea1c2b0884ceb6f9b19a2331d01",
+      "status": "done",
+      "branch": "codex/document-review-acceptance",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/180",
+      "commit": "3fe1bbb0423da2518de897d4001f793dca6b2850",
       "local_reason": null,
       "evidence": [
         {
@@ -13977,9 +13977,192 @@
           "not_run": 0,
           "artifact": "docs/acceptance/assets/native-gates-20261206/native-sqlite.json",
           "reason": "Current attachment preview, exact receipt/replay, and negative consent/hash cases in Local mode."
+        },
+        {
+          "schema_version": 1,
+          "id": "api-03-api-unit-native-authority-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "3fe1bbb0423da2518de897d4001f793dca6b2850",
+          "source_tree": "a4094590208247613b31f596ccf3bf9610ec2283",
+          "tested_commit": "3fe1bbb0423da2518de897d4001f793dca6b2850",
+          "tested_tree": "a4094590208247613b31f596ccf3bf9610ec2283",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/3fe1bbb0423da2518de897d4001f793dca6b2850"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "projection-sqlite",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+            "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+            "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_document_review_races.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/document-review-20261214/projection/sqlite.json",
+          "reason": "Concurrent duplicate OIDC review with a successor revision, changed payload, stale hash or review version, revoked role and cross-scope access passed. Exact reviewed bytes and durable feedback remain tied to the original revision."
+        },
+        {
+          "schema_version": 1,
+          "id": "api-03-api-scope-native-authority-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "3fe1bbb0423da2518de897d4001f793dca6b2850",
+          "source_tree": "a4094590208247613b31f596ccf3bf9610ec2283",
+          "tested_commit": "3fe1bbb0423da2518de897d4001f793dca6b2850",
+          "tested_tree": "a4094590208247613b31f596ccf3bf9610ec2283",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/3fe1bbb0423da2518de897d4001f793dca6b2850"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "projection-sqlite",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+            "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_document_review_races.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/document-review-20261214/projection/sqlite.json",
+          "reason": "Concurrent duplicate OIDC review with a successor revision, changed payload, stale hash or review version, revoked role and cross-scope access passed. Exact reviewed bytes and durable feedback remain tied to the original revision."
+        },
+        {
+          "schema_version": 1,
+          "id": "api-03-postgres-native-authority-20261214",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "3fe1bbb0423da2518de897d4001f793dca6b2850",
+          "source_tree": "a4094590208247613b31f596ccf3bf9610ec2283",
+          "tested_commit": "3fe1bbb0423da2518de897d4001f793dca6b2850",
+          "tested_tree": "a4094590208247613b31f596ccf3bf9610ec2283",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/3fe1bbb0423da2518de897d4001f793dca6b2850"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "projection-restricted_postgres",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner",
+              "agentic_company_api"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+            "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+            "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_document_review_races.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/document-review-20261214/projection/restricted_postgres.json",
+          "reason": "Concurrent duplicate OIDC review with a successor revision, changed payload, stale hash or review version, revoked role and cross-scope access passed. Exact reviewed bytes and durable feedback remain tied to the original revision.",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "projection-postgres",
+            "configuration_sha256": "9b61f3972a37c607253d9f21049acfa42018d4b41221eb9a437263ecfc212c30",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0145_native_task_source_fence"
+          }
         }
       ],
-      "notes": "Production implementation added immutable Mission document revisions sourced only from completed, settled native Run responses with exact response hashes and current context/tool receipt reauthorization. Exact revision review history is append-only, binds the artifact SHA, uses optimistic review versions and requires the reviewer role; OIDC authors cannot approve their own output. Direct artifact reads reauthorize the Mission plan, source Run, source owner, Project scope and byte digest. Codex API-unit/API-scope/PostgreSQL and review lifecycle evidence remain pending.\nPR #57: Document review workflow now includes exact revision and content preview, current write authority at transaction boundary, actor/visibility-bound creation replay, review-version-bound decision replay and a browser review/history surface. Codex API-unit/API-scope/PostgreSQL/browser evidence pending.\nPR #109: Reviewed-document return and dependency checks revalidate the exact current independent reviewer, revision/hash, attachment provenance and live shared scope; parent advisory review rechecks transaction-local write authority. Original review lifecycle remains separate. Current PostgreSQL and API/browser acceptance pending. Source only; Codex acceptance pending.\nCurrent exact attachment and reviewed document return passed on SQLite and restricted PostgreSQL with Local operator confirmation. The intercepted browser flow passed desktop/mobile and both themes. Stale Task version still returns an internal error (issue #120); authenticated independent document review and automatic typed Task wiring remain open. See docs/acceptance/native-gates-20261206.md.\nSigned browser roles verify exact shared review and self-review denial. Broader concurrent revision and review workflow acceptance remain open. See docs/acceptance/native-lifecycle-20261206.md and PR #123."
+      "notes": "Production implementation added immutable Mission document revisions sourced only from completed, settled native Run responses with exact response hashes and current context/tool receipt reauthorization. Exact revision review history is append-only, binds the artifact SHA, uses optimistic review versions and requires the reviewer role; OIDC authors cannot approve their own output. Direct artifact reads reauthorize the Mission plan, source Run, source owner, Project scope and byte digest. Codex API-unit/API-scope/PostgreSQL and review lifecycle evidence remain pending.\nPR #57: Document review workflow now includes exact revision and content preview, current write authority at transaction boundary, actor/visibility-bound creation replay, review-version-bound decision replay and a browser review/history surface. Codex API-unit/API-scope/PostgreSQL/browser evidence pending.\nPR #109: Reviewed-document return and dependency checks revalidate the exact current independent reviewer, revision/hash, attachment provenance and live shared scope; parent advisory review rechecks transaction-local write authority. Original review lifecycle remains separate. Current PostgreSQL and API/browser acceptance pending. Source only; Codex acceptance pending.\nCurrent exact attachment and reviewed document return passed on SQLite and restricted PostgreSQL with Local operator confirmation. The intercepted browser flow passed desktop/mobile and both themes. Stale Task version still returns an internal error (issue #120); authenticated independent document review and automatic typed Task wiring remain open. See docs/acceptance/native-gates-20261206.md.\nSigned browser roles verify exact shared review and self-review denial. Broader concurrent revision and review workflow acceptance remain open. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\nConcurrent duplicate OIDC review with a successor revision, changed payload, stale hash or review version, revoked role and cross-scope access passed. Exact reviewed bytes and durable feedback remain tied to the original revision. Evidence: docs/acceptance/assets/document-review-20261214/projection."
     },
     "CTX-01": {
       "status": "done",
