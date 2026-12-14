@@ -13,7 +13,7 @@ from agentic_company.conversations import principal, valid_text
 from agentic_company.db import KnowledgeRevisionRow, KnowledgeSourceRow, ManagedArtifactRow, WorkspaceRow
 from agentic_company.knowledge_search import KnowledgeSearchError, search_visible_knowledge
 from agentic_company.knowledge_index import remove_current_chunks, replace_current_chunks
-from agentic_company.managed_artifacts import verified_content, visible_artifact
+from agentic_company.managed_artifacts import verified_content, readable_artifact
 from agentic_company.artifact_parsers import ArtifactParseError, extract_artifact
 
 
@@ -225,7 +225,7 @@ def register_knowledge_source_routes(app: FastAPI, factory: sessionmaker):
             actor = write_actor(session, request, workspace_id, "edit")
             if not session.get(WorkspaceRow, workspace_id):
                 raise HTTPException(404, "Workspace not found")
-            artifact = visible_artifact(session, workspace_id, str(payload.artifact_id), actor,
+            artifact = readable_artifact(session, workspace_id, str(payload.artifact_id), actor,
                                         owner_only=True, lock=True)
             try:
                 content, parser_version = extract_artifact(verified_content(artifact), artifact.media_type)
@@ -239,7 +239,7 @@ def register_knowledge_source_routes(app: FastAPI, factory: sessionmaker):
             except IntegrityError:
                 session.rollback()
                 actor = write_actor(session, request, workspace_id, "edit")
-                artifact = visible_artifact(session, workspace_id, str(payload.artifact_id), actor,
+                artifact = readable_artifact(session, workspace_id, str(payload.artifact_id), actor,
                                             owner_only=True, lock=True)
                 try:
                     row = persist_artifact_source(session, artifact, actor, key, payload.title, content, parser_version)

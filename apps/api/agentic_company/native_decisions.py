@@ -295,7 +295,11 @@ def parse_native_decision(content: str, *, allow_task_text=False) -> NativeDecis
     if not content.startswith(NATIVE_DECISION_PREFIX + "\n"):
         raise NativeDecisionError()
     raw = content[len(NATIVE_DECISION_PREFIX) + 1:]
-    if not raw or len(raw.encode("utf-8")) > MAX_DECISION_BYTES:
+    try:
+        size = len(raw.encode("utf-8"))
+    except UnicodeError:
+        raise NativeDecisionError() from None
+    if not raw or size > MAX_DECISION_BYTES:
         raise NativeDecisionError()
     return _parse_payload(_load_json(raw), allow_task_text=allow_task_text)
 

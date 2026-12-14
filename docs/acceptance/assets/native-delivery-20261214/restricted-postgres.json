@@ -1,0 +1,255 @@
+{
+  "source": "1f2b027b0c17e898e0414423d023b2e56fc1568b",
+  "checks": [
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_task_child_delivery",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_unavailable_task_final_denies_preview_and_direct_creation",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields0]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields1]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields2]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields3]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields4]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields5]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_unmarked_framing_keeps_the_reference_only_final_contract",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_unmarked_task_child_preserves_admitted_provider_framing",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_document_projections_require_a_current_decision_receipt",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_invalid_literal_unicode_is_a_typed_protocol_error",
+      "state": "passed"
+    },
+    {
+      "suite": "",
+      "case": "test_fresh_task_child_final_with_no_available_output",
+      "state": "passed"
+    },
+    {
+      "suite": "",
+      "case": "test_document_creation_respects_task_output_readiness",
+      "state": "passed"
+    },
+    {
+      "suite": "test_child_rework",
+      "case": "test_completed_child_rework_uses_exact_run",
+      "state": "passed"
+    },
+    {
+      "suite": "test_child_rework",
+      "case": "test_delegation_parent_change_invalidates_child_confirmation[True]",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_same_attempt_lifecycle[document]",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_same_attempt_lifecycle[input_required]",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_same_attempt_lifecycle[unknown]",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_stop_boundary[claimed-unsent]",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_stop_boundary[sent]",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_stop_boundary[unknown]",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_credit_continuation_keeps_distinct_budget_unit",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_stale_confirmation_never_relinks[declared-input-stale-task]",
+      "state": "passed"
+    },
+    {
+      "suite": "test_same_attempt",
+      "case": "test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_decisions",
+      "case": "test_decision_is_saved_or_withheld_according_to_exact_envelope[plain]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_decisions",
+      "case": "test_decision_is_saved_or_withheld_according_to_exact_envelope[missing-input]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_decisions",
+      "case": "test_decision_is_saved_or_withheld_according_to_exact_envelope[unknown-output]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_decisions",
+      "case": "test_decision_is_saved_or_withheld_according_to_exact_envelope[duplicate-fields]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_decisions",
+      "case": "test_decision_is_saved_or_withheld_according_to_exact_envelope[sensitive-field]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_decisions",
+      "case": "test_repeated_typed_question_is_bounded_in_a_single_conversation",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_native_execution",
+      "case": "test_native_task_admission_pins_attempt_and_fences_worker[False]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_native_execution",
+      "case": "test_native_task_admission_pins_attempt_and_fences_worker[True]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_native_execution",
+      "case": "test_delegated_leaf_stays_within_its_reviewed_profile[True]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_native_execution",
+      "case": "test_settled_task_rework_requires_a_fresh_exact_admission",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_native_execution",
+      "case": "test_unknown_native_task_cannot_rework_or_resend",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_native_execution",
+      "case": "test_worker_rechecks_task_generation_at_provider_boundaries[before-send]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_native_execution",
+      "case": "test_worker_rechecks_task_generation_at_provider_boundaries[after-send]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_native_execution",
+      "case": "test_readiness_distinguishes_reviewed_document_advice_and_qa[typed_evidence]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_native_execution",
+      "case": "test_unknown_native_result_cannot_satisfy_document_prerequisite[typed_evidence]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_document_returns",
+      "case": "test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_document_returns",
+      "case": "test_attachment_rejects_missing_consent_and_mismatched_response[changes0-422]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_document_returns",
+      "case": "test_attachment_rejects_missing_consent_and_mismatched_response[changes1-409]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_document_returns",
+      "case": "test_attachment_rejects_missing_consent_and_mismatched_response[changes2-409]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_document_returns",
+      "case": "test_attachment_rejects_missing_consent_and_mismatched_response[changes3-422]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_document_returns",
+      "case": "test_signed_browser_review_and_return_recheck_independent_membership",
+      "state": "passed"
+    }
+  ],
+  "counts": {
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0
+  }
+}
