@@ -11,7 +11,7 @@ import hashlib
 from uuid import UUID
 
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from agentic_company.db import (
     ActiveSkillRow, KnowledgeRevisionRow, KnowledgeSourceRow, ManagedArtifactRow,
@@ -161,8 +161,6 @@ def require_contract_sources(session, wid, mission, contract, actor, *, allow_pr
 def require_native_task_sources(session, wid, mission, contract, actor, *, allow_private):
     """Check all sources and detect inputs the restricted provider worker cannot verify."""
     require_contract_sources(session, wid, mission, contract, actor, allow_private=allow_private)
-    if session.get_bind().dialect.name != "postgresql":
-        return
     from agentic_company.mission_delivery_models import MissionDocumentOutputRow
 
     artifacts = [ref.object_id for ref in contract.source_refs if ref.kind == "artifact"]
@@ -173,6 +171,20 @@ def require_native_task_sources(session, wid, mission, contract, actor, *, allow
                 KnowledgeRevisionRow.revision == int(ref.revision)))
             if backing is not None:
                 artifacts.append(backing)
-    if artifacts and session.scalar(select(MissionDocumentOutputRow.id).where(
-            MissionDocumentOutputRow.workspace_id == wid, MissionDocumentOutputRow.artifact_id.in_(artifacts)).limit(1)):
-        raise HTTPException(409, "The restricted Task worker cannot reauthorize this document-backed Mission input")
+    documents = session.scalars(select(MissionDocumentOutputRow).where(
+        MissionDocumentOutputRow.workspace_id == wid, MissionDocumentOutputRow.artifact_id.in_(artifacts),
+    ).order_by(MissionDocumentOutputRow.id)).all() if artifacts else []
+    pins = {}
+    for document in documents:
+        if session.get_bind().dialect.name != "postgresql":
+            # SQLite rechecks the full origin policy on every path. Preserve
+            # identity as well, so removing its origin cannot turn an admitted
+            # document back into an ordinary artifact.
+            pins[document.id] = hashlib.sha256(document.source_refs_json.encode("utf-8")).hexdigest()
+            continue
+        pin = session.scalar(text("SELECT public.agentic_company_native_origin_pin(:wid,:did)"),
+                             {"wid": wid, "did": document.id})
+        if not pin:
+            raise HTTPException(409, "The restricted Task worker cannot reauthorize this document-backed Mission input")
+        pins[document.id] = pin
+    return pins
