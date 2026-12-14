@@ -141,3 +141,9 @@ Current source and exact Git ancestry checkpoint: [M6–M7 source coverage audit
 ## Agent Skills directory interchange
 
 The existing package routes now accept explicit `package_format=agent_skills` for a single named directory in a bounded ZIP; default `native` preserves existing package identities. Migration 0136 records the immutable format, with legacy rows defaulting to native. Strict YAML frontmatter validation requires name/directory equality and description; supported optional metadata is inspected, never translated into authority. Duplicate keys, anchors, aliases, explicit tags, directives, excessive metadata, path escapes, ambiguous case, special files, unsupported directory layouts and oversized archives are rejected. Only the normalized Markdown body maps to an independently reviewed pending native advisory Skill. Original archive bytes and derived local manifest/file digests remain in quarantine; source metadata is unverified. Standard export generates a deterministic named directory with frontmatter and the exact selected native instructions. This is a conservative ZIP profile based on https://agentskills.io/specification, not a claim of full upstream compatibility. No asset/script execution, automatic activation, test/build/deploy or Codex acceptance. Broader directory compatibility, retention and UI remain open.
+
+E-MCP-01 catalog discovery now follows bounded opaque cursors through the
+same approved stateless endpoint or one-use session. The digest covers the
+normalized complete catalog. A failed page invalidates the entire refresh.
+The four catalog tests passed on SQLite, including both transport policies
+and duplicate, cyclic and oversized catalogs. External conformance remains open.

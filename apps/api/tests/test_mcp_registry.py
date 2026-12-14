@@ -140,3 +140,64 @@ def test_stateless_catalog_exchange_and_failed_refresh_keep_saved_revision(monke
         finally:
             server.shutdown()
             worker.join(timeout=5)
+
+
+def test_catalog_pagination_uses_the_same_session_and_digest(monkeypatch):
+    from agentic_company import m6_mcp_session, mcp_registry
+
+    endpoint = 'https://tools.example.invalid/mcp'
+    monkeypatch.setenv('AGENTIC_COMPANY_APPROVED_MCP_URLS', json.dumps([endpoint]))
+    entries = [{'name': name, 'inputSchema': {'type': 'object'}} for name in ('second', 'first')]
+    expected = mcp_registry.catalog_json({'tools': list(reversed(entries))})
+    for stateful in (False, True):
+        monkeypatch.setenv('AGENTIC_COMPANY_MCP_STATEFUL_URLS', json.dumps([endpoint] if stateful else []))
+        calls = []
+
+        def send(host, path, method, body, headers, timeout, limit, types, *, metadata):
+            assert host == 'tools.example.invalid' and path == '/mcp'
+            if method == 'DELETE':
+                assert stateful and headers['Mcp-Session-Id'] == 'test-session'
+                calls.append('delete')
+                return b'', ''
+            request = json.loads(body)
+            calls.append(request['method'])
+            metadata['status'] = 200
+            if request['method'] == 'initialize':
+                if stateful:
+                    metadata['session_id'] = 'test-session'
+                result = {'protocolVersion': PROTOCOL, 'capabilities': {'tools': {}}}
+            else:
+                assert headers.get('Mcp-Session-Id') == ('test-session' if stateful else None)
+                if request['method'] == 'notifications/initialized':
+                    metadata['status'] = 202
+                    return b'', ''
+                if request['id'] == 2:
+                    assert request['params'] == {}
+                    result = {'tools': entries[:1], 'nextCursor': 'opaque'}
+                else:
+                    assert request['id'] == 4 and request['params'] == {'cursor': 'opaque'}
+                    result = {'tools': entries[1:]}
+            return json.dumps({'jsonrpc': '2.0', 'id': request['id'], 'result': result}).encode(), 'application/json'
+
+        monkeypatch.setattr(m6_mcp_session if stateful else mcp_registry, '_request_https', send)
+        assert mcp_registry.discover_catalog(endpoint) == expected
+        assert calls == ['initialize', 'notifications/initialized', 'tools/list', 'tools/list'] + (
+            ['delete'] if stateful else [])
+
+
+def test_catalog_rejects_repeated_cursor_duplicate_tool_and_unbounded_pages():
+    import pytest
+    from agentic_company.mcp_registry import read_catalog_pages
+
+    item = {'name': 'tool', 'inputSchema': {'type': 'object'}}
+    cases = (
+        ([{'tools': [], 'nextCursor': 'same'}] * 2, 'CURSOR_INVALID'),
+        ([{'tools': [item], 'nextCursor': 'next'}, {'tools': [item]}], 'CATALOG_INVALID'),
+        ([{'tools': [], 'nextCursor': str(i)} for i in range(4)], 'CATALOG_LIMIT'),
+        ([{'tools': [], 'nextCursor': 7}], 'CURSOR_INVALID'),
+        ([{'tools': [item] * 33}], 'CATALOG_LIMIT'),
+    )
+    for pages, reason in cases:
+        it = iter(pages)
+        with pytest.raises(ValueError, match=reason):
+            read_catalog_pages(lambda _params, _id: next(it))
