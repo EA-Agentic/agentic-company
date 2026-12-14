@@ -10,7 +10,7 @@ GitHub MCP installation inventory 2026-12-14 confirmed `EA-Agentic` and `ehsanas
 | [gateway](https://github.com/EA-Agentic/gateway) | Concept README |
 | [context-engine](https://github.com/EA-Agentic/context-engine) | Concept README |
 | [model-engine](https://github.com/EA-Agentic/model-engine) | Concept README |
-| .github | Not found in accessible inventory; profile/README.md pending creation |
+| [.github](https://github.com/EA-Agentic/.github) | Public organization profile and local SVGs; published |
 
 ## Git workflow
 
@@ -23,4 +23,4 @@ Existing Apache-2.0 license remains Company policy. New products are documentati
 
 ## Verified publication update
 
-The six existing public repositories now have README.md and two local SVGs on their main branches, with the six documentation-only PRs merged. See [exact integration receipts](INTEGRATION_RECORD.md). The Company namespace is not a source mirror. The .github repository is the only missing destination and must be created separately; the connector cannot create repositories or delete branch refs. No original repository transfer or main change occurred.
+The six existing public repositories now have README.md and two local SVGs on their main branches, with the six documentation-only PRs merged. See [exact integration receipts](INTEGRATION_RECORD.md). The Company namespace is not a source mirror. The owner has since created the public .github repository. Its profile and local assets are merged in PR #1; all seven destinations now have their planned documentation. The connector cannot create repositories or delete branch refs. No original repository transfer or main change occurred.
