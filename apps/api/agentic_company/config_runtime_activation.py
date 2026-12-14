@@ -22,10 +22,15 @@ class ActivateRelease(Initialize):
 
 
 def _receipt(row):
-    preview = json.loads(row.preview_json)
-    if (digest(preview) != row.preview_sha256 or preview["workspace_id"] != row.workspace_id
-            or preview["release_id"] != row.release_id or preview["generation"] + 1 != row.generation):
-        raise HTTPException(409, "Runtime activation receipt integrity failed")
+    try:
+        preview = json.loads(row.preview_json)
+        if (not isinstance(preview, dict) or canonical_json(preview).decode() != row.preview_json
+                or digest(preview) != row.preview_sha256 or preview["workspace_id"] != row.workspace_id
+                or preview["release_id"] != row.release_id or preview["generation"] + 1 != row.generation
+                or not isinstance(preview["skills"], list) or not preview["skills"]):
+            raise ValueError()
+    except (ValueError, KeyError, TypeError, UnicodeError):
+        raise HTTPException(409, "Runtime activation receipt integrity failed") from None
     return {"generation": row.generation, "release_id": row.release_id, "actor": row.actor,
             "request_id": row.request_id, "preview_sha256": row.preview_sha256, "preview": preview}
 
