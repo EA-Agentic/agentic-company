@@ -52,3 +52,12 @@ test('profile labels alone never imply a missing model, and viewers can follow w
   assert.equal(overviewActions(wid,{...base,canEdit:true}).focus.action,'View work');
   assert.equal(overviewActions(wid,{...base,canEdit:false}).focus.action,'Open Tasks');
 });
+
+test('read-only workspaces never suggest an unavailable review action', () => {
+  const view = overviewActions(wid, {
+    reviews: null, missions: [], missionError: false, tasks: [], resources: null,
+    canEdit: false, canReview: false, canManage: false,
+  });
+  assert.equal(view.focus.path, `/workspaces/${wid}/tasks`);
+  assert.deepEqual(view.needsYou, []);
+});
