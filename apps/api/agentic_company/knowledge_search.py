@@ -8,6 +8,7 @@ import re
 from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import Session
 
+from agentic_company.knowledge_origin import hidden_document_revisions
 from agentic_company.db import KnowledgeChunkRow, KnowledgeRevisionRow, KnowledgeSourceRow
 from agentic_company.knowledge_chunk_v1 import PARSER_VERSION, normalize_with_offsets
 
@@ -118,7 +119,7 @@ def _protected_span(positions: list[tuple[str, int, int]], identifier: str,
 
 
 def _fallback_hits(session: Session, scope: tuple, normalized_query: str,
-                   limit: int, *, conceptual: bool = False) -> list[KnowledgeHit]:
+                   limit: int, workspace_id: str, actor: str | None, *, conceptual: bool = False) -> list[KnowledgeHit]:
     tokens = re.findall(r"\w+(?:-\w+)*", normalized_query)
     numeric_identifiers = [token for token in tokens if any(char.isdigit() for char in token)]
     protected = tuple(dict.fromkeys(numeric_identifiers or
@@ -164,7 +165,10 @@ def _fallback_hits(session: Session, scope: tuple, normalized_query: str,
     if len(rows) > MAX_CANDIDATE_CHUNKS:
         raise KnowledgeSearchError("SEARCH_INDEX_REQUIRED")
     ranked: dict[str, tuple[int, KnowledgeHit]] = {}
+    hidden = hidden_document_revisions(session, workspace_id, rows, actor)
     for source, revision, chunk in rows:
+        if revision.id in hidden:
+            continue
         content = revision.content
         try:
             encoded = content.encode("utf-8")
@@ -346,7 +350,11 @@ def _search_visible_knowledge(session: Session, workspace_id: str, principal_id:
         raise KnowledgeSearchError("SEARCH_INDEX_REQUIRED")
     hits: list[KnowledgeHit] = []
     seen: set[str] = set()
+    actor = None if workspace_only else principal_id
+    hidden = hidden_document_revisions(session, workspace_id, rows, actor)
     for source, revision, chunk in rows:
+        if revision.id in hidden:
+            continue
         if source.id in seen:
             continue
         try:
@@ -374,5 +382,5 @@ def _search_visible_knowledge(session: Session, workspace_id: str, principal_id:
             break
     if hits:
         return hits
-    lexical = _fallback_hits(session, scope, normalized_query, limit)
-    return lexical or _fallback_hits(session, scope, normalized_query, limit, conceptual=True)
+    lexical = _fallback_hits(session, scope, normalized_query, limit, workspace_id, actor)
+    return lexical or _fallback_hits(session, scope, normalized_query, limit, workspace_id, actor, conceptual=True)

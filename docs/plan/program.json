@@ -834,5 +834,139 @@
         "live-model"
       ]
     }
+  ],
+  "ecosystem_ownership": [
+    {
+      "owner": "Resource history and native configuration repository",
+      "failure_cases": "Unscoped or mutable resource identities, wrong digest, missing dependencies, or stale branch generation.",
+      "cards": [
+        "E-FND-01",
+        "E-FND-02",
+        "E-VER-01",
+        "E-VER-02",
+        "E-VER-03",
+        "E-VER-04",
+        "E-VER-05",
+        "E-VER-06",
+        "E-VER-07",
+        "E-VER-08"
+      ]
+    },
+    {
+      "owner": "Workspace authorization and identity",
+      "failure_cases": "Expired authority, stale role mapping, cross-workspace access, or restoration of revoked permissions.",
+      "cards": [
+        "E-FND-03",
+        "E-IDN-01",
+        "E-IDN-02",
+        "E-IDN-03",
+        "E-IDN-04"
+      ]
+    },
+    {
+      "owner": "Workspace web interface and design contracts",
+      "failure_cases": "Unreachable narrow layout, wrong revision shown, forbidden metadata rendered, or fabricated status.",
+      "cards": [
+        "E-FND-04",
+        "E-UX-01",
+        "E-UX-02",
+        "E-UX-03"
+      ]
+    },
+    {
+      "owner": "Protected configuration review",
+      "failure_cases": "Stale candidate, self-authorized protected change, or mismatched approval.",
+      "cards": [
+        "E-MR-01",
+        "E-MR-02"
+      ]
+    },
+    {
+      "owner": "Release manifests and runtime activation",
+      "failure_cases": "Concurrent stale transition, missing dependency, changed current authority, or historical pin rewritten.",
+      "cards": [
+        "E-REL-01",
+        "E-REL-02"
+      ]
+    },
+    {
+      "owner": "Workspace registry",
+      "failure_cases": "Foreign package reference, invalid manifest or digest, or installation granting execution authority.",
+      "cards": [
+        "E-REG-01",
+        "E-REG-02",
+        "E-REG-03"
+      ]
+    },
+    {
+      "owner": "Scoped protocol adapters",
+      "failure_cases": "Foreign session, stale authorization, invalid result binding, or repeated external effect.",
+      "cards": [
+        "E-INT-01",
+        "E-INT-02",
+        "E-INT-03",
+        "E-INT-04",
+        "E-INT-05",
+        "E-INT-06"
+      ]
+    },
+    {
+      "owner": "Model Context Protocol runtime",
+      "failure_cases": "Unverified catalog, unavailable capability, crossed workspace session, or unapproved tool effect.",
+      "cards": [
+        "E-MCP-01",
+        "E-MCP-02",
+        "E-MCP-03",
+        "E-MCP-04"
+      ]
+    },
+    {
+      "owner": "Evaluation and controlled improvement",
+      "failure_cases": "Wrong candidate, incomplete or skipped required evaluation, unbounded resources, or unauthorized promotion.",
+      "cards": [
+        "E-CI-01",
+        "E-CI-02",
+        "E-CI-03",
+        "E-CI-04",
+        "E-CI-05"
+      ]
+    },
+    {
+      "owner": "Configuration portability and Git bridge",
+      "failure_cases": "Private data in exports, invalid object proof, deterministic digest mismatch, or protected branch mutation.",
+      "cards": [
+        "E-GIT-01",
+        "E-GIT-02"
+      ]
+    },
+    {
+      "owner": "Operations, observability and recovery",
+      "failure_cases": "Sensitive payload in telemetry, restore mismatch, revoked access restored, or incomplete incident evidence.",
+      "cards": [
+        "E-OPS-01",
+        "E-OPS-02",
+        "E-OPS-03"
+      ]
+    },
+    {
+      "owner": "Optional protocol compatibility review",
+      "failure_cases": "Unsupported compatibility claim, missing decision rationale, or optional adapter becoming a runtime requirement.",
+      "cards": [
+        "E-OPT-01",
+        "E-OPT-02"
+      ]
+    },
+    {
+      "owner": "Independent program verification",
+      "failure_cases": "Accepted predecessor missing, wrong source-bound receipt, skipped required case, or ownership conflict.",
+      "cards": [
+        "E-GATE-00",
+        "E-GATE-01",
+        "E-GATE-02",
+        "E-GATE-03",
+        "E-GATE-04",
+        "E-GATE-05"
+      ]
+    }
   ]
 }

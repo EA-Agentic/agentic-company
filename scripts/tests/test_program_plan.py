@@ -20,6 +20,21 @@ class ProgramPlanTests(unittest.TestCase):
     def assemble(self):
         return program_plan.assemble(self.core, self.program, self.ecosystem, self.progress, self.extra)
 
+    def test_extension_owner_must_be_unique_and_cover_every_card(self):
+        domain = self.program["ecosystem_ownership"][0]
+        domain["cards"].append(domain["cards"][0])
+        with self.assertRaisesRegex(ValueError, "duplicate ecosystem ownership"):
+            self.assemble()
+        domain["cards"].pop()
+        domain["cards"].pop()
+        with self.assertRaisesRegex(ValueError, "cover every extension card"):
+            self.assemble()
+
+    def test_in_progress_card_requires_exact_commit(self):
+        self.progress["tasks"]["DEL-04"]["commit"] = None
+        with self.assertRaisesRegex(ValueError, "branch and exact source commit"):
+            self.assemble()
+
     def test_complete_inventory_and_status(self):
         tasks, states = self.assemble()
         self.assertEqual(len(tasks), len(self.core["tasks"]) + len(self.program["ecosystem_gates"])
