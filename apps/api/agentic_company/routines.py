@@ -19,6 +19,7 @@ from sqlalchemy.orm import sessionmaker
 
 from agentic_company.agent_revision_codec import canonical_json
 from agentic_company.config_repository import Identifier, Digest, ID_PATTERN, digest, request_digest, require_workspace, write_actor
+from agentic_company.goal_schedules import as_utc
 from agentic_company.db import ModelBudgetRow
 from agentic_company.model_budget_units import budget_unit
 from agentic_company.model_budgets import budget_remaining, ModelBudgetError
@@ -197,7 +198,7 @@ def _create_version(session, row, number, definition, actor):
 def _event_view(row):
     return {"id": row.id, "routine_id": row.routine_id, "routine_version": row.routine_version,
             "generation": row.generation, "version_sha256": row.version_sha256, "kind": row.kind,
-            "authority": row.authority, "actor": row.actor, "note": row.note, "created_at": row.created_at}
+            "authority": row.authority, "actor": row.actor, "note": row.note, "created_at": as_utc(row.created_at)}
 
 
 def _replay(session, wid, actor, request_id, sha):

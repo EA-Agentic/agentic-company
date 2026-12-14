@@ -15016,13 +15016,573 @@
       "notes": "Implementation complete: short-lived server-authoritative readiness across Assistant, Agent configuration, setup and manual task creation; remediation links are derived only from server route keys and validated workspace object IDs for conversations, missions and tasks. API-unit/API-scope and ready/blocked/forbidden/stale browser evidence remains Codex-owned."
     },
     "UX-04": {
-      "status": "in_progress",
-      "branch": "feat/m0-m1-code-completion",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/34",
-      "commit": "e1ec9f3e5e0ae927c8b9a33fd521fded6e6ac34b",
+      "status": "done",
+      "branch": "codex/command-access-acceptance",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/190",
+      "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Implementation complete: workspace-scoped command menu with keyboard search and live capability filtering; create actions are suppressed for archived workspaces, project records are restricted to the current workspace and route authorization is rechecked server-side. Keyboard/permission/archive browser evidence remains Codex-owned."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "ux-04-command-accept-web-20261214",
+          "gate": "web",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1da0f8bf28579b8cfbcef25d76bd11cec25f8689"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "command-accept-web",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "frontend unit suite",
+            "TypeScript and Vite production build"
+          ],
+          "checks": [
+            {
+              "id": "frontend unit suite",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/ui/CommandMenu.tsx",
+                "apps/web/src/ui/commandAccess.ts",
+                "apps/web/tests/workspace-navigation.test.mjs"
+              ]
+            },
+            {
+              "id": "TypeScript and Vite production build",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/ui/CommandMenu.tsx",
+                "apps/web/src/ui/commandAccess.ts",
+                "apps/web/tests/workspace-navigation.test.mjs"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "cd apps/web && npm test && npm run build",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux-04-results.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-04-revoked-1366-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1da0f8bf28579b8cfbcef25d76bd11cec25f8689"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "revoked-1366-dark",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_command_selection_after_membership_change[1366-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_command_selection_after_membership_change[1366-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_command_authority.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation/test_command_authority.py",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux-04-results.json",
+          "browser": {
+            "route": "/workspaces/f2eccc48-2eb4-49f7-96aa-dc77bde5b407/overview",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "viewer",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "revoked-1366-dark",
+            "entry_route": "/workspaces/f2eccc48-2eb4-49f7-96aa-dc77bde5b407/overview"
+          },
+          "artifacts": [
+            {
+              "id": "revoked-1366-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/revoked-1366-dark.png",
+              "sha256": "73f63cf9fd95649b0e2b10a760ce50a77e37d4bfcc664438a23d2b3c1194a094",
+              "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "source_binding_sha256": "19ddc50de0dee4dbd26af2b012a41af8c457c567cf925b73ea6e1b09936fc4a7",
+              "check_ids": [
+                "test_command_selection_after_membership_change[1366-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/f2eccc48-2eb4-49f7-96aa-dc77bde5b407/overview",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "viewer",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "revoked-1366-dark",
+                "entry_route": "/workspaces/f2eccc48-2eb4-49f7-96aa-dc77bde5b407/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-04-revoked-1366-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1da0f8bf28579b8cfbcef25d76bd11cec25f8689"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "revoked-1366-light",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_command_selection_after_membership_change[1366-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_command_selection_after_membership_change[1366-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_command_authority.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation/test_command_authority.py",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux-04-results.json",
+          "browser": {
+            "route": "/workspaces/52ba56d3-36b5-4d30-9bf8-9fe78ef60b02/overview",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "viewer",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "revoked-1366-light",
+            "entry_route": "/workspaces/52ba56d3-36b5-4d30-9bf8-9fe78ef60b02/overview"
+          },
+          "artifacts": [
+            {
+              "id": "revoked-1366-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/revoked-1366-light.png",
+              "sha256": "96fd8c0366bd3df4f7ec50fa8bbc7d64359691734ffbbf369042e16206935ed2",
+              "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "source_binding_sha256": "19ddc50de0dee4dbd26af2b012a41af8c457c567cf925b73ea6e1b09936fc4a7",
+              "check_ids": [
+                "test_command_selection_after_membership_change[1366-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/52ba56d3-36b5-4d30-9bf8-9fe78ef60b02/overview",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "viewer",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "revoked-1366-light",
+                "entry_route": "/workspaces/52ba56d3-36b5-4d30-9bf8-9fe78ef60b02/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-04-revoked-320-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1da0f8bf28579b8cfbcef25d76bd11cec25f8689"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "revoked-320-dark",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_command_selection_after_membership_change[320-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_command_selection_after_membership_change[320-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_command_authority.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation/test_command_authority.py",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux-04-results.json",
+          "browser": {
+            "route": "/workspaces/88404d26-6ccc-4671-860a-b5c1246426b5/overview",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "viewer",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "revoked-320-dark",
+            "entry_route": "/workspaces/88404d26-6ccc-4671-860a-b5c1246426b5/overview"
+          },
+          "artifacts": [
+            {
+              "id": "revoked-320-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/revoked-320-dark.png",
+              "sha256": "87ccecab8118daf149d2c880adfc6f773d1416b3445524a6b47fe4cbce90e16f",
+              "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "source_binding_sha256": "19ddc50de0dee4dbd26af2b012a41af8c457c567cf925b73ea6e1b09936fc4a7",
+              "check_ids": [
+                "test_command_selection_after_membership_change[320-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/88404d26-6ccc-4671-860a-b5c1246426b5/overview",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "viewer",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "revoked-320-dark",
+                "entry_route": "/workspaces/88404d26-6ccc-4671-860a-b5c1246426b5/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-04-revoked-320-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1da0f8bf28579b8cfbcef25d76bd11cec25f8689"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "revoked-320-light",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_command_selection_after_membership_change[320-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_command_selection_after_membership_change[320-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_command_authority.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation/test_command_authority.py",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux-04-results.json",
+          "browser": {
+            "route": "/workspaces/b3452581-287d-41ba-bad6-3f7dbdf2c94e/overview",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "viewer",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "revoked-320-light",
+            "entry_route": "/workspaces/b3452581-287d-41ba-bad6-3f7dbdf2c94e/overview"
+          },
+          "artifacts": [
+            {
+              "id": "revoked-320-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/revoked-320-light.png",
+              "sha256": "4716d1140fa9e840004a19b6d9d9734ffc61cb2b5b15946914966c1950a86f27",
+              "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "source_binding_sha256": "19ddc50de0dee4dbd26af2b012a41af8c457c567cf925b73ea6e1b09936fc4a7",
+              "check_ids": [
+                "test_command_selection_after_membership_change[320-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/b3452581-287d-41ba-bad6-3f7dbdf2c94e/overview",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "viewer",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "revoked-320-light",
+                "entry_route": "/workspaces/b3452581-287d-41ba-bad6-3f7dbdf2c94e/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-04-revoked-390-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1da0f8bf28579b8cfbcef25d76bd11cec25f8689"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "revoked-390-dark",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_command_selection_after_membership_change[390-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_command_selection_after_membership_change[390-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_command_authority.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation/test_command_authority.py",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux-04-results.json",
+          "browser": {
+            "route": "/workspaces/ad7b07fc-26d3-4156-a2eb-ce46753be84a/overview",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "viewer",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "revoked-390-dark",
+            "entry_route": "/workspaces/ad7b07fc-26d3-4156-a2eb-ce46753be84a/overview"
+          },
+          "artifacts": [
+            {
+              "id": "revoked-390-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/revoked-390-dark.png",
+              "sha256": "6a48385ac1441bb4cb4a8be09c6da652159fd13833f04d5e6d0f8e776ad7c0de",
+              "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "source_binding_sha256": "19ddc50de0dee4dbd26af2b012a41af8c457c567cf925b73ea6e1b09936fc4a7",
+              "check_ids": [
+                "test_command_selection_after_membership_change[390-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/ad7b07fc-26d3-4156-a2eb-ce46753be84a/overview",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "viewer",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "revoked-390-dark",
+                "entry_route": "/workspaces/ad7b07fc-26d3-4156-a2eb-ce46753be84a/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-04-revoked-390-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+          "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1da0f8bf28579b8cfbcef25d76bd11cec25f8689"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "revoked-390-light",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_command_selection_after_membership_change[390-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_command_selection_after_membership_change[390-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_command_authority.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation/test_command_authority.py",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux-04-results.json",
+          "browser": {
+            "route": "/workspaces/fdce8da0-fa60-4053-bafb-1c931272b99f/overview",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "viewer",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "revoked-390-light",
+            "entry_route": "/workspaces/fdce8da0-fa60-4053-bafb-1c931272b99f/overview"
+          },
+          "artifacts": [
+            {
+              "id": "revoked-390-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/revoked-390-light.png",
+              "sha256": "15b67ded8a0d1d48c4a1b1b084a0a8e87cef907204dc24e1d374d7b84d3cc4a6",
+              "commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "source_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "tested_commit": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+              "tested_tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+              "source_binding_sha256": "19ddc50de0dee4dbd26af2b012a41af8c457c567cf925b73ea6e1b09936fc4a7",
+              "check_ids": [
+                "test_command_selection_after_membership_change[390-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/fdce8da0-fa60-4053-bafb-1c931272b99f/overview",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "viewer",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "revoked-390-light",
+                "entry_route": "/workspaces/fdce8da0-fa60-4053-bafb-1c931272b99f/overview"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Implementation complete: workspace-scoped command menu with keyboard search and live capability filtering; create actions are suppressed for archived workspaces, project records are restricted to the current workspace and route authorization is rechecked server-side. Keyboard/permission/archive browser evidence remains Codex-owned. Verified signed membership change after opening the palette, no match, workspace change, authorized selection and keyboard focus at three widths and two themes."
     },
     "API-03": {
       "status": "done",

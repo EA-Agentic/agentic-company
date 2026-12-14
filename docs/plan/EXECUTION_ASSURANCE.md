@@ -93,6 +93,9 @@ Acceptance: An approved exact change creates a new revision; existing work remai
 
 Failure cases: Stale request; agent proposes and self-approves; revoked grant; hidden scope expansion.
 
+A native text Task contract revision can optionally specify `native_task_policy`.
+Set `budget_unit` to `USD` or `codex_credit`, `max_reservation_millionths` to an integer (zero blocks paid admission), and `tool_policy` to `disabled`. The amount bounds each reservation. Changing it requires an exact revised contract and approval. Quote and confirmation for a new attempt or a proved-unsent continuation must satisfy the current approved contract and existing ledger limits. The Run pins the confirmed amount, currency and tool-free execution profile for worker verification. The value is not a cumulative Mission budget. Other execution profiles retain their own policies.
+
 Minimum gates: api-unit, api-scope, postgres.
 
 ### A-06 - Create fresh task context and durable handoff
