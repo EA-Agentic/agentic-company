@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 — Native execution and first-work verification
+
+- Verified exact Task continuation, scoped document review and first-work recovery on the integration branch. The current [171-card review](docs/plan/FINAL_DEVELOPMENT_COMPLETION_REPORT.md) records the source revisions and open gates.
+- Rechecked managed identity withdrawal and original configuration pins after migration 0146 on SQLite and restricted PostgreSQL. [Integrated results](docs/acceptance/assets/config-history-gate/integrated-d0b4ae76.json).
+
 ## 2026-12-14 — Configuration history integration gate
 
 - Verify exact Agent history, completed native Run pins and withdrawal of managed read access. Retain the cross-service tests in SQLite and restricted PostgreSQL CI. [Gate results](docs/acceptance/CONFIGURATION_HISTORY_GATE.md).

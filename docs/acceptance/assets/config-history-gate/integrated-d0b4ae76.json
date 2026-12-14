@@ -1,0 +1,58 @@
+{
+  "source": "d0b4ae762ea574c090a5a1e2eab9636fd3971329",
+  "tree": "09e44266c9c0b627bf81a88ff10e264a0d719714",
+  "pull_requests": {
+    "179": "1b4049653d6954733f8209e798dcdc77f5385097",
+    "182": "b4042c957fefcc5c13f0d07bce889c09838f91f8"
+  },
+  "scoped": {
+    "sqlite": {
+      "tests": "8",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "23.908",
+      "checks": [
+        "::test_completed_run_retains_exact_original_agent_revision",
+        "::test_directory_viewer_history_is_withdrawn_on_current_membership_block",
+        "tests.test_config_runtime_activation::test_reviewed_validation_selection_binds_exact_native_task",
+        "tests.test_identity_revision_acceptance::test_agent_diff_and_dependency_metadata_require_current_workspace_membership",
+        "::test_original_pin_survives_agent_disablement_before_send",
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[before_headers]",
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[between_chunks]",
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[storage_unavailable]"
+      ]
+    },
+    "pg": {
+      "tests": "8",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "21.751",
+      "checks": [
+        "::test_completed_run_retains_exact_original_agent_revision",
+        "::test_directory_viewer_history_is_withdrawn_on_current_membership_block",
+        "tests.test_config_runtime_activation::test_reviewed_validation_selection_binds_exact_native_task",
+        "tests.test_identity_revision_acceptance::test_agent_diff_and_dependency_metadata_require_current_workspace_membership",
+        "::test_original_pin_survives_agent_disablement_before_send",
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[before_headers]",
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[between_chunks]",
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[storage_unavailable]"
+      ]
+    }
+  },
+  "ci": {
+    "179": 49231349677,
+    "182": 49231445851,
+    "api_passed": 1280,
+    "api_skipped": 181,
+    "scripts_passed": 308,
+    "scripts_skipped": 1,
+    "scripts_subtests_passed": 98,
+    "web_tests": 140,
+    "gate182_ci_sqlite": 2,
+    "gate182_ci_restricted_postgres": 2,
+    "docs_build": "PASS",
+    "docs_publish": "SKIPPED"
+  }
+}
