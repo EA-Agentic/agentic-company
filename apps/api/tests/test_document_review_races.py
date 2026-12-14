@@ -57,6 +57,9 @@ def test_review_races_bind_exact_revision_and_actor(native_task, signing_key, mo
         outputs = checked(reviewer.get(f"/api/workspaces/{wid}/deliveries", params={"task_id": task["id"]},
                                        headers=auth), 200)["items"]
         exact = next(row for row in outputs if row["output_ref"] == "document:" + second["id"])
+        assert exact["review"]["kind"] == "document_revision"
+        assert exact["review"]["decision"] == "accepted"
+        assert exact["review"]["artifact_sha256"] == second["content_sha256"]
         assert exact["release_ready"] is False
         private = checked(create("Private draft", visibility="private", confirm_workspace_visibility=False), 201)
         private_review = {**accepted, "request_id": str(uuid4()), "expected_revision": private["revision"],
