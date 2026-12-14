@@ -1,0 +1,96 @@
+[
+  {
+    "commit": "15a19a9503dda1dc518cf21ef52688e453b83867",
+    "tree": "4ce444ffefd08581fab7b74617df35dedb3647c0",
+    "engine": "sqlite",
+    "command": "python -m pytest -q apps/api/tests/test_task_native_wave.py apps/api/tests/test_task_native_execution.py apps/api/tests/test_native_task_text_delivery.py apps/api/tests/test_native_continuations.py apps/api/tests/test_security.py::test_every_registered_business_route_requires_identity",
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 175.409,
+    "checks": [
+      "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+      "apps/api/tests/test_task_native_execution.py::test_native_task_admission_pins_attempt_and_fences_worker[False]",
+      "apps/api/tests/test_task_native_execution.py::test_native_task_admission_pins_attempt_and_fences_worker[True]",
+      "apps/api/tests/test_task_native_execution.py::test_delegated_leaf_stays_within_its_reviewed_profile[True]",
+      "apps/api/tests/test_task_native_execution.py::test_settled_task_rework_requires_a_fresh_exact_admission",
+      "apps/api/tests/test_task_native_execution.py::test_unknown_native_task_cannot_rework_or_resend",
+      "apps/api/tests/test_task_native_execution.py::test_worker_rechecks_task_generation_at_provider_boundaries[before-send]",
+      "apps/api/tests/test_task_native_execution.py::test_worker_rechecks_task_generation_at_provider_boundaries[after-send]",
+      "apps/api/tests/test_task_native_execution.py::test_readiness_distinguishes_reviewed_document_advice_and_qa[typed_evidence]",
+      "apps/api/tests/test_task_native_execution.py::test_unknown_native_result_cannot_satisfy_document_prerequisite[typed_evidence]",
+      "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+      "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+      "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields0]",
+      "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields1]",
+      "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields2]",
+      "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields3]",
+      "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields4]",
+      "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields5]",
+      "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_framing_keeps_the_reference_only_final_contract",
+      "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_task_child_preserves_admitted_provider_framing",
+      "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+      "apps/api/tests/test_native_task_text_delivery.py::test_invalid_literal_unicode_is_a_typed_protocol_error",
+      "apps/api/tests/test_native_continuations.py::test_resume_quote_cannot_be_used_for_another_turn_or_workspace",
+      "apps/api/tests/test_native_continuations.py::test_paused_before_first_send_resumes_once_and_stays_with_its_turn",
+      "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[parent-call-manifest]",
+      "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[checkpoint-digest]",
+      "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[other-turn-parent]",
+      "apps/api/tests/test_native_continuations.py::test_price_change_after_pause_cannot_increase_reserved_allowance",
+      "apps/api/tests/test_native_continuations.py::test_worker_reports_changed_checkpoint_as_requiring_review",
+      "apps/api/tests/test_security.py::test_every_registered_business_route_requires_identity"
+    ]
+  },
+  {
+    "commit": "15a19a9503dda1dc518cf21ef52688e453b83867",
+    "tree": "4ce444ffefd08581fab7b74617df35dedb3647c0",
+    "engine": "restricted_postgres",
+    "command": "python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py /tmp/wave-postgres.xml apps/api/tests/test_task_native_wave.py apps/api/tests/test_task_native_execution.py",
+    "passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 44.394,
+    "checks": [
+      "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+      "apps/api/tests/test_task_native_execution.py::test_native_task_admission_pins_attempt_and_fences_worker[False]",
+      "apps/api/tests/test_task_native_execution.py::test_native_task_admission_pins_attempt_and_fences_worker[True]",
+      "apps/api/tests/test_task_native_execution.py::test_delegated_leaf_stays_within_its_reviewed_profile[True]",
+      "apps/api/tests/test_task_native_execution.py::test_settled_task_rework_requires_a_fresh_exact_admission",
+      "apps/api/tests/test_task_native_execution.py::test_unknown_native_task_cannot_rework_or_resend",
+      "apps/api/tests/test_task_native_execution.py::test_worker_rechecks_task_generation_at_provider_boundaries[before-send]",
+      "apps/api/tests/test_task_native_execution.py::test_worker_rechecks_task_generation_at_provider_boundaries[after-send]",
+      "apps/api/tests/test_task_native_execution.py::test_readiness_distinguishes_reviewed_document_advice_and_qa[typed_evidence]",
+      "apps/api/tests/test_task_native_execution.py::test_unknown_native_result_cannot_satisfy_document_prerequisite[typed_evidence]"
+    ]
+  },
+  {
+    "commit": "b609882fb1d7684557d158fe67fe59c970833ab2",
+    "tree": "85a555650c0ea43d469c594245f92c896e6e9279",
+    "engine": "sqlite",
+    "command": "python -m pytest -q apps/api/tests/test_task_native_wave.py",
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 51.942,
+    "checks": [
+      "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]"
+    ]
+  },
+  {
+    "commit": "b609882fb1d7684557d158fe67fe59c970833ab2",
+    "tree": "85a555650c0ea43d469c594245f92c896e6e9279",
+    "engine": "restricted_postgres",
+    "command": "python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py /tmp/wave-postgres.xml apps/api/tests/test_task_native_wave.py",
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 25.502,
+    "checks": [
+      "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]"
+    ]
+  }
+]
