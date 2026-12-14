@@ -140,6 +140,8 @@ Failure cases: Zero-exit without execution; old artifact; unsupported checker; c
 
 Minimum gates: api-unit, api-scope, postgres.
 
+[Criterion evidence fixtures](../acceptance/assets/criterion-evidence-boundary/README.md) exercise mandatory coverage, independent document review, current permissions, Task-bound runs and trusted functional receipts against the exact operator-pinned test revision.
+
 ### A-09 - Add run flight recorder and safe recovery inspection
 
 Milestone: M2. Depends on: RUN-01, RUN-06, A-06.

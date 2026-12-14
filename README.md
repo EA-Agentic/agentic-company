@@ -32,6 +32,8 @@ Accepted additions include A-04, E-FND-04, E-GATE-00, E-VER-04, DEL-06 and UX-03
 
 - [Development closure and 171-card review matrix](docs/plan/FINAL_DEVELOPMENT_COMPLETION_REPORT.md) records the integrated changes and the outstanding functional checks.
 
+Mission completion follows [criterion-linked evidence](docs/acceptance/assets/criterion-evidence-boundary/README.md) for the approved Task, artifact and test revision.
+
 ### Historical source and validation checkpoints
 
 - At the December 13 source checkpoint, PR #155 addresses the known unavailable-output document eligibility and exclusive-format contradiction; PR #156 adds the strict prompt-versioned native text delivery path. [Task text contract](docs/plan/NATIVE_TASK_TEXT_DELIVERY_20261213.md). The optional [reviewed release requirement](docs/plan/TASK_RELEASE_BINDING_20261213.md) matches live Task admission to exact validation-release dependencies, not runtime activation. All these source changes await independent verification; no additional acceptance is asserted.
