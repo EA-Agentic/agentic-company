@@ -446,6 +446,14 @@ export type MissionPlanQuote = {
   agent_id: string; project_id: string | null; capacity_revision_id: string; price_revision_id: string;
   currency: BudgetCurrency; maximum_reservation: number; output_tokens: number;
 };
+export type ContractRequirement = {id:string;statement:string;mandatory:boolean};
+export type ContractCriterion = {id:string; requirement_id:string; description:string; check_id:string};
+export type ReviewedContract = {
+  revision:number; parent_revision:number|null; state:string; contract_sha256:string; source_plan_sha256:string; coverage_sha256:string|null;
+  contract:{requirements:ContractRequirement[]; criteria:ContractCriterion[]; [field:string]:unknown};
+  clarification:{reviewer:string;question:string;requirement_ids:string[];requested_at:string}|null;
+  coverage:{target_kind:string;target_id:string;check_ids:string[];task_ids:string[]}[]|null;
+};
 export type MissionPlanConfirmation = MissionPlanQuote & { request_key: string };
 export type PlanRevisionQuote = MissionPlanQuote & {
   source_plan_sha256: string; clarifications_sha256: string; answer_versions: number[];
@@ -1355,6 +1363,19 @@ export const api = {
     {method:'DELETE'}),
   questions: (wid: string, mid: string) => request<PlanQuestions>(`/workspaces/${wid}/missions/${mid}/questions`),
   answerQuestion: (wid: string, mid: string, body: {plan_sha256: string; question_index: number; expected_version: number; answer: string}) => request<PlanQuestions>(`/workspaces/${wid}/missions/${mid}/questions`, {method:'PUT', body:JSON.stringify(body)}),
+  missionContracts: (wid:string, mid:string) => request<{items:ReviewedContract[]}>(`/workspaces/${wid}/missions/${mid}/contracts`),
+  requestContractChanges: (wid:string, mid:string, rev:ReviewedContract, ids:string[], question:string) =>
+    request(`/workspaces/${wid}/missions/${mid}/contracts/${rev.revision}/request-changes`, {method:'POST',
+      body:JSON.stringify({expected_contract_sha256:rev.contract_sha256, requirement_ids:ids, question})}),
+  confirmContractCoverage: (wid:string, mid:string, rev:ReviewedContract, items:NonNullable<ReviewedContract["coverage"]>) =>
+    request(`/workspaces/${wid}/missions/${mid}/contracts/${rev.revision}/coverage`, {method:'POST',
+      body:JSON.stringify({expected_contract_sha256:rev.contract_sha256, items})}),
+  approveMissionContract: (wid:string, mid:string, rev:ReviewedContract) =>
+    request(`/workspaces/${wid}/missions/${mid}/contracts/${rev.revision}/approve`, {method:'POST',
+      body:JSON.stringify({expected_contract_sha256:rev.contract_sha256, expected_coverage_sha256:rev.coverage_sha256})}),
+  reviseMissionContract: (wid:string, mid:string, rev:ReviewedContract, change:string, contract:ReviewedContract['contract'], requestId:string) =>
+    request(`/workspaces/${wid}/missions/${mid}/contracts`, {method:'POST', body:JSON.stringify({request_id:requestId,
+      expected_revision:rev.revision, parent_revision:rev.parent_revision, source_plan_sha256:rev.source_plan_sha256, change_summary:change, contract})}),
   planRevisions: (wid: string, mid: string) => request<{items: PlanRevision[]}>(`/workspaces/${wid}/missions/${mid}/plan/revisions`),
   planRevisionQuote: (wid: string, mid: string, agentId: string) => request<PlanRevisionQuote>(
     `/workspaces/${encodeURIComponent(wid)}/missions/${encodeURIComponent(mid)}/plan/revisions/readiness?agent_id=${encodeURIComponent(agentId)}`),
