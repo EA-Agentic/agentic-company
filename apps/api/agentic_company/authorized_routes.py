@@ -194,6 +194,7 @@ WORKSPACE_ROUTE_POLICY = {
     ("GET", "/api/workspaces/{}/missions/{}/contracts"): "read",
     ("POST", "/api/workspaces/{}/missions/{}/contracts"): "edit",
     ("POST", "/api/workspaces/{}/missions/{}/contracts/{}/coverage"): "edit",
+    ("POST", "/api/workspaces/{}/missions/{}/contracts/{}/request-changes"): "review",
     ("POST", "/api/workspaces/{}/missions/{}/contracts/{}/approve"): "review",
     ("GET", "/api/workspaces/{}/missions/{}/contracts/{}/evidence"): "read",
     ("POST", "/api/workspaces/{}/missions/{}/contracts/{}/criteria/{}/evidence"): "edit",

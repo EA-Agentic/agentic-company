@@ -58,13 +58,12 @@ def seed_root(conn):
                 request_key=key(), request_sha256=digest, quote_sha256=digest, checkpoint_sha256=digest)
 
 
-def assert_restored(engine, expected):
-    verify_schema(engine)
+def assert_restored(engine, expected, version):
     table = metadata.tables[TABLE]
     with engine.connect() as conn:
         row = conn.execute(select(table)).mappings().one()
         assert {k: row[k] for k in expected} == expected
-        assert conn.scalar(text("select version_num from alembic_version")) == REVISION
+        assert conn.scalar(text("select version_num from alembic_version")) == version
 
 
 def test_0141_upgrade_restore_and_guard(migration_database, tmp_path):
@@ -88,7 +87,13 @@ def test_0141_upgrade_restore_and_guard(migration_database, tmp_path):
         conn.execute(metadata.tables[TABLE].insert().values(**receipt))
     with pytest.raises(RuntimeError, match="Refusing to discard native Task continuation history"):
         command.downgrade(cfg, PARENT)
-    assert_restored(engine, receipt)
+    assert_restored(engine, receipt, REVISION)
+    command.upgrade(cfg, "head")
+    engine.dispose()
+    verify_schema(engine)
+    with engine.connect() as conn:
+        head = conn.scalar(text("select version_num from alembic_version"))
+    assert_restored(engine, receipt, head)
 
     if engine.dialect.name == "sqlite":
         destination = tmp_path / "restored.sqlite"
@@ -96,7 +101,8 @@ def test_0141_upgrade_restore_and_guard(migration_database, tmp_path):
             source.backup(target)
         restored = create_engine(f"sqlite:///{destination}")
         try:
-            assert_restored(restored, receipt)
+            verify_schema(restored)
+            assert_restored(restored, receipt, head)
         finally:
             restored.dispose()
     else:
@@ -113,7 +119,8 @@ def test_0141_upgrade_restore_and_guard(migration_database, tmp_path):
                 subprocess.run(["pg_restore", "--exit-on-error", "-d", name, str(backup)], env=env, check=True)
                 restored = create_engine(owner.set(database=name))
                 try:
-                    assert_restored(restored, receipt)
+                    verify_schema(restored)
+                    assert_restored(restored, receipt, head)
                 finally:
                     restored.dispose()
             finally:
