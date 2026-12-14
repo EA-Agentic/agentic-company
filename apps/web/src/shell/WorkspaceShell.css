@@ -204,3 +204,23 @@
   .workspace-breadcrumb { gap: 5px; font-size: 12px; }
   .app-shell[data-workspace="true"] .app-release > summary { font-size: 10px; padding-inline: 4px; white-space: nowrap; }
 }
+
+@media (max-width: 420px) {
+  .app-shell[data-workspace="true"]:has(.app-masthead .account-menu) {
+    --app-masthead-height: 84px;
+  }
+  .app-shell[data-workspace="true"] .app-masthead:has(.account-menu) {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: 44px minmax(0, 1fr);
+    gap: 0 8px;
+  }
+  .app-masthead:has(.account-menu) .workspace-breadcrumb {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .app-masthead:has(.account-menu) .app-header-controls {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

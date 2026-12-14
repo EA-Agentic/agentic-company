@@ -49,7 +49,7 @@ def test_scoped_navigation_and_archive(secured, width, theme):
             expect(masthead.locator(".workspace-switcher-button")).to_have_count(0)
             crumb = masthead.get_by_role("link", name="Navigation workshop", exact=True)
             expect(crumb).to_be_visible()
-            assert crumb.bounding_box()["width"] > 0
+            assert crumb.evaluate("el => el.scrollWidth <= el.clientWidth")
             account = masthead.locator(".account-menu summary").first
             assert account.bounding_box()["x"] + account.bounding_box()["width"] <= width
             output = os.getenv("NAVIGATION_CAPTURE_DIR")
