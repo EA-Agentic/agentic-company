@@ -3,6 +3,7 @@
 This is a coordinator tool, not an executor or proof that evidence is authentic.
 """
 import argparse
+import re
 import json
 from pathlib import Path
 
@@ -74,6 +75,19 @@ def assemble(core, program, ecosystem, core_progress, additional_progress):
     extension = extension_cards(ecosystem, program["ecosystem_gates"])
     if set(program["ecosystem_gates"]) != {card["id"] for card in extension}:
         raise ValueError("ecosystem gate catalog does not match extension cards")
+    domains = {}
+    for group in program.get("ecosystem_ownership", []):
+        if not group.get("owner") or not group.get("failure_cases"):
+            raise ValueError("ecosystem ownership requires a named domain and failure cases")
+        for card_id in group["cards"]:
+            if card_id in domains:
+                raise ValueError(f"duplicate ecosystem ownership for {card_id}")
+            domains[card_id] = group
+    if set(domains) != {card["id"] for card in extension}:
+        raise ValueError("ecosystem ownership must cover every extension card exactly once")
+    for card in extension:
+        domain = domains[card["id"]]
+        card.update(owner=domain["owner"], failure_cases=domain["failure_cases"])
     entries = [(card, origin) for origin, cards in (
         ("core", core["tasks"]), ("ecosystem", extension),
         ("assurance", program["assurance"])
@@ -132,6 +146,10 @@ def assemble(core, program, ecosystem, core_progress, additional_progress):
                 raise ValueError(f"incorrect ledger for {card_id}")
             if state.get("status") not in STATUSES:
                 raise ValueError(f"invalid status for {card_id}")
+            if state["status"] == "in_progress" and (
+                not state.get("branch") or not re.fullmatch(r"[a-f0-9]{40}", state.get("commit") or "")
+            ):
+                raise ValueError(f"in-progress card requires a branch and exact source commit: {card_id}")
             states[card_id] = state
             if origin == "additional":
                 errors = []
