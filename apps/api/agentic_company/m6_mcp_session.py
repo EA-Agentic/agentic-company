@@ -11,7 +11,7 @@ import json
 from urllib.parse import urlsplit
 
 from agentic_company.mcp_registry import (
-    PROTOCOL, RESPONSE_LIMIT, approved_endpoints, catalog_json,
+    PROTOCOL, RESPONSE_LIMIT, approved_endpoints, read_catalog_pages,
 )
 from agentic_company.provider_egress import ProviderEgressError, _request_https
 from agentic_company.release import API_VERSION
@@ -114,7 +114,7 @@ class ScopedMcpSession:
                 or not isinstance(result["capabilities"].get("tools"), dict)):
             raise ValueError("MCP_CAPABILITIES_UNSUPPORTED")
         self._request("notifications/initialized", {}, None)
-        catalog = catalog_json(self._request("tools/list", {}, 2))
+        catalog = read_catalog_pages(lambda params, request_id: self._request("tools/list", params, request_id))
         self._ready = True
         return catalog
 
