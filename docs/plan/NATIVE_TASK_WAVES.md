@@ -1,0 +1,9 @@
+# Native Task wave admission
+
+A Workspace editor can confirm one or two independently quoted Tasks in one transaction at `POST /api/workspaces/{wid}/missions/{mid}/tasks/native-wave`. Use the existing Task-native quote for each Task under the same signed identity. Submit a `tasks` array with one `task_id` and its full `confirmation` object per entry. The confirmation follows the existing single-Task request, including exact Task version, quote digest, cost, currency, explicit provider consent and a distinct request ID.
+
+The server orders Tasks by ID and uses the existing workspace budget and Mission graph locks. Each new root or continuation occupies one slot until its reservation settles; an unknown outcome retains its reservation. The two-slot Mission ceiling applies to all new native Task admissions, including individual requests. Previously admitted work retains its existing allowance. General conversation Runs and advisory dispatch use their existing capacity rules.
+
+A stale confirmation, exhausted budget or missing permission rolls back the entire set. Resubmitting only exact prior confirmations returns the original per-Task receipts, even at capacity. Combining existing and new confirmations in one wave is rejected. No separate batch ID is needed. The response exposes `mode`, `replayed` and `admissions` sorted by Task ID. Each Run uses the same durable worker, current authority fences, settlement and document lifecycle as its individually confirmed counterpart.
+
+The current native profile supports assigned non-Project leaves, including a valid single-hop delegated leaf. Tasks with prerequisites remain withheld. Input resolution and continuation require their existing individual requests. No background successor selection, automatic rework, typed prerequisite consumption or shared resource arbitration is introduced by this API. These remain open DEL-04 requirements. No migration or database grant change is required.
