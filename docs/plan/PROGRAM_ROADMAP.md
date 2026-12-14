@@ -87,13 +87,13 @@ Read [execution assurance](EXECUTION_ASSURANCE.md), [target architecture](ARCHIT
 
 ## Execution snapshot — 2026-12-14
 
-Derived from program.json and both progress ledgers. **Done** means accepted evidence. *Development coverage is the share of accepted or in-progress cards; it is not the percentage of finished implementation.*
+Snapshot of the canonical ledgers at `d0b4ae762ea574c090a5a1e2eab9636fd3971329`. **Done** means accepted evidence. *Development coverage is the share of accepted or in-progress cards; it is not the percentage of finished implementation.*
 
 | Milestone | Total | Done | In progress | Not started | Untracked | Development coverage* | Accepted |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | M0 — Foundation | 14 | 14 | 0 | 0 | 0 | 100.0% | 100.0% |
-| M1 — Workspace UX | 11 | 5 | 5 | 1 | 0 | 90.9% | 45.5% |
-| M2 — Verified Execution | 36 | 15 | 20 | 1 | 0 | 97.2% | 41.7% |
+| M1 — Workspace UX | 11 | 6 | 4 | 1 | 0 | 90.9% | 54.5% |
+| M2 — Verified Execution | 36 | 18 | 17 | 1 | 0 | 97.2% | 50.0% |
 | M3 — Team & Identity | 19 | 8 | 9 | 2 | 0 | 89.5% | 42.1% |
 | M4 — Automation | 15 | 0 | 13 | 2 | 0 | 86.7% | 0.0% |
 | M5 — Workspace GitOps | 18 | 6 | 11 | 0 | 1 | 94.4% | 33.3% |
@@ -101,7 +101,7 @@ Derived from program.json and both progress ledgers. **Done** means accepted evi
 | M7 — Evaluation & Memory | 12 | 0 | 11 | 0 | 1 | 91.7% | 0.0% |
 | M8 — Production Readiness | 23 | 4 | 16 | 3 | 0 | 87.0% | 17.4% |
 | M9 — Release & Adoption | 5 | 0 | 2 | 3 | 0 | 40.0% | 0.0% |
-| **Total** | 171 | 52 | 104 | 12 | 3 | 91.2% | 30.4% |
+| **Total** | 171 | 56 | 100 | 12 | 3 | 91.2% | 32.7% |
 
 [Managed session and delivery revocation](../acceptance/MANAGED_REVOCATION.md) records E-IDN-03. [Configuration history and current access](../acceptance/CONFIGURATION_HISTORY_GATE.md) records E-GATE-01.
 
