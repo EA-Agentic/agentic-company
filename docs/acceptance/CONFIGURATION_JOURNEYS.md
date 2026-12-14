@@ -21,3 +21,19 @@ The recorded local release review is explicitly labeled as local confirmation. D
 Build the web application with its pinned dependencies, then run `python docs/acceptance/assets/config-journeys/browser.py` from the repository root with `PYTHONPATH=apps/api:apps/api/tests:scripts`, Playwright and Chrome. Each run creates fresh fixtures. Set `CONFIG_JOURNEY_CAPTURE_DIR` to a disposable directory when retesting subsequent revisions.
 
 The source of the production Skill activation, release rollback and historical Run provenance is documented in [the runtime Skill report](RUNTIME_SKILL_ACTIVATION.md). Scope the design gate independently from acceptance of other managed resource kinds or the whole release system.
+
+## Candidate verification
+
+Source `c603b022bcf30a012ffcff9056c4b85c82f4887e`, tree `6355de569d0a25e2d86003e85785361c8388be4c`, ran the following checks after integrating the scoped browser-fixture fix and concurrent develop changes.
+
+| Check | Result |
+| --- | --- |
+| React production build and four real-API browser groups | Passed. Seven states at each width, 14 captures, zero skipped groups. |
+| SQLite activation, migration and Run inspection | Six tests passed in 21.55 seconds with zero skips. |
+| Disposable restricted PostgreSQL | Three tests passed in 12.34 seconds with zero skips. |
+| Both canonical plan validators and their test modules | Both validators passed. 45 tests and four subtests passed. |
+| Public language, diff whitespace and strict MkDocs | Passed; strict build finished in 4.43 seconds. |
+
+The full SQLite selector set is `apps/api/tests/test_config_runtime_activation.py apps/api/tests/test_runtime_activation_migration.py apps/api/tests/test_run_inspection.py docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py`. Use `python -m pytest -q` with these paths. The PostgreSQL command uses `python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py /tmp/config-pin-results.xml` with the activation and exact Task selectors in the first module and the standalone Run-pin test. The restricted database used the repository's API and worker roles.
+
+The exact Task case bound a two-item release manifest to the admitted Run and compared its dependency hash with the source manifest. Actual Run inspection exposed the Agent version and Skill revision. Disabling the Agent before worker dispatch cancelled the Run with zero model calls. The stored Run and Task release remained pinned. The separate scope check used authenticated owner and foreign principals, redacted tool data and a legacy Run without a pin. No external provider, production account or production deployment was involved.

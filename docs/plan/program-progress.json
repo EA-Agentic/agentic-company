@@ -2342,13 +2342,137 @@
       "notes": "Implementation complete: principal, live grants, scope, budget, approval, revocation and protocol ingress/egress boundaries are specified. Plan/docs review evidence remains pending.\nParallel validation 2026-12-06: Accepted the reviewed plan/docs contract on the exact candidate. Broader runtime activation and protocols retain their own gates."
     },
     "E-FND-04": {
-      "status": "in_progress",
-      "branch": "feat/m0-m1-code-completion",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/34",
-      "commit": "e1ec9f3e5e0ae927c8b9a33fd521fded6e6ac34b",
+      "status": "done",
+      "branch": "codex/config-journey-verification",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/170",
+      "commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Implementation complete: Version Control and Agent Studio History/Diff journeys and populated/empty/conflict/forbidden states are specified and mapped to the accepted design authority. FND-05 visual acceptance and plan/docs review remain pending."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "e-fnd-04-plan-20261214",
+          "gate": "plan",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+          "source_tree": "6355de569d0a25e2d86003e85785361c8388be4c",
+          "tested_commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+          "tested_tree": "6355de569d0a25e2d86003e85785361c8388be4c",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c603b022bcf30a012ffcff9056c4b85c82f4887e"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "config-journeys-20261214",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "canonical program and core plan validation",
+            "ownership uniqueness, source pin and plan tests"
+          ],
+          "checks": [
+            {
+              "id": "canonical program and core plan validation",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/program_plan.py",
+                "scripts/implementation_plan.py",
+                "scripts/tests/test_program_plan.py",
+                "scripts/tests/test_implementation_plan.py"
+              ]
+            },
+            {
+              "id": "ownership uniqueness, source pin and plan tests",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/program_plan.py",
+                "scripts/implementation_plan.py",
+                "scripts/tests/test_program_plan.py",
+                "scripts/tests/test_implementation_plan.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python3 scripts/implementation_plan.py validate && python3 scripts/program_plan.py validate && python -m pytest -q scripts/tests/test_program_plan.py scripts/tests/test_implementation_plan.py",
+          "artifact": "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+        },
+        {
+          "schema_version": 1,
+          "id": "e-fnd-04-docs-20261214",
+          "gate": "docs",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+          "source_tree": "6355de569d0a25e2d86003e85785361c8388be4c",
+          "tested_commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+          "tested_tree": "6355de569d0a25e2d86003e85785361c8388be4c",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c603b022bcf30a012ffcff9056c4b85c82f4887e"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "config-journeys-20261214",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "strict documentation build",
+            "public language check",
+            "diff whitespace"
+          ],
+          "checks": [
+            {
+              "id": "strict documentation build",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "mkdocs.yml",
+                "scripts/check_public_language.py",
+                "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+              ]
+            },
+            {
+              "id": "public language check",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "mkdocs.yml",
+                "scripts/check_public_language.py",
+                "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+              ]
+            },
+            {
+              "id": "diff whitespace",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "mkdocs.yml",
+                "scripts/check_public_language.py",
+                "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python3 scripts/check_public_language.py && git diff --check origin/develop..HEAD && python -m mkdocs build --strict",
+          "artifact": "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+        }
+      ],
+      "notes": "Implementation complete: Version Control and Agent Studio History/Diff journeys and populated/empty/conflict/forbidden states are specified and mapped to the accepted design authority. FND-05 visual acceptance and plan/docs review remain pending. Verified the scoped acceptance conditions in PR #170. See the exact-source configuration journey and provenance report."
     },
     "E-GATE-00": {
       "status": "in_progress",
@@ -5409,13 +5533,128 @@
       "notes": "Partial: Settings native repository controls for Agent/Skill refs, branch/commit history, conflict preview and exact candidate review/merge. No runtime activation, release, visual acceptance or full conflict resolution."
     },
     "E-VER-04": {
-      "status": "in_progress",
-      "branch": "fix/program-restore-and-runtime-guards",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/108",
-      "commit": "2093859d2c158c7a8aa22f9d884059df05d7d4e6",
+      "status": "done",
+      "branch": "codex/config-journey-verification",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/170",
+      "commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
       "local_reason": null,
-      "evidence": [],
-      "notes": "New private native Run admission records actual immutable Agent revision and selected exact Skill revisions, bound to the Run configuration/prompt-pin hashes; owner-scoped inspection returns provenance. Existing live admission/dispatch checks remain authoritative. Legacy runs are not backfilled. Release-bound dispatch and verification remain open.\nPR #108: Historical Run pin inspection revalidates exact persisted Agent and Skill revision rows and their hashes against admitted configuration and prompt pins. This does not grant runtime activation. Source changes only; new acceptance remains pending.\nAfter Agent disablement the historical configuration pin remains identical while the next dispatch makes no provider call on either engine. The legacy fixture has null provenance. Broader Run/release association is unverified. See docs/acceptance/compact-thread-20261207.md (PR #144)."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "e-ver-04-api-unit-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+          "source_tree": "6355de569d0a25e2d86003e85785361c8388be4c",
+          "tested_commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+          "tested_tree": "6355de569d0a25e2d86003e85785361c8388be4c",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c603b022bcf30a012ffcff9056c4b85c82f4887e"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "config-journeys-20261214",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "test_reviewed_validation_selection_binds_exact_native_task",
+            "test_original_pin_survives_agent_disablement_before_send"
+          ],
+          "checks": [
+            {
+              "id": "test_reviewed_validation_selection_binds_exact_native_task",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_runtime_activation_migration.py",
+                "apps/api/tests/test_run_inspection.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            },
+            {
+              "id": "test_original_pin_survives_agent_disablement_before_send",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_runtime_activation_migration.py",
+                "apps/api/tests/test_run_inspection.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q apps/api/tests/test_config_runtime_activation.py apps/api/tests/test_runtime_activation_migration.py apps/api/tests/test_run_inspection.py docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py",
+          "artifact": "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+        },
+        {
+          "schema_version": 1,
+          "id": "e-ver-04-api-scope-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+          "source_tree": "6355de569d0a25e2d86003e85785361c8388be4c",
+          "tested_commit": "c603b022bcf30a012ffcff9056c4b85c82f4887e",
+          "tested_tree": "6355de569d0a25e2d86003e85785361c8388be4c",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c603b022bcf30a012ffcff9056c4b85c82f4887e"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "config-journeys-20261214",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "test_private_run_inspection_scopes_owner_and_redacts_tool_data",
+            "test_runtime_activation_requires_current_workspace_admin"
+          ],
+          "checks": [
+            {
+              "id": "test_private_run_inspection_scopes_owner_and_redacts_tool_data",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_runtime_activation_migration.py",
+                "apps/api/tests/test_run_inspection.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            },
+            {
+              "id": "test_runtime_activation_requires_current_workspace_admin",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_runtime_activation_migration.py",
+                "apps/api/tests/test_run_inspection.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q apps/api/tests/test_config_runtime_activation.py apps/api/tests/test_runtime_activation_migration.py apps/api/tests/test_run_inspection.py docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py",
+          "artifact": "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+        }
+      ],
+      "notes": "New private native Run admission records actual immutable Agent revision and selected exact Skill revisions, bound to the Run configuration/prompt-pin hashes; owner-scoped inspection returns provenance. Existing live admission/dispatch checks remain authoritative. Legacy runs are not backfilled. Release-bound dispatch and verification remain open.\nPR #108: Historical Run pin inspection revalidates exact persisted Agent and Skill revision rows and their hashes against admitted configuration and prompt pins. This does not grant runtime activation. Source changes only; new acceptance remains pending.\nAfter Agent disablement the historical configuration pin remains identical while the next dispatch makes no provider call on either engine. The legacy fixture has null provenance. Broader Run/release association is unverified. See docs/acceptance/compact-thread-20261207.md (PR #144). Verified the scoped acceptance conditions in PR #170. See the exact-source configuration journey and provenance report."
     },
     "E-VER-06": {
       "status": "in_progress",
