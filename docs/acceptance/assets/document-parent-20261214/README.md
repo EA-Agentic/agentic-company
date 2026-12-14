@@ -10,3 +10,5 @@ case=docs/acceptance/assets/document-parent-20261214/test_parent_document.py
 python -m pytest -q "$case"
 python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py /tmp/document-parent.xml "$case"
 ```
+
+At `c046fb9beadd69a4b6a076fb6f6087f47c4f5ede`, three additional cases verified that changing only the child Project, the accepted recipient state or the child Task version makes the previous receipt unavailable. The parent waits for that child again and the interaction listing withholds the previous digests. Both [database runs](fences.json) passed all three. The SQLite filter deselected the separate original failing positive-consumption case. These scope checks do not change that verdict.

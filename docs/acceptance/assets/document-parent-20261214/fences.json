@@ -1,0 +1,34 @@
+{
+  "commit": "c046fb9beadd69a4b6a076fb6f6087f47c4f5ede",
+  "tree": "136ab28725ca78ac33483133e00df323ad024dad",
+  "results": [
+    {
+      "engine": "sqlite",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "deselected": 1,
+      "seconds": 13.845,
+      "selectors": [
+        "docs/acceptance/assets/document-parent-20261214/test_parent_document.py::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+        "docs/acceptance/assets/document-parent-20261214/test_parent_document.py::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+        "docs/acceptance/assets/document-parent-20261214/test_parent_document.py::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]"
+      ]
+    },
+    {
+      "engine": "restricted_postgres",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "deselected": 0,
+      "seconds": 14.454,
+      "selectors": [
+        "docs/acceptance/assets/document-parent-20261214/test_parent_document.py::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+        "docs/acceptance/assets/document-parent-20261214/test_parent_document.py::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+        "docs/acceptance/assets/document-parent-20261214/test_parent_document.py::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]"
+      ]
+    }
+  ]
+}
