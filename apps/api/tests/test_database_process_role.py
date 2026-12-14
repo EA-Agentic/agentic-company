@@ -205,6 +205,12 @@ class PrivilegeCursor:
         if "has_sequence_privilege" in self.query:
             return (True,)
         if "has_function_privilege" in self.query:
+            if self.params:
+                signature, = self.params
+                grant = (signature, "EXECUTE")
+                allowed = (signature == "public.agentic_company_native_origin_pin(text,text)"
+                           and self.role == "agentic_company_api")
+                return (grant in self.extra or (grant not in self.denied and allowed),)
             if NATIVE_TASK_SCOPE_FUNCTION in self.query:
                 grant = (NATIVE_TASK_SCOPE_FUNCTION, "EXECUTE")
                 return (grant in self.extra or (grant not in self.denied and
@@ -359,3 +365,16 @@ def test_model_role_rejects_read_authority_for_reviewed_outputs(table):
     role = "agentic_company_model_worker"
     with pytest.raises(RuntimeError, match="privileges"):
         check_process_role_privileges(PrivilegeCursor(role, extra={(table, "SELECT")}), role)
+
+
+@pytest.mark.parametrize("role,option,function", [
+    ("agentic_company_api", "denied", "native_origin_pin"),
+    ("agentic_company_api", "extra", "native_direct_sources"),
+    ("agentic_company_model_worker", "extra", "native_origin_pin"),
+    ("agentic_company_executor", "extra", "native_direct_sources"),
+])
+def test_restored_document_proofs_require_exact_process_privileges(role, option, function):
+    signature = f"public.agentic_company_{function}(text,text)"
+    cursor = PrivilegeCursor(role, **{option: {(signature, "EXECUTE")}})
+    with pytest.raises(RuntimeError, match="document input policy"):
+        check_process_role_privileges(cursor, role)
