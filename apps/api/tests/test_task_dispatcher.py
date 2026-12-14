@@ -131,3 +131,32 @@ def test_dispatch_missing_model_does_not_forge_review(tmp_path):
         assert task["state"] == "active" and task["evidence_sha256"] is None
     finally:
         close(client, engine)
+
+
+def test_dispatch_worker_rotates_ready_workspaces_and_preserves_local_fifo(tmp_path):
+    from agentic_company.task_dispatcher import DispatchCursor
+
+    workspaces = [setup(tmp_path), setup(tmp_path)]
+    try:
+        # Put the oldest backlog in the first workspace in cursor order.
+        first, second = sorted(workspaces, key=lambda workspace: workspace[3])
+        queues = []
+        for client, _, _, _, _, url, _ in (first, second):
+            approve(client, url)
+            queued = []
+            for key in ("first", "second"):
+                task = new(client, url, key)
+                endpoint = url + "/" + task["id"] + "/dispatch"
+                assert client.post(endpoint, json=dispatch_payload(task["version"])).status_code == 202
+                queued.append(endpoint)
+            queues.append(queued)
+        cursor = DispatchCursor()
+        for index, slot in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            workspace = (first, second)[index]
+            assert dispatch_one(first[2], cursor=cursor)
+            assert cursor.workspace_id == workspace[3]
+            assert workspace[0].get(queues[index][slot]).json()["error_code"] == "NO_CAPABLE_OWNER"
+        assert not dispatch_one(first[2], cursor=cursor)
+    finally:
+        for client, engine, *_ in reversed(workspaces):
+            close(client, engine)
