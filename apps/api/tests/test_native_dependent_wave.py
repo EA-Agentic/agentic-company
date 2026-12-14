@@ -65,4 +65,10 @@ def test_synthesis_consumes_only_current_reviewed_native_document(native_task, w
 
     outcome = dispatch_reserved_chat_run(workers, SecuritySettings(), wid, run["run_id"], send=synthesize)
     assert calls == ([] if withdraw == "before-send" else [run["run_id"]])
-    assert (outcome.state == "completed") == (withdraw == "none"), outcome
+    status = api.get(target_url + "/native-run").json()
+    assert outcome.state == ("blocked" if withdraw == "before-send" else "completed"), outcome
+    if withdraw == "none":
+        assert status["response_sha256"] and not status["blocker"]
+    else:
+        assert status["blocker"] == "TASK_NATIVE_CHANGED" and status["response_sha256"] is None
+    assert status["settlement_state"] == "settled"

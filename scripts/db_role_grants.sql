@@ -31,6 +31,9 @@ GRANT SELECT ON TABLE mission_task_native_admissions, mission_task_native_contin
 REVOKE ALL ON FUNCTION public.agentic_company_task_native_current(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.agentic_company_task_native_current(text,text) TO agentic_company_model_worker;
 REVOKE ALL ON FUNCTION public.agentic_company_native_sources_current(text,text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.agentic_company_synthesis_inputs(text,text,boolean),
+  public.agentic_company_synthesis_material(text,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.agentic_company_synthesis_material(text,text) TO agentic_company_api, agentic_company_model_worker;
 REVOKE ALL ON FUNCTION public.agentic_company_native_direct_sources(text,text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.agentic_company_native_origin_pin(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.agentic_company_native_origin_pin(text,text) TO agentic_company_api;

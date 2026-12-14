@@ -194,6 +194,13 @@ def check_process_role_privileges(cursor, role: str) -> None:
     cursor.execute("SELECT has_schema_privilege(current_user, 'public', 'CREATE')")
     if flags is None or any(flags) or memberships or cursor.fetchone()[0]:
         raise RuntimeError("Database role privileges do not match process policy")
+    for signature, allowed in (
+        ("public.agentic_company_synthesis_inputs(text,text,boolean)", False),
+        ("public.agentic_company_synthesis_material(text,text)", role in {"agentic_company_api", "agentic_company_model_worker"}),
+    ):
+        cursor.execute("SELECT has_function_privilege(current_user, %s, 'EXECUTE')", (signature,))
+        if cursor.fetchone()[0] is not allowed:
+            raise RuntimeError("Database role privileges do not match native synthesis policy")
     for function, expected in (("agentic_company_native_direct_sources", False),
                                ("agentic_company_native_origin_pin", role == "agentic_company_api")):
         signature = f"public.{function}(text,text)"
