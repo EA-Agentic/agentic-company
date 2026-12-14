@@ -8,29 +8,12 @@ from uuid import uuid4
 import pytest
 
 from agentic_company.agent_revision_codec import canonical_json
-from agentic_company.chat_dispatch import dispatch_reserved_chat_run
-from agentic_company.db import ModelRunCallRow, make_session_factory
+from agentic_company.db import ModelRunCallRow
 from agentic_company.native_decisions import TASK_TEXT_DELIVERY_MARKER
-from agentic_company.oidc import SecuritySettings
+from native_packet_worker_fixture import dispatch_replacement_worker
 from test_chat_tool_dispatch import answer
 from test_model_connections import master_key  # noqa: F401
 from test_task_native_execution import native_task, start_task  # noqa: F401
-
-
-def _replacement_worker(channel, url, expected_role, wid, run_id, model, original_prompt):
-    engine, worker = make_session_factory(url, expected_role=expected_role)
-    messages = []
-    def send(_url, _key, payload, **_kwargs):
-        messages.append(payload["messages"])
-        return answer(model)
-    try:
-        outcome = dispatch_reserved_chat_run(worker, SecuritySettings(), wid, run_id, send=send)
-        user_messages = [msg["content"] for call in messages for msg in call if msg["role"] == "user"]
-        channel.send((outcome.state, len(messages), user_messages == [original_prompt],
-                      "A confidential message outside this Task." in json.dumps(messages)))
-    finally:
-        engine.dispose()
-        channel.close()
 
 
 @pytest.mark.parametrize("native_task", ["declared-input"], indirect=True)
@@ -76,9 +59,9 @@ def test_new_worker_recovers_exact_native_packet(native_task, withdraw):
     url_for_worker = model_url or db.kw["bind"].url.render_as_string(hide_password=False)
     context = multiprocessing.get_context("spawn")
     reader, writer = context.Pipe(duplex=False)
-    replacement = context.Process(target=_replacement_worker,
+    replacement = context.Process(target=dispatch_replacement_worker,
         args=(writer, url_for_worker, "agentic_company_model_worker" if model_url else None,
-              wid, child.json()["run_id"], model, quote["prompt"]))
+              wid, child.json()["run_id"], answer(model), quote["prompt"]))
     try:
         replacement.start()
         writer.close()
