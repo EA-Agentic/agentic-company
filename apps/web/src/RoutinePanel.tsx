@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import {api,type OrgAgent,type RoutineDefinition,type RoutineEvent,type RoutineRecord,type RoutineOccurrence,type RoutineOutput} from './api';
+import {api,type OrgAgent,type RoutineDefinition,type RoutineEvent,type RoutineRecord,type RoutineOccurrence,type RoutineOutput,type RoutineCuePage} from './api';
 import {useAccess} from './Access';
 import {readContextVersion} from './pendingReads';
 import {UiPanel,UiButton} from './ui/Primitives';
@@ -19,6 +19,11 @@ export default function RoutinePanel({workspaceId,archived}:{workspaceId:string;
 }
 function Routines({workspaceId,edit,review,local}:{workspaceId:string;edit:boolean;review:boolean;local:boolean}){
   const [rows,setRows]=useState<RoutineRecord[]>([]),[next,setNext]=useState<string|null>(null),[agents,setAgents]=useState<OrgAgent[]>([]);
+  const [updates,setUpdates]=useState<RoutineCuePage|null>(null);
+  async function loadUpdates(live:()=>boolean,after?:string){
+    const page=await api.routineAttention(workspaceId,after);
+    if(live())setUpdates(page);
+  }
   const [selected,setSelected]=useState<RoutineRecord|null>(null),[events,setEvents]=useState<RoutineEvent[]>([]),[moreEvents,setMoreEvents]=useState<number|null>(null);
   const [historical,setHistorical]=useState<{version:number;definition:RoutineDefinition;pins:Record<string,unknown>;content_sha256:string}|null>(null);
   const [draft,setDraft]=useState<RoutineDefinition>(initial),[formMode,setFormMode]=useState<'new'|'revise'|null>(null),[visible,setVisible]=useState(false),[note,setNote]=useState('');
@@ -27,9 +32,9 @@ function Routines({workspaceId,edit,review,local}:{workspaceId:string;edit:boole
   function clearOutput(){setOutput(null);setOutputConsent(false);setOutputNote('');}
   const [busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
   const seq=useRef(0),locked=useRef(false);
-  function clear(){seq.current++;locked.current=false;setRows([]);setNext(null);setAgents([]);setSelected(null);setEvents([]);setMoreEvents(null);setHistorical(null);setOccurrences([]);setTruncated(false);setConfirmedOccurrence('');clearOutput();setDraft(initial());setFormMode(null);setVisible(false);setNote('');setBusy(false);setError('');setNotice('');}
+  function clear(){setUpdates(null);seq.current++;locked.current=false;setRows([]);setNext(null);setAgents([]);setSelected(null);setEvents([]);setMoreEvents(null);setHistorical(null);setOccurrences([]);setTruncated(false);setConfirmedOccurrence('');clearOutput();setDraft(initial());setFormMode(null);setVisible(false);setNote('');setBusy(false);setError('');setNotice('');}
   async function act(fn:(live:()=>boolean)=>Promise<void>,mutation=false){if(locked.current)return;locked.current=true;const ticket=++seq.current,ctx=readContextVersion(),live=()=>seq.current===ticket&&ctx===readContextVersion();setBusy(true);setError('');setNotice('');try{await fn(live);}catch(e){if(live())setError((e instanceof Error?e.message:'Request failed')+(mutation?' — Refresh before resubmitting.':''));}finally{if(live()){locked.current=false;setBusy(false);}}}
-  async function refresh(live:()=>boolean){const [page,a]=await Promise.all([api.routines(workspaceId),edit?api.orgAgents(workspaceId):Promise.resolve([])]);if(live()){setRows(page.items);setNext(page.next_before);setAgents(a);setSelected(null);setEvents([]);setMoreEvents(null);setHistorical(null);setOccurrences([]);setTruncated(false);setConfirmedOccurrence('');clearOutput();setNote('');}}
+  async function refresh(live:()=>boolean){const [page,a]=await Promise.all([api.routines(workspaceId),edit?api.orgAgents(workspaceId):Promise.resolve([])]);if(live()){setUpdates(null);setRows(page.items);setNext(page.next_before);setAgents(a);setSelected(null);setEvents([]);setMoreEvents(null);setHistorical(null);setOccurrences([]);setTruncated(false);setConfirmedOccurrence('');clearOutput();setNote('');}}
   async function inspect(id:string,live:()=>boolean){const [r,p,o]=await Promise.all([api.routine(workspaceId,id),api.routineEvents(workspaceId,id),api.routineOccurrences(workspaceId,id)]);if(live()){setSelected(r);setEvents(p.items);setOccurrences(o.items);setTruncated(o.truncated);setConfirmedOccurrence('');clearOutput();setMoreEvents(p.next_before);setHistorical(null);setNote('');setFormMode(null);}}
   useEffect(()=>{clear();void act(refresh);const invalidate=()=>clear();window.addEventListener('agentic_company:permissions-refresh',invalidate);window.addEventListener('agentic_company:session-expired',invalidate);return()=>{seq.current++;window.removeEventListener('agentic_company:permissions-refresh',invalidate);window.removeEventListener('agentic_company:session-expired',invalidate);};},[workspaceId,edit,review]);
   function patch<K extends keyof RoutineDefinition>(key:K,value:RoutineDefinition[K]){setDraft(old=>({...old,
@@ -44,6 +49,22 @@ function Routines({workspaceId,edit,review,local}:{workspaceId:string;edit:boole
   function withdrawOutput(){const routine=selected,current=output;if(!routine||!current?.value.can_withdraw||!current.value.candidate_sha256)return;const sha=current.value.candidate_sha256;void act(async live=>{const value=await api.routineWithdrawOutput(workspaceId,routine.id,current.occurrenceId,{expected_candidate_sha256:sha,confirm_withdrawal:true});if(live()){setOutput({occurrenceId:current.occurrenceId,value});setOutputConsent(false);setOutputNote('');setNotice('Review consent withdrawn. This occurrence cannot be published.');}},true);}
   const numFields=[['input_tokens','Input token ceiling',1,10000000],['output_tokens','Output token ceiling',1,10000000],['per_occurrence_limit','Per-occurrence limit (millionths)',1,1000000000000],['aggregate_limit','Aggregate limit (millionths)',1,1000000000000],['max_occurrences','Maximum occurrences',1,366]] as const;
   return <UiPanel className="resource-history"><h3>Routines</h3><p>Prepare and review bounded native recurring-work templates. Reviewed native profiles can admit one exact occurrence through the existing paid Run boundary. Automatic scheduled admission requires a separate reviewed profile and explicit operator enablement. Existing Goal check-ins are separate.</p>
+    <UiButton disabled={busy} onClick={()=>void act(live=>loadUpdates(live))}>My routine updates</UiButton>
+    {updates&&<section aria-label="My routine updates">
+      {updates.items.filter(item=>item.present).length===0&&<p>No visible updates on this page.</p>}
+      <ul>{updates.items.filter(item=>item.present).map(item=><li key={item.cue}>
+        <UiButton disabled={busy} onClick={()=>void act(live=>inspect(item.routine_id,live))}>
+          {rows.find(row=>row.id===item.routine_id)?.title??`Routine ${item.routine_id}`}
+        </UiButton>{' '}
+        {{accept:'Definition accepted',changes_required:'Changes requested',pause:'Paused',archive:'Archived'}[item.kind]}
+        {item.read?' · Read':<UiButton disabled={busy} onClick={()=>void act(async live=>{
+          await api.readRoutineCue(workspaceId,item.routine_id,item.cue);
+          if(live())setUpdates(current=>current&&({...current,items:current.items.map(cue=>
+            cue.cue===item.cue?{...cue,read:true}:cue)}));
+        },true)}>Mark as read</UiButton>}
+      </li>)}</ul>
+      {updates.next_after&&<UiButton disabled={busy} onClick={()=>void act(live=>loadUpdates(live,updates.next_after!))}>Next updates</UiButton>}
+    </section>}
     <UiButton disabled={busy} onClick={()=>void act(refresh)}>Refresh</UiButton>
     {edit&&<UiButton disabled={busy} onClick={()=>{setDraft(initial());setFormMode('new');setVisible(false);setSelected(null);}}>New draft</UiButton>}
     {busy&&<p role="status">Working…</p>}{error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}
