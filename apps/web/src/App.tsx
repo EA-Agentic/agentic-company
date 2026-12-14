@@ -237,7 +237,7 @@ export default function App() {
       <div className="app-workspace-body">
       <header className="app-header">
         <div className="topbar app-masthead">
-          {selected && navigationTab && <MobileWorkspaceNav workspaceId={selected.id} active={navigationTab} navigate={navigate}/>}
+          {selected && navigationTab && <MobileWorkspaceNav workspaceId={selected.id} active={navigationTab} navigate={navigate} openCommands={() => setCommandOpen(true)}/>}
           {selected ? <div className="workspace-breadcrumb">
             <a href={workspacePath(selected.id)} onClick={link(workspacePath(selected.id))} dir="auto">{selected.name}</a>
             <Icon name="chevronRight" size={14}/>

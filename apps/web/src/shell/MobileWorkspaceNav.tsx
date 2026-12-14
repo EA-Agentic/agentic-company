@@ -4,14 +4,16 @@ import { workspaceAreas, workspaceSections } from '../workspaceNavigation';
 import { Icon } from '../ui/Icon';
 import { UiDrawer } from '../ui/Primitives';
 
-export default function MobileWorkspaceNav({ workspaceId, active, navigate }: {
+export default function MobileWorkspaceNav({ workspaceId, active, navigate, openCommands }: {
     workspaceId: string;
     active: WorkspaceTab;
+    openCommands: () => void;
     navigate: (path: string) => void;
 }) {
     const dialog = useRef<HTMLDialogElement>(null);
     const trigger = useRef<HTMLButtonElement>(null);
     const navigating = useRef(false);
+    const commandsRequested = useRef(false);
     const [isOpen, setIsOpen] = useState(false);
     const activeArea = workspaceSections.find(section => section.tab === active)?.area;
     useEffect(() => {
@@ -38,15 +40,27 @@ export default function MobileWorkspaceNav({ workspaceId, active, navigate }: {
         <button ref={trigger} className="app-rail-toggle" type="button" aria-label="Open workspace navigation"
             aria-haspopup="dialog" aria-expanded={isOpen} onClick={() => {
                 navigating.current = false;
+                commandsRequested.current = false;
                 dialog.current?.showModal();
                 setIsOpen(true);
             }}><Icon name="menu" size={18}/></button>
         <UiDrawer ref={dialog} returnFocusRef={trigger} shouldReturnFocus={() => !navigating.current}
             className="workspace-mobile-dialog" aria-label="Workspace sections"
-            onClose={() => { navigating.current = false; setIsOpen(false); }}>
+            onClose={() => {
+                navigating.current = false;
+                setIsOpen(false);
+                if (commandsRequested.current) {
+                    commandsRequested.current = false;
+                    openCommands();
+                }
+            }}>
             <header><strong>Workspace sections</strong>
                 <button type="button" onClick={() => dialog.current?.close()} aria-label="Close sections"><Icon name="close"/></button>
             </header>
+            <button type="button" className="workspace-mobile-command" aria-haspopup="dialog" onClick={() => {
+                commandsRequested.current = true;
+                dialog.current?.close();
+            }}><Icon name="search"/>Find a page or action</button>
             <div className="workspace-mobile-links">
                 {workspaceAreas.map(area => {
                     const path = workspacePath(workspaceId, area.tab);
