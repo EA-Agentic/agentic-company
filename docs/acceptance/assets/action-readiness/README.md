@@ -1,0 +1,14 @@
+# Readiness expiration on arrival
+
+Tested commit `ce9d716d9c83b7e2e8cfe7a05a8a3dfb6d0a28b2`, tree `e4be30b7530ce52b39fc43eb1c6ffcaa963c6df9`.
+
+The production browser build ran against an isolated SQLite API. The browser intercepted only the two server timestamps on the first readiness response. Both an elapsed interval and a malformed expiry must show a stable stale state. Explicit refresh must make exactly one additional request and restore current readiness.
+
+Before the fix, the elapsed case timed out waiting for the stale message (1 failed in 16.14s, stopped at first failure). After the fix, both browser scenarios and the 38 API readiness cases passed together (40 passed, zero skipped, 141.60s). All 141 frontend tests passed and the production build succeeded. This result covers the expiry defect within UX-09.
+
+With the repository's web and browser-test dependencies installed, build the web application and run from the repository root:
+
+```sh
+(cd apps/web && npm test && npm run build)
+AGENTIC_COMPANY_DB_BOOTSTRAP=true PYTHONPATH=apps/api:scripts:apps/api/tests python -m pytest -q docs/acceptance/assets/action-readiness/test_expiry.py apps/api/tests/test_action_readiness.py
+```

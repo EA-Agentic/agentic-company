@@ -453,7 +453,8 @@ def _quote(session, request, wid, mid, tid, actor, payload):
     # declared sources before issuing any new exact native quote.
     from agentic_company.contract_sources import require_native_task_sources
     from agentic_company.mission_contracts import _contract
-    origin_pins = require_native_task_sources(session, wid, mission, _contract(contract), actor,
+    current_contract = _contract(contract)
+    origin_pins = require_native_task_sources(session, wid, mission, current_contract, actor,
                              allow_private=not request.app.state.security.enabled)
     input_parent = None
     input_resolutions = None
@@ -483,6 +484,8 @@ def _quote(session, request, wid, mid, tid, actor, payload):
             raise HTTPException(409, "A prior Task Run requires reconciliation")
     quote = admission_for_agent(session, wid, scope["agent_id"], output_tokens=payload.output_tokens,
                                 model_preset=payload.model_preset)
+    if current_contract.native_task_policy is not None:
+        current_contract.native_task_policy.require_quote(quote)
     skills = prompt_skills_for_agent(session, wid, scope["agent_id"], "conversation")
     from agentic_company.config_task_release import require_task_release, task_root_release
     if input_parent is not None and payload.release_selection is not None:
@@ -917,7 +920,8 @@ def _resume_quote(session, request, wid, mid, tid, actor, payload, *, lock_turn=
         raise HTTPException(422, "Checkpoint continuation retains the original Task and release")
     task, mission, contract, scope = _scope(session, wid, mid, tid, actor,
                                             expected_version=payload.expected_task_version, active_only=True)
-    origin_pins = require_native_task_sources(session, wid, mission, _contract(contract), actor,
+    current_contract = _contract(contract)
+    origin_pins = require_native_task_sources(session, wid, mission, current_contract, actor,
                              allow_private=not request.app.state.security.enabled)
     root = session.get(TaskNativeAdmissionRow, payload.resume_from_run_id, populate_existing=True)
     if (not root or _origin_pin_record(origin_pins) != root.origin_proof_sha256 or
@@ -961,6 +965,8 @@ def _resume_quote(session, request, wid, mid, tid, actor, payload, *, lock_turn=
         raise HTTPException(409, "No proved-unsent native Task allowance")
     quote = admission_for_agent(session, wid, root.agent_id, output_tokens=payload.output_tokens,
                                 model_preset=payload.model_preset)
+    if current_contract.native_task_policy is not None:
+        current_contract.native_task_policy.require_quote(quote)
     skills = prompt_skills_for_agent(session, wid, root.agent_id, "conversation")
     from agentic_company.config_task_release import require_task_release, task_root_release
     require_task_release(session, request.app.state.security, wid, root.agent_id, skills,
