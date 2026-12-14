@@ -119,7 +119,7 @@ def test_cross_mission_document_input_keeps_its_live_origin(native_task, origin,
         from agentic_company.task_native_models import TaskNativeContinuationRow
 
         route = target + "/native-run"
-        pause = {"expected_task_version": run["task_version"], "run_id": run["run_id"]}
+        pause = {"expected_task_version": run["task_version"], "run_id": run["run_id"], "confirm": True}
         paused = api.post(route + "/pause", json=pause)
         assert paused.status_code == 200 and paused.json()["settlement_state"] == "settled"
         resume = {
