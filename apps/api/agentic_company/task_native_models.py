@@ -57,6 +57,7 @@ class TaskNativeAdmissionRow(Base):
     contract_revision: Mapped[int] = mapped_column(Integer, nullable=False)
     contract_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     coverage_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    origin_proof_sha256: Mapped[str | None] = mapped_column(String(64))
     objective_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     task_content_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     parent_task_id: Mapped[str | None] = mapped_column(String(36))

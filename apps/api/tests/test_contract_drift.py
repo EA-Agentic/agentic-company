@@ -174,13 +174,20 @@ def test_quote_for_a_document_reference_reports_its_worker_boundary(native_task)
     with db() as session:
         mission = session.get(MissionRow, document["mission_id"])
         require_contract_sources(session, wid, mission, contract, "local-operator", allow_private=True)
+        pins = require_native_task_sources(
+            session, wid, mission, contract, "local-operator", allow_private=True
+        )
         if session.get_bind().dialect.name == "postgresql":
+            assert set(pins) == {document["id"]}
+            from agentic_company.db import AgentProfileRow
+
+            agent = session.get(AgentProfileRow, task["owner_agent_id"])
+            agent.skill_ids_json = '["fixture-unselected-guidance"]'
+            session.flush()
             with pytest.raises(HTTPException, match="restricted Task worker cannot reauthorize"):
                 require_native_task_sources(
                     session, wid, mission, contract, "local-operator", allow_private=True
                 )
-        else:
-            require_native_task_sources(session, wid, mission, contract, "local-operator", allow_private=True)
 
 
 def test_restricted_source_predicate_only_reveals_exact_run_eligibility(native_task):

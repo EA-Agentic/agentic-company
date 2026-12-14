@@ -1,0 +1,183 @@
+{
+  "runs": [
+    {
+      "scenario": "bounded source and migration",
+      "engine": "SQLite",
+      "commit": "6a1260d0a171b076b82cf8d63ce3ae740762e315",
+      "tree": "e88fd0e2651de23fabc0a8e10e181876d53a620b",
+      "exit_code": 0,
+      "seconds": 69.292,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "checks": [
+        {
+          "selector": "tests.test_native_document_proof_migration::test_legacy_admission_and_document_proof_survive_guarded_downgrade",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[plain-none-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[plain-before-send-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[plain-project-bound-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[plain-origin-removed-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[private-none-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[inline-before-send-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[inline-after-send-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[knowledge-none-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[knowledge-decision-integrity-declared-input]",
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "scenario": "bounded source, migration and restore",
+      "engine": "restricted PostgreSQL",
+      "commit": "6a1260d0a171b076b82cf8d63ce3ae740762e315",
+      "tree": "e88fd0e2651de23fabc0a8e10e181876d53a620b",
+      "exit_code": 0,
+      "seconds": 85.043,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "checks": [
+        {
+          "selector": "tests.test_native_document_proof_migration::test_legacy_admission_and_document_proof_survive_guarded_downgrade",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[plain-none-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[plain-before-send-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[plain-project-bound-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[plain-origin-removed-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[private-none-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[inline-before-send-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[inline-after-send-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[knowledge-none-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[knowledge-decision-integrity-declared-input]",
+          "outcome": "passed"
+        },
+        {
+          "selector": "tests.test_native_continuation_migration::test_0141_upgrade_restore_and_guard",
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "scenario": "withdrawal after pause",
+      "engine": "SQLite",
+      "commit": "5c63d333bf676787ff82a95cff3f00d204d226c9",
+      "tree": "62c0c6f5cfbe874a8a40c1cc5a99726823df61fa",
+      "exit_code": 0,
+      "seconds": 22.814,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "checks": [
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[inline-while-paused-declared-input]",
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "scenario": "withdrawal after pause",
+      "engine": "restricted PostgreSQL",
+      "commit": "5c63d333bf676787ff82a95cff3f00d204d226c9",
+      "tree": "62c0c6f5cfbe874a8a40c1cc5a99726823df61fa",
+      "exit_code": 0,
+      "seconds": 9.239,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "checks": [
+        {
+          "selector": "tests.test_native_document_input::test_cross_mission_document_input_keeps_its_live_origin[inline-while-paused-declared-input]",
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "scenario": "competing changes before correction",
+      "engine": "SQLite",
+      "commit": "933e0aa6245850be142a8a109296a828643257da",
+      "tree": "ec80f78eb206ebeedda3fbf777046b15fa5bc325",
+      "exit_code": 1,
+      "seconds": 9.192,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "checks": [
+        {
+          "selector": "tests.test_contract_drift::test_concurrent_contract_change_and_stale_admission_cannot_expand_active_scope",
+          "outcome": "failed",
+          "error": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: mission_contract_revisions.workspace_id, mission_contract_revisions.mission_id, mission_contract_revisions.revision"
+        }
+      ]
+    },
+    {
+      "scenario": "competing changes after correction",
+      "engine": "SQLite",
+      "commit": "42b5327044007f15646e7c3c5616b75ea48c7883",
+      "tree": "44ddd5a2b2b851ebb956a412ecb5696c80e0c7ab",
+      "exit_code": 0,
+      "seconds": 23.067,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "checks": [
+        {
+          "selector": "tests.test_contract_drift::test_concurrent_contract_change_and_stale_admission_cannot_expand_active_scope",
+          "outcome": "passed"
+        }
+      ]
+    }
+  ]
+}
