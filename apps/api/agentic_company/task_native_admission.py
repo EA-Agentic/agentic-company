@@ -330,7 +330,14 @@ def _task_prompt(task, mission, contract_row, scope, session, *, input_resolutio
         if criterion.id in criteria:
             requirements.add(criterion.requirement_id)
     packet = {
-        "schema_version": 1, "task_id": task.id, "task_key": task.task_key,
+        "schema_version": 2, "task_id": task.id, "task_key": task.task_key,
+        # Native leaf admission has already rejected declared or materialized
+        # prerequisite edges. Parent delegation is pinned separately.
+        "dependency_task_ids": [],
+        "restart_boundary": "same_attempt_verified_unsent",
+        "source_inventory_sha256": hashlib.sha256(canonical_json(
+            [ref.model_dump(mode="json") for ref in contract.source_refs]
+        )).hexdigest(),
         "task_version": scope["task_version"], "task_attempt": scope["task_attempt"],
         "mission_id": mission.id, "mission_objective": mission.objective,
         "task_title": task.title, "expected_result": task.expected_result,
