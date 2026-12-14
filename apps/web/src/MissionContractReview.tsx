@@ -27,11 +27,21 @@ function CurrentContractReview({workspaceId, missionId}: MissionTarget) {
 
   if (error) return <p role="alert">{error} <button type="button" onClick={()=>setEpoch(n=>n+1)}>Refresh review</button></p>;
   if (!latest) return null;
+  if (latest.state === 'approved' && latest.contract.native_task_policy)
+    return <p>Approved contract · Revision {latest.revision}. <NativeTaskLimits contract={latest.contract}/></p>;
   if (latest.state === 'approved' && previous?.clarification)
     return <p role="status">Revised contract approved · Revision {latest.revision}</p>;
   if (!latest.clarification && latest.state !== 'draft') return null;
   return <ContractReviewForm key={[latest.revision,latest.state,latest.contract_sha256,latest.coverage_sha256,previous?.coverage_sha256].join(':')} revision={latest} previous={previous} workspaceId={workspaceId}
     missionId={missionId} refresh={()=>setEpoch(n=>n+1)}/>;
+}
+
+function NativeTaskLimits({contract}: {contract: ReviewedContract['contract']}) {
+  const limits = contract.native_task_policy;
+  if (!limits) return null;
+  const amount = new Intl.NumberFormat(undefined, {maximumFractionDigits: 6})
+    .format(limits.max_reservation_millionths / 1_000_000);
+  return <>Native Task limit per reservation: {amount} {limits.budget_unit === 'USD' ? 'USD' : 'Codex credits'}. Tools disabled.</>;
 }
 
 function ContractReviewForm({revision, previous, workspaceId, missionId, refresh}: {
@@ -82,6 +92,7 @@ function ContractReviewForm({revision, previous, workspaceId, missionId, refresh
   }
   return <details className="technical-details">
     <summary>{finding ? 'Clarification requested' : 'Review contract requirements'} · Revision {revision.revision}</summary>
+    {revision.contract.native_task_policy && <p><NativeTaskLimits contract={revision.contract}/></p>}
     {finding && <p dir="auto">{finding.question}</p>}
     <fieldset disabled={busy}><legend>{finding?'Requirements to clarify':'Requirements under review'}</legend>
       {requirements.filter(item=>!finding || finding.requirement_ids.includes(item.id)).map(item=><div key={item.id}>
