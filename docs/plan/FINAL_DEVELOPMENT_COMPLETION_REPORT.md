@@ -17,6 +17,27 @@ Integrated commit `ff459761e56fdf2506dd320df53905e6d7714bfa`, tree `f233352b0a19
 | M8 | 20/23 | 4/23 (17.4%) | Exact end-to-end coverage under review |
 | M9 | 2/5 | 0/5 (0.0%) | Exact end-to-end coverage under review |
 
+## Integrated implementation since the baseline
+
+At develop `2ed31b0d9dd0d9a47ab6dd4b58aa8547e89a2eb5`, tree
+`30d685ff989400d367306524de16bfb2dc931b8b`, the canonical mapping validated
+and source-start coverage was 154/154. Accepted completion was 44/171. The
+matrix below preserves the initial card review. Later changes are identified
+here by their merge commit and verification boundary.
+
+| PR | Integrated revision | Implemented and checked |
+| --- | --- | --- |
+| [158](https://github.com/ehsanasadi72/agentic-company/pull/158) | `5c7d16b6` | Rotate native advisory dispatch across eligible workspaces. Five focused SQLite dispatcher tests passed. |
+| [159](https://github.com/ehsanasadi72/agentic-company/pull/159) | `aca8ed95` | Reconcile all 171 canonical cards and preserve the original acceptance data. |
+| [160](https://github.com/ehsanasadi72/agentic-company/pull/160) | `0ad51e74` | Page bounded MCP catalogs in both transports. Four focused cases exercised limits, duplicates, cursors and digest stability. |
+| [164](https://github.com/ehsanasadi72/agentic-company/pull/164) | `f7e9a56f` | Read and acknowledge owner-scoped routine decisions in Goals. SQLite API and two real browser viewports passed. |
+| [166](https://github.com/ehsanasadi72/agentic-company/pull/166) | `02e8fe08` | Bind reviewed transcript excerpts to live Project authority. Checked on SQLite and restricted PostgreSQL. |
+| [167](https://github.com/ehsanasadi72/agentic-company/pull/167) | `d5043c7e` | Bound managed browser access by the observed capability lease, including time spent waiting for the response. Frontend tests and build passed. |
+| [162](https://github.com/ehsanasadi72/agentic-company/pull/162) | `4fea3a83` | Recheck origin at document consumption. Exact native text delivery passed postmerge on both database engines. Issue #153 closed. RUN-06 remains open. |
+| [168](https://github.com/ehsanasadi72/agentic-company/pull/168) | `2ed31b0d` | Verify locally supplied attestation bytes against image evidence digests. Eighteen inspector tests passed. Release qualification remains open. |
+
+Independent review should trace the Task source from admission through publication and each derivative. Recheck the Project executor generation after revocation and inspect reservations and unknown outcomes on the integrated tree. Local attestation byte checks establish content integrity only. Signer verification and any external operational evidence retain their separate requirements.
+
 ## Engineering review priorities
 
 1. Exercise inline Task text delivery and withheld artifact access on both databases, including Runs admitted before the prompt change.
