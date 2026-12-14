@@ -75,7 +75,8 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
     const [projectError, setProjectError] = useState('');
 
     const [content, setContent] = useState(initialDraft ?? '');
-    const canEdit = useAccess()?.edit === true;
+    const access = useAccess();
+    const canEdit = access?.edit === true;
     const [attachmentDrafts, setAttachmentDrafts] = useState<Record<string, AttachmentDraft[]>>({});
     const [attachmentNotice, setAttachmentNotice] = useState('');
     const draftRef = useRef(initialDraft ?? '');
@@ -118,8 +119,12 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
     const assistantPending = useRef<Parameters<typeof api.submitAssistantRequest>[1] | null>(newRetry ?? null);
     const previousDrafts = useRef(privateDrafts);
     useLayoutEffect(() => {
-        if (previousDrafts.current === privateDrafts) return;
+        const revoked = !!assistantDesk && (assistantDesk.archived || (!!access && !access.edit));
+        if (previousDrafts.current === privateDrafts && !revoked) return;
         previousDrafts.current = privateDrafts;
+        // An unsent new request belongs to the identity-keyed workspace form.
+        // Session recovery verifies that same identity before enabling it again.
+        if (assistantDesk && startNew && !revoked && !assistantPending.current) return;
         draftRef.current = '';
         assistantPending.current = null;
         setPendingMessage(false);
@@ -128,7 +133,8 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
         setAttachmentDrafts({});
         onNewAssistantDraftChange?.('');
         onNewAssistantFilesChange?.(emptyAttachmentDraft);
-    }, [privateDrafts, onNewAssistantDraftChange, onNewAssistantFilesChange]);
+        onNewAssistantProjectChange?.(null);
+    }, [privateDrafts, !!assistantDesk, assistantDesk?.archived, startNew, access, onNewAssistantDraftChange, onNewAssistantFilesChange, onNewAssistantProjectChange]);
     const visibleRepairVersions = useRef(new Map<string,{revision:string;projectId:string;missionId:string}>());
     const recordWorkPlan = useCallback((turnId:string,version:string|null,projectId:string|null,missionId:string|null)=>{
         if (version && projectId && missionId) visibleRepairVersions.current.set(turnId,{revision:version,projectId,missionId});
@@ -780,7 +786,7 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
         transcript.scrollTop += target.getBoundingClientRect().top - transcript.getBoundingClientRect().top;
         return true;
     }
-    const assistantComposer = <>
+    const assistantComposer = !canEdit ? <p role="status">{access ? 'Editor access is required to send a request.' : 'Checking workspace access…'}</p> : <>
       {latestTurn && (latestTurn.state !== 'completed' || !latestTurn.response_available) &&
         <div className="assistant-request-status">
           <p role="status">{latestTurn.state === 'blocked' && !latestTurn.run_id && !assistantDesk?.archived
