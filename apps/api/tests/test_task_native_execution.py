@@ -66,6 +66,11 @@ def native_task(tmp_path, master_key, monkeypatch, request):
         else:
             task = new(client, tasks, "native-execution", owner=lead)
             covered_ids = [task["id"]]
+        if scenario == "native-wave":
+            second = new(client, tasks, "second-leaf", owner=lead)
+            third = new(client, tasks, "third-leaf", owner=lead)
+            dependent = new(client, tasks, "dependent-report", owner=lead, deps=[task["id"], second["id"]])
+            covered_ids.extend(row["id"] for row in (second, third, dependent))
         with factory() as session:
             mission = session.get(MissionRow, mid)
             original = mission.objective
