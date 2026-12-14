@@ -13858,13 +13858,575 @@
       "notes": "Implementation complete: expanded/compact shell, route-preserving areas, identity-keyed workspace switcher recents, active-only workspace choices and automatic mobile drawer close on workspace change. Route/Back/new-tab/keyboard/identity acceptance remains Codex-owned. Verified the seven workspace areas, direct Mission Task path, independent tab, reload and Back, exact workspace denial, mobile keyboard/touch and desktop preference, scoped viewer and archived-admin states. Six seeded screenshots cover both themes at 320, 390 and 1366px. See the exact-source operator navigation receipt."
     },
     "UX-05": {
-      "status": "in_progress",
-      "branch": "feat/m0-m1-code-completion",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/34",
-      "commit": "e1ec9f3e5e0ae927c8b9a33fd521fded6e6ac34b",
+      "status": "done",
+      "branch": "codex/first-work-journey",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/189",
+      "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Implementation complete: outcome-first Home composer, optional Project/files context, keyless manual task path and empty-state task creation. Mission-source refresh now settles its generation on success or failure so Home can show the parent-owned error state instead of loading indefinitely. No-model Local/browser acceptance remains Codex-owned."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "ux-05-first-work-web-20261214",
+          "gate": "web",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1939604e41d33de53fbb68e87cebdb05d42bf6dd"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "first-work-web",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "frontend unit suite",
+            "TypeScript and Vite production build"
+          ],
+          "checks": [
+            {
+              "id": "frontend unit suite",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/WorkspaceDashboard.tsx",
+                "apps/web/src/WorkInbox.tsx",
+                "apps/web/src/App.tsx",
+                "apps/web/src/WorkspaceView.tsx"
+              ]
+            },
+            {
+              "id": "TypeScript and Vite production build",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/WorkspaceDashboard.tsx",
+                "apps/web/src/WorkInbox.tsx",
+                "apps/web/src/App.tsx",
+                "apps/web/src/WorkspaceView.tsx"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "cd apps/web && npm test && npm run build",
+          "artifact": "docs/acceptance/assets/first-work/ux-05-results.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-05-home-1366-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1939604e41d33de53fbb68e87cebdb05d42bf6dd"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "home-1366-dark",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_first_manual_task_and_read_only_work[1366-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_first_manual_task_and_read_only_work[1366-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/first-work/test_first_work.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/first-work/test_first_work.py",
+          "artifact": "docs/acceptance/assets/first-work/ux-05-results.json",
+          "browser": {
+            "route": "/workspaces/f7361626-2b4f-44dd-b689-7bec8546f657/overview",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "home-1366-dark",
+            "entry_route": "/"
+          },
+          "artifacts": [
+            {
+              "id": "home-1366-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/first-work/captures/home-1366-dark.png",
+              "sha256": "eb7f1aa1d0f6be271998578daed51d2e7a532a499283e2867db17867f22d87e7",
+              "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "source_binding_sha256": "d80ac06a12e9f9a919efe67d10c3f9c8ca06db37164e69c6adecf61d2a7f6b6f",
+              "check_ids": [
+                "test_first_manual_task_and_read_only_work[1366-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/f7361626-2b4f-44dd-b689-7bec8546f657/overview",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "home-1366-dark",
+                "entry_route": "/"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-05-home-1366-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1939604e41d33de53fbb68e87cebdb05d42bf6dd"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "home-1366-light",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_first_manual_task_and_read_only_work[1366-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_first_manual_task_and_read_only_work[1366-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/first-work/test_first_work.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/first-work/test_first_work.py",
+          "artifact": "docs/acceptance/assets/first-work/ux-05-results.json",
+          "browser": {
+            "route": "/workspaces/0caa6a8d-48f7-4ab9-96e3-9ecc2bb7ef31/overview",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "home-1366-light",
+            "entry_route": "/"
+          },
+          "artifacts": [
+            {
+              "id": "home-1366-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/first-work/captures/home-1366-light.png",
+              "sha256": "2bd94b315159554f13ce87f2fb49b2a1ecc736ac369bfcf7fdb641f4c26ef66e",
+              "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "source_binding_sha256": "d80ac06a12e9f9a919efe67d10c3f9c8ca06db37164e69c6adecf61d2a7f6b6f",
+              "check_ids": [
+                "test_first_manual_task_and_read_only_work[1366-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/0caa6a8d-48f7-4ab9-96e3-9ecc2bb7ef31/overview",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "home-1366-light",
+                "entry_route": "/"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-05-home-320-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1939604e41d33de53fbb68e87cebdb05d42bf6dd"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "home-320-dark",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_first_manual_task_and_read_only_work[320-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_first_manual_task_and_read_only_work[320-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/first-work/test_first_work.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/first-work/test_first_work.py",
+          "artifact": "docs/acceptance/assets/first-work/ux-05-results.json",
+          "browser": {
+            "route": "/workspaces/10a96252-0192-4c75-8105-d6b15749d200/overview",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "home-320-dark",
+            "entry_route": "/"
+          },
+          "artifacts": [
+            {
+              "id": "home-320-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/first-work/captures/home-320-dark.png",
+              "sha256": "f52bae2511c77723ba13e4947e22ad04f0a06cc75baead4fa55b4986d1d3dba1",
+              "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "source_binding_sha256": "d80ac06a12e9f9a919efe67d10c3f9c8ca06db37164e69c6adecf61d2a7f6b6f",
+              "check_ids": [
+                "test_first_manual_task_and_read_only_work[320-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/10a96252-0192-4c75-8105-d6b15749d200/overview",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "home-320-dark",
+                "entry_route": "/"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-05-home-320-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1939604e41d33de53fbb68e87cebdb05d42bf6dd"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "home-320-light",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_first_manual_task_and_read_only_work[320-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_first_manual_task_and_read_only_work[320-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/first-work/test_first_work.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/first-work/test_first_work.py",
+          "artifact": "docs/acceptance/assets/first-work/ux-05-results.json",
+          "browser": {
+            "route": "/workspaces/ae855d69-d02d-4f6b-a67a-7447218e7f3f/overview",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "home-320-light",
+            "entry_route": "/"
+          },
+          "artifacts": [
+            {
+              "id": "home-320-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/first-work/captures/home-320-light.png",
+              "sha256": "4f686d15c78f1734b4b3d6208b2666fed40bb144d3ced613f8c4b0a3577460dc",
+              "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "source_binding_sha256": "d80ac06a12e9f9a919efe67d10c3f9c8ca06db37164e69c6adecf61d2a7f6b6f",
+              "check_ids": [
+                "test_first_manual_task_and_read_only_work[320-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/ae855d69-d02d-4f6b-a67a-7447218e7f3f/overview",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "home-320-light",
+                "entry_route": "/"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-05-home-390-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1939604e41d33de53fbb68e87cebdb05d42bf6dd"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "home-390-dark",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_first_manual_task_and_read_only_work[390-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_first_manual_task_and_read_only_work[390-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/first-work/test_first_work.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/first-work/test_first_work.py",
+          "artifact": "docs/acceptance/assets/first-work/ux-05-results.json",
+          "browser": {
+            "route": "/workspaces/01ab881e-516e-498f-88e4-d476bbfe9f71/overview",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "home-390-dark",
+            "entry_route": "/"
+          },
+          "artifacts": [
+            {
+              "id": "home-390-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/first-work/captures/home-390-dark.png",
+              "sha256": "e6477ab3d01fcf34dad72381c11886882db43fdce7322c5f7fcd6fd23b9f9b7e",
+              "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "source_binding_sha256": "d80ac06a12e9f9a919efe67d10c3f9c8ca06db37164e69c6adecf61d2a7f6b6f",
+              "check_ids": [
+                "test_first_manual_task_and_read_only_work[390-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/01ab881e-516e-498f-88e4-d476bbfe9f71/overview",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "home-390-dark",
+                "entry_route": "/"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-05-home-390-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+          "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/1939604e41d33de53fbb68e87cebdb05d42bf6dd"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "home-390-light",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_first_manual_task_and_read_only_work[390-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_first_manual_task_and_read_only_work[390-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/first-work/test_first_work.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/first-work/test_first_work.py",
+          "artifact": "docs/acceptance/assets/first-work/ux-05-results.json",
+          "browser": {
+            "route": "/workspaces/3194f9d0-1355-49f6-8009-e3be326a4d2a/overview",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "home-390-light",
+            "entry_route": "/"
+          },
+          "artifacts": [
+            {
+              "id": "home-390-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/first-work/captures/home-390-light.png",
+              "sha256": "5f0a9a5fdaaaaac81325dddb7332e006fc129dff5856640038b41d34ea4a524b",
+              "commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "source_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "tested_commit": "1939604e41d33de53fbb68e87cebdb05d42bf6dd",
+              "tested_tree": "a7b959b75ca5f98d0fbf0a7b22d88ff2e32e454e",
+              "source_binding_sha256": "d80ac06a12e9f9a919efe67d10c3f9c8ca06db37164e69c6adecf61d2a7f6b6f",
+              "check_ids": [
+                "test_first_manual_task_and_read_only_work[390-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/3194f9d0-1355-49f6-8009-e3be326a4d2a/overview",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "home-390-light",
+                "entry_route": "/"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Implementation complete: outcome-first Home composer, optional Project/files context, keyless manual task path and empty-state task creation. Mission-source refresh now settles its generation on success or failure so Home can show the parent-owned error state instead of loading indefinitely. No-model Local/browser acceptance remains Codex-owned. Verified a first manual Task from the directory in a blank Workspace without model or optional setup, exact Work readback and keyboard validation, archived and viewer entry, and reconciliation after loss of a committed create response."
     },
     "UX-06": {
       "status": "in_progress",

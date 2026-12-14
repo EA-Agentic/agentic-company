@@ -15,16 +15,18 @@ const inboxFilterCache = new Map<string, WorkInboxFilters>();
 const MAX_RETURN_PAGES = 20;
 type WorkView = 'list' | 'board';
 export type WorkPosition = {scope: string; context: number; id: string; returnPath: string; pages: number; scrollY: number; rowTop: number; listTop: number; boardLeft: number; view: WorkView; filters: WorkInboxFilters};
-export default function WorkInbox({ workspaceId, identityId, selectedTaskId, refreshKey, navigate, position, attentionOnly = false }: {
+export default function WorkInbox({ workspaceId, identityId, selectedTaskId, refreshKey, navigate, position, archived, attentionOnly = false }: {
     workspaceId: string;
     identityId: string;
     selectedTaskId?: string;
     refreshKey: number;
     navigate: (path: string) => void;
     position?: RefObject<WorkPosition | null>;
+    archived: boolean;
     attentionOnly?: boolean;
 }) {
     const access = useAccess();
+    const canCreate = !!access?.edit && !archived;
     const cacheKey = identityId + ':' + workspaceId + (attentionOnly ? ':attention' : '');
     const accessIdentity = useRef(access);
     const activeKey = useRef(cacheKey);
@@ -408,7 +410,7 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
     <div className="work-inbox-header"><h2>{attentionOnly ? 'Work needing attention' : 'Work queue'}</h2>
       <div className="work-inbox-actions">
         <UiButton variant="quiet" disabled={loading} onClick={() => void load(undefined, loadedPages.current || 1)}><Icon name="refresh" size={15}/>Refresh</UiButton>
-        {!attentionOnly && <ActionButton permission="edit" type="button" className="ux-button ux-button-primary work-inbox-new" onClick={() => navigate(newManualTaskPath(workspaceId))}><Icon name="add" size={16}/>New task</ActionButton>}
+        {!attentionOnly && canCreate && <ActionButton permission="edit" type="button" className="ux-button ux-button-primary work-inbox-new" onClick={() => navigate(newManualTaskPath(workspaceId))}><Icon name="add" size={16}/>New task</ActionButton>}
       </div>
     </div>
     {!attentionOnly && <WorkSearch key={cacheKey} workspaceId={workspaceId} identityId={identityId}/>}
@@ -482,9 +484,9 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
     </div>}
     {loading && <p className="work-inbox-loaded" role="status">{items.length ? 'Refreshing tasks…' : 'Loading tasks…'}</p>}
     {resultState === 'empty' && <div className="work-inbox-empty"><span className="work-inbox-empty-icon" aria-hidden="true"><Icon name="tasks"/></span><h3>{attentionOnly ? 'No work needs attention' : filtered ? 'No matching tasks' : 'No tasks yet'}</h3>
-      <p>{attentionOnly ? 'Blocked tasks and work that needs a decision appear here.' : filtered ? 'Change or clear the filters to see more work.' : access?.edit ? 'Create a task with an owner and expected result, or start a mission when several tasks need to move together.' : 'Tasks will appear here when an editor creates work.'}</p>
+      <p>{attentionOnly ? 'Blocked tasks and work that needs a decision appear here.' : filtered ? 'Change or clear the filters to see more work.' : archived ? 'This workspace is archived.' : canCreate ? 'Create a task with an owner and expected result, or start a mission when several tasks need to move together.' : 'Tasks will appear here when an editor creates work.'}</p>
       {!attentionOnly && filtered && <UiButton className="work-inbox-empty-clear" onClick={clearFilters}>Clear filters</UiButton>}
-      {!filtered && access?.edit && <div className="work-inbox-empty-actions"><ActionButton permission="edit" type="button" className="ux-button ux-button-primary work-inbox-new" onClick={() => navigate(newManualTaskPath(workspaceId))}>Create a task</ActionButton><a href={workspacePath(workspaceId, 'missions', 'new')} onClick={open(workspacePath(workspaceId, 'missions', 'new'))}>Start a mission →</a></div>}
+      {!filtered && canCreate && <div className="work-inbox-empty-actions"><ActionButton permission="edit" type="button" className="ux-button ux-button-primary work-inbox-new" onClick={() => navigate(newManualTaskPath(workspaceId))}>Create a task</ActionButton><a href={workspacePath(workspaceId, 'missions', 'new')} onClick={open(workspacePath(workspaceId, 'missions', 'new'))}>Start a mission →</a></div>}
     </div>}
     {resultState === 'partial' && <div className="work-inbox-notice" role="status"><div><strong>No matches in the tasks checked so far.</strong><p>More tasks are available to check. Load more to continue.</p></div></div>}
     {!!items.length && !loading && <p className="work-inbox-loaded" role="status">{items.length} {items.length === 1 ? 'task' : 'tasks'} loaded{cursor ? ' · More available' : ''}</p>}
