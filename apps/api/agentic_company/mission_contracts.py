@@ -408,8 +408,11 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
 
     @app.post(base, status_code=201)
     def create_contract(workspace_id: str, mission_id: str, payload: ContractCreate, request: Request):
+        from agentic_company.mission_documents import _require_write_authority
+
         actor = principal(request)
         with factory.begin() as session:
+            _require_write_authority(session, request, workspace_id, actor, "edit")
             mission, plan_sha = _mission_and_plan(session, workspace_id, mission_id, lock=True)
             if payload.contract.original_request != mission.objective:
                 raise HTTPException(409, "The original Mission request must be preserved exactly")
@@ -465,8 +468,11 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
     @app.post(base + "/{revision}/coverage")
     def save_contract_coverage(workspace_id: str, mission_id: str, revision: int,
                                payload: ContractCoverage, request: Request):
+        from agentic_company.mission_documents import _require_write_authority
+
         actor = principal(request)
         with factory.begin() as session:
+            _require_write_authority(session, request, workspace_id, actor, "edit")
             mission, plan_sha = _mission_and_plan(session, workspace_id, mission_id, lock=True)
             row = session.scalar(select(MissionContractRevisionRow).where(
                 MissionContractRevisionRow.workspace_id == workspace_id,

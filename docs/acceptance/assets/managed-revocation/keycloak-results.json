@@ -1,0 +1,16 @@
+{
+  "verified_source": "db2d7c968003dec61c050970252f58f68753197a",
+  "verified_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+  "role": "agentic_company_api",
+  "keycloak_image": "quay.io/keycloak/keycloak@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
+  "initial_viewer_and_write_denial": true,
+  "signed_logout_receipts": 1,
+  "signed_logout_observed_seconds": 1.007,
+  "group_removed_observed_seconds": 172.825,
+  "group_removed_status": 403,
+  "account_disabled_observed_seconds": 176.31,
+  "account_disabled_status": 403,
+  "workspace_content_hidden": true,
+  "independent_manual_admin_preserved": true,
+  "directory_outage_did_not_renew_lease": true
+}
