@@ -1,5 +1,9 @@
 # Native platform implementation plan
 
+## Master development program — 2026-12-14
+
+The [owner-directed master roadmap](master/README.md) coordinates the original M0–M9, the existing supplemental Native Memory and Product Design plans, and the advanced Harness, Orchestration, Workbench, Workflow, Arena/Routing, Messaging, Application Platform/SDK and Studio Framework/product programs. [Codex execution assignment](master/CODEX_HANDOFF.md) records temporary combined ownership and the Core-first activation boundary. [App and Studio architecture](master/ARCHITECTURE.md) defines independent specialized products over one native Core. Existing catalogs and evidence remain authoritative; master phase identifiers are not new canonical milestones.
+
 ## Unified delivery program
 
 Start with the [M0-M9 unified roadmap](PROGRAM_ROADMAP.md). The program preserves the original 100 core cards, includes the 54 ecosystem extension cards and adds 17 [execution assurance](EXECUTION_ASSURANCE.md) cards. The core ledger and generated task views retain their original semantics. Run `python3 scripts/program_plan.py status` for the combined count-based report.
