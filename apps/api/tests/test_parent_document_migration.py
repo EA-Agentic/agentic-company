@@ -3,6 +3,8 @@
 from alembic import command
 from sqlalchemy import inspect, text
 
+from test_model_connections import master_key  # noqa: F401
+
 from test_native_gate_migrations import (
     existing_workspace,
     migration_database,
@@ -46,3 +48,28 @@ def test_parent_document_migration_preserves_existing_workspace(migration_databa
             )
     command.upgrade(cfg, current)
     assert inspect(engine).has_table(table)
+
+
+def test_migration_with_a_retained_parent_receipt_refuses_downgrade(migration_database, master_key, tmp_path):
+    import pytest
+    from agentic_company.oidc import SecuritySettings
+    from test_mission_tasks import close, setup
+    from test_parent_document_consultations import admit_consultation
+    from test_task_document_returns import prepare_delegation, worker_sessions
+
+    cfg, engine = migration_database
+    current = "0147_parent_document_consult"
+    command.upgrade(cfg, current)
+    url = engine.url.render_as_string(hide_password=False)
+    api, app_engine, factory, wid, _, tasks, org = setup(tmp_path, database_url=url)
+    try:
+        with worker_sessions(url, None) as (interactions, models):
+            flow = prepare_delegation(api, api, factory, wid, tasks, org, interactions, models, SecuritySettings())
+            _, cid, _ = admit_consultation(flow)
+    finally:
+        close(api, app_engine)
+    with pytest.raises(RuntimeError, match="consultation receipts exist"):
+        command.downgrade(cfg, "0146_native_document_proofs")
+    with engine.connect() as conn:
+        assert conn.scalar(text("SELECT collaboration_id FROM parent_document_consultations")) == cid
+        assert conn.scalar(text("SELECT version_num FROM alembic_version")) == current
