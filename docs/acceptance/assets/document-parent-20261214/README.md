@@ -45,3 +45,5 @@ python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py /tmp/
 npm --prefix apps/web run build
 python3 scripts/smoke_task_document_browser.py --dist apps/web/dist --chrome "$CHROME_BIN" --output /tmp/document-parent-browser
 ```
+
+The first hosted recovery rehearsal on validation head `79eaff38772ee19b31337011b0ecf2656d1b85d0` stopped at restored role provisioning. The real restore uses `pg_restore --no-acl`, which restores a PostgreSQL function's default PUBLIC EXECUTE. Provisioning now explicitly revokes that default on the three scope functions and the internal claim implementation before granting the narrow roles.
