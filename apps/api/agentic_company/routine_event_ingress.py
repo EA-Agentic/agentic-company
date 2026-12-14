@@ -10,11 +10,11 @@ import os
 import re
 from datetime import datetime, timezone
 from typing import Literal
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from fastapi import HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 
 from agentic_company.config_repository import Identifier, Digest, digest, write_actor
 from agentic_company.m6_cloudevents import checked_source, parse_event, strict_json
@@ -191,13 +191,19 @@ def register_occurrence_routes(app, factory):
     base = "/api/workspaces/{wid}/routines/{rid}/occurrences"
 
     @app.get(base)
-    def occurrences(wid: str, rid: str, request: Request, response: Response):
+    def occurrences(wid: str, rid: str, request: Request, response: Response, after: UUID | None = None):
         response.headers["Cache-Control"] = "no-store"
         with factory() as session:
             _routine(session, wid, rid)
-            rows = session.scalars(select(RoutineOccurrenceRow).where(
-                RoutineOccurrenceRow.workspace_id == wid, RoutineOccurrenceRow.routine_id == rid
-            ).order_by(RoutineOccurrenceRow.created_at.desc(), RoutineOccurrenceRow.id).limit(51)).all()
+            occurrence = RoutineOccurrenceRow
+            scoped = select(occurrence).where(occurrence.workspace_id == wid, occurrence.routine_id == rid)
+            if after is not None:
+                anchor = session.scalar(scoped.where(occurrence.id == str(after)))
+                if anchor is None:
+                    raise HTTPException(422, "Invalid occurrence cursor for this routine")
+                scoped = scoped.where(or_(occurrence.created_at < anchor.created_at,
+                    and_(occurrence.created_at == anchor.created_at, occurrence.id > anchor.id)))
+            rows = session.scalars(scoped.order_by(occurrence.created_at.desc(), occurrence.id).limit(51)).all()
             from agentic_company.conversations import principal
             return {"items": [_view(row, session, principal(request)) for row in rows[:50]], "truncated": len(rows) > 50}
 

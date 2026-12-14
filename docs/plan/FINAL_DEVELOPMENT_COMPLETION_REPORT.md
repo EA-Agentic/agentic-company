@@ -38,6 +38,14 @@ here by their merge commit and verification boundary.
 
 Independent review should trace the Task source from admission through publication and each derivative. Recheck the Project executor generation after revocation and inspect reservations and unknown outcomes on the integrated tree. Local attestation byte checks establish content integrity only. Signer verification and any external operational evidence retain their separate requirements.
 
+## Later scoped acceptance
+
+Develop `70f618550cc2ae281a60634ced6dc0e10b9de35c` recorded 48/171
+accepted after A-04, E-FND-04, E-GATE-00 and E-VER-04. M0 reached 14/14.
+UX-03 subsequently passed on `93be6c7dc802b3ecb9073aefce2b47389b35c6d0`.
+The historical matrix below predates these five decisions. Refer to the
+[current ledger](PROGRAM_ROADMAP.md) and [navigation evidence](../acceptance/assets/operator-navigation/README.md).
+
 ## Engineering review priorities
 
 1. Exercise inline Task text delivery and withheld artifact access on both databases, including Runs admitted before the prompt change.
