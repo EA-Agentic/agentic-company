@@ -3740,7 +3740,7 @@
       "commit": "88b9c826cbb1e6d41a989e223db25ea8173f9547",
       "local_reason": null,
       "evidence": [],
-      "notes": "Implemented append-only contract change revisions with exact parent-approved revision and source-plan digest. Mission Task materialization and advisory dispatch now persist the approved contract revision/digest; task start, assignment, consultation, review, dependency mutation and dispatch revalidate the pin. Pending undispatched Tasks can be rebound only before any attempt/work evidence; started or dispatched work requires a new approved plan. Codex stale/concurrency/API/PostgreSQL evidence remains pending."
+      "notes": "Implemented append-only contract change revisions with exact parent-approved revision and source-plan digest. Mission Task materialization and advisory dispatch now persist the approved contract revision/digest; task start, assignment, consultation, review, dependency mutation and dispatch revalidate the pin. Pending undispatched Tasks can be rebound only before any attempt/work evidence; started or dispatched work requires a new approved plan. Codex stale/concurrency/API/PostgreSQL evidence remains pending. PRs #169 and #177 add live source checks and document-origin proofs at native Task quote, dispatch, continuation and publication. See docs/acceptance/assets/contract-drift and docs/acceptance/assets/native-document-inputs for exact SQLite and restricted PostgreSQL runs, including competing amendments and revoked sources. General document provenance classes and the full contract change acceptance gates remain open."
     },
     "A-08": {
       "status": "in_progress",
