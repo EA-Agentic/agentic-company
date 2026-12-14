@@ -167,7 +167,9 @@ def test_mandatory_functional_check_requires_the_reviewed_contract_test_revision
                 {"target_kind": "criterion", "target_id": c["id"], "task_ids": [task["id"]],
                  "check_ids": [c["check_id"]]} for c in checks]
             checked(api.post(contracts + "/1/coverage", json={**expected, "items": coverage}), 200)
-            checked(api.post(contracts + "/1/approve", json=expected), 200)
+            grant(signed, token, task["workspace_id"], "contract-reviewer", "reviewer")
+            checked(api.post(contracts + "/1/approve", json=expected,
+                headers={"Authorization": "Bearer " + token("contract-reviewer")}), 200)
 
         api, engine, db, _, mid, task, endpoint, delivery = setup_static_ready(
             tmp_path, participant_post=participant, before_start=bind_contract, database_url=fixture_url)
