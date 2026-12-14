@@ -17,3 +17,5 @@ python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py /tmp/
 ```
 
 All inputs are synthetic. This test and evidence change needs no migration or schema grant. Acceptance depends on the integrated DEL-02 verdict.
+
+At `3fe1bbb0423da2518de897d4001f793dca6b2850`, the same seven selectors additionally asserted an exact `document_revision` decision and exact accepted digest in the actual deliveries projection. [SQLite](projection/sqlite.json) and [restricted PostgreSQL](projection/restricted_postgres.json) each passed all seven, with zero skips, failures or errors. The review does not grant release authority. This change depends on #183 merging first.
