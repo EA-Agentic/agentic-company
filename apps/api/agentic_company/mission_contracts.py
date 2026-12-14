@@ -19,7 +19,7 @@ from agentic_company.db import (
     QAAuditRow, TaskDeliveryRow,
 )
 from agentic_company.conversations import principal
-from agentic_company.managed_artifacts import verified_content, visible_artifact
+from agentic_company.managed_artifacts import readable_artifact, verified_content, visible_artifact
 from agentic_company.security_models import WorkspaceMemberRow
 
 
@@ -295,11 +295,11 @@ def _verify_evidence(session, workspace_id, mission_id, plan_sha, task_id, paylo
                 row.task_id != task_id or row.plan_sha256 != plan_sha or
                 row.artifact_sha256 != payload.evidence_sha256):
             raise HTTPException(404, "Task report evidence not found")
-        artifact = visible_artifact(session, workspace_id, row.artifact_id, actor)
+        artifact = readable_artifact(session, workspace_id, row.artifact_id, actor)
         verified_content(artifact)
         return "reported", row.artifact_sha256, row.source_revision
     if payload.evidence_type == "artifact":
-        artifact = visible_artifact(session, workspace_id, str(payload.evidence_ref_id), actor, owner_only=True)
+        artifact = readable_artifact(session, workspace_id, str(payload.evidence_ref_id), actor, owner_only=True)
         verified_content(artifact)
         if artifact.sha256 != payload.evidence_sha256:
             raise HTTPException(409, "Artifact evidence hash changed")

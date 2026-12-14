@@ -26,7 +26,7 @@ from agentic_company.db import (
     ModelBudgetReservationRow, ModelRunRow, ProjectRow, QAAuditRow,
     RepositoryCheckoutRow, TaskDeliveryRow, WorkspaceRow,
 )
-from agentic_company.managed_artifacts import verified_content, visible_artifact
+from agentic_company.managed_artifacts import readable_artifact, verified_content, visible_artifact
 from agentic_company.mission_documents import MissionDocumentOutputRow
 from agentic_company.project_scope import (
     ProjectScopeError, require_project_member, visible_project_scope,
@@ -518,7 +518,7 @@ def _report_view(session, scope, candidate, row):
                 conversation_id=scope.conversation_id)
     out["detail"] = _route("mission_task", mission_id=row.mission_id, task_id=task.id)
     try:
-        artifact = visible_artifact(session, scope.workspace_id, row.artifact_id, scope.actor)
+        artifact = readable_artifact(session, scope.workspace_id, row.artifact_id, scope.actor)
         if (artifact.visibility != "workspace" or artifact.owner_principal_id != row.submitted_by or
                 artifact.sha256 != row.artifact_sha256):
             raise ValueError("Report artifact mismatch")

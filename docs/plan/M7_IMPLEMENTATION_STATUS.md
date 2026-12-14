@@ -57,3 +57,10 @@ Migration 0134 records immutable proposal, source, suite, reviewed candidate and
 
 Current source and exact Git ancestry checkpoint: [M6–M7 source coverage audit](M6_M7_SOURCE_COVERAGE_AUDIT_20261205.md). M7 has source/decision coverage across its development cards; functional scope and acceptance remain incomplete.
 
+
+CTX-02 reviewed excerpts can be used in an owner's Project conversation. The
+selection pins the Project, executor generation and optional checkout revision.
+The same native Project check runs at preview, confirmation and reconstruction.
+Revocation and regrant invalidate the old selection. Non-Project selections
+retain their original digest. Verification used SQLite and a disposable
+PostgreSQL API/model-worker pair. Model-generated summaries remain open.
