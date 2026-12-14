@@ -17,14 +17,16 @@ Derived from program.json and both progress ledgers. **Done** means accepted evi
 | M0 — Foundation | 14 | 14 | 0 | 0 | 0 | 100.0% | 100.0% |
 | M1 — Workspace UX | 11 | 5 | 5 | 1 | 0 | 90.9% | 45.5% |
 | M2 — Verified Execution | 36 | 15 | 20 | 1 | 0 | 97.2% | 41.7% |
-| M3 — Team & Identity | 19 | 7 | 10 | 2 | 0 | 89.5% | 36.8% |
+| M3 — Team & Identity | 19 | 8 | 9 | 2 | 0 | 89.5% | 42.1% |
 | M4 — Automation | 15 | 0 | 13 | 2 | 0 | 86.7% | 0.0% |
-| M5 — Workspace GitOps | 18 | 5 | 11 | 0 | 2 | 88.9% | 27.8% |
+| M5 — Workspace GitOps | 18 | 6 | 11 | 0 | 1 | 94.4% | 33.3% |
 | M6 — Protocols & Ecosystem | 18 | 0 | 17 | 0 | 1 | 94.4% | 0.0% |
 | M7 — Evaluation & Memory | 12 | 0 | 11 | 0 | 1 | 91.7% | 0.0% |
 | M8 — Production Readiness | 23 | 4 | 16 | 3 | 0 | 87.0% | 17.4% |
 | M9 — Release & Adoption | 5 | 0 | 2 | 3 | 0 | 40.0% | 0.0% |
-| **Total** | 171 | 50 | 105 | 12 | 4 | 90.6% | 29.2% |
+| **Total** | 171 | 52 | 104 | 12 | 3 | 91.2% | 30.4% |
+
+[Managed session and delivery revocation](docs/acceptance/MANAGED_REVOCATION.md) records E-IDN-03. [Configuration history and current access](docs/acceptance/CONFIGURATION_HISTORY_GATE.md) records E-GATE-01.
 
 Accepted additions include A-04, E-FND-04, E-GATE-00, E-VER-04, DEL-06 and UX-03. The [configuration journey and Run provenance evidence](docs/acceptance/CONFIGURATION_JOURNEYS.md) records the verified states, exact source and database roles.
 
@@ -37,7 +39,7 @@ Accepted additions include A-04, E-FND-04, E-GATE-00, E-VER-04, DEL-06 and UX-03
 - [Compact Assistant and contract validation](docs/acceptance/compact-thread-20261207.md): both original mobile regressions pass. UX-02, A-04 and ORG-01 have independently reproduced open defects. Acceptance remains 42/171. Subsequent source-only corrections for #114 and #145–147 are tracked in the [Codex follow-up](docs/plan/CODEX_COMPACT_CONTRACT_ROLE_FOLLOWUP_20261207.md); validation remains open.
 
 - DEL-03, RUN-04 and RUN-05 accepted and merged through [PR #136](https://github.com/ehsanasadi72/agentic-company/pull/136). [PR #138](https://github.com/ehsanasadi72/agentic-company/pull/138) integrates the Workspace-first source-lock correction for A-03 (#137); [PR #139](https://github.com/ehsanasadi72/agentic-company/pull/139) integrates the UX-02 zoom/reflow correction (#114). A-03 passed exact-source validation. UX-02 remains open; the targeted narrow-heading and compact Assistant source correction has a [Codex handoff](docs/plan/CODEX_UX02_COMPACT_THREAD_HANDOFF_20261207.md) for exact-candidate verification. [Validation results](docs/acceptance/source-lock-reflow-20261207.md). RUN-06 has a bounded text-only same-attempt continuation source candidate; acceptance remains open. See [development contract and validation assignment](docs/plan/RUN06_TASK_CHECKPOINT_CONTINUATION.md). [Validation and per-check results](docs/acceptance/contract-input-20261207.md).
-- Accepted completion: **50/171 (29.2%)**. Development coverage: **155/171 (90.6%)**. [Current program ledger](docs/plan/PROGRAM_ROADMAP.md).
+- Accepted completion: **52/171 (30.4%)**. Development coverage: **156/171 (91.2%)**. [Current program ledger](docs/plan/PROGRAM_ROADMAP.md).
 - Accepted A-11, KNW-03 and E-VER-05 after bounded harness, federated Work search and atomic Agent/Skill ref checks on both database engines. [Dependency-ready evidence](docs/acceptance/dependency-ready-20261206.md).
 - Accepted RUN-07, E-IDN-02 and E-VER-03. Both databases passed the three-scope quota matrix, native Task rework and authority checks, and scoped model, identity and revision validation. [Integrated checkpoint](docs/acceptance/final-integrated-20261206.md).
 - Accepted KNW-02, RUN-02 and RUN-03. Verified bounded import, exact reviewed admission, delegated leaf authority, ordered native read receipts, and accounting on both database engines. RUN-04 and RUN-05 have since been accepted in PR #136; RUN-06 remains open. [Lifecycle evidence](docs/acceptance/native-lifecycle-20261206.md).

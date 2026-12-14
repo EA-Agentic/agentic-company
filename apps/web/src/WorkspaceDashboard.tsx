@@ -212,8 +212,9 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
                   <span>{card.taskLabel}</span><Icon name="chevronRight" size={15}/></footer>
               </a>)}</div> : focusLoading ? <UiSectionState state="loading"/> : focusFailure
                 ? <UiSectionState state={state('tasks') === 'forbidden' && state('resources') === 'forbidden' ? 'forbidden' : 'error'} onRetry={sessionExpired ? undefined : refreshAll}/>
-                : <div className="overview-empty-card"><Icon name="project" size={21}/><div><strong>Your next outcome starts here</strong>
-                  <p>Bring a request to the Assistant or create your first task.</p></div>
+                : <div className="overview-empty-card"><Icon name="project" size={21}/><div><strong>{canStartWork ? 'Your next outcome starts here' : 'No work to show'}</strong>
+                  <p>{canStartWork ? 'Bring a request to the Assistant or create your first task.'
+                    : archived ? 'This workspace is archived.' : 'Work will appear here when an editor creates it.'}</p></div>
                   {canStartWork && <a href={newManualTaskPath(workspaceId)} onClick={open(newManualTaskPath(workspaceId))}>Create a task<Icon name="chevronRight" size={14}/></a>}</div>}
             {model.cards.length > 0 && (model.taskPagePartial || model.projectPreviewPartial) && <p className="overview-preview-note">This preview uses loaded work. Open a project or mission for its full details.</p>}
           </section>

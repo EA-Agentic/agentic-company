@@ -314,7 +314,7 @@ export default function App() {
               <label htmlFor="workspace-description">Description <span>(optional)</span></label><textarea id="workspace-description" maxLength={500} value={description} onChange={e => setDescription(e.target.value)} rows={3}/>
               <p className="quiet">Suggested roles: {selectedBlueprint?.starter_roles.join(' · ') || 'Add roles when needed'}. Agent profiles are configured separately in Team.</p>
               <button className="primary-button wide" disabled={!auth?.platform_admin || !selectedBlueprint || saving || createOutcomeUnknown || name.trim().length < 2}>{saving ? 'Creating…' : createOutcomeUnknown ? 'Check workspaces before retrying' : 'Create workspace →'}</button>
-              {createOutcomeUnknown && <a href="/" onClick={link('/')}>Check your workspaces</a>}</section>
+              {createOutcomeUnknown && <a href="/">Check your workspaces</a>}</section>
             <details className="form-panel create-templates" open={blueprintId !== 'blank' ? true : undefined}>
               <summary>{blueprintId === 'blank' ? 'Use a workspace template' : `Template · ${selectedBlueprint?.name ?? ''}`}</summary>
               <div className="template-options">{blueprints.map(b => <button type="button" key={b.id} aria-pressed={blueprintId === b.id} className={`template-option ${blueprintId === b.id ? 'selected' : ''}`} onClick={() => setBlueprintId(b.id)}>
