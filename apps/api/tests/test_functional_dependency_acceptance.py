@@ -15,6 +15,25 @@ from test_task_qa_flow import SIGNING_KEYS
 from test_task_qa_gate import receipt
 
 
+def signed_current_job(factory, task, mid, delivery):
+    pin_operator_recipe(factory, task, delivery["execution_id"])
+    with factory.begin() as session:
+        authority = trusted_task_inputs(session, task["workspace_id"], mid, task["id"])
+        recipe = session.get(TaskQARecipeRow, (task["id"], delivery["execution_id"]))
+        manifest = {"workspace_id": task["workspace_id"], "mission_id": mid,
+                    "execution_id": delivery["execution_id"], "artifact": authority.artifact_path,
+                    "files": [{"path": authority.artifact_path, "sha256": authority.expected.source_sha256}]}
+        recipe.manifest_json = json.dumps(manifest, sort_keys=True, separators=(",", ":"))
+        recipe.recipe_sha256 = sha256(recipe.manifest_json.encode()).hexdigest()
+        session.flush()
+        job = queue_task_qa(session, authority=authority)
+        lease = claim_task_qa(session, runner_id="trusted-runner-1")
+        pins = _pin_expected(session, authority.expected)
+        submit_task_qa_receipt(session, job_id=job.job_id, runner_id=lease.runner_id, lease_token=lease.lease_token,
+                               authority=authority, receipt=receipt(**pins), signing_keys=SIGNING_KEYS)
+        return job.job_id, job.version
+
+
 def test_dependency_requires_accepted_receipt_for_current_revision(tmp_path, signing_key, request, monkeypatch):
     plan = PlanDraft(summary="Verify independent review of a bounded documentation change.",
         steps=["Repair the example", "Consume its reviewed test result"],
@@ -45,22 +64,7 @@ def test_dependency_requires_accepted_receipt_for_current_revision(tmp_path, sig
             return result.json()["dependency_blockers"]
 
         assert blockers()[0]["kind"] == "functional_qa"
-        pin_operator_recipe(factory, task, delivery["execution_id"])
-        with factory.begin() as session:
-            authority = trusted_task_inputs(session, task["workspace_id"], mid, task["id"])
-            recipe = session.get(TaskQARecipeRow, (task["id"], delivery["execution_id"]))
-            manifest = {"workspace_id": task["workspace_id"], "mission_id": mid,
-                        "execution_id": delivery["execution_id"], "artifact": authority.artifact_path,
-                        "files": [{"path": authority.artifact_path, "sha256": authority.expected.source_sha256}]}
-            recipe.manifest_json = json.dumps(manifest, sort_keys=True, separators=(",", ":"))
-            recipe.recipe_sha256 = sha256(recipe.manifest_json.encode()).hexdigest()
-            session.flush()
-            job = queue_task_qa(session, authority=authority)
-            lease = claim_task_qa(session, runner_id="trusted-runner-1")
-            pins = _pin_expected(session, authority.expected)
-            submit_task_qa_receipt(session, job_id=job.job_id, runner_id=lease.runner_id, lease_token=lease.lease_token,
-                                   authority=authority, receipt=receipt(**pins), signing_keys=SIGNING_KEYS)
-            job_id, version = job.job_id, job.version
+        job_id, version = signed_current_job(factory, task, mid, delivery)
         assert blockers()[0]["kind"] == "functional_qa"
         grant(secured, token, task["workspace_id"], "independent-reviewer", "reviewer")
         body = {"job_id": job_id, "expected_version": version, "evidence_run_id": "sandbox-job-12345",

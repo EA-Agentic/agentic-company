@@ -20,7 +20,7 @@ def setup_task(tmp_path, *, database_url=None):
     return client, engine, factory, root, base, mid, tree_id, location, task_url, agent
 
 
-def new_active_task(client, base, mid, task_url, agent):
+def new_active_task(client, base, mid, task_url, agent, *, before_start=None):
     assert client.post(base + "/" + mid + "/approve").status_code == 200
     created = client.post(task_url, json={
         "task_key": "code-task", "title": "Fix documentation example",
@@ -29,6 +29,9 @@ def new_active_task(client, base, mid, task_url, agent):
     })
     assert created.status_code == 201, created.text
     task = created.json()
+    if before_start is not None:
+        before_start(client, task)
+        task = client.get(task_url + "/" + task["id"]).json()
     result = client.post(task_url + "/" + task["id"] + "/start", json={
         "expected_version": task["version"],
     })

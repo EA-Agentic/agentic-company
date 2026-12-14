@@ -47,6 +47,13 @@ class Criterion(BaseModel):
     description: str = Field(min_length=4, max_length=1200)
     evidence_class: Literal["artifact", "static_qa", "functional_qa", "human_review", "task_report", "model_run"]
     mandatory: bool = True
+    test_revision_sha256: str | None = Field(default=None, pattern=SHA_PATTERN)
+
+    @model_validator(mode="after")
+    def functional_checker_revision(self):
+        if self.test_revision_sha256 and self.evidence_class != "functional_qa":
+            raise ValueError("A test revision belongs to a functional QA criterion")
+        return self
 
 
 class Decision(BaseModel):
@@ -105,7 +112,11 @@ class MissionContract(BaseModel):
 
     def canonical_content(self):
         # Older revisions and exact idempotency keys retain their original bytes.
-        return self.model_dump(mode="json", exclude={"native_task_policy"} if self.native_task_policy is None else set())
+        content = self.model_dump(mode="json", exclude={"native_task_policy"} if self.native_task_policy is None else set())
+        for criterion in content["criteria"]:
+            if criterion["test_revision_sha256"] is None:
+                del criterion["test_revision_sha256"]
+        return content
 
     @model_validator(mode="after")
     def unique_and_linked(self):
@@ -315,7 +326,7 @@ def _evidence_type_matches(criterion, evidence_type):
     )
 
 
-def _verify_evidence(session, workspace_id, mission_id, plan_sha, task_id, payload, actor):
+def _verify_evidence(session, workspace_id, mission_id, plan_sha, task_id, payload, actor, criterion):
     from agentic_company.mission_documents import MissionDocumentOutputRow, MissionDocumentReviewRow
     from agentic_company.task_qa_bridge import current_task_qa_proof
 
@@ -369,7 +380,9 @@ def _verify_evidence(session, workspace_id, mission_id, plan_sha, task_id, paylo
         job, receipt, review = proof["job"], proof["receipt"], proof["review"]
         if job.job_id != str(payload.evidence_ref_id) or receipt.receipt_sha256 != payload.evidence_sha256:
             raise HTTPException(409, "Functional QA receipt does not match the current generation")
-        if not review:
+        if criterion.test_revision_sha256 and criterion.test_revision_sha256 != job.test_revision_sha256:
+            raise HTTPException(409, "Functional QA does not use the contracted test revision")
+        if not review or not criterion.test_revision_sha256:
             return "reported", receipt.receipt_sha256, job.test_revision_sha256
         verdict = "pass" if review.verdict == "accepted" and receipt.functional_tests == "passed" else "fail"
         return verdict, receipt.receipt_sha256, job.test_revision_sha256
@@ -706,13 +719,13 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
                     )
                     verdict, digest, source_revision = _verify_evidence(
                         session, workspace_id, mission_id, current_plan_sha,
-                        item.task_id, evidence_payload, item.actor,
+                        item.task_id, evidence_payload, item.actor, criterion,
                     )
                     # An earlier submitter's access does not confer visibility
                     # on a different reader of the criterion ledger.
                     if viewer != item.actor:
                         _verify_evidence(session, workspace_id, mission_id, current_plan_sha,
-                                         item.task_id, evidence_payload, viewer)
+                                         item.task_id, evidence_payload, viewer, criterion)
                     if (digest != item.evidence_sha256 or verdict != item.verdict or
                             (item.source_revision and source_revision != item.source_revision)):
                         current_verdicts[item.id] = "unknown"
@@ -816,7 +829,7 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
                         task.contract_sha256 != contract_row.contract_sha256):
                     raise HTTPException(404, "Evidence Task not bound to the approved contract")
             verdict, evidence_sha, source_revision = _verify_evidence(
-                session, workspace_id, mission_id, plan_sha, task_id, payload, actor)
+                session, workspace_id, mission_id, plan_sha, task_id, payload, actor, criterion)
             if evidence_sha != payload.evidence_sha256:
                 raise HTTPException(409, "Evidence hash does not match its authoritative source")
             if payload.source_revision is not None and source_revision != payload.source_revision:
