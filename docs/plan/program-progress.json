@@ -4912,13 +4912,481 @@
       "notes": "Exact issuer and reviewed mapping revision/digest, verified login claim reconciliation, deterministic deny/conflict/missing-family failure, separate manual grants, managed Viewer-only authorization and administration. Managed editor/reviewer/admin and Worker authority remain deliberately disabled.\nAccepted reviewed opt-in Viewer policy with real signed browser flow using a fixture issuer, both exact group and exact client-role mappings, conflicts and deny rules, managed policy provenance, and preserved manual grants. Wider managed roles and actual revocation timing remain separate. See docs/acceptance/final-integrated-20261206.md and PR #130."
     },
     "E-IDN-03": {
-      "status": "in_progress",
-      "branch": "feat/m2-m3-runtime-hardening",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/56",
-      "commit": "4e72810d19e2e6e8a0a7c1818d9862414e2e5e98",
+      "status": "done",
+      "branch": "codex/managed-revocation-verification",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/179",
+      "commit": "db2d7c968003dec61c050970252f58f68753197a",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Retain optional signed OIDC logout and managed Viewer leases. Recheck exact managed cookie identity, workspace role/source and current lease before response delivery and each outgoing body chunk; terminate later chunks if access changes. Active directory refresh, privileged managed roles, queued/workload revocation and observed live IdP evidence remain open. No measured SLA."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "status": "PASS",
+          "commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/db2d7c968003dec61c050970252f58f68753197a"
+          },
+          "id": "e-idn-03-api-unit-20261214",
+          "gate": "api-unit",
+          "evidence_class": "unit_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "idn03-managed-keycloak",
+            "roles": [
+              "fixture_editor",
+              "fixture_viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_managed_response_rechecks_live_authority[before_headers]",
+            "test_managed_response_rechecks_live_authority[between_chunks]",
+            "test_managed_response_rechecks_live_authority[storage_unavailable]",
+            "test_membership_change_after_claim_blocks_plain_chat[revoked]",
+            "test_membership_change_after_claim_blocks_plain_chat[viewer]",
+            "test_signed_membership_reconciliation_requires_review_and_preserves_manual_role"
+          ],
+          "checks": [
+            {
+              "id": "test_managed_response_rechecks_live_authority[before_headers]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            },
+            {
+              "id": "test_managed_response_rechecks_live_authority[between_chunks]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            },
+            {
+              "id": "test_managed_response_rechecks_live_authority[storage_unavailable]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            },
+            {
+              "id": "test_membership_change_after_claim_blocks_plain_chat[revoked]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            },
+            {
+              "id": "test_membership_change_after_claim_blocks_plain_chat[viewer]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            },
+            {
+              "id": "test_signed_membership_reconciliation_requires_review_and_preserves_manual_role",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            }
+          ],
+          "executed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q apps/api/tests/test_managed_read_delivery.py apps/api/tests/test_chat_dispatch.py::test_membership_change_after_claim_blocks_plain_chat apps/api/tests/test_identity_revision_acceptance.py::test_signed_membership_reconciliation_requires_review_and_preserves_manual_role",
+          "artifact": "docs/acceptance/MANAGED_REVOCATION.md"
+        },
+        {
+          "schema_version": 1,
+          "status": "PASS",
+          "commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/db2d7c968003dec61c050970252f58f68753197a"
+          },
+          "id": "e-idn-03-api-scope-20261214",
+          "gate": "api-scope",
+          "evidence_class": "real_service",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "idn03-managed-keycloak",
+            "roles": [
+              "synthetic_oidc_members",
+              "agentic_company_api"
+            ]
+          },
+          "selected_checks": [
+            "initial_viewer_and_write_denial",
+            "signed_logout_receipts",
+            "independent_manual_admin_preserved",
+            "group_removed_status",
+            "account_disabled_status"
+          ],
+          "checks": [
+            {
+              "id": "initial_viewer_and_write_denial",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "signed_logout_receipts",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "independent_manual_admin_preserved",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "group_removed_status",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "account_disabled_status",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            }
+          ],
+          "executed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/managed-revocation/keycloak.py \"$OUTPUT_DIRECTORY\"",
+          "artifact": "docs/acceptance/MANAGED_REVOCATION.md",
+          "service": {
+            "transport": "real_service",
+            "instance_id": "idn03-managed-keycloak",
+            "configuration_sha256": "ab1f1c7993a7b027d9e96ba549b904e299299b700b7e7b4c3fd85b6f14d8580f",
+            "role_context": "secured_roles",
+            "schema_revision": "0144_knowledge_document_origins",
+            "kind": "oidc"
+          }
+        },
+        {
+          "schema_version": 1,
+          "status": "PASS",
+          "commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/db2d7c968003dec61c050970252f58f68753197a"
+          },
+          "id": "e-idn-03-docker-20261214",
+          "gate": "docker",
+          "evidence_class": "real_service",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "idn03-managed-keycloak",
+            "roles": [
+              "synthetic_oidc_members",
+              "agentic_company_api"
+            ]
+          },
+          "selected_checks": [
+            "pinned Keycloak container imports synthetic TLS realm",
+            "signed provider revocation posted to scoped TLS ingress",
+            "directory_outage_did_not_renew_lease"
+          ],
+          "checks": [
+            {
+              "id": "pinned Keycloak container imports synthetic TLS realm",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "signed provider revocation posted to scoped TLS ingress",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "directory_outage_did_not_renew_lease",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/managed-revocation/keycloak.py \"$OUTPUT_DIRECTORY\"",
+          "artifact": "docs/acceptance/MANAGED_REVOCATION.md",
+          "service": {
+            "transport": "real_service",
+            "instance_id": "idn03-managed-keycloak",
+            "configuration_sha256": "ab1f1c7993a7b027d9e96ba549b904e299299b700b7e7b4c3fd85b6f14d8580f",
+            "role_context": "secured_roles",
+            "schema_revision": "0144_knowledge_document_origins",
+            "kind": "docker",
+            "image_digests": [
+              "sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3"
+            ]
+          }
+        },
+        {
+          "schema_version": 1,
+          "status": "PASS",
+          "commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/db2d7c968003dec61c050970252f58f68753197a"
+          },
+          "id": "e-idn-03-browser-managed-20261214",
+          "gate": "browser",
+          "evidence_class": "browser_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "idn03-managed-keycloak",
+            "roles": [
+              "managed synthetic viewer"
+            ]
+          },
+          "selected_checks": [
+            "managed viewer reaches workspace"
+          ],
+          "checks": [
+            {
+              "id": "managed viewer reaches workspace",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/managed-revocation/keycloak.py \"$OUTPUT_DIRECTORY\"",
+          "artifact": "docs/acceptance/MANAGED_REVOCATION.md",
+          "browser": {
+            "route": "/workspaces/{workspace_id}/overview",
+            "entry_route": "/",
+            "fixture_id": "idn03-managed-keycloak",
+            "role": "managed synthetic viewer",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "commit": "db2d7c968003dec61c050970252f58f68753197a",
+              "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+              "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+              "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+              "id": "managed-viewer-20261214",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/managed-revocation/managed-viewer.png",
+              "sha256": "d8842378e550cbb7a5bb07740e2cc25e1af4ac7740de3a335772143078c93326",
+              "source_binding_sha256": "2f339f8e5192626eecffdd08ef2af235091a0d222aa89411d6582fa4a602f7c5",
+              "check_ids": [
+                "managed viewer reaches workspace"
+              ],
+              "browser": {
+                "route": "/workspaces/{workspace_id}/overview",
+                "entry_route": "/",
+                "fixture_id": "idn03-managed-keycloak",
+                "role": "managed synthetic viewer",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "seeded"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "status": "PASS",
+          "commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/db2d7c968003dec61c050970252f58f68753197a"
+          },
+          "id": "e-idn-03-browser-revoked-20261214",
+          "gate": "browser",
+          "evidence_class": "browser_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "idn03-managed-keycloak",
+            "roles": [
+              "revoked synthetic viewer"
+            ]
+          },
+          "selected_checks": [
+            "workspace_content_hidden"
+          ],
+          "checks": [
+            {
+              "id": "workspace_content_hidden",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/managed-revocation/keycloak.py \"$OUTPUT_DIRECTORY\"",
+          "artifact": "docs/acceptance/MANAGED_REVOCATION.md",
+          "browser": {
+            "route": "/workspaces/{workspace_id}/overview",
+            "entry_route": "/",
+            "fixture_id": "idn03-managed-keycloak",
+            "role": "revoked synthetic viewer",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "commit": "db2d7c968003dec61c050970252f58f68753197a",
+              "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+              "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+              "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+              "id": "revoked-viewer-20261214",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/managed-revocation/revoked-viewer.png",
+              "sha256": "e6685a8101a32bd05e5a6375d6d1ffd373f13a40b24c2f25fba06eb2dba5bf0e",
+              "source_binding_sha256": "2f339f8e5192626eecffdd08ef2af235091a0d222aa89411d6582fa4a602f7c5",
+              "check_ids": [
+                "workspace_content_hidden"
+              ],
+              "browser": {
+                "route": "/workspaces/{workspace_id}/overview",
+                "entry_route": "/",
+                "fixture_id": "idn03-managed-keycloak",
+                "role": "revoked synthetic viewer",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "seeded"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Retain optional signed OIDC logout and managed Viewer leases. Recheck exact managed cookie identity, workspace role/source and current lease before response delivery and each outgoing body chunk; terminate later chunks if access changes. Active directory refresh, privileged managed roles, queued/workload revocation and observed live IdP evidence remain open. No measured SLA. PR #179 verified signed provider revocation, actual bounded lease expiry while the provider was offline, stale stream cut-off, queued write-authority checks and browser content withdrawal. Managed Viewer grants remain read-only."
     },
     "E-IDN-04": {
       "status": "in_progress",
@@ -6277,6 +6745,734 @@
       "local_reason": null,
       "evidence": [],
       "notes": "Verification-only final gate. Codex owns actual exact-candidate evidence and implementation gap closure before acceptance.\nCodex integration pass: Recorded the keyless browser fixture and its zero live-provider calls. End-to-end live mission delivery and human acceptance remain open. See docs/acceptance/m9-integration-evidence.md.\nCodex review and validation: The scoped Local deployment retained its synthetic Workspace across restart. The actual mission delivery and human acceptance requirements remain open. See docs/acceptance/m9-integration-evidence.md."
+    },
+    "E-GATE-01": {
+      "status": "done",
+      "commit": "707e9418c3abf26db078f17360603c23f099c973",
+      "branch": "codex/configuration-history-gate",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/182",
+      "local_reason": null,
+      "notes": "Verified the complete native Task provider path with a deterministic provider, exact historical Agent identity after a subsequent configuration edit, current group read withdrawal, browser navigation and denied access. The managed membership prerequisite retains its independently measured IdP evidence.",
+      "evidence": [
+        {
+          "schema_version": 1,
+          "commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/707e9418c3abf26db078f17360603c23f099c973"
+          },
+          "status": "PASS",
+          "id": "e-gate-01-plan-20261214",
+          "gate": "plan",
+          "evidence_class": "unit_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-history-boundary",
+            "roles": [
+              "synthetic_workspace_owner",
+              "managed_viewer"
+            ]
+          },
+          "artifact": "docs/acceptance/CONFIGURATION_HISTORY_GATE.md",
+          "selected_checks": [
+            "both plan validators",
+            "program source coverage",
+            "plan validator tests"
+          ],
+          "checks": [
+            {
+              "id": "both plan validators",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/program_plan.py",
+                "scripts/implementation_plan.py"
+              ]
+            },
+            {
+              "id": "program source coverage",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/program_plan.py",
+                "scripts/implementation_plan.py"
+              ]
+            },
+            {
+              "id": "plan validator tests",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/program_plan.py",
+                "scripts/implementation_plan.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python3 scripts/program_plan.py validate && python3 scripts/implementation_plan.py validate && python3 scripts/program_plan.py coverage --min-source-coverage 98 && python -m pytest -q scripts/tests/test_implementation_plan.py scripts/tests/test_program_plan.py"
+        },
+        {
+          "schema_version": 1,
+          "commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/707e9418c3abf26db078f17360603c23f099c973"
+          },
+          "status": "PASS",
+          "id": "e-gate-01-docs-20261214",
+          "gate": "docs",
+          "evidence_class": "unit_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-history-boundary",
+            "roles": [
+              "synthetic_workspace_owner",
+              "managed_viewer"
+            ]
+          },
+          "artifact": "docs/acceptance/CONFIGURATION_HISTORY_GATE.md",
+          "selected_checks": [
+            "strict documentation build",
+            "public language check",
+            "diff whitespace"
+          ],
+          "checks": [
+            {
+              "id": "strict documentation build",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "mkdocs.yml",
+                "scripts/check_public_language.py"
+              ]
+            },
+            {
+              "id": "public language check",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "mkdocs.yml",
+                "scripts/check_public_language.py"
+              ]
+            },
+            {
+              "id": "diff whitespace",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "mkdocs.yml",
+                "scripts/check_public_language.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m mkdocs build --strict && python3 scripts/check_public_language.py && git diff --check"
+        },
+        {
+          "schema_version": 1,
+          "commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/707e9418c3abf26db078f17360603c23f099c973"
+          },
+          "status": "PASS",
+          "id": "e-gate-01-api-unit-20261214",
+          "gate": "api-unit",
+          "evidence_class": "unit_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-history-boundary",
+            "roles": [
+              "synthetic_workspace_owner",
+              "managed_viewer"
+            ]
+          },
+          "artifact": "docs/acceptance/CONFIGURATION_HISTORY_GATE.md",
+          "selected_checks": [
+            "::test_completed_run_retains_exact_original_agent_revision",
+            "::test_directory_viewer_history_is_withdrawn_on_current_membership_block",
+            "tests.test_config_runtime_activation::test_reviewed_validation_selection_binds_exact_native_task",
+            "tests.test_identity_revision_acceptance::test_agent_diff_and_dependency_metadata_require_current_workspace_membership",
+            "::test_original_pin_survives_agent_disablement_before_send"
+          ],
+          "checks": [
+            {
+              "id": "::test_completed_run_retains_exact_original_agent_revision",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            },
+            {
+              "id": "::test_directory_viewer_history_is_withdrawn_on_current_membership_block",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            },
+            {
+              "id": "tests.test_config_runtime_activation::test_reviewed_validation_selection_binds_exact_native_task",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            },
+            {
+              "id": "tests.test_identity_revision_acceptance::test_agent_diff_and_dependency_metadata_require_current_workspace_membership",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            },
+            {
+              "id": "::test_original_pin_survives_agent_disablement_before_send",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            }
+          ],
+          "executed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/config-history-gate/test_gate.py apps/api/tests/test_config_runtime_activation.py::test_reviewed_validation_selection_binds_exact_native_task apps/api/tests/test_identity_revision_acceptance.py::test_agent_diff_and_dependency_metadata_require_current_workspace_membership docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+        },
+        {
+          "schema_version": 1,
+          "commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/707e9418c3abf26db078f17360603c23f099c973"
+          },
+          "status": "PASS",
+          "id": "e-gate-01-api-scope-20261214",
+          "gate": "api-scope",
+          "evidence_class": "unit_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-history-boundary",
+            "roles": [
+              "synthetic_workspace_owner",
+              "managed_viewer"
+            ]
+          },
+          "artifact": "docs/acceptance/CONFIGURATION_HISTORY_GATE.md",
+          "selected_checks": [
+            "::test_directory_viewer_history_is_withdrawn_on_current_membership_block",
+            "tests.test_identity_revision_acceptance::test_agent_diff_and_dependency_metadata_require_current_workspace_membership"
+          ],
+          "checks": [
+            {
+              "id": "::test_directory_viewer_history_is_withdrawn_on_current_membership_block",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            },
+            {
+              "id": "tests.test_identity_revision_acceptance::test_agent_diff_and_dependency_metadata_require_current_workspace_membership",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/config-history-gate/test_gate.py apps/api/tests/test_config_runtime_activation.py::test_reviewed_validation_selection_binds_exact_native_task apps/api/tests/test_identity_revision_acceptance.py::test_agent_diff_and_dependency_metadata_require_current_workspace_membership docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+        },
+        {
+          "schema_version": 1,
+          "commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/707e9418c3abf26db078f17360603c23f099c973"
+          },
+          "status": "PASS",
+          "id": "e-gate-01-postgres-20261214",
+          "gate": "postgres",
+          "evidence_class": "real_service",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-history-boundary",
+            "roles": [
+              "synthetic_workspace_owner",
+              "managed_viewer"
+            ]
+          },
+          "artifact": "docs/acceptance/CONFIGURATION_HISTORY_GATE.md",
+          "selected_checks": [
+            "::test_completed_run_retains_exact_original_agent_revision",
+            "::test_directory_viewer_history_is_withdrawn_on_current_membership_block",
+            "tests.test_config_runtime_activation::test_reviewed_validation_selection_binds_exact_native_task",
+            "tests.test_identity_revision_acceptance::test_agent_diff_and_dependency_metadata_require_current_workspace_membership",
+            "::test_original_pin_survives_agent_disablement_before_send"
+          ],
+          "checks": [
+            {
+              "id": "::test_completed_run_retains_exact_original_agent_revision",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            },
+            {
+              "id": "::test_directory_viewer_history_is_withdrawn_on_current_membership_block",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            },
+            {
+              "id": "tests.test_config_runtime_activation::test_reviewed_validation_selection_binds_exact_native_task",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            },
+            {
+              "id": "tests.test_identity_revision_acceptance::test_agent_diff_and_dependency_metadata_require_current_workspace_membership",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            },
+            {
+              "id": "::test_original_pin_survives_agent_disablement_before_send",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-history-gate/test_gate.py",
+                "apps/api/tests/test_config_runtime_activation.py",
+                "apps/api/tests/test_identity_revision_acceptance.py",
+                "docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py"
+              ]
+            }
+          ],
+          "executed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py /tmp/results.xml docs/acceptance/assets/config-history-gate/test_gate.py apps/api/tests/test_config_runtime_activation.py::test_reviewed_validation_selection_binds_exact_native_task apps/api/tests/test_identity_revision_acceptance.py::test_agent_diff_and_dependency_metadata_require_current_workspace_membership docs/acceptance/assets/compact-thread-20261207/provenance/test_run_pin.py",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "native-history-disposable-pg17",
+            "configuration_sha256": "9b61f3972a37c607253d9f21049acfa42018d4b41221eb9a437263ecfc212c30",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0145_native_task_source_fence"
+          }
+        },
+        {
+          "schema_version": 1,
+          "commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/707e9418c3abf26db078f17360603c23f099c973"
+          },
+          "status": "PASS",
+          "id": "e-gate-01-browser-agent-diff-390-20261214",
+          "gate": "browser",
+          "evidence_class": "browser_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-history-boundary",
+            "roles": [
+              "workspace owner"
+            ]
+          },
+          "artifact": "docs/acceptance/CONFIGURATION_HISTORY_GATE.md",
+          "selected_checks": [
+            "agent-diff at 390 pixels"
+          ],
+          "checks": [
+            {
+              "id": "agent-diff at 390 pixels",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-journeys/browser.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/config-journeys/browser.py",
+          "browser": {
+            "route": "/workspaces/{workspace_id}/team/agents/{agent_id}",
+            "entry_route": "/",
+            "fixture_id": "native-history-boundary",
+            "role": "workspace owner",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "commit": "707e9418c3abf26db078f17360603c23f099c973",
+              "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+              "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+              "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+              "id": "agent-diff-390-20261214",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/config-history-gate/agent-diff-390.jpg",
+              "sha256": "c651235d2ecb44725ecccc25a7d148236dcf1ae5c2505b3c3f7dd17ba48f43ab",
+              "source_binding_sha256": "7b157e141314e8bf7259084efae35297e9061ea4dbe67d391232e81280d199b0",
+              "check_ids": [
+                "agent-diff at 390 pixels"
+              ],
+              "browser": {
+                "route": "/workspaces/{workspace_id}/team/agents/{agent_id}",
+                "entry_route": "/",
+                "fixture_id": "native-history-boundary",
+                "role": "workspace owner",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "seeded"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/707e9418c3abf26db078f17360603c23f099c973"
+          },
+          "status": "PASS",
+          "id": "e-gate-01-browser-forbidden-390-20261214",
+          "gate": "browser",
+          "evidence_class": "browser_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-history-boundary",
+            "roles": [
+              "unrelated signed subject"
+            ]
+          },
+          "artifact": "docs/acceptance/CONFIGURATION_HISTORY_GATE.md",
+          "selected_checks": [
+            "forbidden at 390 pixels"
+          ],
+          "checks": [
+            {
+              "id": "forbidden at 390 pixels",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-journeys/browser.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/config-journeys/browser.py",
+          "browser": {
+            "route": "/workspaces/{workspace_id}/settings",
+            "entry_route": "/",
+            "fixture_id": "native-history-boundary",
+            "role": "unrelated signed subject",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "commit": "707e9418c3abf26db078f17360603c23f099c973",
+              "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+              "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+              "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+              "id": "forbidden-390-20261214",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/config-history-gate/forbidden-390.jpg",
+              "sha256": "7fba8b67a042f231538dd4e80d12b541c4faa42d9cf435ce91ea54ab2bef19b7",
+              "source_binding_sha256": "7b157e141314e8bf7259084efae35297e9061ea4dbe67d391232e81280d199b0",
+              "check_ids": [
+                "forbidden at 390 pixels"
+              ],
+              "browser": {
+                "route": "/workspaces/{workspace_id}/settings",
+                "entry_route": "/",
+                "fixture_id": "native-history-boundary",
+                "role": "unrelated signed subject",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "seeded"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/707e9418c3abf26db078f17360603c23f099c973"
+          },
+          "status": "PASS",
+          "id": "e-gate-01-browser-agent-diff-1280-20261214",
+          "gate": "browser",
+          "evidence_class": "browser_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-history-boundary",
+            "roles": [
+              "workspace owner"
+            ]
+          },
+          "artifact": "docs/acceptance/CONFIGURATION_HISTORY_GATE.md",
+          "selected_checks": [
+            "agent-diff at 1280 pixels"
+          ],
+          "checks": [
+            {
+              "id": "agent-diff at 1280 pixels",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-journeys/browser.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/config-journeys/browser.py",
+          "browser": {
+            "route": "/workspaces/{workspace_id}/team/agents/{agent_id}",
+            "entry_route": "/",
+            "fixture_id": "native-history-boundary",
+            "role": "workspace owner",
+            "viewport": {
+              "width": 1280,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "commit": "707e9418c3abf26db078f17360603c23f099c973",
+              "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+              "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+              "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+              "id": "agent-diff-1280-20261214",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/config-history-gate/agent-diff-1280.jpg",
+              "sha256": "7fa6c4532f4a22b1844208d42a5b562a9f84d784aab79adf0112bf3f6a8a0ecb",
+              "source_binding_sha256": "7b157e141314e8bf7259084efae35297e9061ea4dbe67d391232e81280d199b0",
+              "check_ids": [
+                "agent-diff at 1280 pixels"
+              ],
+              "browser": {
+                "route": "/workspaces/{workspace_id}/team/agents/{agent_id}",
+                "entry_route": "/",
+                "fixture_id": "native-history-boundary",
+                "role": "workspace owner",
+                "viewport": {
+                  "width": 1280,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "seeded"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+          "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/707e9418c3abf26db078f17360603c23f099c973"
+          },
+          "status": "PASS",
+          "id": "e-gate-01-browser-forbidden-1280-20261214",
+          "gate": "browser",
+          "evidence_class": "browser_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-history-boundary",
+            "roles": [
+              "unrelated signed subject"
+            ]
+          },
+          "artifact": "docs/acceptance/CONFIGURATION_HISTORY_GATE.md",
+          "selected_checks": [
+            "forbidden at 1280 pixels"
+          ],
+          "checks": [
+            {
+              "id": "forbidden at 1280 pixels",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/config-journeys/browser.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/config-journeys/browser.py",
+          "browser": {
+            "route": "/workspaces/{workspace_id}/settings",
+            "entry_route": "/",
+            "fixture_id": "native-history-boundary",
+            "role": "unrelated signed subject",
+            "viewport": {
+              "width": 1280,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "commit": "707e9418c3abf26db078f17360603c23f099c973",
+              "source_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+              "tested_commit": "707e9418c3abf26db078f17360603c23f099c973",
+              "tested_tree": "e86d81f27738135b844078c42467f13bf21e501e",
+              "id": "forbidden-1280-20261214",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/config-history-gate/forbidden-1280.jpg",
+              "sha256": "356714732127fca17fc0b4b96b46fe43f149fcd8133d89a3473e28967641afb3",
+              "source_binding_sha256": "7b157e141314e8bf7259084efae35297e9061ea4dbe67d391232e81280d199b0",
+              "check_ids": [
+                "forbidden at 1280 pixels"
+              ],
+              "browser": {
+                "route": "/workspaces/{workspace_id}/settings",
+                "entry_route": "/",
+                "fixture_id": "native-history-boundary",
+                "role": "unrelated signed subject",
+                "viewport": {
+                  "width": 1280,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "seeded"
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }

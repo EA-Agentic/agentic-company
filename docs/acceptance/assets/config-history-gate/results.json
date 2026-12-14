@@ -1,0 +1,94 @@
+{
+  "source": "707e9418c3abf26db078f17360603c23f099c973",
+  "tree": "e86d81f27738135b844078c42467f13bf21e501e",
+  "results": {
+    "sqlite": {
+      "tests": "5",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "57.942",
+      "cases": [
+        "::test_completed_run_retains_exact_original_agent_revision",
+        "::test_directory_viewer_history_is_withdrawn_on_current_membership_block",
+        "tests.test_config_runtime_activation::test_reviewed_validation_selection_binds_exact_native_task",
+        "tests.test_identity_revision_acceptance::test_agent_diff_and_dependency_metadata_require_current_workspace_membership",
+        "::test_original_pin_survives_agent_disablement_before_send"
+      ]
+    },
+    "pg": {
+      "tests": "5",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "19.182",
+      "cases": [
+        "::test_completed_run_retains_exact_original_agent_revision",
+        "::test_directory_viewer_history_is_withdrawn_on_current_membership_block",
+        "tests.test_config_runtime_activation::test_reviewed_validation_selection_binds_exact_native_task",
+        "tests.test_identity_revision_acceptance::test_agent_diff_and_dependency_metadata_require_current_workspace_membership",
+        "::test_original_pin_survives_agent_disablement_before_send"
+      ]
+    },
+    "plan": {
+      "tests": "49",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "0.945",
+      "cases": [
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_all_skipped_or_unexecuted_pass_does_not_complete",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_created_proposed_file_is_valid_after_task_has_started",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_done_needs_commit_pr_or_local_reason_and_every_gate",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_done_requires_completed_predecessors_and_traceable_evidence",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_duplicate_ids_and_invalid_enums_contracts_gates_are_rejected",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_duplicate_json_object_keys_fail_instead_of_overwriting_progress",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_latest_gate_evidence_controls_completion_and_commit_must_match",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_missing_dependency_and_cycles_are_diagnosed",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_proposed_new_and_existing_paths_are_distinct_and_safe",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_ready_selection_honors_dependencies_and_both_active_and_batch_locks",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_render_is_deterministic_complete_and_does_not_edit_json",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_required_arrays_and_locks_reject_malformed_values_without_crashing",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_show_limits_prompt_to_selected_card_and_supports_json",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_source_index_option_works_before_or_after_validate",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_source_index_supplements_real_files_but_does_not_hide_bad_paths",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_unknown_progress_task_and_status_are_rejected",
+        "scripts.tests.test_implementation_plan.ImplementationPlanTests::test_valid_card_and_unrecorded_tasks_are_not_done",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_a_failed_independent_review_cannot_be_hidden_by_passing_fixture_checks",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_actual_case_outcomes_control_counts_and_overall_status",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_applicable_source_can_bind_explicit_changes_between_real_checkouts",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_browser_evidence_binds_the_exact_screenshot_and_context",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_browser_requires_artifact_coverage_and_matching_environment",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_duplicate_receipt_ids_cannot_hide_a_contradictory_observation",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_exact_commit_and_pr_merge_tree_identity_are_not_interchangeable",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_human_review_is_distinct_and_references_the_capture_actually_reviewed",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_live_model_cannot_be_replaced_by_fixture_or_connectivity_metadata",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_malformed_nested_evidence_and_non_json_counts_fail_without_crashing",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_missing_selected_case_and_duplicate_case_status_are_rejected",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_mixed_partial_and_blocked_receipts_remain_truthful_but_not_done",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_partial_mirror_uses_verified_files_without_a_fictional_checkout",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_published_schema_and_example_receipts_match_runtime_contract",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_real_service_gates_require_the_real_service_and_role_context",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_shared_artifact_reference_cannot_claim_two_capture_identities",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_unit_or_source_evidence_cannot_be_promoted_to_other_gate_classes",
+        "scripts.tests.test_implementation_plan.EvidenceContractTests::test_unsafe_public_references_are_rejected_without_opening_them",
+        "scripts.tests.test_program_plan.ProgramPlanTests::test_additional_ledger_cannot_override_core",
+        "scripts.tests.test_program_plan.ProgramPlanTests::test_complete_inventory_and_status",
+        "scripts.tests.test_program_plan.ProgramPlanTests::test_cycle",
+        "scripts.tests.test_program_plan.ProgramPlanTests::test_done_without_evidence_fails_closed",
+        "scripts.tests.test_program_plan.ProgramPlanTests::test_duplicate_assignment",
+        "scripts.tests.test_program_plan.ProgramPlanTests::test_extension_owner_must_be_unique_and_cover_every_card",
+        "scripts.tests.test_program_plan.ProgramPlanTests::test_in_progress_card_requires_exact_commit",
+        "scripts.tests.test_program_plan.ProgramPlanTests::test_missing_assignment",
+        "scripts.tests.test_program_plan.ProgramPlanTests::test_ready_respects_dependencies",
+        "scripts.tests.test_program_plan.ProgramPlanTests::test_unknown_dependency"
+      ]
+    },
+    "browser": [
+      "PASS 390px empty, candidate review, evaluated pipeline, stale, release, Agent diff",
+      "PASS 390px non-member: denied API and unavailable route",
+      "PASS 1280px empty, candidate review, evaluated pipeline, stale, release, Agent diff",
+      "PASS 1280px non-member: denied API and unavailable route"
+    ]
+  }
+}
