@@ -1116,6 +1116,10 @@ function RunDetails({ workspaceId, conversationId, turnId, onTurnChange }: {
       {receivedAt && <p>Last received: {new Date(receivedAt).toLocaleTimeString()}{error ? ' · last loaded snapshot' : ''}. Automatic checks are bounded and pause while this tab is hidden.</p>}
       <p>Usage: {data.input_tokens_used ?? 'unknown'} input / {data.output_tokens_used ?? 'unknown'} output tokens.</p>
       {data.usage_steps.length > 1 && <p>{data.usage_steps.length} model calls were recorded for this response.</p>}
+      {data.configuration_pin?.identity.runtime_skill_activation && <p>
+        Skill release {data.configuration_pin.identity.runtime_skill_activation.release_id}
+        {' · '}Workspace runtime generation {data.configuration_pin.identity.runtime_skill_activation.generation}
+      </p>}
       {!!data.prompt_skills?.revisions.length && <ul aria-label="Prompt Skills">{data.prompt_skills.revisions.map(skill=><li key={skill.slug}>
         {skill.slug} · v{skill.version} · <code>{skill.content_sha256.slice(0,12)}</code>
       </li>)}</ul>}

@@ -1,0 +1,113 @@
+{
+  "source": "8f7a657b8e639a2422e06b17f1f66f1afee7eb6b",
+  "tree": "d47d1cd5ec28b3c324efcc4db7ff86a3db207c5c",
+  "exit_code": 0,
+  "database": "isolated SQLite",
+  "elapsed_seconds": 54.977,
+  "checks": [
+    {
+      "id": "apps/api/tests/test_mission_contract_approval.py::test_approved_contract_binds_exact_current_task",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "apps/api/tests/test_mission_contract_approval.py"
+      ]
+    },
+    {
+      "id": "apps/api/tests/test_mission_contract_clarification.py::test_clarify_and_replace_a_conflicting_contract",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "apps/api/tests/test_mission_contract_clarification.py"
+      ]
+    },
+    {
+      "id": "docs/acceptance/assets/compact-thread-20261207/a04/test_plan_coverage.py::test_contract_approval_rechecks_cycle_and_rolls_back_all_pins",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "docs/acceptance/assets/compact-thread-20261207/a04/test_plan_coverage.py"
+      ]
+    },
+    {
+      "id": "docs/acceptance/assets/compact-thread-20261207/a04/test_plan_coverage.py::test_unresolved_mutually_exclusive_requirements_cannot_bind_task",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "docs/acceptance/assets/compact-thread-20261207/a04/test_plan_coverage.py"
+      ]
+    },
+    {
+      "id": "docs/acceptance/assets/continuation-rerun-20261213/test_contradictory_format.py::test_incompatible_exclusive_formats_require_clarification",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "docs/acceptance/assets/continuation-rerun-20261213/test_contradictory_format.py"
+      ]
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[disjoint-ranges]",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+      ]
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[exact-vs-min]",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+      ]
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[touching-ranges]",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+      ]
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[compatible-minima]",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+      ]
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[different-nouns]",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+      ]
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[optional]",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+      ]
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[negated-outside-grammar]",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+      ]
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[conditional-outside-grammar]",
+      "status": "PASS",
+      "executed": true,
+      "source_paths": [
+        "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+      ]
+    }
+  ]
+}

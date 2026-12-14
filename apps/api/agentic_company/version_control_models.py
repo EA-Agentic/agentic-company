@@ -234,3 +234,22 @@ class NativeRunConfigurationPinRow(Base):
     run_id: Mapped[str] = mapped_column(String(36), primary_key=True)
     content_json: Mapped[str] = mapped_column(Text, nullable=False)
     content_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+
+
+class WorkspaceConfigActivationRow(Base):
+    """Append-only receipt for a protected workspace runtime transition."""
+    __tablename__ = "workspace_config_activations"
+    __table_args__ = (
+        ForeignKeyConstraint(["workspace_id", "release_id"],
+                             ["workspace_config_releases.workspace_id", "workspace_config_releases.id"]),
+        UniqueConstraint("workspace_id", "request_id", name="uq_config_activation_request"),
+        CheckConstraint("generation >= 1", name="ck_config_activation_generation"),
+    )
+    workspace_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    generation: Mapped[int] = mapped_column(Integer, primary_key=True)
+    release_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    actor: Mapped[str] = mapped_column(String(64), nullable=False)
+    request_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    request_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    preview_json: Mapped[str] = mapped_column(Text, nullable=False)
+    preview_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
