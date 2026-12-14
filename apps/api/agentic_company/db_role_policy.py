@@ -194,6 +194,12 @@ def check_process_role_privileges(cursor, role: str) -> None:
     cursor.execute("SELECT has_schema_privilege(current_user, 'public', 'CREATE')")
     if flags is None or any(flags) or memberships or cursor.fetchone()[0]:
         raise RuntimeError("Database role privileges do not match process policy")
+    for function, expected in (("agentic_company_native_direct_sources", False),
+                               ("agentic_company_native_origin_pin", role == "agentic_company_api")):
+        signature = f"public.{function}(text,text)"
+        cursor.execute("SELECT has_function_privilege(current_user, %s, 'EXECUTE')", (signature,))
+        if cursor.fetchone()[0] is not expected:
+            raise RuntimeError("Database role privileges do not match document input policy")
     if role == "agentic_company_api":
         cursor.execute("SELECT tablename FROM pg_tables WHERE schemaname = 'public'")
         tables = [row[0] for row in cursor.fetchall()]
@@ -261,12 +267,6 @@ def check_process_role_privileges(cursor, role: str) -> None:
                    "'public.agentic_company_native_sources_current(text,text)', 'EXECUTE')")
     if cursor.fetchone()[0] is not (role == "agentic_company_model_worker"):
         raise RuntimeError("Database role privileges do not match process policy")
-    for function, expected in (("agentic_company_native_direct_sources", False),
-                               ("agentic_company_native_origin_pin", role == "agentic_company_api")):
-        signature = f"public.{function}(text,text)"
-        cursor.execute("SELECT has_function_privilege(current_user, %s, 'EXECUTE')", (signature,))
-        if cursor.fetchone()[0] is not expected:
-            raise RuntimeError("Database role privileges do not match document input policy")
     if role == "agentic_company_model_worker":
         _check_advisory_bridge(cursor, model_worker=True)
         _table_privileges(cursor, MODEL_READ, "SELECT", allowed=True)
