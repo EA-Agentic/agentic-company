@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ButtonHTMLAttributes, type FormHTMLAttributes, type ReactNode } from 'react';
 import { api } from './api';
-import { setAccess, type Capabilities } from './accessState';
+import { managedLeaseDeadline, setAccess, type Capabilities } from './accessState';
 const Context = createContext<Capabilities | null>(null);
 export function useAccess() { return useContext(Context); }
 export function ActionButton({ permission = 'edit', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -17,15 +17,24 @@ export function AccessProvider({ workspaceId, children }: {
     const [error, setError] = useState('');
     const [managedGuard, setManagedGuard] = useState(false);
     const sequence = useRef(0);
+    const leaseDeadline = useRef(0);
     const refresh = useCallback(async () => {
         const ticket = ++sequence.current;
         setAccess(workspaceId, null);
         setData(null);
         setError('');
         try {
+            const started = Date.now();
             const next = await api.capabilities(workspaceId);
             if (sequence.current === ticket) {
                 setManagedGuard(next.role_source === "managed");
+                if (next.role_source === "managed") {
+                    leaseDeadline.current = managedLeaseDeadline(started, next.managed_fresh_for);
+                    if (Date.now() >= leaseDeadline.current) {
+                        setError("Directory access expired. Sign in again to continue.");
+                        return;
+                    }
+                }
                 setAccess(workspaceId, next);
                 setData(next);
             }
@@ -55,23 +64,29 @@ export function AccessProvider({ workspaceId, children }: {
             window.dispatchEvent(new Event("agentic_company:permissions-refresh"));
         };
         const check = async () => {
-            if (checking || cancelled || sequence.current !== ticket) return;
+            if (cancelled || sequence.current !== ticket) return;
+            if (Date.now() >= leaseDeadline.current) { invalidate(); return; }
+            if (checking || document.hidden) return;
+            const started = Date.now();
             checking = true;
             try {
                 const next = await api.capabilities(workspaceId);
                 if (cancelled || sequence.current !== ticket) return;
-                if (next.role_source !== "managed" || !next.managed_fresh_for || next.managed_fresh_for <= 0) {
+                const deadline = Math.min(leaseDeadline.current, managedLeaseDeadline(started, next.managed_fresh_for));
+                if (next.role_source !== "managed" || Date.now() >= deadline) {
                     invalidate(); return;
                 }
+                leaseDeadline.current = deadline;
                 setAccess(workspaceId, next); setData(next);
             } catch { invalidate(); }
             finally { checking = false; }
         };
         const interval = window.setInterval(() => { void check(); }, 15000);
-        const expiry = window.setTimeout(invalidate, Math.max(0, Math.min(180, data.managed_fresh_for ?? 0) * 1000));
+        const expiry = window.setTimeout(invalidate, Math.max(0, leaseDeadline.current - Date.now()));
         const focus = () => { void check(); };
+        document.addEventListener("visibilitychange", focus);
         window.addEventListener("focus", focus);
-        return () => { cancelled = true; window.clearInterval(interval); window.clearTimeout(expiry); window.removeEventListener("focus", focus); };
+        return () => { cancelled = true; window.clearInterval(interval); window.clearTimeout(expiry); window.removeEventListener("focus", focus); document.removeEventListener("visibilitychange", focus); };
     }, [data, workspaceId]);
     return <Context.Provider value={data}>
     {data?.mode !== 'local' && <div className="access-status" role="status">{data ? <><strong>{data.role + ' access'}{data.role_source === 'managed' ? ' · Directory-managed' : ''}</strong>

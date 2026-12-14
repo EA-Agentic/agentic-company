@@ -1,6 +1,10 @@
 """Reviewed release activation and rollback through the native API and Skill reader."""
 from uuid import uuid4
 
+import pytest
+from sqlalchemy import event, text
+from agentic_company.db import SkillActivationEventRow
+
 from agentic_company.runtime_prompt_skills import prompt_skills_for_agent
 from test_model_connections import master_key  # noqa: F401
 from test_chat_execution_path import start_body
@@ -79,6 +83,17 @@ def test_protected_runtime_activation_and_rollback(bundle, monkeypatch):
     baseline, payload = preview(first)
     checked(client.post(baseline, json=payload))
     target, payload = preview(second)
+    def fail_receipt(mapper, connection, row):
+        raise RuntimeError("Injected activation receipt failure")
+
+    event.listen(SkillActivationEventRow, "before_insert", fail_receipt)
+    try:
+        with pytest.raises(RuntimeError, match="Injected activation receipt failure"):
+            client.post(target, json=payload)
+    finally:
+        event.remove(SkillActivationEventRow, "before_insert", fail_receipt)
+    assert observed() == {r["id"] for r in old}
+    assert checked(client.get(target.removesuffix("/activate") + "/activation-preview"))["preview"]["generation"] == 1
     race = parallel(lambda: client.post(target, json=payload),
                     lambda: client.post(target, json={**payload, "request_id": str(uuid4())}))
     assert sorted(r.status_code for r in race) == [201, 409]
@@ -104,6 +119,14 @@ def test_protected_runtime_activation_and_rollback(bundle, monkeypatch):
     assert client.post(target, json=stale).status_code == 409
     assert checked(client.get(skills + "/change-impact/active"))["revision_id"] == old[1]["id"]
     assert checked(client.get(skills + "/incident-diagnosis/active"))["active"] is False
+    with bundle["factory"]() as session:
+        if session.get_bind().dialect.name == "postgresql":
+            for role, expected in (("agentic_company_api", (True, True, False, False)),
+                                   ("agentic_company_model_worker", (False, False, False, False))):
+                assert tuple(session.scalar(text("select has_table_privilege(:role, 'workspace_config_activations', :priv)"),
+                                            {"role": role, "priv": permission})
+                             for permission in ("SELECT", "INSERT", "UPDATE", "DELETE")) == expected
+
 
 
 def test_runtime_activation_requires_current_workspace_admin(secured):
