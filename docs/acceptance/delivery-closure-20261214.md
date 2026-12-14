@@ -27,3 +27,14 @@ This validation changes tests and evidence. It requires no application or migrat
 **DEL-02.** A Task-native document fixture and a distinct authenticated reviewer exercised exact bytes, independent review, a second immutable artifact revision and continued access to the first reviewed revision. The download checks include the governed response headers. Current browser rendering, post-confirmation authority at the provider boundary and the derived Knowledge path require their own evidence.
 
 **DEL-04.** The bounded local advisory wave rejects stale plan/hash, incapable specialist and unmet prerequisites before any leaf intent exists. Concurrent requests and later replay converge on two durable dispatches. A restricted dispatcher starts each exactly once. The dependent Task waits. Typed native successor execution, resource locks and OIDC wave admission remain open.
+
+## Integrated recheck
+
+After integrating develop through `66be6a7bfdc0a5984800cbfb922c23f7b5197334`, all four selected PostgreSQL/Docker cases passed at `2e73395ed3c5b167e7f32bb25c82533e9946f43f`. They comprise the reviewed document revision, the reviewed advisory wave and both functional QA domains. There were zero skips or failures. The same rehearsal command applies with those three test files selected. The two origin/upgrade tests in the separate PR #165 also passed with zero skips on restricted PostgreSQL at `e68032f160270744f00fc638940527e036e06f51`.
+
+The production frontend build passed. Its index digest was `8e36957122b2e24641e8c6bd74059feab509a300cb97b6556aaa006ba964cf62`. The original four browser cases passed. At `6143df88f5a7647e4f0fefc58a8e489bc0529f70` the expanded four cases also checked that markup remains literal text in both source inspection and inspected document returns. The test used intercepted API responses. See the [browser and viewport results](assets/delivery-closure-20261214/browser.json). The initial browser command used an API-only interpreter without Playwright and ran zero cases. Repeating with the installed browser-test interpreter completed the checks.
+
+```sh
+npm --prefix apps/web run build
+python3 scripts/smoke_task_document_browser.py --dist apps/web/dist --chrome "$CHROMIUM_PATH" --output /tmp/delivery-browser
+```
