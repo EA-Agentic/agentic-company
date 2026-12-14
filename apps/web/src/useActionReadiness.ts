@@ -3,7 +3,7 @@ import {api, type ActionReadinessAction, type ActionReadinessScope, type ActionR
 import {useAccess} from './Access';
 import {readContextVersion} from './pendingReads';
 
-type Snapshot = {key: string; data: ActionReadinessView | null; error: string; loading: boolean};
+type Snapshot = {key: string; data: ActionReadinessView | null; error: string; loading: boolean; expired?: boolean; deadline?: number};
 
 export function useActionReadiness(workspaceId: string, action: ActionReadinessAction, scope: ActionReadinessScope = {}) {
   const access = useAccess();
@@ -22,10 +22,15 @@ export function useActionReadiness(workspaceId: string, action: ActionReadinessA
       return () => { active = false; };
     }
     const requestKey = key;
+    const started = Date.now();
     setSnapshot({key: requestKey, data: null, error: '', loading: true});
     void api.actionReadiness(workspaceId, action, JSON.parse(scopeKey) as ActionReadinessScope).then(data => {
       if (active && requestKey === JSON.stringify([workspaceId, action, scopeKey, readContextVersion(), JSON.stringify(access), revision])) {
-        setSnapshot({key: requestKey, data, error: '', loading: false});
+        const expires = Date.parse(data.stale_after);
+        const lifetime = expires - Date.parse(data.observed_at);
+        const deadline = Math.min(expires, started + lifetime);
+        const expired = !Number.isFinite(deadline) || deadline <= Date.now();
+        setSnapshot({key: requestKey, data: expired ? null : data, expired, deadline, error: '', loading: false});
       }
     }).catch(cause => {
       if (active && requestKey === JSON.stringify([workspaceId, action, scopeKey, readContextVersion(), JSON.stringify(access), revision])) {
@@ -48,9 +53,9 @@ export function useActionReadiness(workspaceId: string, action: ActionReadinessA
   }, []);
 
   useEffect(() => {
-    const expiresAt = snapshot?.data?.stale_after;
-    if (!expiresAt || snapshot?.key !== key) return;
-    const delay = Date.parse(expiresAt) - Date.now();
+    const deadline = snapshot?.deadline;
+    if (!snapshot?.data || deadline === undefined || snapshot.key !== key) return;
+    const delay = deadline - Date.now();
     if (delay <= 0) {
       setSnapshot(null);
       setRevision(value => value + 1);
@@ -61,10 +66,10 @@ export function useActionReadiness(workspaceId: string, action: ActionReadinessA
       setRevision(value => value + 1);
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [snapshot?.data?.stale_after, snapshot?.key, key]);
+  }, [snapshot?.data, snapshot?.deadline, snapshot?.key, key]);
 
   const current = snapshot?.key === key ? snapshot : null;
-  const expired = !!current?.data && Date.parse(current.data.stale_after) <= Date.now();
+  const expired = !!current?.expired || (current?.deadline !== undefined && current.deadline <= Date.now());
   return {
     data: expired ? null : current?.data ?? null,
     error: current?.error ?? '',
