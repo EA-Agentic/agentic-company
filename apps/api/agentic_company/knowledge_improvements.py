@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import sessionmaker
 
+from agentic_company.knowledge_origin import require_knowledge_origin
 from agentic_company.conversations import principal, valid_text
 from agentic_company.db import KnowledgeImprovementRow, KnowledgeRevisionRow, KnowledgeSourceRow
 from agentic_company.knowledge_citations import CitationClaim, verify_citation
@@ -61,11 +62,12 @@ def load_proposal(session, workspace_id, source_id, actor, improvement_id, *, lo
     return row
 
 
-def original_revision(session, row):
+def original_revision(session, row, actor):
     base = session.scalar(select(KnowledgeRevisionRow).where(KnowledgeRevisionRow.workspace_id == row.workspace_id,
         KnowledgeRevisionRow.source_id == row.source_id, KnowledgeRevisionRow.revision == row.base_revision))
     if not base or _digest(base.content) != base.content_sha256 or base.content_sha256 != row.base_sha256:
         raise HTTPException(409, "The original Knowledge revision is unavailable")
+    require_knowledge_origin(session, base, actor)
     return base
 
 
@@ -93,7 +95,7 @@ def review_view(session, source, row, actor):
     result = {**receipt(row), "state": state, "review_sha256": row.review_sha256}
     try:
         proofs = checked_evidence(session, source, actor, stored_claims(row))
-        base = original_revision(session, row)
+        base = original_revision(session, row, actor)
     except HTTPException:
         return {**result, "state": "stale" if state == "ready" else state, "evidence_available": False}
     if state == "ready":
@@ -187,7 +189,7 @@ def register_knowledge_improvement_routes(app: FastAPI, factory: sessionmaker):
                         return receipt(row)
                     if source.current_revision != row.applied_revision:
                         raise HTTPException(409, "Only the currently published improvement can be reverted")
-                    base = original_revision(session, row)
+                    base = original_revision(session, row, actor)
                     revision = append_revision(session, source, base.content, str(uuid4()),
                                                artifact_id=base.artifact_id, parser_version=base.parser_version)
                     row.reverted_revision = revision.revision

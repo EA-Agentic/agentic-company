@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
+from agentic_company.knowledge_origin import require_knowledge_origin
 from agentic_company.conversations import principal, valid_text
 from agentic_company.db import KnowledgeRevisionRow, KnowledgeSourceRow
 
@@ -48,6 +49,7 @@ def verify_citation(session: Session, workspace_id: str, actor: str | None, clai
         KnowledgeRevisionRow.revision == source.current_revision))
     if not revision:
         raise HTTPException(503, "Knowledge revision unavailable")
+    require_knowledge_origin(session, revision, actor)
     try:
         encoded = revision.content.encode("utf-8")
     except (AttributeError, UnicodeError):

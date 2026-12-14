@@ -9,6 +9,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
+from agentic_company.knowledge_origin import require_knowledge_origin
 from agentic_company.conversations import principal, valid_text
 from agentic_company.db import KnowledgeRevisionRow, KnowledgeSourceRow, ManagedArtifactRow, WorkspaceRow
 from agentic_company.knowledge_search import KnowledgeSearchError, search_visible_knowledge
@@ -142,13 +143,14 @@ def register_knowledge_source_routes(app: FastAPI, factory: sessionmaker):
             raise HTTPException(404, "Knowledge source not found")
         return source
 
-    def revision(session, source: KnowledgeSourceRow, number: int):
+    def revision(session, source: KnowledgeSourceRow, number: int, actor: str):
         row = session.scalar(select(KnowledgeRevisionRow).where(
             KnowledgeRevisionRow.workspace_id == source.workspace_id,
             KnowledgeRevisionRow.source_id == source.id,
             KnowledgeRevisionRow.revision == number))
         if not row:
             raise HTTPException(404, "Knowledge revision not found")
+        require_knowledge_origin(session, row, actor)
         return row
 
     @app.get(base)
@@ -187,7 +189,7 @@ def register_knowledge_source_routes(app: FastAPI, factory: sessionmaker):
                     KnowledgeSourceRow.request_key == key))
                 if not source:
                     return None
-                first = revision(session, source, 1)
+                first = revision(session, source, 1, actor)
                 if (source.title != payload.title or source.format != payload.format or
                         source.visibility != payload.visibility or first.content != payload.content):
                     raise HTTPException(409, "Request ID already used for another source")
@@ -252,13 +254,13 @@ def register_knowledge_source_routes(app: FastAPI, factory: sessionmaker):
     def read_source(workspace_id: str, source_id: str, request: Request):
         with factory() as session:
             source = visible(session, workspace_id, source_id, principal(request))
-            return _source_view(source, principal(request), revision(session, source, source.current_revision))
+            return _source_view(source, principal(request), revision(session, source, source.current_revision, principal(request)))
 
     @app.get(base + "/{source_id}/revisions/{number}")
     def read_revision(workspace_id: str, source_id: str, number: int, request: Request):
         with factory() as session:
             source = visible(session, workspace_id, source_id, principal(request))
-            return _source_view(source, principal(request), revision(session, source, number))
+            return _source_view(source, principal(request), revision(session, source, number, principal(request)))
 
     @app.post(base + "/{source_id}/revisions", status_code=201)
     def add_revision(workspace_id: str, source_id: str, request: Request, payload: RevisionCreate):
@@ -274,6 +276,7 @@ def register_knowledge_source_routes(app: FastAPI, factory: sessionmaker):
             previous = session.scalar(select(KnowledgeRevisionRow).where(
                 KnowledgeRevisionRow.source_id == source_id, KnowledgeRevisionRow.request_key == key))
             if previous:
+                require_knowledge_origin(session, previous, actor)
                 if previous.content != payload.content:
                     raise HTTPException(409, "Request ID already used for another revision")
                 return _source_view(source, actor, previous)
