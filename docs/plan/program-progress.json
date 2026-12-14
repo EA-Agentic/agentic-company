@@ -4798,13 +4798,481 @@
       "notes": "Exact issuer and reviewed mapping revision/digest, verified login claim reconciliation, deterministic deny/conflict/missing-family failure, separate manual grants, managed Viewer-only authorization and administration. Managed editor/reviewer/admin and Worker authority remain deliberately disabled.\nAccepted reviewed opt-in Viewer policy with real signed browser flow using a fixture issuer, both exact group and exact client-role mappings, conflicts and deny rules, managed policy provenance, and preserved manual grants. Wider managed roles and actual revocation timing remain separate. See docs/acceptance/final-integrated-20261206.md and PR #130."
     },
     "E-IDN-03": {
-      "status": "in_progress",
-      "branch": "feat/m2-m3-runtime-hardening",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/56",
-      "commit": "4e72810d19e2e6e8a0a7c1818d9862414e2e5e98",
+      "status": "done",
+      "branch": "codex/managed-revocation-verification",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/179",
+      "commit": "db2d7c968003dec61c050970252f58f68753197a",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Retain optional signed OIDC logout and managed Viewer leases. Recheck exact managed cookie identity, workspace role/source and current lease before response delivery and each outgoing body chunk; terminate later chunks if access changes. Active directory refresh, privileged managed roles, queued/workload revocation and observed live IdP evidence remain open. No measured SLA."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "status": "PASS",
+          "commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/db2d7c968003dec61c050970252f58f68753197a"
+          },
+          "id": "e-idn-03-api-unit-20261214",
+          "gate": "api-unit",
+          "evidence_class": "unit_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "idn03-managed-keycloak",
+            "roles": [
+              "fixture_editor",
+              "fixture_viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_managed_response_rechecks_live_authority[before_headers]",
+            "test_managed_response_rechecks_live_authority[between_chunks]",
+            "test_managed_response_rechecks_live_authority[storage_unavailable]",
+            "test_membership_change_after_claim_blocks_plain_chat[revoked]",
+            "test_membership_change_after_claim_blocks_plain_chat[viewer]",
+            "test_signed_membership_reconciliation_requires_review_and_preserves_manual_role"
+          ],
+          "checks": [
+            {
+              "id": "test_managed_response_rechecks_live_authority[before_headers]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            },
+            {
+              "id": "test_managed_response_rechecks_live_authority[between_chunks]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            },
+            {
+              "id": "test_managed_response_rechecks_live_authority[storage_unavailable]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            },
+            {
+              "id": "test_membership_change_after_claim_blocks_plain_chat[revoked]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            },
+            {
+              "id": "test_membership_change_after_claim_blocks_plain_chat[viewer]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            },
+            {
+              "id": "test_signed_membership_reconciliation_requires_review_and_preserves_manual_role",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_managed_read_delivery.py",
+                "apps/api/tests/test_chat_dispatch.py",
+                "apps/api/tests/test_identity_revision_acceptance.py"
+              ]
+            }
+          ],
+          "executed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q apps/api/tests/test_managed_read_delivery.py apps/api/tests/test_chat_dispatch.py::test_membership_change_after_claim_blocks_plain_chat apps/api/tests/test_identity_revision_acceptance.py::test_signed_membership_reconciliation_requires_review_and_preserves_manual_role",
+          "artifact": "docs/acceptance/MANAGED_REVOCATION.md"
+        },
+        {
+          "schema_version": 1,
+          "status": "PASS",
+          "commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/db2d7c968003dec61c050970252f58f68753197a"
+          },
+          "id": "e-idn-03-api-scope-20261214",
+          "gate": "api-scope",
+          "evidence_class": "real_service",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "idn03-managed-keycloak",
+            "roles": [
+              "synthetic_oidc_members",
+              "agentic_company_api"
+            ]
+          },
+          "selected_checks": [
+            "initial_viewer_and_write_denial",
+            "signed_logout_receipts",
+            "independent_manual_admin_preserved",
+            "group_removed_status",
+            "account_disabled_status"
+          ],
+          "checks": [
+            {
+              "id": "initial_viewer_and_write_denial",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "signed_logout_receipts",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "independent_manual_admin_preserved",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "group_removed_status",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "account_disabled_status",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            }
+          ],
+          "executed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/managed-revocation/keycloak.py \"$OUTPUT_DIRECTORY\"",
+          "artifact": "docs/acceptance/MANAGED_REVOCATION.md",
+          "service": {
+            "transport": "real_service",
+            "instance_id": "idn03-managed-keycloak",
+            "configuration_sha256": "ab1f1c7993a7b027d9e96ba549b904e299299b700b7e7b4c3fd85b6f14d8580f",
+            "role_context": "secured_roles",
+            "schema_revision": "0144_knowledge_document_origins",
+            "kind": "oidc"
+          }
+        },
+        {
+          "schema_version": 1,
+          "status": "PASS",
+          "commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/db2d7c968003dec61c050970252f58f68753197a"
+          },
+          "id": "e-idn-03-docker-20261214",
+          "gate": "docker",
+          "evidence_class": "real_service",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "idn03-managed-keycloak",
+            "roles": [
+              "synthetic_oidc_members",
+              "agentic_company_api"
+            ]
+          },
+          "selected_checks": [
+            "pinned Keycloak container imports synthetic TLS realm",
+            "signed provider revocation posted to scoped TLS ingress",
+            "directory_outage_did_not_renew_lease"
+          ],
+          "checks": [
+            {
+              "id": "pinned Keycloak container imports synthetic TLS realm",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "signed provider revocation posted to scoped TLS ingress",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            },
+            {
+              "id": "directory_outage_did_not_renew_lease",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/managed-revocation/keycloak.py \"$OUTPUT_DIRECTORY\"",
+          "artifact": "docs/acceptance/MANAGED_REVOCATION.md",
+          "service": {
+            "transport": "real_service",
+            "instance_id": "idn03-managed-keycloak",
+            "configuration_sha256": "ab1f1c7993a7b027d9e96ba549b904e299299b700b7e7b4c3fd85b6f14d8580f",
+            "role_context": "secured_roles",
+            "schema_revision": "0144_knowledge_document_origins",
+            "kind": "docker",
+            "image_digests": [
+              "sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3"
+            ]
+          }
+        },
+        {
+          "schema_version": 1,
+          "status": "PASS",
+          "commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/db2d7c968003dec61c050970252f58f68753197a"
+          },
+          "id": "e-idn-03-browser-managed-20261214",
+          "gate": "browser",
+          "evidence_class": "browser_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "idn03-managed-keycloak",
+            "roles": [
+              "managed synthetic viewer"
+            ]
+          },
+          "selected_checks": [
+            "managed viewer reaches workspace"
+          ],
+          "checks": [
+            {
+              "id": "managed viewer reaches workspace",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/managed-revocation/keycloak.py \"$OUTPUT_DIRECTORY\"",
+          "artifact": "docs/acceptance/MANAGED_REVOCATION.md",
+          "browser": {
+            "route": "/workspaces/{workspace_id}/overview",
+            "entry_route": "/",
+            "fixture_id": "idn03-managed-keycloak",
+            "role": "managed synthetic viewer",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "commit": "db2d7c968003dec61c050970252f58f68753197a",
+              "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+              "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+              "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+              "id": "managed-viewer-20261214",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/managed-revocation/managed-viewer.png",
+              "sha256": "d8842378e550cbb7a5bb07740e2cc25e1af4ac7740de3a335772143078c93326",
+              "source_binding_sha256": "2f339f8e5192626eecffdd08ef2af235091a0d222aa89411d6582fa4a602f7c5",
+              "check_ids": [
+                "managed viewer reaches workspace"
+              ],
+              "browser": {
+                "route": "/workspaces/{workspace_id}/overview",
+                "entry_route": "/",
+                "fixture_id": "idn03-managed-keycloak",
+                "role": "managed synthetic viewer",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "seeded"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "status": "PASS",
+          "commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+          "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/db2d7c968003dec61c050970252f58f68753197a"
+          },
+          "id": "e-idn-03-browser-revoked-20261214",
+          "gate": "browser",
+          "evidence_class": "browser_fixture",
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "idn03-managed-keycloak",
+            "roles": [
+              "revoked synthetic viewer"
+            ]
+          },
+          "selected_checks": [
+            "workspace_content_hidden"
+          ],
+          "checks": [
+            {
+              "id": "workspace_content_hidden",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/agentic_company/security.py",
+                "apps/api/agentic_company/managed_identity.py",
+                "apps/api/agentic_company/oidc_backchannel.py",
+                "apps/web/src/Access.tsx",
+                "docs/acceptance/assets/managed-revocation/keycloak.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python docs/acceptance/assets/managed-revocation/keycloak.py \"$OUTPUT_DIRECTORY\"",
+          "artifact": "docs/acceptance/MANAGED_REVOCATION.md",
+          "browser": {
+            "route": "/workspaces/{workspace_id}/overview",
+            "entry_route": "/",
+            "fixture_id": "idn03-managed-keycloak",
+            "role": "revoked synthetic viewer",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "seeded"
+          },
+          "artifacts": [
+            {
+              "commit": "db2d7c968003dec61c050970252f58f68753197a",
+              "source_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+              "tested_commit": "db2d7c968003dec61c050970252f58f68753197a",
+              "tested_tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+              "id": "revoked-viewer-20261214",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/managed-revocation/revoked-viewer.png",
+              "sha256": "e6685a8101a32bd05e5a6375d6d1ffd373f13a40b24c2f25fba06eb2dba5bf0e",
+              "source_binding_sha256": "2f339f8e5192626eecffdd08ef2af235091a0d222aa89411d6582fa4a602f7c5",
+              "check_ids": [
+                "workspace_content_hidden"
+              ],
+              "browser": {
+                "route": "/workspaces/{workspace_id}/overview",
+                "entry_route": "/",
+                "fixture_id": "idn03-managed-keycloak",
+                "role": "revoked synthetic viewer",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "seeded"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Retain optional signed OIDC logout and managed Viewer leases. Recheck exact managed cookie identity, workspace role/source and current lease before response delivery and each outgoing body chunk; terminate later chunks if access changes. Active directory refresh, privileged managed roles, queued/workload revocation and observed live IdP evidence remain open. No measured SLA. PR #179 verified signed provider revocation, actual bounded lease expiry while the provider was offline, stale stream cut-off, queued write-authority checks and browser content withdrawal. Managed Viewer grants remain read-only."
     },
     "E-IDN-04": {
       "status": "in_progress",

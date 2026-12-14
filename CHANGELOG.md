@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — Managed access revocation
+
+- Verify signed provider logout, lease expiry during an identity-provider outage, stream withdrawal and post-claim authority checks. [Measured results](docs/acceptance/MANAGED_REVOCATION.md).
+
 ## 2026-12-14 — Signed-in workspace navigation
 
 - Remove a stale directory switcher after entering a workspace, retain readable workspace identity on narrow screens, and verify direct Task access, navigation history, viewer and archived states. [UX-03 evidence](docs/acceptance/assets/operator-navigation/README.md).
