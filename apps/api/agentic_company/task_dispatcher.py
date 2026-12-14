@@ -6,6 +6,8 @@ without the pre-approved dispatch request's declared capability constraints.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import hashlib
 import json
 import logging
@@ -14,7 +16,7 @@ from agentic_company.secrets import database_url as resolve_database_url
 import time
 
 from fastapi import HTTPException
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.orm import Session, aliased, sessionmaker
 
 from agentic_company.db import (
@@ -165,21 +167,36 @@ def claimable_dispatches(*, secured: bool):
                and_(TaskDispatchRow.state == PLANNED_DISPATCH_STATE, planned_ready))
 
 
-def process_one(factory: sessionmaker, *, secured: bool = False) -> bool:
+@dataclass
+class DispatchCursor:
+    """Process-local scheduling hint. Claims and authorization remain transactional."""
+
+    workspace_id: str | None = None
+
+
+def process_one(factory: sessionmaker, *, secured: bool = False,
+                cursor: DispatchCursor | None = None) -> bool:
     """Claim and dispatch one intent atomically; no model call in this transaction."""
     with factory.begin() as session:
         if not lock_local_dispatch_claim(session):
             return False
+        ordering = []
+        if cursor is not None:
+            if cursor.workspace_id is not None:
+                ordering.append(case((TaskDispatchRow.workspace_id > cursor.workspace_id, 0), else_=1))
+            ordering.append(TaskDispatchRow.workspace_id)
         dispatch = session.scalar(
             select(TaskDispatchRow).where(
                 claimable_dispatches(secured=secured),
                 active_dispatches(TaskDispatchRow.workspace_id, TaskDispatchRow.mission_id)
                 .correlate(TaskDispatchRow).scalar_subquery() < MAX_ACTIVE_DISPATCHES,
-            ).order_by(TaskDispatchRow.created_at, TaskDispatchRow.task_id)
+            ).order_by(*ordering, TaskDispatchRow.created_at, TaskDispatchRow.task_id)
             .with_for_update(skip_locked=True).limit(1)
         )
         if dispatch is None:
             return False
+        if cursor is not None:
+            cursor.workspace_id = dispatch.workspace_id
         lock_task_graph(session, dispatch.mission_id)
         if session.scalar(active_dispatches(dispatch.workspace_id, dispatch.mission_id)) >= MAX_ACTIVE_DISPATCHES:
             # Keep the durable intent queued; a concurrent claim filled the wave.
@@ -305,8 +322,9 @@ def main() -> None:
         mode = os.getenv("AGENTIC_COMPANY_SECURITY_MODE", "oidc")
         if mode not in {"local", "oidc"}:
             raise RuntimeError("Task dispatcher security mode is invalid")
+        cursor = DispatchCursor()
         while True:
-            if not process_one(factory, secured=mode == "oidc"):
+            if not process_one(factory, secured=mode == "oidc", cursor=cursor):
                 time.sleep(2)
     except KeyboardInterrupt:
         pass
