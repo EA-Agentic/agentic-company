@@ -2,12 +2,14 @@
 import hashlib
 import json
 
+import pytest
 from fastapi.testclient import TestClient
 
 from agentic_company.chat_model_worker import ChatModelWorker
 from agentic_company.conversation_context import ConversationAuthoritySettings
 from agentic_company.main import create_app
 from agentic_company.mcp_registry import PROTOCOL
+from agentic_company.provider_egress import ProviderEgressError
 from agentic_company.tool_models import ToolGrantRow, ToolInvocationRow
 from test_chat_execution_path import start_body
 from test_chat_tool_dispatch import answer
@@ -18,11 +20,13 @@ from test_run_references import configured
 from test_tool_grants import grant_body
 
 
-def test_native_worker_uses_one_operator_classified_catalog_read(tmp_path, master_key, monkeypatch):
+@pytest.mark.parametrize("outcome", ["valid", "catalog_changed", "oversize", "timeout"])
+def test_native_worker_uses_one_operator_classified_catalog_read(tmp_path, master_key, monkeypatch, outcome):
     url = f"sqlite:///{tmp_path}/catalog.db"
     endpoint = "https://tools.example.invalid/mcp"
     tool = "packing_status"
     calls = []
+    sends = []
 
     def transport(host, path, method, body, headers, timeout, limit, types, *, metadata):
         assert (host, path, method) == ("tools.example.invalid", "/mcp", "POST")
@@ -35,13 +39,15 @@ def test_native_worker_uses_one_operator_classified_catalog_read(tmp_path, maste
         if method == "initialize":
             response = {"protocolVersion": PROTOCOL, "capabilities": {"tools": {}}}
         elif method == "tools/list":
-            response = {"tools": [{"name": tool, "annotations": {"readOnlyHint": True},
+            response = {"tools": [{"name": tool, "description": "Revised" if sends and outcome == "catalog_changed" else "Status", "annotations": {"readOnlyHint": True},
                 "inputSchema": {"type": "object", "additionalProperties": False}}]}
         else:
             assert method == "tools/call"
             assert request["params"] == {"name": tool, "arguments": {}}
             calls.append(method)
-            response = {"content": [{"type": "text", "text": "Packed"}]}
+            if outcome == "timeout":
+                raise ProviderEgressError("TIMEOUT", outcome_unknown=True)
+            response = {"content": [{"type": "text", "text": "x" * 5001 if outcome == "oversize" else "Packed"}]}
         return json.dumps({"jsonrpc": "2.0", "id": request["id"], "result": response}).encode(), "application/json"
 
     monkeypatch.setattr("agentic_company.mcp_registry._request_https", transport)
@@ -71,7 +77,8 @@ def test_native_worker_uses_one_operator_classified_catalog_read(tmp_path, maste
         assert started.status_code == 202, started.text
 
         def send(_url, _key, payload, **kwargs):
-            if payload["messages"][-1]["role"] == "tool":
+            sends.append(payload["messages"][-1]["role"])
+            if sends[-1] == "tool":
                 assert "Packed" in payload["messages"][-1]["content"]
                 return answer(model["model_id"])
             proposed = tool_response()
@@ -83,7 +90,17 @@ def test_native_worker_uses_one_operator_classified_catalog_read(tmp_path, maste
         try:
             assert worker.run_once()
             assert not worker.run_once()
-            assert client.get(turns).json()["items"][0]["state"] == "completed"
+            latest = client.get(turns).json()["items"][0]
+            if outcome != "valid":
+                # The first model response incurred known usage even when the tool failed.
+                assert latest["state"] == "completed" and latest["blocked_reason"] == "TOOL_CONTINUATION_STOPPED"
+                assert latest["response_text"] is None
+                assert len(sends) == 1
+                assert len(calls) == (0 if outcome == "catalog_changed" else 1)
+                with worker.factory() as session:
+                    assert session.query(ToolInvocationRow).count() == 0
+                return
+            assert latest["state"] == "completed"
             with worker.factory() as session:
                 receipt = session.query(ToolInvocationRow).one()
                 assert receipt.run_id == started.json()["run_id"] and receipt.grant_id == gid
