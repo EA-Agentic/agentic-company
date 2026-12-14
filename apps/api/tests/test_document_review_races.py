@@ -32,24 +32,27 @@ def test_review_races_bind_exact_revision_and_actor(native_task, signing_key, mo
         def review():
             return reviewer.post(review_url, json=request, headers=auth)
 
-        one, repeated, next_draft = parallel(review, review, lambda: create("Newer draft"))
-        verdict = checked(one, 201)
-        assert checked(repeated, 201) == verdict
-        third = checked(next_draft, 201)
-        assert third["revision"] == 3 and third["artifact_id"] != second["artifact_id"]
-        assert third["content_sha256"] == second["content_sha256"]
-        assert third["latest_review"] is None and third["review_version"] == 0
+        first_feedback, repeated_feedback = parallel(review, review)
+        assert checked(first_feedback, 201) == checked(repeated_feedback, 201)
         assert reviewer.post(review_url, headers=auth, json={**request, "feedback": "Different feedback."}).status_code == 409
         for changes in ({"expected_sha256": "0"*64}, {"expected_revision": 3}, {"expected_review_version": 0}):
             stale = {**request, "request_id": str(uuid4()), "expected_review_version": 1, **changes}
             assert reviewer.post(review_url, headers=auth, json=stale).status_code == 409
-        assert reviewer.post(f"{docs}/{third['id']}/reviews", headers=auth, json=request).status_code == 409
-        history = checked(reviewer.get(review_url, headers=auth), 200)["items"]
-        assert [(row["reviewer"], row["expected_revision"], row["feedback"], row["decision"]) for row in history] == [
-            (identity, 2, request["feedback"], "request_changes")]
         accepted = {**request, "request_id": str(uuid4()), "expected_review_version": 1,
                     "decision": "accepted", "feedback": "The evaluated revision is acceptable."}
-        assert reviewer.post(review_url, headers=auth, json=accepted).status_code == 201
+        def accept():
+            return reviewer.post(review_url, headers=auth, json=accepted)
+
+        first_accept, repeated_accept, next_draft = parallel(accept, accept, lambda: create("Newer draft"))
+        assert checked(first_accept, 201) == checked(repeated_accept, 201)
+        third = checked(next_draft, 201)
+        assert third["revision"] == 3 and third["artifact_id"] != second["artifact_id"]
+        assert third["content_sha256"] == second["content_sha256"]
+        assert third["latest_review"] is None and third["review_version"] == 0
+        assert reviewer.post(f"{docs}/{third['id']}/reviews", headers=auth, json=accepted).status_code == 409
+        history = checked(reviewer.get(review_url, headers=auth), 200)["items"]
+        assert [(row["reviewer"], row["expected_revision"], row["feedback"], row["decision"]) for row in history] == [
+            (identity, 2, request["feedback"], "request_changes"), (identity, 2, accepted["feedback"], "accepted")]
         assert checked(reviewer.get(f"{docs}/{third['id']}/reviews", headers=auth), 200)["items"] == []
         outputs = checked(reviewer.get(f"/api/workspaces/{wid}/deliveries", params={"task_id": task["id"]},
                                        headers=auth), 200)["items"]
