@@ -122,7 +122,14 @@ function Routines({workspaceId,edit,review,local}:{workspaceId:string;edit:boole
             },true)}>Admit exact occurrence (owner only)</UiButton>
           </>}
         </li>;
-      })}</ul>{truncated&&<p>Showing the latest 50 occurrences.</p>}
+      })}</ul>{truncated && <UiButton disabled={busy} onClick={() => void act(async live => {
+        const last = occurrences[occurrences.length - 1];
+        const page = await api.routineOccurrences(workspaceId, selected.id, last.id);
+        if (live()) {
+          setOccurrences(current => [...current, ...page.items]);
+          setTruncated(page.truncated);
+        }
+      })}>Load older occurrences</UiButton>}
       {output&&<section aria-label="Routine occurrence output"><h5>Occurrence output</h5><p>State: {output.value.state}. A published response is not functional QA evidence.</p>
         {output.value.candidate_sha256&&<p>Candidate SHA-256: <code style={{overflowWrap:'anywhere'}}>{output.value.candidate_sha256}</code></p>}
         {output.value.output_contract&&<><h6>Reviewed output contract</h6><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{output.value.output_contract}</p></>}
