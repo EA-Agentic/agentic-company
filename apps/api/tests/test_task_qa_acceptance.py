@@ -139,6 +139,19 @@ def test_sandbox_boundary():
             assert deliver_one(factory) and execute_one(factory, root) and deliver_one(factory)
             assert static_one(factory, root) and deliver_one(factory)
             execution_id = approved.json()["execution_id"]
+            def current_delivery():
+                response = client.get(task_url + "/develop", headers=auth("quality"))
+                assert response.status_code == 200, response.text
+                view = response.json()
+                assert view["execution_id"] == execution_id and view["patch_id"] == proposal["id"]
+                assert view["artifact"]["source_sha256"] == sha256(replacement.encode()).hexdigest()
+                assert view["release_ready"] is False
+                return view
+
+            initial_delivery = current_delivery()
+            assert initial_delivery["functional_tests"] == "not_run"
+            assert initial_delivery["functional_qa_blocker"] == "QA_RECIPE_NOT_TRUSTED"
+            assert not initial_delivery["reviewed_functional_evidence"]
             manifest = {"workspace_id": wid, "mission_id": mid, "execution_id": execution_id,
                         "artifact": path, "recipe": "pytest", "files": [
                             {"path": f, "sha256": sha256((location / f).read_bytes()).hexdigest()} for f in (path, test_path)
@@ -146,6 +159,7 @@ def test_sandbox_boundary():
             pin = dict(wid=wid, mid=mid, tid=task["id"], manifest=manifest, image="agentic-company-qa-python:local")
             assert pin_recipe(factory, root, **pin)["state"] == "pinned"
             assert pin_recipe(factory, root, **pin)["state"] == "already_pinned"
+            assert current_delivery()["functional_qa_blocker"] == "QA_TRUSTED_RUN_REQUIRED"
             url = task_url + "/functional-qa"
             queued = client.post(url, headers=auth("author"), json={"confirm": True, "expected_version": version})
             assert queued.status_code == 202, queued.text
@@ -194,6 +208,17 @@ def test_sandbox_boundary():
             assert evidence["state"] == ("review_accepted" if passes else "rework_required")
             assert evidence["review"]["verdict"] == review["verdict"]
             assert evidence["review"]["reviewer_is_current_user"] is True
+            reviewed_delivery = current_delivery()
+            assert reviewed_delivery["reviewed_functional_evidence"] is passes
+            assert reviewed_delivery["functional_tests"] == ("passed" if passes else "failed")
+            assert reviewed_delivery["functional_qa"]["evidence_run_id"] == details["evidence_run_id"]
+            outputs = client.get(f"/api/workspaces/{wid}/deliveries", params={"task_id": task["id"]},
+                                 headers=auth("quality"))
+            assert outputs.status_code == 200, outputs.text
+            qa_output, = [item for item in outputs.json()["items"] if item["source_kind"] == "functional_qa"]
+            assert qa_output["review"]["decision"] == review["verdict"]
+            assert qa_output["functional_tests"] == reviewed_delivery["functional_tests"]
+            assert qa_output["release_ready"] is False
             observed = client.get(url, headers=auth("observer")).json()["review"]
             assert observed["reviewer_is_current_user"] is False
             assert observed["reviewer_ref"] == evidence["review"]["reviewer_ref"]
