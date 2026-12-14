@@ -1,5 +1,7 @@
 # Master phase roadmap
 
+> **Product direction update — 2026-12-14:** Read [Workrooms and capability composition](WORKROOMS.md) before interpreting P09–P11. Workrooms are composed experiences; reusable domain modules own capabilities. The original App/Studio package descriptions and machine catalog below remain the baseline until scoped contract reconciliation; do not activate conflicting packets. No gate, dependency, runtime or acceptance is changed by this documentation update.
+
 This is the readable view of [master-program.json](master-program.json). IDs are separate from existing canonical phases. For execution rules and activation see [master authority](README.md) and [Codex handoff](CODEX_HANDOFF.md). All new expansion packages begin planned / NOT_RUN. Exact implementation paths, locks, tests and child-card dependencies are frozen after source audit using [the packet template](WORK_PACKET.md).
 
 | Phase | Program | Depends on | Work breakdown |

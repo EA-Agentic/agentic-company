@@ -1,5 +1,7 @@
 # Agentic Application Platform and Studio architecture
 
+> **Product direction update — 2026-12-14:** Read [Workrooms and capability composition](WORKROOMS.md) before interpreting P09–P11. Workrooms are composed experiences; reusable domain modules own capabilities. The original App/Studio package descriptions and machine catalog below remain the baseline until scoped contract reconciliation; do not activate conflicting packets. No gate, dependency, runtime or acceptance is changed by this documentation update.
+
 Proposed target architecture for MASTER-P09–P11, with the native runtime, memory, workflow, Workbench, routing, identity and design dependencies in MASTER-P00–P08. Read [the master roadmap](ROADMAP.md), [native architecture](../ARCHITECTURE.md), [native contracts](../CONTRACTS.md) and [decisions](../DECISIONS.md). These are implementation requirements and architectural defaults, not currently supported routes or deployed services.
 
 ## 1. Product and ownership model
