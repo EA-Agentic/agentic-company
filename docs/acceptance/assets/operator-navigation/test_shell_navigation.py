@@ -80,6 +80,7 @@ def test_shell_preserves_scope_and_keyboard_navigation(tmp_path, width, theme):
                 expect(trigger if mobile else find).to_be_focused()
                 page.keyboard.press("Control+k")
                 query.fill("Tasks")
+                expect(page.get_by_role("option", name="Tasks Work Page")).to_have_attribute("aria-selected", "true")
                 query.press("Enter")
                 expect(page).to_have_url(base + "/tasks")
                 expect(trigger if mobile else find).to_be_focused()
