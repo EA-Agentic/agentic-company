@@ -276,6 +276,7 @@ def register_knowledge_source_routes(app: FastAPI, factory: sessionmaker):
             previous = session.scalar(select(KnowledgeRevisionRow).where(
                 KnowledgeRevisionRow.source_id == source_id, KnowledgeRevisionRow.request_key == key))
             if previous:
+                require_knowledge_origin(session, previous, actor)
                 if previous.content != payload.content:
                     raise HTTPException(409, "Request ID already used for another revision")
                 return _source_view(source, actor, previous)
