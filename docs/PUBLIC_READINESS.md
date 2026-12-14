@@ -16,7 +16,7 @@ The initial alpha evaluates installing the software, setting up a fresh workspac
 
 ## Metrics, logs and audit
 
-**Current:** workspace admins can see active model queue counts, age of the oldest item, recent state counts and diagnostic reasons. Model runs have cost and state records. In OIDC mode, workspace admins can filter and page through recorded security events by action, and download the latest 500 matching records in an audited export.
+**Current:** workspace admins can see active model queue counts, age of the oldest item, recent state counts and diagnostic reasons. Model runs have cost and state records. In OIDC mode, workspace admins can filter and page through recorded security events by action, and download matching records in audited pages of up to 500.
 
 **Next:** emit structured correlated logs and OpenTelemetry spans across API, queue, model and tool, with prompt and result bodies opt-in. Expose internal Prometheus metrics for request rate, error rate, latency, queue age, stalled leases and resource use. Keep tenant and Run IDs out of metric labels. Use explicit health objectives and test an alert and recovery. Define audit retention and a separate protected sink. Use n8n's internal scrape pattern for service metrics and Langfuse's per-call trace and cost evidence for agent runs. [n8n Prometheus setup](https://github.com/n8n-io/n8n-docs/blob/main/docs/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-prometheus-metrics.md) · [Langfuse usage and cost tracking](https://langfuse.com/docs/observability/features/token-and-cost-tracking)
 
