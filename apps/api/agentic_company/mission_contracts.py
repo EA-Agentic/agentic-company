@@ -18,6 +18,8 @@ from agentic_company.db import (
     MissionTaskWorkReportRow, ModelBudgetReservationRow, ModelRunRow,
     QAAuditRow, TaskDeliveryRow,
 )
+from agentic_company.model_budget_units import BudgetUnit
+from agentic_company.model_budgets import MAX_MICROUSD
 from agentic_company.conversations import principal
 from agentic_company.managed_artifacts import readable_artifact, verified_content, visible_artifact
 from agentic_company.security_models import WorkspaceMemberRow
@@ -70,6 +72,21 @@ class SourceReference(BaseModel):
     sha256: str = Field(pattern=SHA_PATTERN)
 
 
+class NativeTaskPolicy(BaseModel):
+    """Optional tighter limits for each native Task reservation in this revision."""
+
+    model_config = ConfigDict(extra="forbid", strict=True)
+    budget_unit: BudgetUnit
+    max_reservation_millionths: int = Field(ge=0, le=MAX_MICROUSD)
+    # Native Task execution only supports tool-free text. A larger tool profile
+    # requires a separately implemented and reviewed admission contract.
+    tool_policy: Literal["disabled"]
+
+    def require_quote(self, quote):
+        if quote.currency != self.budget_unit or quote.reservation_amount > self.max_reservation_millionths:
+            raise HTTPException(409, "Native Task quote exceeds the approved reservation policy")
+
+
 class MissionContract(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     schema_version: Literal[1] = 1
@@ -83,6 +100,12 @@ class MissionContract(BaseModel):
     non_goals: list[str] = Field(default_factory=list, max_length=40)
     source_refs: list[SourceReference] = Field(default_factory=list, max_length=32)
     output_contract: dict = Field(default_factory=dict)
+
+    native_task_policy: NativeTaskPolicy | None = None
+
+    def canonical_content(self):
+        # Older revisions and exact idempotency keys retain their original bytes.
+        return self.model_dump(mode="json", exclude={"native_task_policy"} if self.native_task_policy is None else set())
 
     @model_validator(mode="after")
     def unique_and_linked(self):
@@ -98,7 +121,7 @@ class MissionContract(BaseModel):
             raise ValueError("Every criterion must reference a declared requirement")
         if len(set((item.kind, item.object_id, item.revision) for item in self.source_refs)) != len(self.source_refs):
             raise ValueError("Duplicate source reference")
-        if len(_canonical(self.model_dump(mode="json"))) > 64 * 1024:
+        if len(_canonical(self.canonical_content())) > 64 * 1024:
             raise ValueError("Mission contract exceeds the supported size")
         return self
 
@@ -420,7 +443,7 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
                 MissionContractRevisionRow.workspace_id == workspace_id,
                 MissionContractRevisionRow.request_key == str(payload.request_id),
             ))
-            encoded = _canonical(payload.contract.model_dump(mode="json")).decode("utf-8")
+            encoded = _canonical(payload.contract.canonical_content()).decode("utf-8")
             digest = _hash(encoded.encode("utf-8"))
             if existing:
                 if (existing.mission_id != mission_id or existing.source_plan_sha256 != plan_sha or
