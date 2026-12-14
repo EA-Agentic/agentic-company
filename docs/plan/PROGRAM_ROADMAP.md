@@ -103,6 +103,8 @@ Derived from program.json and both progress ledgers. **Done** means accepted evi
 | M9 — Release & Adoption | 5 | 0 | 2 | 3 | 0 | 40.0% | 0.0% |
 | **Total** | 171 | 52 | 104 | 12 | 3 | 91.2% | 30.4% |
 
+[Managed session and delivery revocation](../acceptance/MANAGED_REVOCATION.md) records E-IDN-03. [Configuration history and current access](../acceptance/CONFIGURATION_HISTORY_GATE.md) records E-GATE-01.
+
 Accepted additions include A-04, E-FND-04, E-GATE-00, E-VER-04, DEL-06 and UX-03. The [configuration journey and Run provenance evidence](../acceptance/CONFIGURATION_JOURNEYS.md) records the verified states, exact source and database roles.
 
 - Source follow-up after the latest acceptance: PR #155 addresses the known unavailable-output document eligibility and exclusive-format contradiction; PR #156 adds the strict prompt-versioned native text delivery path. [Task text contract](NATIVE_TASK_TEXT_DELIVERY_20261213.md). The optional [reviewed release requirement](TASK_RELEASE_BINDING_20261213.md) matches live Task admission to exact validation-release dependencies, not runtime activation. All these source changes await independent verification; no additional acceptance is asserted.

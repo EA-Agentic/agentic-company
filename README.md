@@ -26,6 +26,8 @@ Derived from program.json and both progress ledgers. **Done** means accepted evi
 | M9 — Release & Adoption | 5 | 0 | 2 | 3 | 0 | 40.0% | 0.0% |
 | **Total** | 171 | 52 | 104 | 12 | 3 | 91.2% | 30.4% |
 
+[Managed session and delivery revocation](docs/acceptance/MANAGED_REVOCATION.md) records E-IDN-03. [Configuration history and current access](docs/acceptance/CONFIGURATION_HISTORY_GATE.md) records E-GATE-01.
+
 Accepted additions include A-04, E-FND-04, E-GATE-00, E-VER-04, DEL-06 and UX-03. The [configuration journey and Run provenance evidence](docs/acceptance/CONFIGURATION_JOURNEYS.md) records the verified states, exact source and database roles.
 
 - [Development closure and 171-card review matrix](docs/plan/FINAL_DEVELOPMENT_COMPLETION_REPORT.md) records the integrated changes and the outstanding functional checks.
