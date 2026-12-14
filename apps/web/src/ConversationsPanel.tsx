@@ -122,6 +122,7 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
         const revoked = !!assistantDesk && (assistantDesk.archived || (!!access && !access.edit));
         if (previousDrafts.current === privateDrafts && !revoked) return;
         previousDrafts.current = privateDrafts;
+        if (revoked) privateDrafts?.clear();
         // An unsent new request belongs to the identity-keyed workspace form.
         // Session recovery verifies that same identity before enabling it again.
         if (assistantDesk && startNew && !revoked && !assistantPending.current) return;

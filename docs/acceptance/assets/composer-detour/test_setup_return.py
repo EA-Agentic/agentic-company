@@ -11,7 +11,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from acceptance_spa import serve
 from agentic_company.main import create_app
-from test_security import secured, signing_key  # noqa: F401
+from test_security import grant, secured, signing_key, workspace  # noqa: F401
 
 
 @pytest.mark.parametrize("theme", ["light", "dark"])
@@ -220,3 +220,24 @@ def test_clipboard_image_and_home_handoff(tmp_path):
         assert project.status_code == 201
         with serve(app, Path("apps/web/dist").resolve()) as url:
             check(url, wid, "/usr/bin/google-chrome")
+
+def test_confirmed_downgrade_discards_draft_before_editor_access_returns(secured):
+    client, app, token, _ = secured
+    wid = workspace(client, token, name="Packing")
+    grant(client, token, wid, "dispatcher", "editor")
+    with serve(app, Path("apps/web/dist").resolve()) as url, sync_playwright() as pw:
+        with pw.chromium.launch(executable_path="/usr/bin/google-chrome") as browser:
+            page = browser.new_page(extra_http_headers={"Authorization": "Bearer " + token("dispatcher")})
+            page.goto(f"{url}/workspaces/{wid}/assistant")
+            field = page.get_by_role("textbox", name="Message the Assistant")
+            field.fill("Private packing request")
+            page.locator(".assistant-composer input[type=file]").set_input_files({
+                "name": "packing.txt", "mimeType": "text/plain", "buffer": b"private count"})
+            grant(client, token, wid, "dispatcher", "viewer")
+            page.get_by_role("button", name="Refresh access").click()
+            expect(page.get_by_text("viewer access", exact=True)).to_be_visible()
+            expect(field).to_have_count(0)
+            grant(client, token, wid, "dispatcher", "editor")
+            page.get_by_role("button", name="Refresh access").click()
+            expect(field).to_have_value("")
+            expect(page.get_by_role("list", name="Draft attachments", include_hidden=True)).to_have_count(0)
