@@ -1,0 +1,221 @@
+{
+  "source": "3c4fc9f32a9f7d3dce9e7f3d44d01ba75aa58461",
+  "tree": "5bcdab63bac72d7714432c9520dae638917ac36e",
+  "databases": {
+    "sqlite": {
+      "counts": {
+        "tests": 24,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1
+      },
+      "seconds": 109.36,
+      "cases": [
+        {
+          "case": "tests.test_contract_drift::test_withdrawn_contract_input_blocks_admitted_task_dispatch[declared-input]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-none]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-skill-deactivated]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-knowledge-replaced]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-send]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-delivery]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_quote_for_a_document_reference_reports_its_worker_boundary",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_restricted_source_predicate_only_reveals_exact_run_eligibility",
+          "status": "skipped",
+          "reason": "Restricted PostgreSQL login required"
+        },
+        {
+          "case": "tests.test_contract_drift::test_concurrent_contract_change_and_stale_admission_cannot_expand_active_scope",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_native_task_admission_pins_attempt_and_fences_worker[False]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_native_task_admission_pins_attempt_and_fences_worker[True]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_delegated_leaf_stays_within_its_reviewed_profile[True]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_settled_task_rework_requires_a_fresh_exact_admission",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_unknown_native_task_cannot_rework_or_resend",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_worker_rechecks_task_generation_at_provider_boundaries[before-send]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_worker_rechecks_task_generation_at_provider_boundaries[after-send]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_readiness_distinguishes_reviewed_document_advice_and_qa[typed_evidence]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_unknown_native_result_cannot_satisfy_document_prerequisite[typed_evidence]",
+          "status": "passed"
+        },
+        {
+          "case": "::test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+          "status": "passed"
+        },
+        {
+          "case": "::test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+          "status": "passed"
+        },
+        {
+          "case": "::test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+          "status": "passed"
+        },
+        {
+          "case": "::test_stale_confirmation_never_relinks[declared-input-stale-task]",
+          "status": "passed"
+        },
+        {
+          "case": "::test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_mission_contract_clarification::test_clarify_and_replace_a_conflicting_contract",
+          "status": "passed"
+        }
+      ]
+    },
+    "postgres": {
+      "counts": {
+        "tests": 24,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "seconds": 83.553,
+      "cases": [
+        {
+          "case": "tests.test_contract_drift::test_withdrawn_contract_input_blocks_admitted_task_dispatch[declared-input]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-none]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-skill-deactivated]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-knowledge-replaced]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-send]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-delivery]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_quote_for_a_document_reference_reports_its_worker_boundary",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_restricted_source_predicate_only_reveals_exact_run_eligibility",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_contract_drift::test_concurrent_contract_change_and_stale_admission_cannot_expand_active_scope",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_native_task_admission_pins_attempt_and_fences_worker[False]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_native_task_admission_pins_attempt_and_fences_worker[True]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_delegated_leaf_stays_within_its_reviewed_profile[True]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_settled_task_rework_requires_a_fresh_exact_admission",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_unknown_native_task_cannot_rework_or_resend",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_worker_rechecks_task_generation_at_provider_boundaries[before-send]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_worker_rechecks_task_generation_at_provider_boundaries[after-send]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_readiness_distinguishes_reviewed_document_advice_and_qa[typed_evidence]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_task_native_execution::test_unknown_native_result_cannot_satisfy_document_prerequisite[typed_evidence]",
+          "status": "passed"
+        },
+        {
+          "case": "::test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+          "status": "passed"
+        },
+        {
+          "case": "::test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+          "status": "passed"
+        },
+        {
+          "case": "::test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+          "status": "passed"
+        },
+        {
+          "case": "::test_stale_confirmation_never_relinks[declared-input-stale-task]",
+          "status": "passed"
+        },
+        {
+          "case": "::test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]",
+          "status": "passed"
+        },
+        {
+          "case": "tests.test_mission_contract_clarification::test_clarify_and_replace_a_conflicting_contract",
+          "status": "passed"
+        }
+      ]
+    }
+  }
+}
