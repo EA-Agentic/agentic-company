@@ -26084,9 +26084,1251 @@
             "role_context": "restricted_database_roles",
             "schema_revision": "0139_task_document_returns"
           }
+        },
+        {
+          "schema_version": 1,
+          "id": "run-06-api-unit-delivery-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "17aa8c96a501c427eb7f173260c91d23a5a868e5",
+          "source_tree": "7542cf164d8d14788e4456f7e73c4a33756814fa",
+          "tested_commit": "17aa8c96a501c427eb7f173260c91d23a5a868e5",
+          "tested_tree": "7542cf164d8d14788e4456f7e73c4a33756814fa",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/17aa8c96a501c427eb7f173260c91d23a5a868e5"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-delivery-sqlite-20261214",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+            "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+            "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields0]",
+            "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields1]",
+            "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields2]",
+            "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields3]",
+            "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields4]",
+            "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields5]",
+            "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_framing_keeps_the_reference_only_final_contract",
+            "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_task_child_preserves_admitted_provider_framing",
+            "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+            "apps/api/tests/test_native_task_text_delivery.py::test_invalid_literal_unicode_is_a_typed_protocol_error",
+            "apps/api/tests/test_document_reference_resolution.py::test_nested_document_boundaries",
+            "apps/api/tests/test_native_continuations.py::test_resume_quote_cannot_be_used_for_another_turn_or_workspace",
+            "apps/api/tests/test_native_continuations.py::test_paused_before_first_send_resumes_once_and_stays_with_its_turn",
+            "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[parent-call-manifest]",
+            "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[checkpoint-digest]",
+            "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[other-turn-parent]",
+            "apps/api/tests/test_native_continuations.py::test_price_change_after_pause_cannot_increase_reserved_allowance",
+            "apps/api/tests/test_native_continuations.py::test_worker_reports_changed_checkpoint_as_requiring_review",
+            "apps/api/tests/test_run_capabilities.py::test_quote_is_ordered_finite_and_scope_checked",
+            "apps/api/tests/test_run_capabilities.py::test_worker_binds_both_results_to_the_exact_continuation_payload",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant",
+            "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[revoked]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[unknown]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_completed_child_rework_uses_exact_run",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_delegation_parent_change_invalidates_child_confirmation[True]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[document]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[input_required]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[unknown]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[claimed-unsent]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[sent]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[unknown]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_credit_continuation_keeps_distinct_budget_unit",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-stale-task]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]",
+            "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_fresh_task_child_final_with_no_available_output",
+            "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_document_creation_respects_task_output_readiness"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields0]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields1]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields2]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields3]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields4]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields5]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_framing_keeps_the_reference_only_final_contract",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_task_child_preserves_admitted_provider_framing",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_invalid_literal_unicode_is_a_typed_protocol_error",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_document_reference_resolution.py::test_nested_document_boundaries",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_document_reference_resolution.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_resume_quote_cannot_be_used_for_another_turn_or_workspace",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_paused_before_first_send_resumes_once_and_stays_with_its_turn",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[parent-call-manifest]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[checkpoint-digest]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[other-turn-parent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_price_change_after_pause_cannot_increase_reserved_allowance",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_reports_changed_checkpoint_as_requiring_review",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_quote_is_ordered_finite_and_scope_checked",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_worker_binds_both_results_to_the_exact_continuation_payload",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[revoked]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[unknown]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_completed_child_rework_uses_exact_run",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_delegation_parent_change_invalidates_child_confirmation[True]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[document]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[input_required]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[unknown]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[claimed-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[sent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[unknown]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_credit_continuation_keeps_distinct_budget_unit",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-stale-task]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_fresh_task_child_final_with_no_available_output",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_document_creation_respects_task_output_readiness",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py"
+              ]
+            }
+          ],
+          "executed": 50,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/native-delivery-20261214/closure-sqlite.json",
+          "reason": "Exact source Task continuation, verification and typed delivery checks. The companion full run manifest includes all collected selectors."
+        },
+        {
+          "schema_version": 1,
+          "id": "run-06-api-scope-delivery-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "17aa8c96a501c427eb7f173260c91d23a5a868e5",
+          "source_tree": "7542cf164d8d14788e4456f7e73c4a33756814fa",
+          "tested_commit": "17aa8c96a501c427eb7f173260c91d23a5a868e5",
+          "tested_tree": "7542cf164d8d14788e4456f7e73c4a33756814fa",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/17aa8c96a501c427eb7f173260c91d23a5a868e5"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-delivery-sqlite-20261214",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+            "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+            "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_task_child_preserves_admitted_provider_framing",
+            "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+            "apps/api/tests/test_native_continuations.py::test_resume_quote_cannot_be_used_for_another_turn_or_workspace",
+            "apps/api/tests/test_native_continuations.py::test_paused_before_first_send_resumes_once_and_stays_with_its_turn",
+            "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[parent-call-manifest]",
+            "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[checkpoint-digest]",
+            "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[other-turn-parent]",
+            "apps/api/tests/test_native_continuations.py::test_price_change_after_pause_cannot_increase_reserved_allowance",
+            "apps/api/tests/test_native_continuations.py::test_worker_reports_changed_checkpoint_as_requiring_review",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[revoked]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[unknown]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_completed_child_rework_uses_exact_run",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_delegation_parent_change_invalidates_child_confirmation[True]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[document]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[input_required]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[unknown]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[claimed-unsent]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[sent]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[unknown]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_credit_continuation_keeps_distinct_budget_unit",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-stale-task]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]",
+            "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_fresh_task_child_final_with_no_available_output",
+            "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_document_creation_respects_task_output_readiness"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_task_child_preserves_admitted_provider_framing",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_resume_quote_cannot_be_used_for_another_turn_or_workspace",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_paused_before_first_send_resumes_once_and_stays_with_its_turn",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[parent-call-manifest]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[checkpoint-digest]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[other-turn-parent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_price_change_after_pause_cannot_increase_reserved_allowance",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_reports_changed_checkpoint_as_requiring_review",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[revoked]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[unknown]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_completed_child_rework_uses_exact_run",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_delegation_parent_change_invalidates_child_confirmation[True]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[document]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[input_required]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[unknown]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[claimed-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[sent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[unknown]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_credit_continuation_keeps_distinct_budget_unit",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-stale-task]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_fresh_task_child_final_with_no_available_output",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_document_creation_respects_task_output_readiness",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py"
+              ]
+            }
+          ],
+          "executed": 38,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/native-delivery-20261214/closure-sqlite.json",
+          "reason": "Exact source Task continuation, verification and typed delivery checks. The companion full run manifest includes all collected selectors."
+        },
+        {
+          "schema_version": 1,
+          "id": "run-06-postgres-delivery-20261214",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "17aa8c96a501c427eb7f173260c91d23a5a868e5",
+          "source_tree": "7542cf164d8d14788e4456f7e73c4a33756814fa",
+          "tested_commit": "17aa8c96a501c427eb7f173260c91d23a5a868e5",
+          "tested_tree": "7542cf164d8d14788e4456f7e73c4a33756814fa",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/17aa8c96a501c427eb7f173260c91d23a5a868e5"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-delivery-postgres-20261214",
+            "roles": [
+              "agentic_company_api",
+              "agentic_company_model_worker"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+            "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+            "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_task_child_preserves_admitted_provider_framing",
+            "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+            "apps/api/tests/test_native_continuations.py::test_resume_quote_cannot_be_used_for_another_turn_or_workspace",
+            "apps/api/tests/test_native_continuations.py::test_paused_before_first_send_resumes_once_and_stays_with_its_turn",
+            "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[parent-call-manifest]",
+            "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[checkpoint-digest]",
+            "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[other-turn-parent]",
+            "apps/api/tests/test_native_continuations.py::test_price_change_after_pause_cannot_increase_reserved_allowance",
+            "apps/api/tests/test_native_continuations.py::test_worker_reports_changed_checkpoint_as_requiring_review",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[revoked]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[unknown]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_completed_child_rework_uses_exact_run",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_delegation_parent_change_invalidates_child_confirmation[True]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[document]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[input_required]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[unknown]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[claimed-unsent]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[sent]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[unknown]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_credit_continuation_keeps_distinct_budget_unit",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-stale-task]",
+            "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]",
+            "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_fresh_task_child_final_with_no_available_output",
+            "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_document_creation_respects_task_output_readiness"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_task_child_preserves_admitted_provider_framing",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_resume_quote_cannot_be_used_for_another_turn_or_workspace",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_paused_before_first_send_resumes_once_and_stays_with_its_turn",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[parent-call-manifest]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[checkpoint-digest]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[other-turn-parent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_price_change_after_pause_cannot_increase_reserved_allowance",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_continuations.py::test_worker_reports_changed_checkpoint_as_requiring_review",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_continuations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-proven-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-after-completed-read]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[revoked]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[unknown]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_completed_child_rework_uses_exact_run",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_delegation_parent_change_invalidates_child_confirmation[True]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[document]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[input_required]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[unknown]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[claimed-unsent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[sent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[unknown]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_credit_continuation_keeps_distinct_budget_unit",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-stale-task]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_fresh_task_child_final_with_no_available_output",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py::test_document_creation_respects_task_output_readiness",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/continuation-rerun-20261213/typed/test_typed_final.py"
+              ]
+            }
+          ],
+          "executed": 38,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/native-delivery-20261214/closure-postgres.json",
+          "reason": "Exact source Task continuation, verification and typed delivery checks. The companion full run manifest includes all collected selectors.",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "native-delivery-postgres-20261214",
+            "configuration_sha256": "e17fd8f6cfaa61f0c28414ed04dadbd0868239269f120b39b7cf9f72d5e56933",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0141_task_native_continuations"
+          }
         }
       ],
-      "notes": "Continuation lineage and call checkpoint ORM mappings now match migration 0110; model worker can record exact tool-call checkpoint columns but cannot modify parent lineage. Resume security and migration acceptance pending.\nPR #57: Correct call context availability and last-call sequence checks, require identical harness profile on continuation, import SQLAlchemy Session and compare the current attempt request key to the mutable Turn request key. This fixes identified source defects; resume and migration acceptance pending. PR #91: Shared Run linker recognizes the exact compacted transcript for reviewed long-history admission. No acceptance. No new acceptance evidence.\nPR #107: Corrected trailing not-sent call comparison using the composite Run/sequence identity. Read-only parent revalidation can resolve the sole exact relinked Turn of a paused Run via a scoped child and current matching durable policies. Resume requires unchanged authority and non-increased allowance, with exact checkpoint present in sent context. Repeated resume, broad recovery and actual evidence remain open.\nParallel validation 2026-12-06: Both ordinary pause positions preserved exact history and yielded one child. A paused Run with one exhausted grant and another usable grant cannot obtain a resume quote. Reserved production change is handed to the M2 owner. RUN-05 remains unaccepted.\nPR #111 follow-up: both pause positions, reduced and exhausted allowance, text-only child, both cost units, exact concurrent replay, revoked/unknown denial, and a pending proposal without a receipt passed. RUN-05 remains unaccepted and the remaining cross-scope checkpoint cases are open.\nCross-Turn/Workspace denial, rejected changed receipt manifest and price, and existing reduced-budget replay passed. Two continuation lifecycle failures and the RUN-05 predecessor remain open under issue #121. See docs/acceptance/native-gates-20261206.md.\nVerified no-call pause/resume, exact checkpoint denial, fail-closed contradictory reservation generations and retained USD/Codex-credit allowance. RUN-05 and full Task-linked authority remain open. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\nContinuation scope, idempotency, corrupt checkpoint and reduced allowance revalidated. RUN-05 predecessor is open. See docs/acceptance/contract-input-20261207.md (PR #136).\nRUN-05 predecessor passed. Conversation continuation, scoped checkpoint refusal and reduced reservations passed. Same-attempt Task checkpoint continuation is outside the implemented contract; full Task-linked resume acceptance remains open. See docs/acceptance/contract-input-20261207.md (PR #136).\nMigration 0141 upgrades and restores on both engines. Restricted role checks pass. API import fails on the integrated candidate (#150), blocking same-attempt dispatch, replay protection, settlement and delivery acceptance. See docs/acceptance/task-continuation-20261207.md (PR #151).\nSame-attempt child lifecycle, settled rework, sent/unknown protection and input resolution now pass on both engines. Positive typed final delivery remains open in #153; creation from a withheld typed final returned HTTP 201 on both databases (#154). See docs/acceptance/assets/continuation-rerun-20261213/results.json."
+      "notes": "Continuation lineage and call checkpoint ORM mappings now match migration 0110; model worker can record exact tool-call checkpoint columns but cannot modify parent lineage. Resume security and migration acceptance pending.\nPR #57: Correct call context availability and last-call sequence checks, require identical harness profile on continuation, import SQLAlchemy Session and compare the current attempt request key to the mutable Turn request key. This fixes identified source defects; resume and migration acceptance pending. PR #91: Shared Run linker recognizes the exact compacted transcript for reviewed long-history admission. No acceptance. No new acceptance evidence.\nPR #107: Corrected trailing not-sent call comparison using the composite Run/sequence identity. Read-only parent revalidation can resolve the sole exact relinked Turn of a paused Run via a scoped child and current matching durable policies. Resume requires unchanged authority and non-increased allowance, with exact checkpoint present in sent context. Repeated resume, broad recovery and actual evidence remain open.\nParallel validation 2026-12-06: Both ordinary pause positions preserved exact history and yielded one child. A paused Run with one exhausted grant and another usable grant cannot obtain a resume quote. Reserved production change is handed to the M2 owner. RUN-05 remains unaccepted.\nPR #111 follow-up: both pause positions, reduced and exhausted allowance, text-only child, both cost units, exact concurrent replay, revoked/unknown denial, and a pending proposal without a receipt passed. RUN-05 remains unaccepted and the remaining cross-scope checkpoint cases are open.\nCross-Turn/Workspace denial, rejected changed receipt manifest and price, and existing reduced-budget replay passed. Two continuation lifecycle failures and the RUN-05 predecessor remain open under issue #121. See docs/acceptance/native-gates-20261206.md.\nVerified no-call pause/resume, exact checkpoint denial, fail-closed contradictory reservation generations and retained USD/Codex-credit allowance. RUN-05 and full Task-linked authority remain open. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\nContinuation scope, idempotency, corrupt checkpoint and reduced allowance revalidated. RUN-05 predecessor is open. See docs/acceptance/contract-input-20261207.md (PR #136).\nRUN-05 predecessor passed. Conversation continuation, scoped checkpoint refusal and reduced reservations passed. Same-attempt Task checkpoint continuation is outside the implemented contract; full Task-linked resume acceptance remains open. See docs/acceptance/contract-input-20261207.md (PR #136).\nMigration 0141 upgrades and restores on both engines. Restricted role checks pass. API import fails on the integrated candidate (#150), blocking same-attempt dispatch, replay protection, settlement and delivery acceptance. See docs/acceptance/task-continuation-20261207.md (PR #151).\nSame-attempt child lifecycle, settled rework, sent/unknown protection and input resolution now pass on both engines. Positive typed final delivery remains open in #153; creation from a withheld typed final returned HTTP 201 on both databases (#154). See docs/acceptance/assets/continuation-rerun-20261213/results.json.\n2026-12-14: All declared predecessors are done. On 17aa8c96, same-attempt continuation, changed-source refusal before confirming the child, frozen framing, unknown/send fencing, settlement, exact bytes and independent review passed (50 SQLite and 49 in the restricted PostgreSQL harness). Historical failures remain recorded. Verify the separate live authority change after confirmation and before child dispatch before final acceptance."
     },
     "RUN-07": {
       "status": "done",
