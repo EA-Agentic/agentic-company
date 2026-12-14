@@ -91,3 +91,38 @@ def test_workspace_view_does_not_disclose_another_actors_private_evidence(native
             {"criterion_id": "CRIT-TASK", "current_verdict": "unknown"}]
         assert private["id"] not in str(projection) and private["sha256"] not in str(projection)
         assert signed.post(submit, json=data).status_code == 403
+
+
+@pytest.mark.parametrize("native_task", ["native-wave"], indirect=True)
+def test_completed_run_report_belongs_to_one_task(native_task):
+    from hashlib import sha256
+    from agentic_company.db import ModelRunRow
+
+    api, db, _, _, task_url, task, _, _ = native_task
+    contracts = task_url.rsplit("/tasks/", 1)[0] + "/contracts"
+    first = checked(api.get(contracts), 200)["items"][0]
+    contract = first["contract"]
+    criterion, = contract["criteria"]
+    added = checked(api.post(contracts, json={"request_id": str(uuid4()), "expected_revision": 1,
+        "parent_revision": 1, "source_plan_sha256": first["source_plan_sha256"],
+        "change_summary": "Track the Model Run for its exact Task.",
+        "contract": {**contract, "criteria": [{**criterion, "evidence_class": "model_run"}]}}), 201)
+    pin = {"expected_contract_sha256": added["contract_sha256"]}
+    checked(api.post(contracts + "/2/coverage", json={**pin, "items": first["coverage"]}), 200)
+    checked(api.post(contracts + "/2/approve", json=pin), 200)
+    fixture = (*native_task[:5], checked(api.get(task_url), 200), *native_task[6:])
+    _, execution = continued_task(fixture)
+    dispatch_final(fixture, execution, {"text_deliverable": "Evidence for exactly one Task."})
+    with db() as session:
+        run = session.get(ModelRunRow, execution["run_id"])
+        digest = sha256(run.config_snapshot_json.encode()).hexdigest()
+    data = {"request_id": str(uuid4()), "task_id": task["id"], "evidence_type": "model_run",
+            "evidence_ref_id": execution["run_id"], "evidence_sha256": digest, "check_identity": "CHECK-TASK"}
+    submit = contracts + "/2/criteria/CRIT-TASK/evidence"
+    other = next(tid for tid in first["coverage"][0]["task_ids"] if tid != task["id"])
+    rejected = api.post(submit, json={**data, "task_id": other})
+    assert rejected.status_code == 409 and "output attempt" in rejected.json()["detail"], rejected.text
+    recorded = checked(api.post(submit, json=data), 201)
+    assert recorded["verdict"] == "reported"
+    ledger = checked(api.get(contracts + "/2/evidence"), 200)
+    assert not ledger["verified_completion"] and len(ledger["items"]) == 1

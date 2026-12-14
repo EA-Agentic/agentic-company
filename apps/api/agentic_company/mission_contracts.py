@@ -413,10 +413,27 @@ def _verify_evidence(session, workspace_id, mission_id, plan_sha, task_id, paylo
         ConversationTurnRow.run_id == run.id,
         ConversationTurnRow.state == "completed",
     ).order_by(ConversationTurnRow.created_at.desc()).limit(1))
-    if not turn or turn.response_text is None:
+    if not turn or turn.response_text is None or turn.blocked_reason:
         raise HTTPException(409, "Model Run has no current completed response")
+    from agentic_company.task_native_admission import task_native_attachment_pin
+
+    task = session.get(MissionTaskRow, task_id) if task_id else None
+    if not task or (task.workspace_id, task.mission_id, task.plan_sha256) != (workspace_id, mission_id, plan_sha):
+        raise HTTPException(404, "Task-bound Model Run evidence not found")
+    if task_native_attachment_pin(session, task, turn, run, actor) is None:
+        # A regular conversation has no Task admission. Require an explicit
+        # current document binding before attributing its run to this Task.
+        from agentic_company.mission_documents import document_bytes
+        document = session.scalar(select(MissionDocumentOutputRow).where(
+            MissionDocumentOutputRow.workspace_id == workspace_id, MissionDocumentOutputRow.mission_id == mission_id,
+            MissionDocumentOutputRow.task_id == task_id, MissionDocumentOutputRow.task_plan_sha256 == plan_sha,
+            MissionDocumentOutputRow.turn_id == turn.id, MissionDocumentOutputRow.run_id == run.id,
+        ).order_by(MissionDocumentOutputRow.revision.desc()).limit(1))
+        if not document:
+            raise HTTPException(404, "Task-bound Model Run evidence not found")
+        document_bytes(session, document, actor)
     _context_snapshot(session, turn, run, actor)
-    return "reported", digest, payload.source_revision
+    return "reported", digest, run.id
 
 
 def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> None:
