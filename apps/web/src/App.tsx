@@ -203,7 +203,7 @@ export default function App() {
     <div className="brand">{brand}</div><h1>Sign in to Agentic Company</h1>
     <p>Use your organization account to access your workspaces.</p>
     <a className="primary-button" href="/api/auth/login">Continue to sign in</a></main>;
-    const workspaceSwitcher = auth?.authenticated && <WorkspaceSwitcher key={auth.identity_id ?? 'local'}
+    const workspaceSwitcher = auth?.authenticated && <WorkspaceSwitcher key={`workspace-switcher:${auth.identity_id ?? 'local'}`}
         workspaces={activeWorkspaces} blueprints={blueprints} selected={selected} identityId={auth.identity_id ?? 'local'}
         onNavigate={navigate} workspaceType={selected ? modelNames[blueprints.find(item=>item.id===selected.blueprint_id)?.operating_model ?? 'custom'] : undefined}/>;
     return <div className="app-shell" data-workspace={!!selected}>
@@ -261,7 +261,7 @@ export default function App() {
               aria-expanded={!compactNavigation} title={compactNavigation ? 'Expand navigation' : 'Compact navigation'} onClick={toggleNavigation}>
               <Icon name="panel" size={19}/>
             </button>}
-            {auth.mode === 'oidc' && <AccountMenu key={auth.identity_id} displayName={auth.display_name} onSignOut={() => {
+            {auth.mode === 'oidc' && <AccountMenu key={`account:${auth.identity_id}`} displayName={auth.display_name} onSignOut={() => {
                 void api.logout().then(() => { setCSRFToken(null); window.location.assign('/'); }).catch((cause: Error) => setError(cause.message));
             }}/>}
           </div>}
