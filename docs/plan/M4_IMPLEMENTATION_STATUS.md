@@ -61,3 +61,11 @@ the corresponding routine and acknowledge its exact cue. The list selects
 current decisions before applying its page limit and supports keyset paging.
 Optional updates respect presentation preferences. Broader lifecycle and
 notification-channel delivery remain open.
+
+Routine occurrence history in Goals supports stable paging through older receipts.
+The API validates each cursor against the requested workspace and routine and
+uses the receipt ID to disambiguate equal timestamps. The focused SQLite test
+passed with 52 equal-timestamp receipts. Two real-API browser cases passed
+against the production build at desktop and mobile widths (16.33 seconds).
+The tested changes are in commit 4ac46c48. This extends history inspection
+without changing a canonical card's acceptance.
