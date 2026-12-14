@@ -690,6 +690,8 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
             criterion_tasks = {item["target_id"]: set(item["task_ids"]) for item in coverage
                                if item["target_kind"] == "criterion"}
             viewer = principal(request)
+            security = request.app.state.security
+            principal_is_admin = security.enabled and security.is_platform_admin(request.state.principal)
             for item in evidence:
                 try:
                     criterion = criteria_by_id.get(item.criterion_id)
@@ -705,7 +707,11 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
                         current_verdicts[item.id] = "unknown"
                         continue
                     owner = session.get(WorkspaceMemberRow, (workspace_id, item.actor))
-                    if item.actor != "local-operator" and owner is None:
+                    # A platform administrator can exercise access without a
+                    # workspace membership. Recheck that authority only for the
+                    # authenticated viewer and never infer it for another actor.
+                    if (item.actor != "local-operator" and owner is None
+                            and not (item.actor == viewer and principal_is_admin)):
                         current_verdicts[item.id] = "unknown"
                         continue
                     evidence_payload = CriterionEvidenceCreate(
