@@ -134,6 +134,12 @@ jobs:
         run: python -m pip install -e './apps/api[dev]'
       - name: Capture persisted manual work and the native conversation
         run: python scripts/smoke_workspace_journeys_browser.py --output "$LOCAL_JOURNEY_EVIDENCE_DIR"
+      - name: Verify native configuration history, review and release inspection
+        env:
+          PYTHONPATH: apps/api:apps/api/tests:scripts
+        run: |
+          CONFIG_JOURNEY_CAPTURE_DIR="$LOCAL_JOURNEY_EVIDENCE_DIR/configuration" \
+            python docs/acceptance/assets/config-journeys/browser.py
       - name: Retain synthetic screenshots and result manifest
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

@@ -5,6 +5,13 @@
 - Show initialized empty, evaluated and stale candidate states in the configured workspace. Verify history, review, pipeline, release and denied access on desktop and narrow screens.
 - Verify exact native Run release and dependency pins after live authority changes. Record the three original-program acceptance decisions with [source-bound evidence](docs/acceptance/CONFIGURATION_JOURNEYS.md).
 
+## 2026-12-14 — Workspace operations and validation
+
+- Rotate native advisory dispatch across workspaces, page MCP catalogs within fixed limits, and surface owner-scoped routine review updates in Goals.
+- Bind reviewed conversation excerpts to current Project authority and recheck document origins on consumption. Native text delivery passed on both SQLite and restricted PostgreSQL.
+- Enforce the remaining managed access lease in the browser and verify locally supplied attestation bytes for candidate inspection.
+- Make the workspace command menu reachable by touch from the mobile navigation drawer. [Navigation receipt](docs/acceptance/assets/operator-navigation/README.md).
+
 ## 2026-12-13 — Reviewed release requirement for native Tasks
 
 - Add explicit exact validation-release selection matching in native Task quote/confirmation, immutable Task prompt provenance, original release preservation for checkpoint/input continuation, and Task UI selection/inspection. Current live Agent/Skill, permission and budget fences remain authoritative; no global release activation. [Source contract](docs/plan/TASK_RELEASE_BINDING_20261213.md). Source-only M5 development.
