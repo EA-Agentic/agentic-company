@@ -17,6 +17,7 @@ services:
     restart: unless-stopped
     build: ./apps/api
     environment:
+      AGENTIC_COMPANY_RUNTIME_ACTIVATION_WORKSPACE: "${AGENTIC_COMPANY_RUNTIME_ACTIVATION_WORKSPACE:-}"
       AGENTIC_COMPANY_APPROVED_MCP_URLS: "${AGENTIC_COMPANY_APPROVED_MCP_URLS:-[]}"
       DATABASE_URL: postgresql+psycopg://agentic_company:agentic_company_dev_only@db:5432/agentic_company
       AGENTIC_COMPANY_ALLOWED_GIT_HOSTS: ${AGENTIC_COMPANY_ALLOWED_GIT_HOSTS:-github.com,gitlab.com}

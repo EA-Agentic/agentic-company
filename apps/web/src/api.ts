@@ -249,7 +249,7 @@ export type RunInspection = {id:string;state:string;turn_state:string;blocked_re
   can_cancel?:boolean;can_pause?:boolean;stop_requested?:boolean;stop_reason?:string|null;resume_from_run_id?:string|null;resume_checkpoint_sha256?:string|null;model_calls?:ModelCallEvidence[];
   usage_steps:[number,number][];
   prompt_skills?:{scope:'conversation'|'planning';revisions:{slug:string;version:number;content_sha256:string}[]}|null;
-  configuration_pin?:{sha256:string;identity:{agent:ResourceRevisionRef;skills:ResourceRevisionRef[];configuration_sha256:string;skill_pins_sha256:string}}|null;
+  configuration_pin?:{sha256:string;identity:{runtime_skill_activation?:{release_id:string;generation:number;manifest_sha256:string;skills:string[]};agent:ResourceRevisionRef;skills:ResourceRevisionRef[];configuration_sha256:string;skill_pins_sha256:string}}|null;
   workbench_jobs_href?:string;
   reservation:({state:string;source:'administrator_declared_price'|UnknownChargeSource} & ReservationAmounts)|null;
   unknown_close:({created_at:string} & ChargeAmounts)|null;
@@ -743,6 +743,14 @@ export type ConfigPortableManifest = {format:'agentic-company/config-refs-v1';wo
 export type ConfigImportPreview = {manifest_sha256:string;generation:number;head_commit_id:string|null;protected:boolean;changes:ConfigDelta[]};
 export type ConfigReleaseSummary = {id:string;tag:string;manifest_sha256:string;commit_id:string};
 export type ConfigRelease = {id:string;tag:string;manifest_sha256:string;manifest:{commit_id:string;commit_sha256:string;change_id:string;reviewer:string;review_authority:string;tree:ConfigTree;purpose:string};runtime_activated:false;created_at:string};
+export type RuntimeActivationPreview = {
+  preview_sha256: string;
+  preview: {
+    workspace_id: string; generation: number; release_id: string;
+    previous_release_id: string | null; manifest_sha256: string;
+    skills: { slug: string; generation: number; before: ResourceRevisionRef; after: ResourceRevisionRef }[];
+  };
+};
 export type ConfigChannel = {channel:'sandbox'|'staging';generation:number;release_id:string|null;runtime_activated:false};
 export type ConfigBranch = {name:string;head_commit_id:string|null;generation:number;protected:boolean};
 export type ConfigTree = {schema_version:1;workspace_id:string;entries:{path:string;revision:ResourceRevisionRef}[];dependency_lock:{agent_id:string;skill_revision:ResourceRevisionRef}[];resource_dependencies?:{path:string;revision:ResourceRevisionRef}[]};
@@ -1480,6 +1488,10 @@ export const api = {
   configRelease: (wid:string,id:string) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(id)}`),
   configPublish: (wid:string,body:{request_id:string;tag:string;change_id:string;commit_id:string;expected_commit_sha256:string}) => request<ConfigRelease>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases`,{method:'POST',body:JSON.stringify(body)}),
   configChannel: (wid:string,channel:'sandbox'|'staging') => request<ConfigChannel>(`/workspaces/${encodeURIComponent(wid)}/version-control/channels/${channel}`),
+  configRuntimePreview: (wid:string, rid:string) =>
+    request<RuntimeActivationPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(rid)}/activation-preview`),
+  configActivateRuntime: (wid:string, rid:string, body:{request_id:string;expected_preview_sha256:string;confirm_workspace_activation:true}) =>
+    request<{generation:number}>(`/workspaces/${encodeURIComponent(wid)}/version-control/releases/${encodeURIComponent(rid)}/activate`,{method:'POST',body:JSON.stringify(body)}),
   configSelectChannel: (wid:string,channel:'sandbox'|'staging',body:{request_id:string;release_id:string;manifest_sha256:string;expected_generation:number}) => request<ConfigChannel>(`/workspaces/${encodeURIComponent(wid)}/version-control/channels/${channel}`,{method:'POST',body:JSON.stringify(body)}),
   configPreview: (wid:string,source:string,target:string) => request<ConfigPreview>(`/workspaces/${encodeURIComponent(wid)}/version-control/merge-preview?${new URLSearchParams({source,target})}`),
   evaluationSuites: (wid:string,after?:string) => request<{items:NativeEvaluationSuite[];next_cursor:string|null;evaluated_changes_required:boolean}>(

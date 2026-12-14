@@ -265,6 +265,8 @@ WORKSPACE_ROUTE_POLICY = {
     ("POST", "/api/workspaces/{}/version-control/releases"): "review",
     ("GET", "/api/workspaces/{}/version-control/channels/{}"): "read",
     ("POST", "/api/workspaces/{}/version-control/channels/{}"): "admin",
+    ("GET", "/api/workspaces/{}/version-control/releases/{}/activation-preview"): "admin",
+    ("POST", "/api/workspaces/{}/version-control/releases/{}/activate"): "admin",
     ("GET", "/api/workspaces/{}/version-control/branches/{}/history"): "read",
     ("GET", "/api/workspaces/{}/version-control/commits/{}"): "read",
     ("GET", "/api/workspaces/{}/version-control/compare"): "read",
