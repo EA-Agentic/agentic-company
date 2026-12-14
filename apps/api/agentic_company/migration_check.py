@@ -40,6 +40,7 @@ SCOPE_FOREIGN_KEYS = (
     ("workspace_config_releases", ("workspace_id", "commit_id"), "workspace_config_commits", ("workspace_id", "id")),
     ("workspace_config_releases", ("workspace_id", "change_id"), "workspace_config_changes", ("workspace_id", "id")),
     ("workspace_config_channel_events", ("workspace_id", "release_id"), "workspace_config_releases", ("workspace_id", "id")),
+    ("workspace_config_activations", ("workspace_id", "release_id"), "workspace_config_releases", ("workspace_id", "id")),
     ("registry_skill_imports", ("workspace_id", "package_id"), "registry_skill_packages", ("workspace_id", "id")),
     ("registry_skill_imports", ("workspace_id", "slug", "revision_id"), "skill_revisions", ("workspace_id", "slug", "id")),
     ("identity_managed_memberships", ("workspace_id", "policy_version"), "identity_policy_revisions", ("workspace_id", "version")),

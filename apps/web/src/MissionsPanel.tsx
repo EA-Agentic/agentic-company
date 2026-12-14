@@ -8,6 +8,7 @@ import type { MissionStore } from './useMissions';
 import { missionStatus } from './missionStatus';
 import {persianSpeechLanguage} from './persianSpeechLanguage';
 import { goalPath, workspaceAssistantPath, workspacePath } from './routes';
+import MissionContractReview from './MissionContractReview';
 import ReviewRevision, {reviewRevisionMatches} from './ReviewRevision';
 import { useLinkedSection } from './useLinkedSection';
 import PatchProposalPanel from './PatchProposalPanel';
@@ -158,6 +159,7 @@ export default function MissionsPanel({ workspaceId, store, missionId, taskId, n
             <h4>Acceptance criteria</h4><ul>{mission.proposal.acceptance_criteria.map((item, i) => <li key={i} dir="auto">{item}</li>)}</ul>
             {mission.proposal.open_questions.length > 0 && <div className="mission-questions"><h4>Questions to resolve</h4>
               <PlanQuestions key={mission.id} workspaceId={workspaceId} missionId={mission.id} canRevise={mission.attempts < 3} editable={['proposed','revision_failed','interrupted'].includes(mission.state)} fallbackQuestions={mission.proposal.open_questions} onRevision={store.refresh}/></div>}
+            {hasWork && selected && <MissionContractReview key={workspaceId+mission.id} workspaceId={workspaceId} missionId={mission.id}/>}
             <PlanRevisionHistory workspaceId={workspaceId} missionId={mission.id} planState={mission.state}/>
             {mission.state === 'proposed' && (!mission.assistant_repair || approvalProject) && !needsProject && !repairLoading && !repairError && <>
               {approvalProject && <p>Project · <bdi>{approvalProject.name}</bdi></p>}
