@@ -16,3 +16,7 @@ Retain existing Company hero and identity. Family concept: deep teal/near-black 
 | BRAND-10 | Paused | Separate research only |
 
 Refer to [original branding program](../../../branding/README.md). Codex checks SVG/XML, links, strict docs build and GitHub light/dark/mobile rendering. No claim of visual acceptance. Use honest product status, actual links, distinct ownership and contributor path. Company current public assets remain untouched.
+
+## Publication result
+
+The six existing destination READMEs and 12 local SVG assets were merged on their respective main branches. All SVG blob identities match canonical sources; visual rendering/owner approval is NOT_RUN. The Organization profile is pending repository creation. See [integration receipts](../INTEGRATION_RECORD.md). BRAND-01 exact-version comparison, BRAND-03 approval, BRAND-04 atlas review and BRAND-08 rendered review remain open; preserve current Company identity and genuine historical screenshots.

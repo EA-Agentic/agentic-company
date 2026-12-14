@@ -25,3 +25,7 @@ Counts are ledger status, not independent acceptance verification or code-comple
 | Platform coordination | Documentation | No distribution or release |
 
 No tests, builds, deployment, benchmark, visual acceptance or new runtime evidence are executed by this documentation change. Do not equate public README publication with completion. Actual source, compatibility and security qualification remain separate.
+
+## Publication update
+
+The six Organization repositories now contain documentation only. Their verified main commits are in [Integration Record](INTEGRATION_RECORD.md); the initial empty-state observation above remains historical. This changes documentation publication status only, not runtime availability, independent acceptance, feature completion or release readiness. The Organization profile remains pending creation of .github.

@@ -20,3 +20,7 @@ GitHub MCP installation inventory 2026-12-14 confirmed `EA-Agentic` and `ehsanas
 4. Do not promote main application source, fabricate tests, copy canonical source, delete branches with unique commits or force push. Connector does not expose create-repository or delete-ref actions; request owner/Codex for these specific operations.
 
 Existing Apache-2.0 license remains Company policy. New products are documentation concepts; license review before source publication. No public release, star/download or security-performance claims.
+
+## Verified publication update
+
+The six existing public repositories now have README.md and two local SVGs on their main branches, with the six documentation-only PRs merged. See [exact integration receipts](INTEGRATION_RECORD.md). The Company namespace is not a source mirror. The .github repository is the only missing destination and must be created separately; the connector cannot create repositories or delete branch refs. No original repository transfer or main change occurred.
