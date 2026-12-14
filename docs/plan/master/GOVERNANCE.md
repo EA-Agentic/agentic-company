@@ -2,6 +2,10 @@
 
 Recorded 2026-12-14. Owner-requested planning addition; **not implemented or accepted**. This extends the [native constitution](../assurance/A-02.md), [identity model](../KEYCLOAK_IDENTITY.md), [execution assurance](../EXECUTION_ASSURANCE.md) and [Workrooms](WORKROOMS.md). Preserve original P00 readiness, canonical requirements, native authorization and evidence. This does not authorize starting downstream source work, deploying a new service, changing an external gateway or creating a new repository.
 
+## Ecosystem refinement
+
+The optional Policy Control Plane is a subsystem of the broader proposed Security Fabric product. See [the ecosystem roadmap](ECOSYSTEM.md). Native GOV-01–07 and proof of independent reuse remain required; a separate concept repository does not authorize implementation or replace native authority.
+
 ## Decision: one governance architecture, two optional deployment surfaces
 
 Agentic Company must have native policy enforcement regardless of external infrastructure. Build the first integration around the existing native authority and versioned configuration. Design the policy administration/decision interfaces as reusable contracts; evaluate existing engines and control planes before writing a new engine. A separately deployable, self-hosted **Policy Control Plane** (working name) is a conditional companion product, not a mandatory dependency. It may govern other tools/gateways through explicit adapters. Prove reuse with at least two independently governed consumers before extracting a standalone product. Prefer reuse of OPA Control Plane or an existing equivalent where it satisfies the requirements; build only demonstrated missing capabilities.

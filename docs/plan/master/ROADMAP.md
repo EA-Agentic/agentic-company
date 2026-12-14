@@ -25,6 +25,10 @@ Dependencies are outcome-level entry gates, not an instruction to run unrelated 
 
 See [GOV-01–07: Centralized policy and access management](GOVERNANCE.md). Reuse A-02, existing identity, grants, budgets and enforcement; maintain native P00 gates. Evaluate existing policy engines and management planes, prove a second gateway consumer, and only then consider a standalone companion. This supplemental scope is not a new counted phase or a modification of accepted evidence.
 
+## Ecosystem separation roadmap
+
+[ECO-00–05](ECOSYSTEM.md) coordinate documentation, stable native integration seams and future independent products. These are supplemental coordination gates, not additional canonical cards or permission to bypass P00.
+
 ## MASTER-P00 — Original Agentic Company Core
 
 **Outcome:** Close the original production implementation and integrated validation before expanding product scope.
