@@ -179,7 +179,7 @@ def forbidden(directory, browser, width):
 
 
 if __name__ == "__main__":
-    with sync_playwright() as pw, pw.chromium.launch(executable_path="/usr/bin/google-chrome") as browser:
+    with sync_playwright() as pw, pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE")) as browser:
         for width in (390, 1280):
             with tempfile.TemporaryDirectory() as directory:
                 allowed(Path(directory), browser, width)
