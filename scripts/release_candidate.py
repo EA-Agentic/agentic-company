@@ -12,6 +12,8 @@ import argparse
 import ast
 import hashlib
 import json
+import os
+import stat
 from pathlib import Path
 import re
 import subprocess
@@ -362,7 +364,34 @@ def check_packet(root, identity, packet, gates):
             "external_artifact_authenticity_verified": False}
 
 
-def inspect_candidate(root, candidate=None, ledger_ref=None, packet=None):
+def verify_attestation_bytes(bundle, images):
+    """Check a local content-addressed bundle without opening packet-provided paths."""
+    digests = {item["sha256"] for image in images.values() for item in image["attestations"].values()}
+    maximum = 128 * 1024 * 1024
+    try:
+        for expected in sorted(digests):
+            require(valid_digest(expected, SHA256), "Invalid attestation digest")
+            path = bundle / expected
+            fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+            with os.fdopen(fd, "rb") as stream:
+                info = os.fstat(stream.fileno())
+                require(stat.S_ISREG(info.st_mode) and info.st_size <= maximum,
+                        "Attestation must be a bounded regular file")
+                hasher = hashlib.sha256()
+                remaining = info.st_size
+                while remaining:
+                    chunk = stream.read(min(remaining, 1024 * 1024))
+                    require(bool(chunk), "Attestation length changed")
+                    hasher.update(chunk)
+                    remaining -= len(chunk)
+                require(not stream.read(1) and hasher.hexdigest() == expected,
+                        "Attestation bytes differ from recorded digest")
+    except OSError:
+        raise CandidateError("Attestation file unavailable") from None
+    return len(digests)
+
+
+def inspect_candidate(root, candidate=None, ledger_ref=None, packet=None, attestation_dir=None):
     require(not git_text(root, "status", "--porcelain", "--untracked-files=normal"),
             "Candidate inspection requires a clean tracked checkout")
     head = git_text(root, "rev-parse", "--verify", "HEAD")
@@ -384,6 +413,9 @@ def inspect_candidate(root, candidate=None, ledger_ref=None, packet=None):
     else:
         try:
             detail = check_packet(root, identity, packet, gates)
+            detail["verified_attestation_files"] = (
+                verify_attestation_bytes(attestation_dir, packet["images"]) if attestation_dir is not None else None
+            )
             if detail["unresolved_reservations"]:
                 blockers.append("UNRESOLVED_RESERVATIONS_REMAIN")
         except CandidateError as error:
@@ -405,13 +437,14 @@ def main():
     parser.add_argument("--candidate", help="Exact checked-out source SHA; defaults to HEAD")
     parser.add_argument("--ledger-ref", help="Exact descendant evidence-only ledger SHA")
     parser.add_argument("--packet", type=Path, help="Private integrated evidence JSON")
+    parser.add_argument("--attestation-dir", type=Path, help="Local bundle of files named by SHA-256 digest")
     args = parser.parse_args()
     try:
         packet = None
         if args.packet is not None:
             with args.packet.open("rb") as stream:
                 packet = json_bytes(stream.read(MAX_JSON + 1))
-        report = inspect_candidate(ROOT, args.candidate, args.ledger_ref, packet)
+        report = inspect_candidate(ROOT, args.candidate, args.ledger_ref, packet, args.attestation_dir)
     except (OSError, ValueError, KeyError, TypeError, SyntaxError, RecursionError, subprocess.SubprocessError):
         # Do not print raw data, Git error output or private paths.
         report = {"schema_version": 1, "status": "BLOCKED",
