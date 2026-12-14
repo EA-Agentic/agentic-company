@@ -450,7 +450,8 @@ export type ContractRequirement = {id:string;statement:string;mandatory:boolean}
 export type ContractCriterion = {id:string; requirement_id:string; description:string; check_id:string};
 export type ReviewedContract = {
   revision:number; parent_revision:number|null; state:string; contract_sha256:string; source_plan_sha256:string; coverage_sha256:string|null;
-  contract:{requirements:ContractRequirement[]; criteria:ContractCriterion[]; [field:string]:unknown};
+  contract:{requirements:ContractRequirement[]; criteria:ContractCriterion[];
+    native_task_policy?:{budget_unit:"USD"|"codex_credit";max_reservation_millionths:number;tool_policy:"disabled"}; [field:string]:unknown};
   clarification:{reviewer:string;question:string;requirement_ids:string[];requested_at:string}|null;
   coverage:{target_kind:string;target_id:string;check_ids:string[];task_ids:string[]}[]|null;
 };

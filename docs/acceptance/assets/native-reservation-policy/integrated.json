@@ -1,0 +1,98 @@
+{
+  "source": "8ba6cbae8b26c72bffea19d036f8c3b2d89a429e",
+  "tree": "ed7a1b7babdd3adfe31d1c3b7368205989e976fe",
+  "runs": [
+    {
+      "gate": "api-unit",
+      "seconds": 9.497,
+      "passed": [
+        "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[USD]",
+        "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[codex_credit]",
+        "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[USD]",
+        "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[codex_credit]"
+      ],
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    {
+      "gate": "api-scope",
+      "seconds": 25.013,
+      "passed": [
+        "apps/api/tests/test_mission_contract_clarification.py::test_clarify_and_replace_a_conflicting_contract",
+        "apps/api/tests/test_mission_contract_approval.py::test_approved_contract_binds_exact_current_task"
+      ],
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    {
+      "gate": "postgres",
+      "seconds": 14.654,
+      "passed": [
+        "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[USD]",
+        "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[codex_credit]",
+        "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[USD]",
+        "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[codex_credit]",
+        "apps/api/tests/test_database_process_role.py::test_role_guard_rejects_invalid_role_name",
+        "apps/api/tests/test_database_process_role.py::test_role_guard_cannot_be_satisfied_by_sqlite",
+        "apps/api/tests/test_database_process_role.py::test_api_role_cannot_write_migration_history",
+        "apps/api/tests/test_database_process_role.py::test_api_role_cannot_read_archive_bytes_or_write_operator_evidence",
+        "apps/api/tests/test_database_process_role.py::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_snapshot_worker]",
+        "apps/api/tests/test_database_process_role.py::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_patch_model_worker]",
+        "apps/api/tests/test_database_process_role.py::test_model_role_denies_missing_read_or_extra_write",
+        "apps/api/tests/test_database_process_role.py::test_native_task_scope_is_reserved_for_the_model_worker",
+        "apps/api/tests/test_database_process_role.py::test_model_role_rejects_grants_that_bypass_image_admission[grant0]",
+        "apps/api/tests/test_database_process_role.py::test_model_role_rejects_grants_that_bypass_image_admission[grant1]",
+        "apps/api/tests/test_database_process_role.py::test_model_role_rejects_grants_that_bypass_image_admission[grant2]",
+        "apps/api/tests/test_database_process_role.py::test_model_role_rejects_grants_that_bypass_image_admission[grant3]",
+        "apps/api/tests/test_database_process_role.py::test_executor_role_rejects_schema_create_or_model_secret_read",
+        "apps/api/tests/test_database_process_role.py::test_git_role_rejects_model_read_and_unowned_job_creation",
+        "apps/api/tests/test_database_process_role.py::test_qa_role_cannot_approve_or_modify_mission",
+        "apps/api/tests/test_database_process_role.py::test_snapshot_role_cannot_read_model_secrets_or_create_drafts",
+        "apps/api/tests/test_database_process_role.py::test_planner_role_reads_only_the_settled_plan_projection",
+        "apps/api/tests/test_database_process_role.py::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_dispatcher]",
+        "apps/api/tests/test_database_process_role.py::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_coordinator]",
+        "apps/api/tests/test_database_process_role.py::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_delivery]",
+        "apps/api/tests/test_database_process_role.py::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_interactions]",
+        "apps/api/tests/test_database_process_role.py::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_planner_worker]",
+        "apps/api/tests/test_database_process_role.py::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_advisory_worker]",
+        "apps/api/tests/test_database_process_role.py::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_patch_model_worker]",
+        "apps/api/tests/test_database_process_role.py::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_candidates]",
+        "apps/api/tests/test_database_process_role.py::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_decisions]",
+        "apps/api/tests/test_database_process_role.py::test_model_role_rejects_read_authority_for_reviewed_outputs[mission_task_document_returns]",
+        "apps/api/tests/test_database_process_role.py::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-denied-native_origin_pin]",
+        "apps/api/tests/test_database_process_role.py::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-extra-native_direct_sources]",
+        "apps/api/tests/test_database_process_role.py::test_restored_document_proofs_require_exact_process_privileges[agentic_company_model_worker-extra-native_origin_pin]",
+        "apps/api/tests/test_database_process_role.py::test_restored_document_proofs_require_exact_process_privileges[agentic_company_executor-extra-native_direct_sources]",
+        "apps/api/tests/test_knowledge_origin_migration.py::test_document_membership_view_on_preexisting_imports"
+      ],
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    }
+  ],
+  "web": {
+    "build": "PASS",
+    "viewports": [
+      [
+        390,
+        844
+      ],
+      [
+        1280,
+        844
+      ]
+    ],
+    "script": "docs/acceptance/assets/native-reservation-policy/browser.py",
+    "result": "PASS",
+    "backend": "real local API, isolated SQLite",
+    "browser": "Chromium via Google Chrome",
+    "assertions": [
+      "Exact proposed and approved cap and currency",
+      "Reviewed Task version, stale authorization and new approval",
+      "Protected content removed when session expires",
+      "No page errors or horizontal overflow"
+    ]
+  }
+}

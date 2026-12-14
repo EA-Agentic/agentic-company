@@ -35,7 +35,7 @@ A suggestion is not a started task. Completion requires recorded evidence for ev
 | [UX-06](tasks-P1.md#ux-06) | Prioritize returning Home decisions and continuation | P1 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-05](tasks-P1.md#ux-05) |
 | [UX-07](tasks-P1.md#ux-07) | Preserve request and attachments across entry paths | P1 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-05](tasks-P1.md#ux-05) |
 | [UX-09](tasks-P1.md#ux-09) | Compose uniform action readiness from server authority | P1 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-02](tasks-P1.md#ux-02), [API-01](tasks-P1.md#api-01) |
-| [UX-04](tasks-P1.md#ux-04) | Add local page and action command menu | P1 | P2 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-03](tasks-P1.md#ux-03) |
+| [UX-04](tasks-P1.md#ux-04) | Add local page and action command menu | P1 | P2 | done | [FND-02](tasks-P0.md#fnd-02), [UX-03](tasks-P1.md#ux-03) |
 | [API-03](tasks-P2.md#api-03) | Review an exact immutable document revision | P2 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [DEL-01](tasks-P2.md#del-01), [DEL-02](tasks-P2.md#del-02) |
 | [CTX-01](tasks-P2.md#ctx-01) | Record an inspectable bounded context manifest | P2 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [RUN-01](tasks-P2.md#run-01) |
 | [DEL-01](tasks-P2.md#del-01) | Project existing artifacts into versioned work outputs | P2 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [RUN-01](tasks-P2.md#run-01) |
