@@ -1,0 +1,52 @@
+{
+  "api": [
+    {
+      "engine": "sqlite",
+      "source_sha": "249b3b47153e6013dcec24f8227511a31cc9f680",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "tests.test_config_runtime_activation::test_protected_runtime_activation_and_rollback",
+        "tests.test_config_runtime_activation::test_runtime_activation_requires_current_workspace_admin",
+        "tests.test_config_runtime_activation::test_reviewed_validation_selection_binds_exact_native_task",
+        "tests.test_runtime_activation_migration::test_runtime_activation_upgrade_and_retention",
+        "tests.test_config_repository_replay::test_atomic_agent_and_skill_commit_and_branch_compare_and_swap",
+        "tests.test_runtime_prompt_skills::test_chat_skill_is_in_scope_and_pinned_before_dispatch[False]",
+        "tests.test_runtime_prompt_skills::test_chat_skill_is_in_scope_and_pinned_before_dispatch[True]",
+        "tests.test_runtime_prompt_skills::test_mission_planning_selects_its_own_skill_scope"
+      ]
+    },
+    {
+      "engine": "pg",
+      "source_sha": "249b3b47153e6013dcec24f8227511a31cc9f680",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "tests.test_config_runtime_activation::test_protected_runtime_activation_and_rollback",
+        "tests.test_config_runtime_activation::test_reviewed_validation_selection_binds_exact_native_task",
+        "tests.test_runtime_activation_migration::test_runtime_activation_upgrade_and_retention",
+        "tests.test_config_repository_replay::test_atomic_agent_and_skill_commit_and_branch_compare_and_swap"
+      ]
+    }
+  ],
+  "web": {
+    "source_sha": "dcb280ebee2719335a4cccd6dd7d25872a1fcb44",
+    "node_24_tests": 139,
+    "failures": 0,
+    "skipped": 0,
+    "production_build": "passed"
+  },
+  "browser": {
+    "source_sha": "e79380fd04d22935b6ea775ff9a81fd6eb5c09a2",
+    "results": [
+      "PASS 390px light: reviewed baseline, replacement and rollback with native pointer readback",
+      "PASS 390px dark: reviewed baseline, replacement and rollback with native pointer readback",
+      "PASS 1280px light: reviewed baseline, replacement and rollback with native pointer readback",
+      "PASS 1280px dark: reviewed baseline, replacement and rollback with native pointer readback"
+    ]
+  }
+}
