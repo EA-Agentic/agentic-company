@@ -19,7 +19,7 @@ CHILD = "402f39b5-31cb-4c64-9992-f97a9d57d183"
 TURN = "820706d0-5983-46cf-86e4-209e0ae06000"
 DOC = "16d4e5e3-7d83-4485-a1da-9c9ae2f094a0"
 COLLAB = "5ba9ca86-ebdc-4276-b9dc-b4d3bbfc37a3"
-CONTENT = "The selected fixture has one confirmed evidence item."
+CONTENT = "One confirmed item: <em data-document-format>fixture</em>."
 DIGEST = sha256(CONTENT.encode()).hexdigest()
 SIZE = len(CONTENT.encode())
 PREFIX = f"/api/workspaces/{WORKSPACE}/"
@@ -39,6 +39,12 @@ class Preview(SimpleHTTPRequestHandler):
 
     def log_message(self, *_args):
         return
+
+
+def check_literal_content(page):
+    preview = page.locator(".document-content:visible")
+    expect(preview).to_have_text(CONTENT)
+    expect(preview.locator("[data-document-format]")).to_have_count(0)
 
 
 def run(browser, url, width, height, theme, output):
@@ -138,6 +144,7 @@ def run(browser, url, width, height, theme, output):
     expect(save).to_be_disabled()
     phases["bad_preview"] = False
     inspect.click()
+    check_literal_content(page)
     page.get_by_label("Attach this exact response to Task attempt", exact=False).check()
     page.get_by_label("I reviewed the exact response", exact=False).check()
     save.click()
@@ -154,6 +161,7 @@ def run(browser, url, width, height, theme, output):
     done = page.get_by_role("button", name="Record document return")
     expect(done).to_be_disabled()
     page.get_by_role("button", name="Inspect exact document").click()
+    check_literal_content(page)
     page.get_by_label("Return this exact document", exact=False).check()
     done.click()
     expect(page.get_by_role("button", name="Show delegation returns")).to_be_visible()
@@ -166,7 +174,7 @@ def run(browser, url, width, height, theme, output):
     page.screenshot(path=output / f"{width}-{theme}-return.png", full_page=True)
     page.close()
     return {"width": width, "height": height, "theme": theme, "attach_post": 1, "return_post": 1,
-            "invalid_preview_rejected": True, "exact_deep_link": True}
+            "invalid_preview_rejected": True, "exact_deep_link": True, "markup_is_literal_in_both_previews": True}
 
 
 def main():

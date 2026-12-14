@@ -498,6 +498,21 @@ def test_audit_export_is_bounded_filtered_scoped_and_recorded(secured, monkeypat
     assert client.post(path, headers={"Authorization": "Bearer " + token("viewer")}, json={}).status_code == 403
     assert client.post(f"/api/workspaces/{second}/security-audit/export", headers=headers, json={}).status_code == 403
 
+    cursor = exported["items"][-1]["id"]
+    older = client.post(path, headers=headers, json={"after": cursor, "action": "access_denied", "redacted": True})
+    assert older.status_code == 200, older.text
+    from agentic_company.audit_sink import verify_export
+    assert verify_export(older.json(), first) == older.json()["export_sha256"]
+    page = older.json()["export"]
+    assert page["truncated"] is False
+    assert [item["created_at"] for item in page["items"]] == [1, 0]
+    assert client.post(path, headers=headers, json={"after": cursor, "action": "membership_revoke"}).status_code == 422
+    with app.state.security.factory() as session:
+        foreign = session.scalar(select(SecurityAuditRow.id).where(SecurityAuditRow.workspace_id == second))
+    assert client.post(path, headers=headers, json={"after": foreign}).status_code == 422
+    repeated = client.post(path, headers=headers, json={"after": cursor, "action": "access_denied"})
+    assert [item["id"] for item in repeated.json()["items"]] == [item["id"] for item in page["items"]]
+
     record = app.state.security.audit
 
     def fail_export_audit(request, action, status_code, **kwargs):
