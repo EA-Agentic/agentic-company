@@ -68,3 +68,10 @@ Restore now revokes transient authority and disables service grants before suppo
 ## 2026-12-06 — Scoped native model quota follow-up
 
 Added per-Agent (16) and per-Project (32) outstanding native model reservation ceilings within the existing Workspace limit (64), exact replay and settlement behavior, read-only readiness blockers and aggregate operations diagnostics. See [Codex handoff](CODEX_SCOPED_QUOTA_COVERAGE_HANDOFF_20261206.md). The defaults are installation policy choices; no actual resource tuning or runtime validation has occurred. General resource quotas and multi-worker fairness remain open. No new acceptance is claimed.
+
+The Task dispatcher rotates among currently claimable Workspaces and retains FIFO
+within each Workspace, including when a blocked owner consumes a scheduling
+turn. The worker cursor is local to the process. Mission capacity, authorization
+and Task locks still apply at claim time. The SQLite dispatcher suite passed
+five tests, including two competing Workspace queues. Multi-worker fairness and
+quotas for other resource classes still require separate evidence.
