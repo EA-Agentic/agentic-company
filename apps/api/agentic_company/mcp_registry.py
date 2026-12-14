@@ -79,7 +79,33 @@ def discover_catalog(endpoint):
             or not isinstance(initial['capabilities'].get('tools'), dict)):
         raise ValueError('MCP_CAPABILITIES_UNSUPPORTED')
     mcp_request(endpoint, 'notifications/initialized', {}, None, initialized=True)
-    return catalog_json(mcp_request(endpoint, 'tools/list', {}, 2, initialized=True))
+    return read_catalog_pages(lambda params, request_id:
+        mcp_request(endpoint, 'tools/list', params, request_id, initialized=True))
+
+
+def read_catalog_pages(read_page):
+    """Build a bounded catalog before publishing or comparing its digest."""
+    tools = []
+    seen = set()
+    params = {}
+    # ID 3 is reserved for tools/call on the same initialized transport.
+    for request_id in (2, 4, 5, 6):
+        page = read_page(params, request_id)
+        entries = page.get('tools')
+        if not isinstance(entries, list) or len(tools) + len(entries) > 32:
+            raise ValueError('MCP_CATALOG_LIMIT')
+        tools.extend(entries)
+        if 'nextCursor' not in page:
+            catalog = catalog_json({'tools': tools})
+            if len(catalog.encode('utf-8')) > RESPONSE_LIMIT:
+                raise ValueError('MCP_CATALOG_LIMIT')
+            return catalog
+        cursor = page['nextCursor']
+        if not isinstance(cursor, str) or not cursor or len(cursor.encode('utf-8')) > 1024 or cursor in seen:
+            raise ValueError('MCP_CATALOG_CURSOR_INVALID')
+        seen.add(cursor)
+        params = {'cursor': cursor}
+    raise ValueError('MCP_CATALOG_LIMIT')
 
 
 def catalog_json(found):

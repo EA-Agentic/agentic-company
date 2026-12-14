@@ -1,0 +1,151 @@
+{
+  "sqlite": {
+    "source": "b7965eb425e75f19aba66ede89acf9d9b3210edd",
+    "duration_seconds": 40.027,
+    "tests": 16,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "cases": [
+      {
+        "name": "test_approved_contract_binds_exact_current_task",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_clarify_and_replace_a_conflicting_contract",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_0141_upgrade_restore_and_guard",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_0141_restricted_role_access",
+        "outcome": "skipped",
+        "reason": "Restricted PostgreSQL login required"
+      },
+      {
+        "name": "test_preexisting_contract_survives_upgrade_and_clarification_is_retained",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_contract_approval_rechecks_cycle_and_rolls_back_all_pins",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_unresolved_mutually_exclusive_requirements_cannot_bind_task",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_incompatible_exclusive_formats_require_clarification",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[disjoint-ranges]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[exact-vs-min]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[touching-ranges]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[compatible-minima]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[different-nouns]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[optional]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[negated-outside-grammar]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[conditional-outside-grammar]",
+        "outcome": "passed"
+      }
+    ]
+  },
+  "pg": {
+    "source": "b7965eb425e75f19aba66ede89acf9d9b3210edd",
+    "duration_seconds": 30.302,
+    "tests": 16,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "test_approved_contract_binds_exact_current_task",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_clarify_and_replace_a_conflicting_contract",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_0141_upgrade_restore_and_guard",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_0141_restricted_role_access",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_preexisting_contract_survives_upgrade_and_clarification_is_retained",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_contract_approval_rechecks_cycle_and_rolls_back_all_pins",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_unresolved_mutually_exclusive_requirements_cannot_bind_task",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_incompatible_exclusive_formats_require_clarification",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[disjoint-ranges]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[exact-vs-min]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[touching-ranges]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[compatible-minima]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[different-nouns]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[optional]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[negated-outside-grammar]",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_explicit_delivery_bounds[conditional-outside-grammar]",
+        "outcome": "passed"
+      }
+    ]
+  }
+}

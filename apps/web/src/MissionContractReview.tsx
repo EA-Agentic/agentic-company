@@ -2,7 +2,16 @@ import {useEffect, useState} from 'react';
 import {ActionButton, useAccess} from './Access';
 import {api, type ReviewedContract} from './api';
 
-export default function MissionContractReview({workspaceId, missionId}: {workspaceId:string; missionId:string}) {
+type MissionTarget = {workspaceId:string; missionId:string};
+
+export default function MissionContractReview(target: MissionTarget) {
+  const access = useAccess();
+  if (!access) return null;
+  return <CurrentContractReview key={[target.workspaceId,target.missionId,access.mode,access.role,
+    access.role_source,access.edit,access.review].join(':')} {...target}/>;
+}
+
+function CurrentContractReview({workspaceId, missionId}: MissionTarget) {
   const [epoch, setEpoch] = useState(0);
   const [items, setItems] = useState<ReviewedContract[]>([]);
   const latest = items.at(-1);
@@ -21,7 +30,7 @@ export default function MissionContractReview({workspaceId, missionId}: {workspa
   if (latest.state === 'approved' && previous?.clarification)
     return <p role="status">Revised contract approved · Revision {latest.revision}</p>;
   if (!latest.clarification && latest.state !== 'draft') return null;
-  return <ContractReviewForm key={latest.revision+':'+latest.state+':'+Boolean(latest.coverage)} revision={latest} previous={previous} workspaceId={workspaceId}
+  return <ContractReviewForm key={[latest.revision,latest.state,latest.contract_sha256,latest.coverage_sha256,previous?.coverage_sha256].join(':')} revision={latest} previous={previous} workspaceId={workspaceId}
     missionId={missionId} refresh={()=>setEpoch(n=>n+1)}/>;
 }
 
@@ -33,7 +42,7 @@ function ContractReviewForm({revision, previous, workspaceId, missionId, refresh
   const [note, setNote] = useState('');
   const [edits, setEdits] = useState<Record<string,string>>({});
   const [criteria, setCriteria] = useState<Record<string,string>>({});
-  const [confirmed, setConfirmed] = useState(false);
+  const [confirmedDigest, setConfirmedDigest] = useState<string|null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const finding = revision.clarification;
@@ -58,6 +67,8 @@ function ContractReviewForm({revision, previous, workspaceId, missionId, refresh
   }
   const priorCoverage = previous?.clarification ? previous.coverage : null;
   const coverage = revision.coverage ?? priorCoverage;
+  const coverageDigest = revision.coverage_sha256 ?? (priorCoverage ? previous?.coverage_sha256 : null);
+  const confirmed = Boolean(coverageDigest && confirmedDigest === coverageDigest);
   async function confirmReview() {
     if (!coverage || !confirmed || busy) return;
     setBusy(true);
@@ -102,7 +113,7 @@ function ContractReviewForm({revision, previous, workspaceId, missionId, refresh
           {item.target_id} · Checks {item.check_ids.join(', ')} · Tasks {item.task_ids.join(', ')}</li>)}</ul>
         {(revision.coverage ? access?.review : access?.edit) && <>
           <label><input type="checkbox" checked={confirmed} disabled={busy}
-            onChange={event=>setConfirmed(event.target.checked)}/>I reviewed the revised contract and its Task coverage.</label>
+            onChange={event=>setConfirmedDigest(event.target.checked ? coverageDigest ?? null : null)}/>I reviewed the revised contract and its Task coverage.</label>
           <ActionButton type="button" permission={revision.coverage?'review':'edit'} disabled={busy || !confirmed}
             onClick={()=>void confirmReview()}>{revision.coverage?'Approve revised contract':'Confirm coverage for this revision'}</ActionButton>
         </>}

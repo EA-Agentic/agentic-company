@@ -336,6 +336,7 @@ def recovery_records():
     records[f'missions/{MISSION}/patch-draft'] = None
     records[f'missions/{MISSION}/documents'] = {'items': [], 'next_cursor': None, 'partial': False}
     records[f'missions/{SECOND_MISSION}/execution'] = None
+    records[f'missions/{SECOND_MISSION}/contracts'] = {'items': []}
     records[f'missions/{SECOND_MISSION}/plan/revisions'] = {'items': []}
     return records
 
