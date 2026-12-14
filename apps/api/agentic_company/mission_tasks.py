@@ -81,6 +81,7 @@ class ConsultationCreate(VersionedAction):
     to_agent_id: str
     purpose: str = Field(min_length=10, max_length=800)
     expected_result: str = Field(min_length=10, max_length=800)
+    expected_document_receipt_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     delegation_return_id: str | None = Field(default=None,
         pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 
@@ -1071,8 +1072,24 @@ def register_task_routes(app: FastAPI, factory: sessionmaker):
                         request.from_agent_id != task.owner_agent_id or request.to_agent_id != payload.to_agent_id or
                         request.purpose != payload.purpose.strip() or
                         request.expected_result != payload.expected_result.strip() or
-                        previous.delegation_return_id != payload.delegation_return_id):
+                        (not payload.expected_document_receipt_sha256 and previous.delegation_return_id != payload.delegation_return_id)):
                     raise HTTPException(409, "Collaboration key has already been used")
+                from agentic_company.document_consultation import current_document_context
+                from agentic_company.mission_delivery_models import ParentDocumentConsultationRow
+                selection = session.get(ParentDocumentConsultationRow, request.id)
+                if bool(selection) != bool(payload.expected_document_receipt_sha256):
+                    raise HTTPException(409, "Consultation document selection changed")
+                if selection:
+                    from agentic_company.mission_delivery_models import TaskDocumentReturnRow
+                    selected = session.get(TaskDocumentReturnRow, selection.return_id)
+                    try:
+                        current = current_document_context(session, request)
+                    except ValueError:
+                        current = None
+                    if (not selected or selected.collaboration_id != payload.delegation_return_id or
+                            selection.actor != principal(http_request) or not current or
+                            current['receipt_sha256'] != payload.expected_document_receipt_sha256):
+                        raise HTTPException(409, "Consultation document selection changed")
                 return {"collaboration_id": request.id, "state": previous.state}
             if task.plan_sha256 != plan_sha or task.state != "active":
                 raise HTTPException(409, "Start the approved Task before consultation")
@@ -1088,12 +1105,14 @@ def register_task_routes(app: FastAPI, factory: sessionmaker):
             if len(payload.purpose.strip()) < 10 or len(payload.expected_result.strip()) < 10:
                 raise HTTPException(422, "Consultation purpose/result cannot be blank")
             return_link = None
+            if payload.expected_document_receipt_sha256 and not payload.delegation_return_id:
+                raise HTTPException(422, "Choose the exact delegated document return")
             if payload.delegation_return_id:
                 return_link = session.get(TaskInteractionRow, payload.delegation_return_id)
                 if (not return_link or return_link.workspace_id != wid or
                         return_link.mission_id != mid or return_link.task_id != tid or
-                        verified_delegation_return(session, return_link) is None or
-                        outstanding_delegated_children(session, task)):
+                        (not payload.expected_document_receipt_sha256 and verified_delegation_return(session, return_link) is None) or
+                        outstanding_delegated_children(session, task, actor=principal(http_request))):
                     raise HTTPException(409, "Verified child return required before continuation")
             latest = latest_consultation(session, tid)
             if latest and latest.state == "waiting":
@@ -1132,8 +1151,12 @@ def register_task_routes(app: FastAPI, factory: sessionmaker):
             session.add(MissionTaskConsultationRow(
                 workspace_id=wid, mission_id=mid, task_id=tid,
                 collaboration_id=relation.id,
-                delegation_return_id=payload.delegation_return_id,
+                delegation_return_id=None if payload.expected_document_receipt_sha256 else payload.delegation_return_id,
                 review_version=feedback.version if feedback else None, state="waiting", context_packet_version=1))
+            if payload.expected_document_receipt_sha256:
+                from agentic_company.document_consultation import bind_document_consultation
+                bind_document_consultation(session, relation, return_link, principal(http_request),
+                                           payload.expected_document_receipt_sha256)
             event(session, task, "consultation_queued", task.state)
             try:
                 session.commit()
