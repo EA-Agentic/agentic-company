@@ -1,0 +1,34 @@
+{
+  "source": "db2d7c968003dec61c050970252f58f68753197a",
+  "tree": "b034ab271d9805b0a601cae8e9e2fc52212301d5",
+  "suites": {
+    "sqlite": {
+      "tests": "6",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "22.960",
+      "cases": [
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[before_headers]",
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[between_chunks]",
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[storage_unavailable]",
+        "tests.test_chat_dispatch::test_membership_change_after_claim_blocks_plain_chat[revoked]",
+        "tests.test_chat_dispatch::test_membership_change_after_claim_blocks_plain_chat[viewer]",
+        "tests.test_identity_revision_acceptance::test_signed_membership_reconciliation_requires_review_and_preserves_manual_role"
+      ]
+    },
+    "pg": {
+      "tests": "4",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "17.046",
+      "cases": [
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[before_headers]",
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[between_chunks]",
+        "tests.test_managed_read_delivery::test_managed_response_rechecks_live_authority[storage_unavailable]",
+        "tests.test_identity_revision_acceptance::test_signed_membership_reconciliation_requires_review_and_preserves_manual_role"
+      ]
+    }
+  }
+}
