@@ -48,7 +48,8 @@ def test_new_worker_recovers_exact_native_packet(native_task, withdraw):
     q = quoted.json()
     confirmation = {**req, "request_id": str(uuid4()), "expected_quote_sha256": q["quote_sha256"],
         "budget_unit": q["budget_unit"], "confirm_reservation_amount": q["reservation_amount"], "confirm_provider_send": True}
-    assert api.post(path, json=confirmation).status_code == 409
+    missing = api.post(path, json=confirmation)
+    assert missing.status_code == 422 and missing.json()["detail"] == "Checkpoint continuation requires its own exact confirmation"
     assert api.post(path, json={**confirmation, "expected_resume_checkpoint_sha256": "0"*64}).status_code == 409
     child = api.post(path, json={**confirmation, "expected_resume_checkpoint_sha256": q["resume_checkpoint_sha256"]})
     assert child.status_code == 202, child.text
