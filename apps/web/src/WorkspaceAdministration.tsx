@@ -45,6 +45,7 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
   const [auditCursor,setAuditCursor] = useState<string|null>(null);
   const [auditLoading,setAuditLoading] = useState(false);
   const [auditError,setAuditError] = useState('');
+  const [exportCursor,setExportCursor] = useState<string>();
   const [exporting,setExporting] = useState(false);
   const [exportNotice,setExportNotice] = useState('');
   const [exportError,setExportError] = useState('');
@@ -111,7 +112,7 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
     return()=>{generation.current+=1; auditGeneration.current+=1; exportGeneration.current+=1;};
   },[workspaceId,oidc]);
 
-  async function exportAudit() {
+  async function exportAudit(after?: string) {
     if (exporting) return;
     const token = ++exportGeneration.current;
     const action = auditAction || null;
@@ -119,7 +120,7 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
     setExportNotice('');
     setExportError('');
     try {
-      const result = await api.exportWorkspaceAudit(workspaceId, action);
+      const result = await api.exportWorkspaceAudit(workspaceId, action, after);
       if (token !== exportGeneration.current) return;
       if (result.workspace_id !== workspaceId || result.action !== action) {
         throw new Error('The export does not match the current workspace and filter.');
@@ -133,7 +134,8 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       const count = result.items.length;
-      setExportNotice(`Downloaded ${count} ${count === 1 ? 'event' : 'events'}.${result.truncated ? ' Older matching events were omitted.' : ''}`);
+      setExportCursor(result.truncated ? result.items[count - 1]?.id : undefined);
+      setExportNotice(`Downloaded ${count} ${count === 1 ? 'event' : 'events'}.${result.truncated ? ' Older matching events are available.' : ''}`);
     } catch (error) {
       if (token === exportGeneration.current) setExportError(
         error instanceof Error ? error.message : 'Audit export could not be downloaded.',
@@ -208,6 +210,9 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
         <div className="workspace-audit-filters">
           <label>Filter by action <select value={auditAction} disabled={exporting} onChange={event=>{
             const action = event.target.value;
+            setExportCursor(undefined);
+            setExportError('');
+            setExportNotice('');
             setAuditAction(action);
             void loadAudit(action);
           }}>
@@ -216,10 +221,12 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
           </select></label>
           <label>Search loaded events <input type="search" value={query} onChange={event=>setQuery(event.target.value)}/></label>
         </div>
-        <p className="quiet">Export up to 500 recent events for the selected action.</p>
+        <p className="quiet">Each download includes up to 500 events for the selected action.</p>
         <ActionButton type="button" permission="manage" disabled={exporting} onClick={()=>void exportAudit()}>
           {exporting ? 'Preparing export…' : 'Export audit JSON'}
         </ActionButton>
+        {exportCursor && <ActionButton type="button" permission="manage" disabled={exporting}
+          onClick={()=>void exportAudit(exportCursor)}>Export older events</ActionButton>}
         {exportNotice&&<p role="status">{exportNotice}</p>}
         {exportError&&<p role="alert">{exportError}</p>}
         {auditLoading&&<p role="status">Loading audit events…</p>}

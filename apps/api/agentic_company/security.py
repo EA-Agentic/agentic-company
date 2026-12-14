@@ -73,6 +73,7 @@ class MemberGrant(BaseModel):
 
 
 class AuditExport(BaseModel):
+    after: UUID | None = None
     action: str | None = Field(default=None, max_length=32, pattern=AUDIT_ACTION_PATTERN)
     redacted: bool = False
 
@@ -125,6 +126,17 @@ def workspace_audit_query(workspace_id: str, action: str | None = None):
     if action is not None:
         query = query.where(SecurityAuditRow.action == action)
     return query.order_by(SecurityAuditRow.created_at.desc(), SecurityAuditRow.id)
+
+
+def audit_page_after(session, scoped, after):
+    if after is not None:
+        anchor = session.scalar(scoped.where(SecurityAuditRow.id == str(after)))
+        if anchor is None:
+            raise HTTPException(422, "Invalid audit cursor for this workspace and filter")
+        scoped = scoped.where(or_(SecurityAuditRow.created_at < anchor.created_at, and_(
+            SecurityAuditRow.created_at == anchor.created_at, SecurityAuditRow.id > anchor.id,
+        )))
+    return scoped
 
 
 class Security:
@@ -646,13 +658,7 @@ class Security:
                 raise HTTPException(409, "Security audit history requires OIDC mode")
             scoped = workspace_audit_query(workspace_id, action)
             with self.factory() as session:
-                if after is not None:
-                    anchor = session.scalar(scoped.where(SecurityAuditRow.id == str(after)))
-                    if anchor is None:
-                        raise HTTPException(422, "Invalid audit cursor for this workspace and filter")
-                    scoped = scoped.where(or_(SecurityAuditRow.created_at < anchor.created_at, and_(
-                        SecurityAuditRow.created_at == anchor.created_at, SecurityAuditRow.id > anchor.id,
-                    )))
+                scoped = audit_page_after(session, scoped, after)
                 rows = session.scalars(scoped.limit(limit + 1)).all()
                 return {
                     "items": [serialize_audit_event(row) for row in rows[:limit]],
@@ -666,8 +672,8 @@ class Security:
             with self.factory() as session:
                 if session.get(WorkspaceRow, workspace_id) is None:
                     raise HTTPException(404, "Workspace not found")
-                rows = session.scalars(workspace_audit_query(workspace_id, payload.action)
-                                       .limit(AUDIT_EXPORT_LIMIT + 1)).all()
+                query = audit_page_after(session, workspace_audit_query(workspace_id, payload.action), payload.after)
+                rows = session.scalars(query.limit(AUDIT_EXPORT_LIMIT + 1)).all()
                 if payload.redacted:
                     from agentic_company.audit_sink import redacted_event
                     items = [redacted_event(row) for row in rows[:AUDIT_EXPORT_LIMIT]]
