@@ -1,42 +1,114 @@
-# Agentic Company
+<div align="center">
 
-**Build. Run. Govern. Evolve.**
+<img src="docs/assets/oss-hero.svg" alt="Agentic Company — build, run, govern and evolve AI-powered organizations" width="100%">
 
-A self-hosted, native-first workspace for building and operating an agentic organization. Define an outcome, organize specialists, delegate scoped work, inspect evidence and review the exact result. A fluent completion report is not proof of completion.
+[![License](https://img.shields.io/badge/license-Apache--2.0-357a70)](LICENSE) [![Status](https://img.shields.io/badge/status-alpha-d9a441)](docs/PUBLIC_READINESS.md) [![Deployment](https://img.shields.io/badge/deployment-self--hosted-357a70)](docs/DEPLOYMENT.md)
 
-[Quickstart](#try-the-candidate-locally) · [Capabilities](docs/FEATURES.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/plan/PROGRAM_ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[Quickstart](#quickstart) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
 
-![Agentic Company target architecture](docs/assets/program-architecture.svg)
+</div>
 
-*Target architecture, not a deployed topology or a claim that every capability is available.*
+## What is Agentic Company?
 
-## Product at a glance
+**A self-hosted, native-first operating platform for building and running AI-powered organizations.**
 
-| Build | Run | Govern | Evolve |
-| --- | --- | --- | --- |
-| Workspaces, Projects, Goals, Agent profiles and Skills | Assistant conversations, Tasks, Missions and bounded native execution | Scope, model budgets, exact reviews, provenance and audit | Target: versioned workspace configuration, evaluation, memory and controlled releases |
+Create a workspace, define business goals, organize human and AI specialists, delegate scoped work, and review the actual results. Agentic Company aims to connect planning, execution, evidence and governance in one system rather than leaving critical work inside disconnected chat histories.
 
-Agentic Company owns the work lifecycle and authority. Models provide inference; tools provide explicitly authorized capabilities. Neither an external agent framework nor a protocol adapter owns the native work state.
+Our guiding principle: **a fluent completion report is not proof of completion.** A model response, a completed business task, verified evidence, an approved deliverable and an external effect are distinct facts.
 
-## Project status
+> **Alpha — under active development; not production-ready.** This is the public release branch; the active candidate and newer plans live on [develop](https://github.com/ehsanasadi72/agentic-company/tree/develop). The architecture and roadmap below distinguish current capabilities from the planned platform. No production release or complete protocol compatibility is implied.
 
-**Development branch:** [`develop`](https://github.com/ehsanasadi72/agentic-company/tree/develop). The reviewed Workspace, native-platform and design-reference histories are consolidated here. The published main release line is also preserved in this branch's ancestry; main remains the release branch. Use develop for all new implementation and local candidate builds.
+## Why Agentic Company?
 
-**Alpha candidate — not production-ready.** The published alpha and active development candidate have different capabilities. At [`a51dd48`](https://github.com/ehsanasadi72/agentic-company/commit/a51dd48d1fe371361c3c6c5078c96f36bdf9cab4) on 2026-12-02, the canonical program records **8/171 accepted cards (4.7%)**. The P0-priority subset contains 52 cards: 8 done, 12 in progress and 32 not started; this is a priority slice, not an additional denominator. M0/M1 coding and contract-documentation deliverables are 100% implemented; 16 M0/M1 cards remain in progress pending acceptance evidence. M2 development includes the internal TOOL-01 capability-bundle resolver ([PR #35](https://github.com/ehsanasadi72/agentic-company/pull/35)) and the first CTX-01 context-manifest projection ([PR #36](https://github.com/ehsanasadi72/agentic-company/pull/36)). [PR #37](https://github.com/ehsanasadi72/agentic-company/pull/37) adds the scoped DEL-01 output collection and native Run references. [PR #38](https://github.com/ehsanasadi72/agentic-company/pull/38) integrates TOOL-01 with the private conversation RUN-02/RUN-03 admission and sequential dispatch path. [PR #40](https://github.com/ehsanasadi72/agentic-company/pull/40) adds CTX-01 per-call provenance and authorized private Run context inspection, including subsequent tool receipts. CTX-01 also adds current-source reauthorization for exact Task consultation Runs; DEL-01 production code is present. Validation of the native context implementation remains pending. All five M2 cards remain in progress in the acceptance ledger. [PR #39](https://github.com/ehsanasadi72/agentic-company/pull/39) adds the M3 ORG-04/ORG-05 invitation lifecycle and existing administration/acceptance UI; their acceptance remains pending. [PR #48](https://github.com/ehsanasadi72/agentic-company/pull/48) corrects the UX-07 private-draft session boundary; [PR #50](https://github.com/ehsanasadi72/agentic-company/pull/50) preserves the SQLite mission-outcome view during migration 0104. Both remain in progress pending Codex evidence.
+| Challenge | Our approach |
+| --- | --- |
+| Agents generate plausible reports without completing work | Contract-bound missions, explicit tasks and criterion-linked evidence |
+| Tools, model calls and costs are difficult to govern | Scoped grants, reviewed effects, model budgets and auditable receipts |
+| Knowledge and configuration disappear into chat histories | Versioned knowledge, skills and configuration with inspectable provenance |
+| Domain applications duplicate their agent infrastructure | A shared native Core with a planned App SDK and specialized Studios |
+| Hosted or framework-specific execution limits independence | Self-hosted software, configurable model connections and optional protocol adapters |
 
-- **Available in Local:** workspace creation, Projects, task owners and prerequisites, versioned Knowledge and a keyless sample.
-- **Requires configuration:** Assistant replies and consultations with an assigned model, capacity, pricing and budget; existing native work and review paths.
-- **Development candidate:** recovered Home/Work/Mission experience, native run inspection, evidence accounting, a shared Home/Work/Team Work summary, the shared Home/Assistant request composer, a workspace command menu and short-lived action readiness with next-step guidance. PR [#33](https://github.com/ehsanasadi72/agentic-company/pull/33) integrated the initial M0/M1 candidate; [PR #34](https://github.com/ehsanasadi72/agentic-company/pull/34) completes the remaining coding and contract-documentation deliverables and is merged into develop. Acceptance gates remain pending Codex validation and visual review.
-- **Experimental:** network/OIDC deployment, workspace administration and approved MCP catalog discovery. Live identity/provider and production acceptance require separate evidence.
-- **Planned:** generic mission contracts and immutable reviewed delivery, full native registries, Workspace GitOps, protocol adapters, controlled automation and evaluation.
+## Product preview
 
-See the [capability inventory](docs/FEATURES.md), [public readiness](docs/PUBLIC_READINESS.md) and [branch integration record](docs/plan/INTEGRATION.md). See the [M0/M1 implementation status](docs/plan/IMPLEMENTATION_STATUS.md) for the separation between code completion and acceptance. Historical CI and Documentation runs do not substitute for exact-head M0/M1 validation. Codex owns the current API, scope, PostgreSQL, browser and build evidence.
+<img src="docs/assets/workshop-board.webp" alt="Historical Local workshop sample work board" width="100%">
 
-## Try the candidate locally
+*Historical screenshot of the fictional workshop sample, not the planned redesign or evidence of current-head acceptance.* [Workspace walkthrough](docs/WORKSPACE.md) · [Mobile screenshot](docs/assets/workshop-mobile.webp) · [Sample video](docs/assets/workshop-demo.mp4)
 
-Start on Linux x86-64 with Git, Docker Engine with Compose 2.24 or later, Python 3.12 or later, and Make.
+## Capabilities
+
+| Area | Alpha / development direction |
+| --- | --- |
+| Workspace &amp; Team | Projects, Goals, Tasks, dependencies, Missions, Agent profiles and human review |
+| Assistant &amp; Work | Configured model-backed replies, consultations, work items, reports and evidence |
+| Native execution | Bounded admission, worker roles, Run inspection, scoped tools and effect-specific review; broader orchestration is in development |
+| Knowledge &amp; Skills | Versioned sources and skills, scoped retrieval and provenance; comprehensive native memory is planned |
+| Model &amp; AgentOps | Configurable model profiles, declared limits, usage and budgets; advanced routing and Arena are planned |
+| Security &amp; identity | Workspace roles, experimental OIDC deployment, audit and session management; production qualification remains open |
+| Ecosystem &amp; GitOps | Approved MCP catalog discovery and evolving native versioning; broader MCP/A2A/ACP, registries and reviewed release workflows remain staged |
+
+See the [capability inventory](docs/FEATURES.md), [public readiness](docs/PUBLIC_READINESS.md) and [active development evidence](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/acceptance) before relying on any capability.
+
+## Architecture
+
+<img src="docs/assets/program-architecture.svg" alt="Native-first target architecture from mission contract to verified delivery" width="100%">
+
+*Core target architecture, not a deployed topology.*
+
+The existing application uses React/Vite, FastAPI, PostgreSQL and explicit worker roles. The native platform owns the work lifecycle and authority; model providers supply inference and tools supply explicitly authorized capabilities. External protocols do not become a second executor or authorization system.
+
+The target lifecycle is:
+
+```mermaid
+flowchart LR
+  A[Requested outcome] --> B[Reviewed mission contract]
+  B --> C[Coverage-checked task plan]
+  C --> D[Bounded native execution]
+  D --> E[Exact output and evidence]
+  E --> F{Independent review}
+  F -->|Accepted| G[Verified delivery]
+  F -->|Rework| C
+```
+
+*Target lifecycle; individual runtime slices and gates have separate evidence.*
+
+[Current architecture](docs/ARCHITECTURE.md) · [Execution assurance](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/EXECUTION_ASSURANCE.md) · [Protocol interoperability](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/INTEROPERABILITY.md)
+
+## A platform for specialized AI products
+
+<img src="docs/assets/oss-studio-architecture.svg" alt="Planned shared Core, App Platform and Studio Framework architecture" width="100%">
+
+The master program extends the Core with a versioned Application Platform and SDK, a reusable Studio Framework and installable domain-specific products. Studios own their domain logic and presentation, while the Core retains work, identity, authorization, budgets and evidence.
+
+| Planned Studio | Intended focus |
+| --- | --- |
+| **WebOps** | Website management, SEO, content, reporting and reviewed publication; first vertical |
+| **Creative** | Asset management, product imagery, creative briefs and review |
+| **Android Engineering** | Repository workflows, isolated build/test and release evidence |
+| **CloudOps** | Cloud/Kubernetes inventory, diagnostics, incident analysis and approved changes |
+| **DataOps** | Catalog, data quality, pipelines and governed analytics |
+| **Commerce** | Catalog, content, inventory analytics and reviewed updates |
+
+These are planned products, not available installations. Public executable marketplaces, SaaS billing and unrestricted third-party code remain separate product/security decisions.
+
+[App & Studio architecture](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/master/ARCHITECTURE.md)
+
+## Model providers and interoperability
+
+The platform is designed to avoid dependence on a single model vendor. Optional model connections use operator-controlled endpoints and credentials, declared limits/pricing and reviewed spending. The keyless sample needs no model account.
+
+We welcome collaboration on provider integrations (including Kimi), reproducible agent benchmarks, token efficiency, context management, and standards-based interoperability. A provider-specific integration or performance claim requires actual validation; no vendor sponsorship or partnership is asserted.
+
+- [Configure a model](docs/MODEL_CONNECTIONS.md)
+- [MCP catalog](docs/MCP_CATALOG.md)
+- [Protocol roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/INTEROPERABILITY.md)
+
+## Quickstart
+
+Prerequisites: Linux x86-64, Git, Docker Engine with Compose 2.24+, Python 3.12+ and Make.
 
 ```bash
+git clone https://github.com/ehsanasadi72/agentic-company.git
+cd agentic-company
 make local-init
 make local-doctor
 make local-up
@@ -44,65 +116,66 @@ make local-smoke
 python3 scripts/demo_workspace.py
 ```
 
-Open the printed **Sample tasks** link. The fictional workshop project includes an invitation draft in Knowledge, a review task assigned to you, and a follow-up that waits for your review. Run `make local-down` to stop the services and keep the data.
-
-For a software example, seed a preview release project with `python3 scripts/demo_workspace.py --scenario software`. Its release notes task waits for recorded API health evidence. Both examples can share the same Local workspace.
-
-[Deployment and troubleshooting](docs/DEPLOYMENT.md) · [Workspace walkthrough](docs/WORKSPACE.md)
-
-## Architecture
-
-The current application uses a React/Vite workspace, FastAPI service, PostgreSQL and explicit worker roles. Business task status, model execution, authorization, cost, QA and external effects retain distinct authoritative records.
-
-The target connects a **Mission Contract → Native Agent Harness → Verified Delivery**. Workspace context, native registries, versioned configuration, AgentOps and identity/policy govern that path. The protocol gateway is an optional interoperability boundary for MCP, A2A, ACP and reviewed interaction/event adapters, not a replacement for the harness.
-
-- [Current and target architecture](docs/ARCHITECTURE.md)
-- [Native architecture and ownership](docs/plan/ARCHITECTURE.md) and [execution assurance](docs/plan/EXECUTION_ASSURANCE.md)
-- [Workspace version control](docs/plan/WORKSPACE_VERSION_CONTROL.md)
-- [Protocol interoperability](docs/plan/INTEROPERABILITY.md) and [Keycloak identity](docs/plan/KEYCLOAK_IDENTITY.md)
-
-## Product roadmap
-
-![Agentic Company product roadmap](docs/assets/program-roadmap.svg)
-
-*Target program milestones; scheduling follows explicit task dependencies.*
-
-| Milestone | Outcome | Accepted | In progress | Completion |
-| --- | --- | ---: | ---: | ---: |
-| M0 | Foundation | 5/14 | 8 | 35.7% |
-| M1 | Workspace UX | 2/11 | 8 | 18.2% |
-| M2 | Verified Execution | 1/36 | 5 | 2.8% |
-| M3 | Team & Identity | 0/19 | 2 | 0.0% |
-| M4 | Automation | 0/15 | 0 | 0.0% |
-| M5 | Workspace GitOps | 0/18 | 0 | 0.0% |
-| M6 | Protocols & Ecosystem | 0/18 | 0 | 0.0% |
-| M7 | Evaluation & Memory | 0/12 | 0 | 0.0% |
-| M8 | Production Readiness | 0/23 | 0 | 0.0% |
-| M9 | Release & Adoption | 0/5 | 0 | 0.0% |
-| **Total** | **Program** | **8/171** | **23** | **4.7%** |
-
-The program combines **100 core cards + 54 ecosystem cards + 17 execution-assurance cards**. No historical card is counted twice. The snapshot above counts accepted cards, not elapsed time or product readiness.
+Open the printed **Sample tasks** link and follow the fictional workshop from draft to review. Try the software preview scenario with:
 
 ```bash
-python3 scripts/program_plan.py validate
-python3 scripts/program_plan.py status
-python3 scripts/program_plan.py next --limit 8
-python3 scripts/implementation_plan.py validate
+python3 scripts/demo_workspace.py --scenario software
 ```
 
-Priority: continue M2 execution implementation after the native read runtime slice; keep M0/M1 and M2 acceptance evidence separate from production code. See [M2 implementation status](docs/plan/M2_IMPLEMENTATION_STATUS.md). M0/M1 implementation is recorded separately from acceptance; M2 coding is still underway. GATE-00/GATE-01 remain not started until exact source-bound evidence is recorded. Do not count code presence or a merge as acceptance.
+Use `make local-down` to stop the services while retaining data. For the active candidate, use the [develop branch](https://github.com/ehsanasadi72/agentic-company/tree/develop) and its matching instructions. Do not deploy the alpha as a production service without qualification.
 
-## Documentation and development
+[Deployment and troubleshooting](docs/DEPLOYMENT.md) · [First workspace](docs/WORKSPACE.md) · [Model setup](docs/MODEL_CONNECTIONS.md)
+
+## Roadmap
+
+The original 171-card M0–M9 program covers Foundation, Workspace UX, Verified Execution, Team & Identity, Automation, Workspace GitOps, Protocols & Ecosystem, Evaluation & Memory, Production Readiness and Release & Adoption.
+
+<img src="docs/assets/program-roadmap.svg" alt="Original M0–M9 program roadmap" width="100%">
+
+The [master development program](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/master) (recorded 2026-12-14) coordinates the next stages:
+
+| Phase | Program |
+| --- | --- |
+| P00 | Original Agentic Company Core |
+| P01 | Native Memory Engine |
+| P02 | SuperAgent Harness |
+| P03 | Advanced Multi-Agent Orchestration |
+| P04 | Advanced Workbench and Computer Use |
+| P05 | Advanced Workflow and Automation |
+| P06 | Agent Arena and Intelligent Model Routing |
+| P07 | UI/UX and Product Redesign |
+| P08 | Messaging Gateway |
+| P09 | Agentic Application Platform and SDK |
+| P10 | Studio Framework and Builder |
+| P11 | Specialized Studios and Marketplace |
+
+P00 readiness is the boundary for dependent expansion. The supplemental [Native Memory program](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/memory) contains 80 development cards and 14 gates; the [Product Design program](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/design/next) contains 64 development cards and 12 gates. Nine additional expansion phases contain 55 high-level work packages. These overlapping plans must not be added into one completion percentage.
+
+**Track progress:** [canonical roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/PROGRAM_ROADMAP.md) · [master roadmap](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/master/ROADMAP.md) · [development closure matrix](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/FINAL_DEVELOPMENT_COMPLETION_REPORT.md). Source-start coverage, independent acceptance and release readiness are distinct.
+
+## Documentation
 
 | Topic | Guide |
 | --- | --- |
-| Installation and sample | [Deployment](docs/DEPLOYMENT.md), [Workspace walkthrough](docs/WORKSPACE.md) |
-| Configure model and tools | [Model connections](docs/MODEL_CONNECTIONS.md), [MCP catalog](docs/MCP_CATALOG.md) |
-| Security and operations | [Operations](docs/OPERATIONS.md), [Security](SECURITY.md), [Public readiness](docs/PUBLIC_READINESS.md) |
-| Design and evidence | [Design guide](DESIGN.md), [Recovery](docs/design/RECOVERY.md), [Visual acceptance](docs/plan/VISUAL_TARGET.md) |
-| Development plan | [Unified roadmap](docs/plan/PROGRAM_ROADMAP.md), [Task index](docs/plan/TASKS.md), [Validation](docs/plan/VALIDATION.md), [Handoff](docs/plan/HANDOFF.md), [M0/M1 implementation status](docs/plan/IMPLEMENTATION_STATUS.md) |
-| Repository and releases | [Integration record](docs/plan/INTEGRATION.md), [Changelog](CHANGELOG.md), [Releasing](docs/RELEASING.md) |
+| Getting started | [Deployment](docs/DEPLOYMENT.md), [Workspace](docs/WORKSPACE.md) |
+| Models and tools | [Model connections](docs/MODEL_CONNECTIONS.md), [MCP catalog](docs/MCP_CATALOG.md) |
+| Architecture | [Architecture](docs/ARCHITECTURE.md), [master architecture](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/master/ARCHITECTURE.md) |
+| Operations and security | [Operations](docs/OPERATIONS.md), [Security](SECURITY.md), [Public readiness](docs/PUBLIC_READINESS.md) |
+| Development | [Repository guide](AGENTS.md), [Roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/PROGRAM_ROADMAP.md), [Changelog](CHANGELOG.md), [Releasing](docs/RELEASING.md) |
+| Historical status | [README archive](docs/plan/README_HISTORY_MAIN_20261214.md) |
 
-Keep public repository-authored text English, preserve user-authored runtime language and distinguish actual checks from planned or skipped acceptance. See [Contributing](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
+## Contributing & collaboration
 
-Licensed under [Apache-2.0](LICENSE).
+Agentic Company is an open-source project in active development. Contributions are welcome, especially reproducible bug reports, documentation, provider compatibility, MCP interoperability, evaluation fixtures, accessibility and self-hosted deployment feedback.
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), then discuss a scoped change in [GitHub Issues](https://github.com/ehsanasadi72/agentic-company/issues). Keep actual evidence separate from plans. Do not publish credentials or private deployment information.
+
+We are interested in collaborations with model providers, open-source infrastructure teams, research communities and early adopters who want to build reliable, governable agentic systems. Support in model access, infrastructure, testing and technical feedback can help advance the public roadmap. No partnership or funding is claimed.
+
+## License
+
+[Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
+
+---
+
+<p align="center"><strong>Build. Run. Govern. Evolve.</strong></p>
