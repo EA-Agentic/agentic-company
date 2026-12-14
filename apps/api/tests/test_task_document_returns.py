@@ -302,6 +302,10 @@ def test_signed_browser_review_and_return_recheck_independent_membership(oidc_wo
         try:
             def withheld(*args, **kwargs):
                 pytest.fail("A revoked document selector cannot dispatch an advisory call")
-            assert run_consultation(advisory, url, adviser=withheld)
+            assert not run_consultation(advisory, url, adviser=withheld)
+            from agentic_company.db import CollaborationRequestRow
+            with flow["factory"]() as session:
+                blocked = session.get(CollaborationRequestRow, selected.json()["collaboration_id"])
+                assert blocked.state == "invalid" and blocked.response is None
         finally:
             advisory_engine.dispose()
