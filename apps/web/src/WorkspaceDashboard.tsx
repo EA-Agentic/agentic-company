@@ -255,7 +255,7 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
                 const path = agentPath(workspaceId, agent.id);
                 return <li key={agent.id}><a href={path} onClick={open(path)}><span className="overview-agent-avatar" aria-hidden="true">{initials(agent.name)}</span>
                   <span><strong dir="auto">{agent.name}</strong><small dir="auto">{agent.role}{!agent.enabled && ' · Disabled'}</small></span><Icon name="chevronRight" size={15}/></a></li>;
-              })}</ul> : <p className="overview-empty">Add an agent profile to bring your team into this workspace.</p>}
+              })}</ul> : <p className="overview-empty">{access?.manage && !archived ? 'Add an agent profile to bring your team into this workspace.' : 'No agent profiles are available in this workspace.'}</p>}
             <a className="overview-architecture-link" href="#workspace-architecture" onClick={() => {if (architectureDisclosure.current) architectureDisclosure.current.open = true;}}>Explore architecture <Icon name="chevronRight" size={14}/></a>
           </section>
           <section aria-label="Workspace resources"><div className="ux-dashboard-section-head"><h2>At a glance</h2></div>
