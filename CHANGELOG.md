@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — Configuration history integration gate
+
+- Verify exact Agent history, completed native Run pins and withdrawal of managed read access. Retain the cross-service tests in SQLite and restricted PostgreSQL CI. [Gate results](docs/acceptance/CONFIGURATION_HISTORY_GATE.md).
+
 ## 2026-12-14 — Managed access revocation
 
 - Verify signed provider logout, lease expiry during an identity-provider outage, stream withdrawal and post-claim authority checks. [Measured results](docs/acceptance/MANAGED_REVOCATION.md).
