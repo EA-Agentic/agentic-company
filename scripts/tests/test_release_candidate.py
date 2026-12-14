@@ -226,3 +226,37 @@ def test_structurally_complete_packet_never_authorizes_release(checkout, monkeyp
     blocked = candidate.inspect_candidate(root, packet=packet)
     assert blocked["status"] == "BLOCKED"
     assert blocked["blockers"] == ["UNRESOLVED_RESERVATIONS_REMAIN"]
+
+
+def test_local_attestation_bundle_requires_matching_regular_files(checkout, tmp_path, monkeypatch):
+    root, source = checkout
+    gates = {gate: {} for gate in candidate.RELEASE_GATES}
+    monkeypatch.setattr(candidate, "program_checkpoint", lambda *_args: ([], gates, 0))
+    packet = make_packet(candidate.candidate_identity(root, source))
+    # Keep private evidence outside the candidate checkout.
+    bundle = tmp_path.parent / (tmp_path.name + "-attestations")
+    bundle.mkdir()
+    for role, image in packet["images"].items():
+        for kind, item in image["attestations"].items():
+            data = (role + " " + kind).encode()
+            expected = candidate.sha256(data)
+            item["sha256"] = expected
+            receipt = next(row for row in packet["evidence"] if row["id"] == item["evidence_id"])
+            artifact = next(a for a in receipt["artifacts"] if a["id"] == item["artifact_id"])
+            artifact["sha256"] = expected
+            (bundle / expected).write_bytes(data)
+    def inspect():
+        return candidate.inspect_candidate(root, packet=packet, attestation_dir=bundle)
+    success = inspect()
+    assert success["status"] == "REVIEW_PACKET_COMPLETE", success["integrated_evidence"]
+    assert success["integrated_evidence"]["verified_attestation_files"] == 6
+    assert not success["external_evidence_authenticity_verified"]
+    selected = bundle / expected
+    selected.write_bytes(b"changed")
+    assert inspect()["status"] == "BLOCKED"
+    selected.unlink()
+    assert inspect()["status"] == "BLOCKED"
+    target = bundle / "original"
+    target.write_bytes(data)
+    selected.symlink_to(target)
+    assert inspect()["status"] == "BLOCKED"
