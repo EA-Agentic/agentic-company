@@ -16,6 +16,7 @@ from fastapi import HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from sqlalchemy import and_, func, or_, select
 
+from agentic_company.goal_schedules import as_utc
 from agentic_company.config_repository import Identifier, Digest, digest, write_actor
 from agentic_company.m6_cloudevents import checked_source, parse_event, strict_json
 from agentic_company.db import WorkspaceRow
@@ -104,8 +105,8 @@ def _view(row, session=None, actor=None):
     return {"id": row.id, "routine_id": row.routine_id, "routine_version": row.routine_version,
             "routine_generation": row.routine_generation, "version_sha256": row.version_sha256,
             "trigger_kind": row.trigger_kind, "source": row.source, "event_id": row.event_id,
-            "payload_sha256": row.payload_sha256, "scheduled_at": row.scheduled_at,
-            "created_at": row.created_at, "state": admitted["state"] if admitted else "blocked",
+            "payload_sha256": row.payload_sha256, "scheduled_at": as_utc(row.scheduled_at) if row.scheduled_at is not None else None,
+            "created_at": as_utc(row.created_at), "state": admitted["state"] if admitted else "blocked",
             "blocker": admitted.get("blocker") if admitted else "ROUTINE_OWNER_ADMISSION_REQUIRED",
             "admission": admitted}
 

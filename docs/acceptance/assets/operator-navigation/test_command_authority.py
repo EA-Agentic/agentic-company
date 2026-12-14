@@ -1,4 +1,6 @@
 """Use current membership when selecting a command from an already open menu."""
+import json
+import os
 from pathlib import Path
 
 import pytest
@@ -33,6 +35,14 @@ def test_command_selection_after_membership_change(secured, theme, width):
             search.press("Enter")
             expect(menu.get_by_role("alert")).to_have_text("This command is no longer available in this workspace.")
             expect(menu.get_by_role("option")).to_have_count(0)
+            capture = os.environ.get("COMMAND_CAPTURE_DIR")
+            if capture:
+                prefix = Path(capture) / f"revoked-{width}-{theme}"
+                prefix.parent.mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=str(prefix.with_suffix(".png")), animations="disabled")
+                prefix.with_suffix(".json").write_text(json.dumps({
+                    "role": "viewer", "viewport": page.viewport_size,
+                    "theme": theme, "route": f"/workspaces/{second}/overview"}))
             expect(page).to_have_url(f"{url}/workspaces/{second}/overview")
             page.go_back()
             expect(page).to_have_url(f"{url}/workspaces/{first}/overview")

@@ -1,0 +1,37 @@
+{
+  "source": "2157bea7be914c60df73da6a9f7868784e65197d",
+  "tree": "6cd413a9ef78c6aa5834e65a12ebd22541232396",
+  "fixture": "synthetic native Task, no external calls",
+  "runs": [
+    {
+      "database": "SQLite",
+      "command": "python -m pytest -q apps/api/tests/test_contract_execution_cap.py",
+      "exit_code": 0,
+      "tests": 3,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 8.665,
+      "passed": [
+        "test_policy_is_typed_and_never_grants_tools[USD]",
+        "test_policy_is_typed_and_never_grants_tools[codex_credit]",
+        "test_change_budget_limit_requires_new_exact_approved_revision"
+      ]
+    },
+    {
+      "database": "restricted PostgreSQL",
+      "command": "python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py /tmp/native-cap.xml apps/api/tests/test_contract_execution_cap.py",
+      "exit_code": 0,
+      "tests": 3,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 9.84,
+      "passed": [
+        "test_policy_is_typed_and_never_grants_tools[USD]",
+        "test_policy_is_typed_and_never_grants_tools[codex_credit]",
+        "test_change_budget_limit_requires_new_exact_approved_revision"
+      ]
+    }
+  ]
+}

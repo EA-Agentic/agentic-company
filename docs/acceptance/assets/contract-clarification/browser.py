@@ -43,7 +43,7 @@ def serve(app, dist):
             assert not thread.is_alive()
 
 
-def check(directory, width):
+def check(directory, width, *, policy=None):
     client, engine, factory, wid, mid, tasks, _ = setup(directory)
     try:
         approve(client, tasks)
@@ -55,7 +55,8 @@ def check(directory, width):
             plan_hash = sha256(mission.proposal_json.encode()).hexdigest()
         created = client.post(contracts, json={
             "request_id": str(uuid4()), "expected_revision": 0, "source_plan_sha256": plan_hash,
-            "change_summary": "Review archive policy.", "contract": {"original_request": original, "objective": original,
+            "change_summary": "Review archive policy.", "contract": {**({"native_task_policy": policy} if policy else {}),
+                "original_request": original, "objective": original,
                 "requirements": [{"id": "STORE", "statement": "Retain the archive after delivery."},
                                  {"id": "ERASE", "statement": "Erase the archive immediately on delivery."}],
                 "criteria": [{"id":"RETENTION", "requirement_id":"STORE", "description":"Review the retention record.",
@@ -78,6 +79,10 @@ def check(directory, width):
                 page.goto(f"{url}/workspaces/{wid}/missions/{mid}")
                 page.get_by_text("Plan and acceptance criteria", exact=True).click()
                 page.get_by_text("Review contract requirements · Revision 1", exact=True).click()
+                if policy:
+                    units = "USD" if policy["budget_unit"] == "USD" else "Codex credits"
+                    policy_label = page.get_by_text(f"Native Task limit per reservation: 0.000017 {units}. Tools disabled.", exact=True)
+                    policy_label.wait_for()
                 page.get_by_label("STORE · Retain the archive after delivery.").check()
                 page.get_by_label("ERASE · Erase the archive immediately on delivery.").check()
                 page.get_by_label("What needs clarification?").fill("Which retention interval governs disposal?")
@@ -112,8 +117,12 @@ def check(directory, width):
                 approve_revision.click()
                 receipt = page.get_by_text("Revised contract approved · Revision 2", exact=True)
                 receipt.wait_for()
+                if policy:
+                    policy_label.wait_for()
                 page.evaluate("window.dispatchEvent(new Event('agentic_company:session-expired'))")
                 receipt.wait_for(state="detached")
+                if policy:
+                    policy_label.wait_for(state="detached")
                 assert not errors, errors
                 assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
         history = client.get(contracts).json()["items"]

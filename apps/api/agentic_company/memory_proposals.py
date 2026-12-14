@@ -10,6 +10,7 @@ from fastapi import HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, model_validator, field_validator, ValidationError
 from sqlalchemy import func, select
 
+from agentic_company.goal_schedules import as_utc
 from agentic_company.config_repository import write_actor, digest
 from agentic_company.conversations import principal, valid_text
 from agentic_company.db import MemoryRecordRow, WorkspaceRow
@@ -126,7 +127,7 @@ def _view(session, row):
     # Never re-expose a decided or forgotten note from the retained proposal.
     return {"id": row.id, "kind": row.kind, "state": state, "content": content,
             "proposal_sha256": row.proposal_sha256, "source_turn_id": row.source_turn_id if state == "pending" else None,
-            "memory_record_id": record_id, "created_at": row.created_at,
+            "memory_record_id": record_id, "created_at": as_utc(row.created_at),
             "confidence_basis": "model_suggested", "automatically_retrieved": False}
 
 
