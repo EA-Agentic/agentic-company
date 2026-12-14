@@ -1,0 +1,40 @@
+{
+  "commit": "dc794b945c89c76b9b191e55f680c83c4d37c483",
+  "tree": "b8e77ebf573d138d9b4df874754e5986199da99a",
+  "engine": "restricted_postgres",
+  "passed": 7,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 54.412,
+  "checks": [
+    {
+      "id": "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes0-422]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes1-409]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes2-409]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes3-422]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership",
+      "status": "PASS"
+    }
+  ]
+}
