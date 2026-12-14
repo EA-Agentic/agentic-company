@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — Signed-in workspace navigation
+
+- Remove a stale directory switcher after entering a workspace, retain readable workspace identity on narrow screens, and verify direct Task access, navigation history, viewer and archived states. [UX-03 evidence](docs/acceptance/assets/operator-navigation/README.md).
+
 ## 2026-12-14 — Configuration review and Run provenance
 
 - Show initialized empty, evaluated and stale candidate states in the configured workspace. Verify history, review, pipeline, release and denied access on desktop and narrow screens.

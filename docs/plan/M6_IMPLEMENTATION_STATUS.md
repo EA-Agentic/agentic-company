@@ -147,3 +147,8 @@ same approved stateless endpoint or one-use session. The digest covers the
 normalized complete catalog. A failed page invalidates the entire refresh.
 The four catalog tests passed on SQLite, including both transport policies
 and duplicate, cyclic and oversized catalogs. External conformance remains open.
+
+The [official SDK exercise](../acceptance/assets/mcp-sdk/README.md) verified
+service and virtual-gateway discovery, three native surfaces and grant
+withdrawal through a loopback installation. Dynamic issuer registration and
+other external client families retain separate verification requirements.

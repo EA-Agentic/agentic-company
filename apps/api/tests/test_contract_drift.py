@@ -198,7 +198,7 @@ def test_restricted_source_predicate_only_reveals_exact_run_eligibility(native_t
 
     if not os.getenv("AGENTIC_COMPANY_TEST_DB_MODEL_URL"):
         pytest.skip("Restricted PostgreSQL login required")
-    api, db, worker, wid, task_url, task, _, _ = native_task
+    api, db, worker, wid, task_url, task, _, model = native_task
     _, admission = start_task(api, db, wid, task_url + "/native-run", task)
     query = text("SELECT public.agentic_company_native_sources_current(:wid,:rid)")
     with worker() as session:
@@ -226,6 +226,9 @@ def test_restricted_source_predicate_only_reveals_exact_run_eligibility(native_t
                 )
         finally:
             engine.dispose()
+    outcome = dispatch_reserved_chat_run(worker, SecuritySettings(), wid, admission["run_id"],
+                                         send=lambda *args, **kwargs: answer(model))
+    assert outcome.state == "completed"
 
 
 def test_concurrent_contract_change_and_stale_admission_cannot_expand_active_scope(native_task):
@@ -233,7 +236,7 @@ def test_concurrent_contract_change_and_stale_admission_cannot_expand_active_sco
 
     from test_workspace_invitations import parallel
 
-    api, db, _, wid, task_url, task, _, _ = native_task
+    api, db, worker, wid, task_url, task, _, model = native_task
     contracts = task_url.rsplit("/tasks/", 1)[0] + "/contracts"
     first = api.get(contracts).json()["items"][0]
     quote_request = {"expected_task_version": task["version"], "output_tokens": 128}
@@ -295,3 +298,6 @@ def test_concurrent_contract_change_and_stale_admission_cannot_expand_active_sco
     snapshots = api.get(contracts).json()["items"]
     assert [r["state"] for r in snapshots] == ["superseded", "approved", "draft"]
     assert run["run_id"] == api.get(path).json()["run_id"]
+    outcome = dispatch_reserved_chat_run(worker, SecuritySettings(), wid, run["run_id"],
+                                         send=lambda *args, **kwargs: answer(model))
+    assert outcome.state == "completed"

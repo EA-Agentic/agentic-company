@@ -1,0 +1,88 @@
+{
+  "commit": "938b1fc2f07b1d1694a8ef0ba2567df24a0e7e33",
+  "tree": "371e39b2d3b9e7632904e42a232a20357c100969",
+  "engine": "restricted_postgres",
+  "passed": 19,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 113.199,
+  "checks": [
+    {
+      "id": "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_native_execution.py::test_native_task_admission_pins_attempt_and_fences_worker[False]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_native_execution.py::test_native_task_admission_pins_attempt_and_fences_worker[True]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_native_execution.py::test_delegated_leaf_stays_within_its_reviewed_profile[True]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_native_execution.py::test_settled_task_rework_requires_a_fresh_exact_admission",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_native_execution.py::test_unknown_native_task_cannot_rework_or_resend",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_native_execution.py::test_worker_rechecks_task_generation_at_provider_boundaries[before-send]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_native_execution.py::test_worker_rechecks_task_generation_at_provider_boundaries[after-send]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_native_execution.py::test_readiness_distinguishes_reviewed_document_advice_and_qa[typed_evidence]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_native_execution.py::test_unknown_native_result_cannot_satisfy_document_prerequisite[typed_evidence]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_withdrawn_contract_input_blocks_admitted_task_dispatch[declared-input]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-none]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-skill-deactivated]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-knowledge-replaced]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-send]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-delivery]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_quote_for_a_document_reference_reports_its_worker_boundary",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_restricted_source_predicate_only_reveals_exact_run_eligibility",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_concurrent_contract_change_and_stale_admission_cannot_expand_active_scope",
+      "status": "PASS"
+    }
+  ]
+}

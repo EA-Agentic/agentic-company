@@ -24,3 +24,17 @@ test('Inbox links preserve the attention view and the existing decisions route',
         screen: 'workspace', workspaceId: workspace, tab: 'reviews', inboxView: 'attention',
     });
 });
+
+test('Command actions reflect current access and archive state', async () => {
+    const {commandAvailable} = await import('../src/ui/commandAccess.ts');
+    const reader = {edit: false, review: false, manage: false};
+    for (const id of ['action:new-task', 'action:new-mission', 'action:new-assistant']) {
+        assert.equal(commandAvailable(id, reader, false), false);
+        assert.equal(commandAvailable(id, {...reader, edit: true}, false), true);
+        assert.equal(commandAvailable(id, {...reader, edit: true}, true), false);
+    }
+    assert.equal(commandAvailable('page:reviews', {...reader, review: true}, true), true);
+    assert.equal(commandAvailable('page:settings', reader, false), false);
+    assert.equal(commandAvailable('page:settings', {...reader, manage: true}, true), true);
+    assert.equal(commandAvailable('page:tasks', null, false), false);
+});

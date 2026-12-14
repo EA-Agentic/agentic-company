@@ -92,8 +92,8 @@ Derived from program.json and both progress ledgers. **Done** means accepted evi
 | Milestone | Total | Done | In progress | Not started | Untracked | Development coverage* | Accepted |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | M0 — Foundation | 14 | 14 | 0 | 0 | 0 | 100.0% | 100.0% |
-| M1 — Workspace UX | 11 | 4 | 6 | 1 | 0 | 90.9% | 36.4% |
-| M2 — Verified Execution | 36 | 14 | 21 | 1 | 0 | 97.2% | 38.9% |
+| M1 — Workspace UX | 11 | 5 | 5 | 1 | 0 | 90.9% | 45.5% |
+| M2 — Verified Execution | 36 | 15 | 20 | 1 | 0 | 97.2% | 41.7% |
 | M3 — Team & Identity | 19 | 7 | 10 | 2 | 0 | 89.5% | 36.8% |
 | M4 — Automation | 15 | 0 | 13 | 2 | 0 | 86.7% | 0.0% |
 | M5 — Workspace GitOps | 18 | 5 | 11 | 0 | 2 | 88.9% | 27.8% |
@@ -101,9 +101,9 @@ Derived from program.json and both progress ledgers. **Done** means accepted evi
 | M7 — Evaluation & Memory | 12 | 0 | 11 | 0 | 1 | 91.7% | 0.0% |
 | M8 — Production Readiness | 23 | 4 | 16 | 3 | 0 | 87.0% | 17.4% |
 | M9 — Release & Adoption | 5 | 0 | 2 | 3 | 0 | 40.0% | 0.0% |
-| **Total** | 171 | 48 | 107 | 12 | 4 | 90.6% | 28.1% |
+| **Total** | 171 | 50 | 105 | 12 | 4 | 90.6% | 29.2% |
 
-Accepted additions are A-04, E-FND-04, E-GATE-00 and E-VER-04. The [configuration journey and Run provenance evidence](../acceptance/CONFIGURATION_JOURNEYS.md) records the verified states, exact source and database roles.
+Accepted additions include A-04, E-FND-04, E-GATE-00, E-VER-04, DEL-06 and UX-03. The [configuration journey and Run provenance evidence](../acceptance/CONFIGURATION_JOURNEYS.md) records the verified states, exact source and database roles.
 
 - Source follow-up after the latest acceptance: PR #155 addresses the known unavailable-output document eligibility and exclusive-format contradiction; PR #156 adds the strict prompt-versioned native text delivery path. [Task text contract](NATIVE_TASK_TEXT_DELIVERY_20261213.md). The optional [reviewed release requirement](TASK_RELEASE_BINDING_20261213.md) matches live Task admission to exact validation-release dependencies, not runtime activation. All these source changes await independent verification; no additional acceptance is asserted.
 
@@ -112,7 +112,7 @@ Accepted additions are A-04, E-FND-04, E-GATE-00 and E-VER-04. The [configuratio
 - [Compact Assistant and contract validation](../acceptance/compact-thread-20261207.md): both original mobile regressions pass. UX-02, A-04 and ORG-01 have independently reproduced open defects. Acceptance remains 42/171. Subsequent source-only corrections for #114 and #145–147 are tracked in the [Codex follow-up](CODEX_COMPACT_CONTRACT_ROLE_FOLLOWUP_20261207.md); validation remains open.
 
 - DEL-03, RUN-04 and RUN-05 accepted and merged through [PR #136](https://github.com/ehsanasadi72/agentic-company/pull/136). [PR #138](https://github.com/ehsanasadi72/agentic-company/pull/138) integrates the Workspace-first source-lock correction for A-03 (#137); [PR #139](https://github.com/ehsanasadi72/agentic-company/pull/139) integrates the UX-02 zoom/reflow correction (#114). A-03 passed exact-source validation. UX-02 remains open; the targeted narrow-heading and compact Assistant source correction has a [Codex handoff](CODEX_UX02_COMPACT_THREAD_HANDOFF_20261207.md) for exact-candidate verification. [Validation results](../acceptance/source-lock-reflow-20261207.md). RUN-06 has a bounded text-only same-attempt continuation source candidate; acceptance remains open. See [development contract and validation assignment](RUN06_TASK_CHECKPOINT_CONTINUATION.md). [Validation and per-check results](../acceptance/contract-input-20261207.md).
-- Accepted completion on the candidate: **48/171 (28.1%)**. Development coverage: **155/171 (90.6%)**.
+- Accepted completion on the candidate: **50/171 (29.2%)**. Development coverage: **155/171 (90.6%)**.
 - Accepted A-11, KNW-03 and E-VER-05 after bounded harness, federated Work search and atomic Agent/Skill ref checks on both database engines. [Dependency-ready evidence](../acceptance/dependency-ready-20261206.md).
 - Accepted RUN-07, E-IDN-02 and E-VER-03. Both databases passed the three-scope quota matrix, native Task rework and authority checks, and scoped model, identity and revision validation. [Integrated checkpoint](../acceptance/final-integrated-20261206.md).
 - Accepted KNW-02, RUN-02 and RUN-03. Verified bounded import, exact reviewed admission, delegated leaf authority, ordered native read receipts, and accounting on both database engines. RUN-04 and RUN-05 have since been accepted in PR #136; RUN-06 remains open. [Lifecycle evidence](../acceptance/native-lifecycle-20261206.md).
