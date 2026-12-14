@@ -31,3 +31,5 @@ python -m pytest -q --tb=short -p contract_contention apps/api/tests/test_contra
 ```
 
 The same harness and selector failed once at `933e0aa6` and passed once at `42b53270`. The JSON report omits synthetic bound SQL parameters.
+
+On candidate `7462c696c196de1b6b1fbfcd6811cae2972ab4da` the hosted recovery job 151445370040 failed at role provisioning during restore. The restore uses `pg_restore --no-acl`, which reinstates PUBLIC EXECUTE on new functions. The grant script now revokes PUBLIC on both document proof functions before applying scoped grants. Full restore and role verification exercise the repaired boundary.
