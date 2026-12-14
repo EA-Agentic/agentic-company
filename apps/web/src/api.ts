@@ -723,6 +723,8 @@ export type ResourceRevisionRef = {
 };
 export type RoutineDefinition = {title:string;objective:string;output_contract:string;agent_id:string;model_preset:'default'|'economy'|'balanced'|'structured_output';schedule:{cadence:'daily'|'weekly';zone:string;start_on:string;local_time:string;weekday:number|null};input_tokens:number;output_tokens:number;budget_unit:'USD'|'codex_credit';per_occurrence_limit:number;aggregate_limit:number;max_occurrences:number;confirm_workspace_visibility:true;execution_profile?:'review_only'|'owner_admitted_native_v1'|'automatic_schedule_native_v1';confirm_automatic_provider_send?:boolean};
 export type RoutineRecord = {id:string;owner:string;generation:number;latest_version:number;version_sha256:string;title:string;state:string;definition:RoutineDefinition;pins:Record<string,unknown>;execution_ready:false;execution_blocker:string;schedule_preview:{items:{local_date:string;utc:string;local:string}[];skipped_gap_dates:string[];gap_policy:string;fold_policy:string;missed_policy:string;overlap_limit:number;preview_only:true;evaluated_at:string}};
+export type RoutineCue = {routine_id:string;generation:number;kind:'accept'|'changes_required'|'pause'|'archive';cue:string;read:boolean;present:boolean};
+export type RoutineCuePage = {items:RoutineCue[];next_after:string|null};
 export type RoutineEvent = {id:string;routine_id:string;routine_version:number;generation:number;version_sha256:string;kind:string;authority:string;actor:string;note:string|null;created_at:string};
 export type RoutineAdmission = {state:string;turn_state?:string;reservation_amount?:number;budget_unit?:'USD'|'codex_credit';blocker:string|null;native_run_recorded?:boolean;delivery_verified?:false;settlement_state?:string;recorded_response_sha256?:string;run_id?:string;turn_id?:string;conversation_id?:string};
 export type RoutineOccurrence = {id:string;routine_id:string;routine_version:number;routine_generation:number;version_sha256:string;trigger_kind:'schedule'|'event';source:string;event_id:string;payload_sha256:string;scheduled_at:string|null;created_at:string;state:string;blocker:string|null;admission:RoutineAdmission|null};
@@ -1424,6 +1426,11 @@ export const api = {
   skillResourceDiff: (wid:string, slug:string, from:string, to:string) => request<ResourceDiff>(
     `/workspaces/${encodeURIComponent(wid)}/version-control/skills/${encodeURIComponent(slug)}/revision-diff?${new URLSearchParams({from_revision:from,to_revision:to})}`),
   routines: (wid:string,before?:string) => request<{items:RoutineRecord[];next_before:string|null}>(`/workspaces/${encodeURIComponent(wid)}/routines${before?'?before='+encodeURIComponent(before):''}`),
+  routineAttention: (wid:string,after?:string) => request<RoutineCuePage>(
+    `/workspaces/${encodeURIComponent(wid)}/routine-attention?limit=20${after?'&after='+encodeURIComponent(after):''}`),
+  readRoutineCue: (wid:string,rid:string,cue:string) => request<{cue:string;read:boolean}>(
+    `/workspaces/${encodeURIComponent(wid)}/routine-attention/${encodeURIComponent(rid)}/read`,
+    {method:'PUT',body:JSON.stringify({cue})}),
   routine: (wid:string,id:string) => request<RoutineRecord>(`/workspaces/${encodeURIComponent(wid)}/routines/${encodeURIComponent(id)}`),
   routineVersion: (wid:string,id:string,version:number) => request<{version:number;definition:RoutineDefinition;pins:Record<string,unknown>;content_sha256:string}>(`/workspaces/${encodeURIComponent(wid)}/routines/${encodeURIComponent(id)}/versions/${version}`),
   routineEvents: (wid:string,id:string,before?:number) => request<{items:RoutineEvent[];next_before:number|null}>(`/workspaces/${encodeURIComponent(wid)}/routines/${encodeURIComponent(id)}/events${before===undefined?'':'?before='+before}`),
