@@ -16,7 +16,7 @@ from agentic_company.artifact_parsers import ArtifactParseError, extract_artifac
 from agentic_company.conversations import principal
 from agentic_company.db import KnowledgeImportRow, KnowledgeSourceRow, ManagedArtifactRow, WorkspaceRow
 from agentic_company.knowledge_sources import ArtifactImport, append_revision, persist_artifact_source
-from agentic_company.managed_artifacts import TEXT_MEDIA_TYPES, verified_content, visible_artifact
+from agentic_company.managed_artifacts import TEXT_MEDIA_TYPES, verified_content, readable_artifact
 from agentic_company.oidc import SecuritySettings
 from agentic_company.security import allowed, principal_id
 from agentic_company.security_models import WorkspaceMemberRow
@@ -148,7 +148,7 @@ def _claim(factory: sessionmaker, settings: SecuritySettings) -> tuple[str, str,
             _set_failed(job, "IMPORT_ACCESS_CHANGED")
             return None
         try:
-            artifact = visible_artifact(session, job.workspace_id, job.artifact_id,
+            artifact = readable_artifact(session, job.workspace_id, job.artifact_id,
                                         job.owner_principal_id, owner_only=True)
             if artifact.sha256 != job.artifact_sha256:
                 raise HTTPException(409, "Artifact changed")
@@ -197,7 +197,7 @@ def _finish(factory: sessionmaker, settings: SecuritySettings, job_id: str, toke
             _set_failed(job, "IMPORT_ACCESS_CHANGED")
             return
         try:
-            artifact = visible_artifact(session, job.workspace_id, job.artifact_id,
+            artifact = readable_artifact(session, job.workspace_id, job.artifact_id,
                                         job.owner_principal_id, owner_only=True, lock=True)
             if artifact.sha256 != job.artifact_sha256:
                 raise HTTPException(409, "Artifact changed")
@@ -293,7 +293,7 @@ def register_knowledge_import_routes(app: FastAPI, factory: sessionmaker):
             job = previous()
             if job is not None:
                 return _view(job)
-            artifact = visible_artifact(session, workspace_id, str(payload.artifact_id), actor, owner_only=True)
+            artifact = readable_artifact(session, workspace_id, str(payload.artifact_id), actor, owner_only=True)
             _check_import_artifact(artifact)
             _replacement_target(session, workspace_id, actor, target_id, payload.expected_source_version,
                                 payload.title, artifact)
