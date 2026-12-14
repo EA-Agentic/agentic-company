@@ -36,6 +36,20 @@ def test_oidc_wave_atomic_bound_and_revocation(native_task, signing_key, monkeyp
                     "expected_quote_sha256": quote["quote_sha256"], "budget_unit": quote["budget_unit"],
                     "confirm_reservation_amount": quote["reservation_amount"], "confirm_provider_send": True}}
 
+        first = confirmation("native-execution")
+        budget_url = f"/api/workspaces/{wid}/model-connections/budget-policy/current"
+        admin = {"Authorization": "Bearer " + token()}
+        budget = checked(api.get(budget_url, headers=admin), 200)
+        limited = checked(api.put(budget_url, headers=admin, json={
+            "expected_version": budget["version"], "limit_microusd": first["confirmation"]["confirm_reservation_amount"]}), 200)
+        budget_entries = [confirmation("native-execution"), confirmation("second-leaf")]
+        insufficient = api.post(endpoint, json={"tasks": budget_entries}, headers=headers)
+        assert insufficient.status_code == 409 and "BUDGET" in insufficient.text
+        with factory() as session:
+            assert session.query(TaskNativeAdmissionRow).filter_by(workspace_id=wid).count() == 0
+            assert session.get(ModelBudgetRow, wid).reserved_microusd == 0
+        checked(api.put(budget_url, headers=admin, json={
+            "expected_version": limited["version"], "limit_microusd": budget["limit_microusd"]}), 200)
         first, second, third = [confirmation(key) for key in ("native-execution", "second-leaf", "third-leaf")]
         selected = sorted((first, second), key=lambda item: item["task_id"])
         request = {"tasks": selected}
