@@ -14,7 +14,7 @@ REVOKE UPDATE, DELETE ON TABLE work_discussion_revisions, identity_policy_revisi
 GRANT UPDATE (head_commit_id, generation) ON TABLE workspace_config_branches TO agentic_company_api;
 GRANT UPDATE (state, version, merge_commit_id) ON TABLE workspace_config_changes TO agentic_company_api;
 REVOKE UPDATE, DELETE ON TABLE routines, routine_versions, routine_events FROM agentic_company_api;
-REVOKE UPDATE, DELETE ON TABLE workspace_config_releases, workspace_config_channel_events, native_run_configuration_pins FROM agentic_company_api;
+REVOKE UPDATE, DELETE ON TABLE workspace_config_releases, workspace_config_channel_events, workspace_config_activations, native_run_configuration_pins FROM agentic_company_api;
 REVOKE UPDATE, DELETE ON TABLE routine_occurrences, attention_preference_events, routine_attention_reads FROM agentic_company_api;
 REVOKE UPDATE, DELETE ON TABLE workbench_jobs, workbench_job_results FROM agentic_company_api;
 REVOKE UPDATE, DELETE ON TABLE registry_skill_packages, registry_skill_imports FROM agentic_company_api;

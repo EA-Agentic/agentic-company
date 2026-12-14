@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { api, type ConfigBranch, type ConfigChange, type ConfigChangeDetail, type ConfigCommit, type ConfigDelta, type ConfigEvent, type ConfigPreview, type ResourceRevisionRef, type ConfigPortableManifest, type ConfigImportPreview, type ConfigReleaseSummary, type ConfigRelease, type ConfigChannel } from './api';
+import { api, type ConfigBranch, type ConfigChange, type ConfigChangeDetail, type ConfigCommit, type ConfigDelta, type ConfigEvent, type ConfigPreview, type ResourceRevisionRef, type ConfigPortableManifest, type ConfigImportPreview, type ConfigReleaseSummary, type ConfigRelease, type ConfigChannel, type RuntimeActivationPreview } from './api';
 import { useAccess } from './Access';
 import { readContextVersion } from './pendingReads';
 import { UiButton, UiPanel } from './ui/Primitives';
@@ -32,12 +32,13 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
   const [extra,setExtra]=useState<ResourceRevisionRef[]>([]),[extraId,setExtraId]=useState('');
   const [portable,setPortable]=useState(''),[importPreview,setImportPreview]=useState<ConfigImportPreview|null>(null);
   const [releases,setReleases]=useState<ConfigReleaseSummary[]>([]),[release,setRelease]=useState<ConfigRelease|null>(null),[tag,setTag]=useState('');
+  const [runtime,setRuntime]=useState<RuntimeActivationPreview|null>(null);
   const [channel,setChannel]=useState<'sandbox'|'staging'>('sandbox'),[selection,setSelection]=useState<ConfigChannel|null>(null);
   const [busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
   const sequence=useRef(0), locked=useRef(false);
   const editable=edit&&!archived, reviewable=review&&!archived;
   const alive=(ticket:number,ctx:number)=>ticket===sequence.current&&ctx===readContextVersion();
-  function clear(){sequence.current++;locked.current=false;setBusy(false);setBranches([]);setLoaded(false);setInitialized(false);setBranch(null);setEvents([]);setEventBefore(null);setCommit(null);setDraft([]);setResources([]);setResource('');setVersions([]);setRevision('');setPreview(null);setChanges([]);setChangeBefore(null);setDetail(null);setMessage('');setReason('');setNote('');setNewName('');setNotice('');setError('');setExtra([]);setExtraId('');setPortable('');setImportPreview(null);setReleases([]);setRelease(null);setSelection(null);setTag('');}
+  function clear(){sequence.current++;locked.current=false;setBusy(false);setBranches([]);setLoaded(false);setInitialized(false);setBranch(null);setEvents([]);setEventBefore(null);setCommit(null);setDraft([]);setResources([]);setResource('');setVersions([]);setRevision('');setPreview(null);setChanges([]);setChangeBefore(null);setDetail(null);setMessage('');setReason('');setNote('');setNewName('');setNotice('');setError('');setExtra([]);setExtraId('');setPortable('');setImportPreview(null);setReleases([]);setRelease(null);setRuntime(null);setSelection(null);setTag('');}
   async function action(fn:(current:()=>boolean)=>Promise<void>, mutation=false) {
     if(locked.current)return; locked.current=true;const ticket=++sequence.current,ctx=readContextVersion(),current=()=>alive(ticket,ctx);
     setBusy(true);setError('');setNotice('');
@@ -99,10 +100,32 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
       {reviewable&&!detail.stale&&detail.state==='open'&&<><p>{local?'Local confirmation is not independent human review.':'The server requires an independent reviewer.'}</p><label>Review note<textarea maxLength={1000} value={note} disabled={busy} onChange={e=>setNote(e.target.value)}/></label>{(['accepted','changes_required'] as const).map(decision=><UiButton key={decision} disabled={busy||note.trim().length<10} onClick={()=>mutate(()=>api.configReview(workspaceId,detail.id,{...binding(detail),decision,note}))}>{decision==='accepted'?'Approve exact candidate':'Request changes'}</UiButton>)}</>}
       {reviewable&&!detail.stale&&detail.state==='approved'&&<UiButton disabled={busy} onClick={()=>mutate(()=>api.configMerge(workspaceId,detail.id,{...binding(detail),confirm:true}))}>Merge reviewed configuration (no activation)</UiButton>}</>}
       <h4>Reviewed releases</h4><p>Release artifacts and channel selections are validation candidates, not deployments or runtime activation.</p>
-      {reviewable&&detail?.state==='merged'&&detail.target==='main'&&commit&&branch?.name==='main'&&detail.merge_commit_id===commit.id&&<><label>Release tag<input value={tag} maxLength={80} disabled={busy} onChange={e=>setTag(e.target.value)}/></label><UiButton disabled={busy||!tag.trim()} onClick={()=>void action(async c=>{const p=await api.configPublish(workspaceId,{request_id:requestId(),tag:tag.trim(),change_id:detail.id,commit_id:commit.id,expected_commit_sha256:commit.commit_sha256});if(c()){setRelease(p);setSelection(null);setNotice('Release candidate recorded. No deployment.');}},true)}>Publish exact reviewed release</UiButton></>}
+      {reviewable&&detail?.state==='merged'&&detail.target==='main'&&commit&&branch?.name==='main'&&detail.merge_commit_id===commit.id&&<><label>Release tag<input value={tag} maxLength={80} disabled={busy} onChange={e=>setTag(e.target.value)}/></label><UiButton disabled={busy||!tag.trim()} onClick={()=>void action(async c=>{const p=await api.configPublish(workspaceId,{request_id:requestId(),tag:tag.trim(),change_id:detail.id,commit_id:commit.id,expected_commit_sha256:commit.commit_sha256});if(c()){setRelease(p);setRuntime(null);setSelection(null);setNotice('Release candidate recorded. No deployment.');}},true)}>Publish exact reviewed release</UiButton></>}
       <UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configReleases(workspaceId);if(c()){setReleases(p.items);if(p.truncated)setNotice('Release list is bounded.');}})}>Load releases</UiButton>
-      <ul className="resource-history-list">{releases.map(r=><li key={r.id}>{r.tag} · {r.manifest_sha256.slice(0,12)}<UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configRelease(workspaceId,r.id);if(c()){setRelease(p);setSelection(null);}})}>Inspect release</UiButton></li>)}</ul>
+      <ul className="resource-history-list">{releases.map(r=><li key={r.id}>{r.tag} · {r.manifest_sha256.slice(0,12)}<UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configRelease(workspaceId,r.id);if(c()){setRelease(p);setRuntime(null);setSelection(null);}})}>Inspect release</UiButton></li>)}</ul>
       {release&&<><p>{release.tag} · {release.manifest.review_authority} · {release.manifest.purpose}</p><code>{release.manifest_sha256}</code><p>{release.manifest.tree.entries.length} exact resource reference(s)</p><label>Validation channel<select value={channel} disabled={busy} onChange={e=>{setChannel(e.target.value as 'sandbox'|'staging');setSelection(null);}}><option value="sandbox">Sandbox</option><option value="staging">Staging</option></select></label><UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configChannel(workspaceId,channel);if(c())setSelection(p);})}>Read current selection</UiButton>{selection&&<><p>Generation {selection.generation} · {selection.release_id??'No selection'}</p>{manage&&!archived&&<UiButton disabled={busy||selection.release_id===release.id} onClick={()=>void action(async c=>{const p=await api.configSelectChannel(workspaceId,channel,{request_id:requestId(),release_id:release.id,manifest_sha256:release.manifest_sha256,expected_generation:selection.generation});if(c()){setSelection(p);setNotice('Validation selection recorded. No runtime change.');}},true)}>Select / restore candidate (no runtime activation)</UiButton>}</>}</>}
+      {release && manage && !archived && <section aria-label="Workspace runtime">
+        <h4>Workspace runtime</h4>
+        <p>Review the advisory Skill revisions used by agents in this workspace. To restore an earlier release, inspect its tag and review the changes.</p>
+        <UiButton disabled={busy} onClick={() => void action(async current => {
+          setRuntime(null);
+          const result = await api.configRuntimePreview(workspaceId, release.id);
+          if (current()) setRuntime(result);
+        })}>Preview workspace activation</UiButton>
+        {runtime?.preview.release_id === release.id && <>
+          <ul>{runtime.preview.skills.map(step => <li key={step.slug}>
+            {step.slug} · v{step.before.revision_number} → v{step.after.revision_number}
+          </li>)}</ul>
+          <UiButton disabled={busy} onClick={() => void action(async current => {
+            const preview = runtime.preview_sha256;
+            setRuntime(null);
+            const receipt = await api.configActivateRuntime(workspaceId, release.id, {
+              request_id: requestId(), expected_preview_sha256: preview, confirm_workspace_activation: true,
+            });
+            if (current()) setNotice(`Workspace runtime generation ${receipt.generation} recorded for ${release.tag}.`);
+          }, true)}>Apply reviewed Skill revisions to workspace</UiButton>
+        </>}
+      </section>}
     </>}
   </UiPanel>;
 }
