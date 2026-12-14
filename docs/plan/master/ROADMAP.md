@@ -21,6 +21,10 @@ This is the readable view of [master-program.json](master-program.json). IDs are
 
 Dependencies are outcome-level entry gates, not an instruction to run unrelated tasks serially. P00 has priority; after readiness, independent design/runtime work may proceed in parallel with explicit ownership. Preserve exact original dependencies within delegated programs. No new master phase can be accepted merely because its documents or child-card list exist.
 
+## Cross-cutting governance direction
+
+See [GOV-01–07: Centralized policy and access management](GOVERNANCE.md). Reuse A-02, existing identity, grants, budgets and enforcement; maintain native P00 gates. Evaluate existing policy engines and management planes, prove a second gateway consumer, and only then consider a standalone companion. This supplemental scope is not a new counted phase or a modification of accepted evidence.
+
 ## MASTER-P00 — Original Agentic Company Core
 
 **Outcome:** Close the original production implementation and integrated validation before expanding product scope.

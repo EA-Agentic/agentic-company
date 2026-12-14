@@ -4,6 +4,10 @@
 
 Owner direction recorded 2026-12-14. This is the coordination plan above the existing M0–M9 program, Native Memory and Product Design. It records the new architecture direction discussed with the owner and authorizes Codex to carry the complete development program forward using the staged scope below. It is not a claim that any new feature has been implemented, tested or released.
 
+## Supplemental governance workstream
+
+The owner also requests [centralized policy and access management](GOVERNANCE.md): native enforcement, a reusable decision contract, policy administration and optional independent control-plane deployment. GOV-01–07 are planning packages, not accepted cards or a new counted master phase. Reconcile dependencies with P00 and relevant expansion packages before implementation. No external service or repository is mandatory.
+
 ## Start here
 
 - [Phase roadmap and implementation packages](ROADMAP.md)

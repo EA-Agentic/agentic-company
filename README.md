@@ -43,7 +43,7 @@ Our guiding principle: **a fluent completion report is not proof of completion.*
 | Native execution | Bounded admission, worker roles, Run inspection, scoped tools and effect-specific review; broader orchestration is in development |
 | Knowledge &amp; Skills | Versioned sources and skills, scoped retrieval and provenance; comprehensive native memory is planned |
 | Model &amp; AgentOps | Configurable model profiles, declared limits, usage and budgets; advanced routing and Arena are planned |
-| Security &amp; identity | Workspace roles, experimental OIDC deployment, audit and session management; production qualification remains open |
+| Security &amp; identity | Workspace roles, experimental OIDC deployment, audit and session management; centralized policy/access management and external PDP adapters are planned |
 | Ecosystem &amp; GitOps | Approved MCP catalog discovery and evolving native versioning; broader MCP/A2A/ACP, registries and reviewed release workflows remain staged |
 
 See the [capability inventory](docs/FEATURES.md), [public readiness](docs/PUBLIC_READINESS.md) and [active development evidence](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/acceptance) before relying on any capability.
@@ -115,6 +115,16 @@ These are reference compositions, not separately deployed Studios. A genuinely n
 An Agent may coordinate authorized capabilities surfaced in different Workrooms under a single native Mission. A user does not need to switch applications to complete the outcome. Workroom definitions reference shared resources; removal of a view does not delete shared data or Agents. Cross-Workroom access never bypasses live authorization.
 
 [Workrooms architecture and terminology](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/WORKROOMS.md) · [Master roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/ROADMAP.md)
+
+## Centralized governance and access management
+
+<img src="docs/assets/oss-policy-control-plane.svg" alt="Planned centralized policy administration with distributed enforcement in Agentic Company and external gateways" width="100%">
+
+**Planned governance direction:** one native authority model, centrally managed policy and access lifecycle, and optional external policy decisions. The Core always enforces its own live scope, grants, budget, approvals and evidence requirements. An external allow cannot override a native deny.
+
+The proposed Policy Control Plane is a candidate separately deployable companion, not a required service. It would manage versioned policies, access requests and reviews, simulations, distribution and audit, with typed enforcement adapters for Agentic Company and external gateways. OPA, Cerbos, Cedar, OpenFGA, Keycloak and AuthZEN are evaluation targets, not claims of supported integrations. Initial work reuses existing native controls and evaluates existing engines; independent product extraction requires demonstrated reuse.
+
+[Governance architecture and GOV workstream](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/GOVERNANCE.md)
 
 ## Model providers and interoperability
 

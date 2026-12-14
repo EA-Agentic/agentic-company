@@ -4,6 +4,10 @@
 
 Proposed target architecture for MASTER-P09–P11, with the native runtime, memory, workflow, Workbench, routing, identity and design dependencies in MASTER-P00–P08. Read [the master roadmap](ROADMAP.md), [native architecture](../ARCHITECTURE.md), [native contracts](../CONTRACTS.md) and [decisions](../DECISIONS.md). These are implementation requirements and architectural defaults, not currently supported routes or deployed services.
 
+## Governance refinement
+
+The [centralized policy and access management direction](GOVERNANCE.md) defines native enforcement, optional external policy decisions, versioned policy administration and reusable adapters. External allow cannot override native authority; no new dependency is required for the native profile. Read before P09–P11 reconciliation.
+
 ## 1. Product and ownership model
 
 Agentic Company becomes a shared native Agentic Operating Platform that can power independently developed domain products. A Studio is an installable product using a versioned App definition plus optional domain backend and specialized UI. A Team/Blueprint template remains a native configuration resource; it is not by itself a complete Studio. Distinguish application registration, installation, runtime execution and deployment.

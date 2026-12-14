@@ -1,6 +1,6 @@
 # Public brand and OSS presentation program
 
-Recorded 2026-12-14. Separate documentation and public presentation track; not a runtime milestone, acceptance claim, fundraising promise or authorization to deploy. It complements the existing [Product Design program](../design/next/README.md), especially DSN-P01, without adding to its 64-card denominator or replacing its visual acceptance. Use the same visual foundations after owner review. The [Workrooms direction](../plan/master/WORKROOMS.md) governs public architecture terminology.
+Recorded 2026-12-14. Separate documentation and public presentation track; not a runtime milestone, acceptance claim, fundraising promise or authorization to deploy. It complements the existing [Product Design program](../design/next/README.md), especially DSN-P01, without adding to its 64-card denominator or replacing its visual acceptance. Use the same visual foundations after owner review. The [Workrooms direction](../plan/master/WORKROOMS.md) and [governance direction](../plan/master/GOVERNANCE.md) govern public architecture terminology.
 
 ## Objectives
 
@@ -15,7 +15,7 @@ Estimated focused person-hours for remaining work *including human/Codex review*
 | BRAND-01 | Competitor and reference research; source-linked pattern matrix and positioning gaps | P0 | Initial research; formal matrix open | 2–3 h |
 | BRAND-02 | Product positioning, vocabulary, claims matrix, audience and copy system | P0 | Workrooms direction and README copy drafted | 1–2 h |
 | BRAND-03 | Visual identity: logo concepts, wordmark, palette, typography, icon and light/dark rules | P0 | Interim hero; owner brand approval open | 4–6 h |
-| BRAND-04 | Architecture atlas: core, Workrooms, lifecycle, organization, harness, memory, protocols, security, deployment and roadmap | P0 | Three new target diagrams + existing core/roadmap; atlas open | 5–8 h |
+| BRAND-04 | Architecture atlas: core, Workrooms, lifecycle, organization, harness, memory, protocols, security, deployment and roadmap | P0 | Four new target diagrams + existing core/roadmap; atlas open | 5–8 h |
 | BRAND-05 | Feature illustrations and capability reuse examples | P0 | Reuse and mission diagrams authored; complete set open | 3–5 h |
 | BRAND-06 | Real product screenshot gallery; desktop/mobile, exact candidate and fixture metadata | P0 | Existing historical screenshot only; new captures open | 4–6 h |
 | BRAND-07 | Demo video, two reproducible use cases and reviewed captions | P0 | Historical sample video; new demo open | 4–7 h |
@@ -34,7 +34,7 @@ Total remaining planning budget: **33–53 person-hours** (roughly 4–7 eight-h
 | Organization and work map | Existing Workspace, Project, Agent, Mission, Task, Run and review | Distinguish current contracts from future plans |
 | Native harness and orchestration | Context, bounded plan/act loop, DAG, recovery, evidence | Planned slices explicitly marked |
 | Memory map | Lifecycle, scoped recall, temporal graph, context reuse and governed learning | Map to Memory roadmap; conditional profiles noted |
-| Protocol and security maps | MCP/A2A/ACP, identity, grants, approval, quotas, revocation | No unverified protocol compatibility |
+| Protocol and security maps | MCP/A2A/ACP, identity, centralized policy/access management, PDP/PEP, grants, approval, quotas, revocation | No unverified protocol compatibility |
 | AgentOps and model map | Routing, Arena, traces, cost, evaluation | No made-up scores/benchmarks |
 | Deployment map | Current Local/server profiles and explicit future targets | No unsupported Kubernetes deployment claim |
 | Workroom examples | WebOps, Creative, CloudOps, DataOps, composite agency | Concepts labeled; no fabricated UI screenshots |
@@ -53,4 +53,4 @@ BRAND-01/02/03 establish the reference; BRAND-04/05 and BRAND-08 can iterate tog
 
 ## Current source handoff
 
-The README includes the new Workroom model, three source diagrams and updated hero; actual historical product assets remain labeled. The previous Studio diagram is retained as a historical asset, not the current overview. Codex should review the exact merged commit and all new references, inspect text/edges/contrast and mobile widths, run strict docs build and report results separately. The public README may be mirrored as a documentation-only change on main; do not merge develop application code or publish a release.
+The README includes the new Workroom model, four source diagrams and updated hero; actual historical product assets remain labeled. The previous Studio diagram is retained as a historical asset, not the current overview. Codex should review the exact merged commit and all new references, inspect text/edges/contrast and mobile widths, run strict docs build and report results separately. The public README may be mirrored as a documentation-only change on main; do not merge develop application code or publish a release.

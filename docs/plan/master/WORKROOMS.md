@@ -28,6 +28,10 @@ Recorded 2026-12-14. This is the owner-requested public product direction and an
 
 Do not force all domain logic into Core. Do not invent a universal generic operation for genuinely different domain semantics. Prefer a modular monolith and proven typed boundaries first; extract a package or service only with measured reuse, independent ownership or isolation need.
 
+## Governance boundary
+
+The [governance workstream](GOVERNANCE.md) is a cross-cutting authority refinement. Workrooms never become independent policy tenants or grant issuers. All bindings and actions retain live native enforcement; any required external decision can only further restrict the action.
+
 ## Lifecycle and cross-Workroom composition
 
 - Define a draft using a template, visual builder or AI proposal. Resolve exact module, capability and component versions; preview dependency changes and resource bindings.
