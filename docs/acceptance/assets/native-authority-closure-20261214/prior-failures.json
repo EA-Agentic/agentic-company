@@ -1,0 +1,22 @@
+{
+  "commit": "080454efd03654c43f6c82ae2353652d5b1eafff",
+  "tree": "4b0ff1df6a8d17906de801578a8b741c76822507",
+  "engine": "sqlite",
+  "passed": 0,
+  "failed": 2,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 19.332,
+  "checks": [
+    {
+      "id": "apps/api/tests/test_task_continuation_source_authority.py::test_continued_task_withdrawn_input_blocks_delivery[before-send-declared-input]",
+      "status": "FAIL",
+      "detail": "AssertionError: assert ('completed', 1) == ('blocked', 0)\n  \n  At index 0 diff: 'completed' != 'blocked'\n  Use -v to get more diff"
+    },
+    {
+      "id": "apps/api/tests/test_task_continuation_source_authority.py::test_continued_task_withdrawn_input_blocks_delivery[before-publication-declared-input]",
+      "status": "FAIL",
+      "detail": "AssertionError: assert ('de93d3ada5f008bac50b5a87037477d0d1cce0a30b57de4f6b49dc77e43f7d0f' is None)"
+    }
+  ]
+}
