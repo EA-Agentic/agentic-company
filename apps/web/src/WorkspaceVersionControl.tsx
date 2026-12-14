@@ -16,6 +16,29 @@ function exactRef(r:ResourceRevisionRef):ResourceRevisionRef {
 }
 function label(r:ResourceRevisionRef|null) { return r ? r.resource_kind+' '+r.resource_id+' v'+r.revision_number+' · '+r.content_sha256.slice(0,12) : 'Absent'; }
 function Delta({items}:{items:ConfigDelta[]}) { if (!items.length) return <p>No changes in this candidate.</p>; return <ul className="resource-history-list">{items.map(x=><li key={x.path}><strong>{x.path}</strong><span>{label(x.before)} → {label(x.after)}</span></li>)}</ul>; }
+function ReleaseContents({release}: {release: ConfigRelease}) {
+  const tree = release.manifest.tree;
+  const dependencies = [
+    ...tree.dependency_lock.map(edge => ({
+      path: `agents/${edge.agent_id}.json`,
+      revision: edge.skill_revision,
+    })),
+    ...(tree.resource_dependencies ?? []),
+  ];
+  return <details key={release.id}>
+    <summary>Inspect release contents ({tree.entries.length} resources)</summary>
+    <p>Source commit <code>{release.manifest.commit_sha256}</code></p>
+    <ul className="resource-history-list">{tree.entries.map(({path, revision}) =>
+      <li key={path}><strong>{path}</strong><span>Version {revision.revision_number}</span>
+        <code>{revision.content_sha256}</code></li>)}</ul>
+    <h5>Pinned dependencies</h5>
+    {dependencies.length === 0 ? <p>This release records no dependency links.</p> :
+      <ul className="resource-history-list">{dependencies.map(({path, revision}) =>
+        <li key={path + ':' + revision.revision_id}><strong>{path}</strong>
+          <span>Requires {revision.resource_kind} {revision.resource_id} v{revision.revision_number}</span>
+          <code>{revision.content_sha256}</code></li>)}</ul>}
+  </details>;
+}
 export default function WorkspaceVersionControl({workspaceId,archived}:{workspaceId:string;archived:boolean}) {
   const access=useAccess();
   if(!access) return <p role="status">Confirm workspace access to inspect configuration history.</p>;
@@ -105,7 +128,7 @@ function Repository({workspaceId,archived,edit,manage,review,local}:{workspaceId
       <UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configReleases(workspaceId);if(c()){setReleases(p.items);setReleasesLoaded(true);if(p.truncated)setNotice('Release list is bounded.');}})}>Load releases</UiButton>
       {releasesLoaded&&!releases.length&&<p>No reviewed releases yet.</p>}
       <ul className="resource-history-list">{releases.map(r=><li key={r.id}>{r.tag} · {r.manifest_sha256.slice(0,12)}<UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configRelease(workspaceId,r.id);if(c()){setRelease(p);setRuntime(null);setSelection(null);}})}>Inspect release</UiButton></li>)}</ul>
-      {release&&<><p>{release.tag} · {release.manifest.review_authority} · {release.manifest.purpose}</p><code>{release.manifest_sha256}</code><p>{release.manifest.tree.entries.length} exact resource reference(s)</p><label>Validation channel<select value={channel} disabled={busy} onChange={e=>{setChannel(e.target.value as 'sandbox'|'staging');setSelection(null);}}><option value="sandbox">Sandbox</option><option value="staging">Staging</option></select></label><UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configChannel(workspaceId,channel);if(c())setSelection(p);})}>Read current selection</UiButton>{selection&&<><p>Generation {selection.generation} · {selection.release_id??'No selection'}</p>{manage&&!archived&&<UiButton disabled={busy||selection.release_id===release.id} onClick={()=>void action(async c=>{const p=await api.configSelectChannel(workspaceId,channel,{request_id:requestId(),release_id:release.id,manifest_sha256:release.manifest_sha256,expected_generation:selection.generation});if(c()){setSelection(p);setNotice('Validation selection recorded. No runtime change.');}},true)}>Select / restore candidate (no runtime activation)</UiButton>}</>}</>}
+      {release&&<><p>{release.tag} · {release.manifest.review_authority} · {release.manifest.purpose}</p><code>{release.manifest_sha256}</code><ReleaseContents release={release}/><label>Validation channel<select value={channel} disabled={busy} onChange={e=>{setChannel(e.target.value as 'sandbox'|'staging');setSelection(null);}}><option value="sandbox">Sandbox</option><option value="staging">Staging</option></select></label><UiButton disabled={busy} onClick={()=>void action(async c=>{const p=await api.configChannel(workspaceId,channel);if(c())setSelection(p);})}>Read current selection</UiButton>{selection&&<><p>Generation {selection.generation} · {selection.release_id??'No selection'}</p>{manage&&!archived&&<UiButton disabled={busy||selection.release_id===release.id} onClick={()=>void action(async c=>{const p=await api.configSelectChannel(workspaceId,channel,{request_id:requestId(),release_id:release.id,manifest_sha256:release.manifest_sha256,expected_generation:selection.generation});if(c()){setSelection(p);setNotice('Validation selection recorded. No runtime change.');}},true)}>Select / restore candidate (no runtime activation)</UiButton>}</>}</>}
       {release && manage && !archived && <section aria-label="Workspace runtime">
         <h4>Workspace runtime</h4>
         <p>Review the advisory Skill revisions used by agents in this workspace. To restore an earlier release, inspect its tag and review the changes.</p>

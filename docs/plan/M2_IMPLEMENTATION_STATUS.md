@@ -249,3 +249,7 @@ Source repair for [#131](https://github.com/ehsanasadi72/agentic-company/issues/
 ## December 7 — Integrated contract/input validation and production follow-up
 
 [PR #136](https://github.com/ehsanasadi72/agentic-company/pull/136) accepted DEL-03, RUN-04 and RUN-05. Official acceptance is 41/171, including 11/36 in M2. Preserve all prior evidence. [PR #138](https://github.com/ehsanasadi72/agentic-company/pull/138) integrates Workspace-first contract source mutation locking to address #137; the [Codex lock-order handoff](CODEX_CONTRACT_SOURCE_LOCK_HANDOFF_20261207.md) specifies repeated restricted PostgreSQL verification. A-03 remains in progress. [PR #139](https://github.com/ehsanasadi72/agentic-company/pull/139) addresses the separate UX-02 reflow failure, pending [browser evidence](CODEX_UX02_REFLOW_HANDOFF_20261207.md). RUN-06 remains in progress; the [same-attempt continuation development contract](RUN06_TASK_CHECKPOINT_CONTINUATION.md) records the current root-binding, worker-authority and delivery gaps. No same-attempt Task continuation implementation or new acceptance is claimed. Native Memory activation is paused by the owner.
+
+## Delivery validation on 2026-12-14
+
+The DEL-06 delivery projection passed its API, scope, restricted PostgreSQL and Docker gates. The 117 SQLite checks and 31 PostgreSQL/Docker checks also cover partial DEL-02 and DEL-04 behavior. Those cards remain in progress. See [the tested revision, commands and criterion mapping](../acceptance/delivery-closure-20261214.md).

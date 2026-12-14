@@ -30,6 +30,8 @@ REVOKE UPDATE, DELETE ON TABLE routine_run_admissions, routine_output_candidates
 GRANT SELECT ON TABLE mission_task_native_admissions, mission_task_native_continuations TO agentic_company_model_worker;
 REVOKE ALL ON FUNCTION public.agentic_company_task_native_current(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.agentic_company_task_native_current(text,text) TO agentic_company_model_worker;
+REVOKE ALL ON FUNCTION public.agentic_company_native_sources_current(text,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.agentic_company_native_sources_current(text,text) TO agentic_company_model_worker;
 GRANT SELECT ON TABLE routines, routine_versions, routine_events, routine_occurrences, routine_run_admissions TO agentic_company_model_worker;
 GRANT UPDATE (generation, latest_version, state) ON TABLE routines TO agentic_company_api;
 REVOKE UPDATE, DELETE ON TABLE identity_service_grants FROM agentic_company_api;

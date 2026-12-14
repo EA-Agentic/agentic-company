@@ -25,7 +25,7 @@ from agentic_company.conversation_runs import ConversationRunLinkError
 from agentic_company.chat_transcript import ChatTranscriptError
 from agentic_company.db import (
     AgentProfileRow, CollaborationRequestRow, ConversationMessageRow, ConversationRow, ConversationTurnRow,
-    MissionTaskRow, ModelBudgetReservationRow, ModelRunRow, NativeDecisionRow, OrganizationRelationRow,
+    MissionRow, MissionTaskRow, ModelBudgetReservationRow, ModelRunRow, NativeDecisionRow, OrganizationRelationRow,
     TaskDeliveryRow, TaskDispatchRow, TaskInteractionRow, WorkspaceRow,
 )
 from agentic_company.mission_delivery_models import MissionContractRevisionRow
@@ -447,9 +447,9 @@ def _quote(session, request, wid, mid, tid, actor, payload):
                                             expected_version=payload.expected_task_version)
     # Historical contracts may predate source validation. Recheck the
     # declared sources before issuing any new exact native quote.
-    from agentic_company.contract_sources import require_contract_sources
+    from agentic_company.contract_sources import require_native_task_sources
     from agentic_company.mission_contracts import _contract
-    require_contract_sources(session, wid, mission, _contract(contract), actor,
+    require_native_task_sources(session, wid, mission, _contract(contract), actor,
                              allow_private=not request.app.state.security.enabled)
     input_parent = None
     input_resolutions = None
@@ -784,14 +784,17 @@ def require_task_native_run_current(session, settings, run, turn, conversation, 
         restricted_worker = (session.get_bind().dialect.name == "postgresql" and worker and
                              session.scalar(text("SELECT current_user")) == "agentic_company_model_worker")
         if restricted_worker:
-            if session.scalar(text("SELECT public.agentic_company_task_native_current(:wid, :rid)"),
+            if session.scalar(text("SELECT public.agentic_company_task_native_current(:wid, :rid) AND "
+                                   "public.agentic_company_native_sources_current(:wid, :rid)"),
                               {"wid": row.workspace_id, "rid": row.run_id}) is not True:
                 raise ValueError()
         else:
-            _, _, contract, scope = _scope(session, row.workspace_id, row.mission_id, row.task_id,
+            _, mission, contract, scope = _scope(session, row.workspace_id, row.mission_id, row.task_id,
                                             row.actor, expected_version=row.task_version, active_only=True)
             from agentic_company.mission_contracts import _contract
-            _contract(contract)
+            from agentic_company.contract_sources import require_native_task_sources
+            require_native_task_sources(session, row.workspace_id, mission, _contract(contract), row.actor,
+                                        allow_private=row.security_mode == "local")
             if any(getattr(row, key) != value for key, value in scope.items()):
                 raise ValueError()
         return True
@@ -821,6 +824,26 @@ def task_native_attachment_pin(session, task, turn, run, actor):
     if (not message or message.workspace_id != row.workspace_id or message.conversation_id != row.conversation_id or
             message.author_principal_id != actor or _hash(message.content) != row.prompt_sha256):
         raise HTTPException(409, "Native Task input provenance changed")
+    contract_row = session.scalar(select(MissionContractRevisionRow).where(
+        MissionContractRevisionRow.workspace_id == row.workspace_id,
+        MissionContractRevisionRow.mission_id == row.mission_id,
+        MissionContractRevisionRow.revision == row.contract_revision))
+    if not contract_row or contract_row.contract_sha256 != row.contract_sha256:
+        raise HTTPException(409, "Native Task input provenance changed")
+    from agentic_company.mission_contracts import _contract
+    from agentic_company.contract_sources import require_contract_sources
+    contract = _contract(contract_row)
+    if contract.source_refs:
+        mission = session.get(MissionRow, row.mission_id, populate_existing=True)
+        lineage = session.info.setdefault("native_task_source_reads", set())
+        if not mission or row.run_id in lineage or len(lineage) >= 8:
+            raise HTTPException(409, "Native Task input provenance unavailable")
+        lineage.add(row.run_id)
+        try:
+            require_contract_sources(session, row.workspace_id, mission, contract, row.actor,
+                                     allow_private=row.security_mode == "local")
+        finally:
+            lineage.remove(row.run_id)
     child = _continuation(session, row) if row.run_id != run.id else None
     return {"run_id": run.id, "task_version": row.task_version, "task_attempt": row.task_attempt,
             "quote_sha256": child.quote_sha256 if child else row.quote_sha256, "prompt_sha256": row.prompt_sha256,
@@ -871,7 +894,7 @@ def _request_rework(session, wid, mid, tid, actor, payload):
 def _resume_quote(session, request, wid, mid, tid, actor, payload, *, lock_turn=False):
     """Quote one proved-unsent text continuation, never an unknown paid send."""
     from agentic_company.chat_transcript import reauthorize_and_build_chat_transcript
-    from agentic_company.contract_sources import require_contract_sources
+    from agentic_company.contract_sources import require_native_task_sources
     from agentic_company.mission_contracts import _contract
     from agentic_company.native_continuations import ResumeBoundaryError, build_resume_checkpoint
 
@@ -879,7 +902,7 @@ def _resume_quote(session, request, wid, mid, tid, actor, payload, *, lock_turn=
         raise HTTPException(422, "Checkpoint continuation retains the original Task and release")
     task, mission, contract, scope = _scope(session, wid, mid, tid, actor,
                                             expected_version=payload.expected_task_version, active_only=True)
-    require_contract_sources(session, wid, mission, _contract(contract), actor,
+    require_native_task_sources(session, wid, mission, _contract(contract), actor,
                              allow_private=not request.app.state.security.enabled)
     root = session.get(TaskNativeAdmissionRow, payload.resume_from_run_id, populate_existing=True)
     if (not root or any(getattr(root, key) != value for key, value in scope.items()) or
