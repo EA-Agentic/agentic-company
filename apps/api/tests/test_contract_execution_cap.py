@@ -31,10 +31,22 @@ def test_policy_is_typed_and_never_grants_tools(unit):
             NativeTaskPolicy.model_validate({**data, **changes})
 
 
-def test_change_budget_limit_requires_new_exact_approved_revision(native_task):
+@pytest.mark.parametrize("unit", ["USD", "codex_credit"])
+def test_change_budget_limit_requires_new_exact_approved_revision(native_task, unit):
     api, db, worker, wid, task_url, task, _, model = native_task
     contracts = task_url.rsplit("/tasks/", 1)[0] + "/contracts"
     path = task_url + "/native-run"
+    if unit == "codex_credit":
+        connections = f"/api/workspaces/{wid}/model-connections"
+        provider_id = api.get(connections).json()[0]["id"]
+        models = f"{connections}/{provider_id}/models"
+        profile_id = api.get(models).json()["items"][0]["id"]
+        rates = {"expected_revision": 1, "expected_connection_version": 1, "expected_model_version": 1,
+                 "input_microcredits_per_million": 1000, "output_microcredits_per_million": 1000}
+        assert api.put(f"{models}/{profile_id}/pricing", json=rates).status_code == 200
+        assert api.put(connections + "/budget-policy/current", json={
+            "expected_version": 1, "limit_microcredits": 100,
+        }).status_code == 200
     base = api.get(contracts).json()["items"][0]
     assert "native_task_policy" not in base["contract"]
     def quote():
@@ -43,7 +55,7 @@ def test_change_budget_limit_requires_new_exact_approved_revision(native_task):
 
     initial = quote().json()
     amount = initial["reservation_amount"]
-    assert amount > 0
+    assert initial["budget_unit"] == unit and amount > 0
     def propose(previous, limit):
         policy = {"budget_unit": initial["budget_unit"], "max_reservation_millionths": limit, "tool_policy": "disabled"}
         res = api.post(contracts, json={"request_id": str(uuid4()), "expected_revision": previous,
@@ -68,4 +80,5 @@ def test_change_budget_limit_requires_new_exact_approved_revision(native_task):
     final, run = start_task(api, db, wid, path, api.get(task_url).json())
     assert final["reservation_amount"] == amount and final["contract_sha256"] == wider["expected_contract_sha256"]
     outcome = dispatch_reserved_chat_run(worker, SecuritySettings(), wid, run["run_id"], send=lambda *a, **k: answer(model))
-    assert outcome.state == "completed" and api.get(path).json()["settlement_state"] == "settled"
+    status = api.get(path).json()
+    assert outcome.state == "completed" and status["settlement_state"] == "settled" and status["budget_unit"] == unit

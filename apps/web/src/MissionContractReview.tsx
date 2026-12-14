@@ -27,10 +27,9 @@ function CurrentContractReview({workspaceId, missionId}: MissionTarget) {
 
   if (error) return <p role="alert">{error} <button type="button" onClick={()=>setEpoch(n=>n+1)}>Refresh review</button></p>;
   if (!latest) return null;
-  if (latest.state === 'approved' && latest.contract.native_task_policy)
-    return <p>Approved contract · Revision {latest.revision}. <NativeTaskLimits contract={latest.contract}/></p>;
-  if (latest.state === 'approved' && previous?.clarification)
-    return <p role="status">Revised contract approved · Revision {latest.revision}</p>;
+  if (latest.state === 'approved' && (previous?.clarification || latest.contract.native_task_policy))
+    return <><p role="status">{previous?.clarification ? 'Revised contract approved' : 'Contract approved'} · Revision {latest.revision}</p>
+      {latest.contract.native_task_policy && <p><NativeTaskLimits contract={latest.contract}/></p>}</>;
   if (!latest.clarification && latest.state !== 'draft') return null;
   return <ContractReviewForm key={[latest.revision,latest.state,latest.contract_sha256,latest.coverage_sha256,previous?.coverage_sha256].join(':')} revision={latest} previous={previous} workspaceId={workspaceId}
     missionId={missionId} refresh={()=>setEpoch(n=>n+1)}/>;
