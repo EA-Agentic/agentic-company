@@ -156,3 +156,23 @@ def require_contract_sources(session, wid, mission, contract, actor, *, allow_pr
             raise _unavailable() from None
         except (ValueError, TypeError, AttributeError, UnicodeError):
             raise _unavailable() from None
+
+
+def require_native_task_sources(session, wid, mission, contract, actor, *, allow_private):
+    """Check all sources and detect inputs the restricted provider worker cannot verify."""
+    require_contract_sources(session, wid, mission, contract, actor, allow_private=allow_private)
+    if session.get_bind().dialect.name != "postgresql":
+        return
+    from agentic_company.mission_delivery_models import MissionDocumentOutputRow
+
+    artifacts = [ref.object_id for ref in contract.source_refs if ref.kind == "artifact"]
+    for ref in contract.source_refs:
+        if ref.kind == "knowledge":
+            backing = session.scalar(select(KnowledgeRevisionRow.artifact_id).where(
+                KnowledgeRevisionRow.workspace_id == wid, KnowledgeRevisionRow.source_id == ref.object_id,
+                KnowledgeRevisionRow.revision == int(ref.revision)))
+            if backing is not None:
+                artifacts.append(backing)
+    if artifacts and session.scalar(select(MissionDocumentOutputRow.id).where(
+            MissionDocumentOutputRow.workspace_id == wid, MissionDocumentOutputRow.artifact_id.in_(artifacts)).limit(1)):
+        raise HTTPException(409, "The restricted Task worker cannot reauthorize this document-backed Mission input")
