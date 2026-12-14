@@ -12,3 +12,11 @@ With the repository's web and browser-test dependencies installed, build the web
 (cd apps/web && npm test && npm run build)
 AGENTIC_COMPANY_DB_BOOTSTRAP=true PYTHONPATH=apps/api:scripts:apps/api/tests python -m pytest -q docs/acceptance/assets/action-readiness/test_expiry.py apps/api/tests/test_action_readiness.py
 ```
+
+## Scoped browser acceptance
+
+The [UX-09 receipt](acceptance-ux-09.json) records the exact source, tree, case names and capture hashes. All 47 API and browser cases passed, with zero skipped. All 141 frontend tests passed and the production build succeeded. API cases cover stale prices, revoked grants, archived workspaces, unsupported actions and withheld private detail. The model was never contacted.
+
+A signed editor refreshed manual Task readiness with Enter and retained keyboard focus. A signed viewer received only the role-denial reason in the Agent configuration panel. Both journeys ran at 320px, 390px and 1366px in light and dark themes. A separate case delayed an actual ready response from one workspace, navigated to a second workspace where the same principal was a viewer, and released the response. The second workspace retained its denied state.
+
+Before the focus fix the 320px light case failed the focus assertion after a successful refresh (one failure, five deselected). Both the pre-existing expiry failures and the earlier 40-case follow-up above remain part of the record.

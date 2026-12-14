@@ -1,0 +1,163 @@
+{
+  "source": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+  "tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+  "passed": 47,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 333.828,
+  "cases": [
+    "test_browser::test_refresh_keeps_keyboard_focus_and_redacts_role_denial[320-light]",
+    "test_browser::test_refresh_keeps_keyboard_focus_and_redacts_role_denial[320-dark]",
+    "test_browser::test_refresh_keeps_keyboard_focus_and_redacts_role_denial[390-light]",
+    "test_browser::test_refresh_keeps_keyboard_focus_and_redacts_role_denial[390-dark]",
+    "test_browser::test_refresh_keeps_keyboard_focus_and_redacts_role_denial[1366-light]",
+    "test_browser::test_refresh_keeps_keyboard_focus_and_redacts_role_denial[1366-dark]",
+    "test_browser::test_delayed_previous_workspace_readiness_cannot_replace_current_denial",
+    "test_expiry::test_expired_response_waits_for_explicit_refresh[2000-01-01T00:00:30Z]",
+    "test_expiry::test_expired_response_waits_for_explicit_refresh[unparseable]",
+    "tests.test_action_readiness::test_manual_task_is_ready_without_model_and_archiving_blocks_actual_save",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query0]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query1]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query2]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query3]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query4]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query5]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query6]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query7]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query8]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query9]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query10]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query11]",
+    "tests.test_action_readiness::test_scope_is_finite_and_does_not_reflect_invalid_inputs[query12]",
+    "tests.test_action_readiness::test_role_denial_is_not_a_configuration_disclosure",
+    "tests.test_action_readiness::test_private_conversation_and_workspace_boundaries",
+    "tests.test_action_readiness::test_editor_can_read_own_ready_action_without_administrator_details",
+    "tests.test_action_readiness::test_foreign_agent_mission_turn_and_grant_are_not_readiness_targets",
+    "tests.test_action_readiness::test_assistant_setup_does_not_create_a_request_and_uses_saved_agent",
+    "tests.test_action_readiness::test_model_setup_reasons_are_safe_and_distinct[capacity-CAPACITY_NOT_CONFIGURED]",
+    "tests.test_action_readiness::test_model_setup_reasons_are_safe_and_distinct[price-PRICE_NOT_CONFIGURED]",
+    "tests.test_action_readiness::test_model_setup_reasons_are_safe_and_distinct[budget-BUDGET_NOT_CONFIGURED]",
+    "tests.test_action_readiness::test_model_setup_reasons_are_safe_and_distinct[exhausted-BUDGET_EXCEEDED]",
+    "tests.test_action_readiness::test_saved_turn_unknown_and_unresolved_history_never_looks_ready",
+    "tests.test_action_readiness::test_project_membership_is_rechecked_for_query_scope_and_real_start",
+    "tests.test_action_readiness::test_assistant_background_project_does_not_become_execution_scope",
+    "tests.test_action_readiness::test_readiness_never_authorizes_a_stale_start[model]",
+    "tests.test_action_readiness::test_readiness_never_authorizes_a_stale_start[price]",
+    "tests.test_action_readiness::test_readiness_never_authorizes_a_stale_start[grant]",
+    "tests.test_action_readiness::test_reads_never_write_rows_reserve_or_invoke_execution",
+    "tests.test_action_readiness::test_mission_selection_eligibility_and_existing_quote_stay_authoritative",
+    "tests.test_action_readiness::test_mission_project_access_and_unknown_model_outcome_are_not_replanned",
+    "tests.test_action_readiness::test_task_families_dependencies_and_consultation_unknown_are_truthful",
+    "tests.test_action_readiness::test_task_families_do_not_inherit_other_families_admission_rules",
+    "tests.test_action_readiness::test_active_prompt_skill_failures_are_detected_before_chat_and_plan[integrity]",
+    "tests.test_action_readiness::test_active_prompt_skill_failures_are_detected_before_chat_and_plan[capacity]",
+    "tests.test_action_readiness::test_document_review_remains_explicitly_unsupported",
+    "tests.test_action_readiness::test_unrecognized_internal_failure_never_becomes_ready_or_raw_text"
+  ],
+  "web_tests": 141,
+  "web_build_exit": 0,
+  "screenshots": [
+    {
+      "file": "docs/acceptance/assets/action-readiness/captures/denied-1366-dark.png",
+      "sha256": "9b2f1ab3b2f7d19a3da46d06b8f239830ffc8154e29cf331df2c729044c19ced",
+      "context": {
+        "route": "/workspaces/12f1d069-5103-4eaf-b304-2d40233eed2f/team/agents/546c39a4-ec74-4f33-8e16-dfa5a1456ca5/configuration",
+        "role": "viewer",
+        "theme": "dark",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "mode": "seeded",
+        "fixture_id": "denied-1366-dark",
+        "entry_route": "/workspaces/12f1d069-5103-4eaf-b304-2d40233eed2f/team/agents/546c39a4-ec74-4f33-8e16-dfa5a1456ca5/configuration"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/action-readiness/captures/denied-1366-light.png",
+      "sha256": "1910224165d7611642ab7d8ae7b47e0101aa40307aca39ee633ef9b75ada0f32",
+      "context": {
+        "route": "/workspaces/fc52038b-a2be-49a7-8ecc-48ae91a0b4a5/team/agents/e6635013-2093-4f8b-8d1a-7e25262c711d/configuration",
+        "role": "viewer",
+        "theme": "light",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "mode": "seeded",
+        "fixture_id": "denied-1366-light",
+        "entry_route": "/workspaces/fc52038b-a2be-49a7-8ecc-48ae91a0b4a5/team/agents/e6635013-2093-4f8b-8d1a-7e25262c711d/configuration"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/action-readiness/captures/denied-320-dark.png",
+      "sha256": "131f8e8b7727e334ea59f9414373b06e78c6a4dbe39068ec62f509606102b13b",
+      "context": {
+        "route": "/workspaces/d520db32-8616-4011-925e-9a012641e565/team/agents/bc455185-7be2-4668-9527-3aa3a505770a/configuration",
+        "role": "viewer",
+        "theme": "dark",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "mode": "seeded",
+        "fixture_id": "denied-320-dark",
+        "entry_route": "/workspaces/d520db32-8616-4011-925e-9a012641e565/team/agents/bc455185-7be2-4668-9527-3aa3a505770a/configuration"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/action-readiness/captures/denied-320-light.png",
+      "sha256": "3c4357599ab92f67ea4db545177831c1f94d1cc304638ead534d2b77e81120c9",
+      "context": {
+        "route": "/workspaces/015d08e6-526d-4d97-a514-25243e87caf6/team/agents/1f433192-f23f-4892-928c-81263a2f3fef/configuration",
+        "role": "viewer",
+        "theme": "light",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "mode": "seeded",
+        "fixture_id": "denied-320-light",
+        "entry_route": "/workspaces/015d08e6-526d-4d97-a514-25243e87caf6/team/agents/1f433192-f23f-4892-928c-81263a2f3fef/configuration"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/action-readiness/captures/denied-390-dark.png",
+      "sha256": "4441d553937b7d0fa4578cbc338c627bee506bf9e3b09b41f3020fb91b888b73",
+      "context": {
+        "route": "/workspaces/7c48f16d-8b80-4cc1-9687-7432f210562f/team/agents/1dc9c5e0-9bcf-412f-baf8-c2d311e54afb/configuration",
+        "role": "viewer",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "mode": "seeded",
+        "fixture_id": "denied-390-dark",
+        "entry_route": "/workspaces/7c48f16d-8b80-4cc1-9687-7432f210562f/team/agents/1dc9c5e0-9bcf-412f-baf8-c2d311e54afb/configuration"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/action-readiness/captures/denied-390-light.png",
+      "sha256": "4c48f8629f1d02e96c07c3387075413af293f6944d72a5afd5f70b1470f2d0bf",
+      "context": {
+        "route": "/workspaces/705f0ab7-9077-4e54-8e32-fb10aa0fb822/team/agents/e6bdcda2-a7c8-41c7-8b70-188bcfb5ac29/configuration",
+        "role": "viewer",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "mode": "seeded",
+        "fixture_id": "denied-390-light",
+        "entry_route": "/workspaces/705f0ab7-9077-4e54-8e32-fb10aa0fb822/team/agents/e6bdcda2-a7c8-41c7-8b70-188bcfb5ac29/configuration"
+      }
+    }
+  ]
+}
