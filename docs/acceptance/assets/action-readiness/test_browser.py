@@ -50,3 +50,46 @@ def test_refresh_keeps_keyboard_focus_and_redacts_role_denial(secured, theme, wi
                 viewer.screenshot(path=str(prefix.with_suffix(".png")), animations="disabled")
                 prefix.with_suffix(".json").write_text(json.dumps({
                     "route": detail, "role": "viewer", "theme": theme, "viewport": viewer.viewport_size}))
+
+
+def test_delayed_previous_workspace_readiness_cannot_replace_current_denial(secured):
+    client, app, token, _ = secured
+    first = workspace(client, token, name="Dispatch")
+    second = workspace(client, token, name="Inventory")
+    grant(client, token, first, "operator", "editor")
+    grant(client, token, second, "operator", "viewer")
+    agent = client.post(f"/api/workspaces/{second}/organization/agents",
+                        headers={"Authorization": "Bearer " + token()},
+                        json={"name": "Packing agent", "role": "Reconcile packages"})
+    assert agent.is_success
+    detail = f"/workspaces/{second}/team/agents/{agent.json()['id']}/configuration"
+    with serve(app, Path("apps/web/dist").resolve()) as url, sync_playwright() as pw:
+        with pw.chromium.launch(executable_path="/usr/bin/google-chrome") as browser:
+            page = browser.new_page(extra_http_headers={"Authorization": "Bearer " + token("operator")})
+            page.add_init_script("""(() => {
+                const original = window.fetch;
+                window.fetch = async (...args) => {
+                    const response = await original(...args);
+                    if (response.url.includes('/workspaces/FIRST/action-readiness?')) {
+                        const payload = await response.clone().json();
+                        window.heldReadiness = payload.readiness;
+                        await new Promise(resolve => { window.releaseReadiness = resolve; });
+                    }
+                    return response;
+                };
+            })()""".replace("FIRST", first))
+            page.goto(f"{url}/workspaces/{first}/tasks/new")
+            page.wait_for_function("window.heldReadiness === 'ready'")
+            page.evaluate("""path => {
+                history.pushState({}, '', path);
+                dispatchEvent(new PopStateEvent('popstate'));
+            }""", detail)
+            panel = page.get_by_role("region", name="New assistant reply readiness")
+            denied = panel.get_by_text("Your workspace role does not allow this action.")
+            expect(denied).to_be_visible()
+            page.evaluate("""async () => {
+                window.releaseReadiness();
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            }""")
+            expect(denied).to_be_visible()
+            expect(page.get_by_text("Ready to continue", exact=True)).to_have_count(0)
