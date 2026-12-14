@@ -94,14 +94,32 @@ def check(directory, width):
                 page.get_by_text("Recorded Task coverage", exact=True).wait_for(state="attached")
                 revision.click()
                 confirm.check()
-                page.get_by_role("button", name="Approve revised contract").click()
-                page.get_by_text("Revised contract approved · Revision 2", exact=True).wait_for()
+                approve_revision = page.get_by_role("button", name="Approve revised contract")
+                alternate = new(client, tasks, "archive-review")
+                latest = client.get(contracts).json()["items"][1]
+                updated = [{**item, "task_ids": [task["id"], alternate["id"]]} for item in items]
+                remapped = client.post(contracts + "/2/coverage", json={
+                    "expected_contract_sha256": latest["contract_sha256"], "items": updated})
+                assert remapped.status_code == 200, remapped.text
+                approve_revision.click()
+                page.get_by_text("Review could not be confirmed.", exact=False).wait_for()
+                page.get_by_role("button", name="Refresh review").click()
+                page.get_by_role("button", name="Refresh review").wait_for(state="detached")
+                revision.click()
+                assert not confirm.is_checked()
+                assert not approve_revision.is_enabled()
+                confirm.check()
+                approve_revision.click()
+                receipt = page.get_by_text("Revised contract approved · Revision 2", exact=True)
+                receipt.wait_for()
+                page.evaluate("window.dispatchEvent(new Event('agentic_company:session-expired'))")
+                receipt.wait_for(state="detached")
                 assert not errors, errors
                 assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
         history = client.get(contracts).json()["items"]
         assert [(r["revision"], r["state"]) for r in history] == [(1, "superseded"), (2, "approved")]
         assert history[0]["clarification"]["requirement_ids"] == ["ERASE", "STORE"]
-        assert history[1]["coverage"] == history[0]["coverage"]
+        assert history[1]["coverage_sha256"] != history[0]["coverage_sha256"]
         assert client.get(f"{tasks}/{task['id']}").json()["contract_revision"] == 2
         print(f"PASS {width}px: exact review, clarification, revised coverage, approval, exact Task pin")
     finally:

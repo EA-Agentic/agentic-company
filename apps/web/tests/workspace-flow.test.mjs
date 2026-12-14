@@ -625,3 +625,13 @@ test('a response body arriving after access invalidation cannot publish old data
     assert.equal(calls,1);
   }finally{globalThis.fetch=previousFetch;}
 });
+
+test('directory lease lifetime includes request latency and fails closed on malformed TTLs', () => {
+  const {managedLeaseDeadline} = loadTypeScript('accessState.ts');
+  const sent = 1_000;
+  assert.equal(managedLeaseDeadline(sent, 3), 4_000);
+  assert.equal(managedLeaseDeadline(sent, 600), 181_000);
+  for (const ttl of [null, undefined, -1, 0, '10', NaN, 0.5, Infinity]) {
+    assert.equal(managedLeaseDeadline(sent, ttl), sent);
+  }
+});

@@ -90,3 +90,10 @@ Source commit `045bbe5f2bc2ef735d273a0c1a10f76040800140`; [PR #58](https://githu
 ## December 6 parallel validation
 
 ORG-02 and ORG-04 passed their scoped API and restricted PostgreSQL gates. The acceptance covers discussion ownership, current Project authority, idempotency, append-only role permissions and invitation identity, expiry, revocation and races. The browser check also preserved a valid draft after an attachment error and confirmed its successful persistence on desktop and mobile. [Exact acceptance](../acceptance/parallel-20261206.md)
+
+Directory-managed browser access now counts capability request latency against
+the remaining lease. A poll cannot extend its original deadline. On tab
+visibility changes the browser first checks expiry, including when a poll
+is already outstanding. Server-side membership and delivery checks remain
+authoritative. The web suite passed 140 tests and the production build passed.
+This does not validate live directory refresh or establish a production SLA.

@@ -3269,13 +3269,221 @@
       "notes": "Implemented immutable Mission contract revision records preserving the exact original request, source approved-plan digest, parent revision chain, change summary and explicit draft/approved/superseded state. Runtime admission pinning to the approved contract remains in progress.\nPRs #125 and #126 fix covered contract approval and pin the existing Task. Issue #127 reproduces unresolved input eligibility on both database engines. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\nMissing source now rejects on both engines. Concurrent Knowledge revision replacement and contract approval deadlocked twice on restricted PostgreSQL (#137). See docs/acceptance/contract-input-20261207.md (PR #136).\nAccepted immutable Mission contract pins and source eligibility. Corrected source-order suite passed 35/35 on restricted PostgreSQL and 34/35 on SQLite with one PostgreSQL-only skip. See docs/acceptance/source-lock-reflow-20261207.md (PR #141)."
     },
     "A-04": {
-      "status": "in_progress",
-      "branch": "feat/m2-complete-development",
-      "pr": null,
-      "commit": "88b9c826cbb1e6d41a989e223db25ea8173f9547",
+      "status": "done",
+      "branch": "codex/contract-clarification",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/161",
+      "commit": "8f7a657b8e639a2422e06b17f1f66f1afee7eb6b",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Implemented mandatory requirement, decision and criterion coverage validation against exact same-Mission Tasks from the current approved plan, with stable check IDs and fail-closed missing coverage. Codex plan/API evidence remains pending.\nVerified exact check and Task coverage refusal in both database engines. Contradictions and cycle admission remain open. See docs/acceptance/source-lock-reflow-20261207.md (PR #141).\nCycle rejection is atomic on both databases. The first approval binds a Task despite mutually exclusive mandatory counts without clarification (#145). See docs/acceptance/compact-thread-20261207.md (PR #144).\nSupported explicit cardinality predicates passed independently. Integrated approval and atomic rejection remain blocked by #150. Arbitrary semantic contradictions remain outside the bounded detector. See docs/acceptance/task-continuation-20261207.md (PR #151).\nExplicit count conflicts and cycle rejection pass on both engines. Exclusive PDF-only and CSV-only requirements still approve and bind the Task on both engines, so broader contradiction acceptance remains open. See docs/acceptance/assets/continuation-rerun-20261213/results.json."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "a04-contract-clarification-api-unit-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "8f7a657b8e639a2422e06b17f1f66f1afee7eb6b",
+          "source_tree": "d47d1cd5ec28b3c324efcc4db7ff86a3db207c5c",
+          "tested_commit": "8f7a657b8e639a2422e06b17f1f66f1afee7eb6b",
+          "tested_tree": "d47d1cd5ec28b3c324efcc4db7ff86a3db207c5c",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/8f7a657b8e639a2422e06b17f1f66f1afee7eb6b"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "revision-review-sqlite",
+            "roles": [
+              "local_operator",
+              "admin",
+              "reviewer",
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_mission_contract_approval.py::test_approved_contract_binds_exact_current_task",
+            "apps/api/tests/test_mission_contract_clarification.py::test_clarify_and_replace_a_conflicting_contract",
+            "docs/acceptance/assets/compact-thread-20261207/a04/test_plan_coverage.py::test_contract_approval_rechecks_cycle_and_rolls_back_all_pins",
+            "docs/acceptance/assets/compact-thread-20261207/a04/test_plan_coverage.py::test_unresolved_mutually_exclusive_requirements_cannot_bind_task",
+            "docs/acceptance/assets/continuation-rerun-20261213/test_contradictory_format.py::test_incompatible_exclusive_formats_require_clarification",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[disjoint-ranges]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[exact-vs-min]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[touching-ranges]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[compatible-minima]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[different-nouns]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[optional]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[negated-outside-grammar]",
+            "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[conditional-outside-grammar]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_mission_contract_approval.py::test_approved_contract_binds_exact_current_task",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_contract_approval.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_mission_contract_clarification.py::test_clarify_and_replace_a_conflicting_contract",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_contract_clarification.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/compact-thread-20261207/a04/test_plan_coverage.py::test_contract_approval_rechecks_cycle_and_rolls_back_all_pins",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/compact-thread-20261207/a04/test_plan_coverage.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/compact-thread-20261207/a04/test_plan_coverage.py::test_unresolved_mutually_exclusive_requirements_cannot_bind_task",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/compact-thread-20261207/a04/test_plan_coverage.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/continuation-rerun-20261213/test_contradictory_format.py::test_incompatible_exclusive_formats_require_clarification",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/continuation-rerun-20261213/test_contradictory_format.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[disjoint-ranges]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[exact-vs-min]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[touching-ranges]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[compatible-minima]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[different-nouns]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[optional]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[negated-outside-grammar]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+              ]
+            },
+            {
+              "id": "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py::test_explicit_delivery_bounds[conditional-outside-grammar]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/task-continuation-20261207/contract-roles/test_rule_boundaries.py"
+              ]
+            }
+          ],
+          "executed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/contract-clarification/gate-results.json",
+          "reason": "Approval rechecks mapped requirements and cycles; mandatory exclusive outputs and incompatible same-delivery cardinalities require clarification."
+        },
+        {
+          "schema_version": 1,
+          "id": "a04-contract-clarification-api-scope-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "8f7a657b8e639a2422e06b17f1f66f1afee7eb6b",
+          "source_tree": "d47d1cd5ec28b3c324efcc4db7ff86a3db207c5c",
+          "tested_commit": "8f7a657b8e639a2422e06b17f1f66f1afee7eb6b",
+          "tested_tree": "d47d1cd5ec28b3c324efcc4db7ff86a3db207c5c",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/8f7a657b8e639a2422e06b17f1f66f1afee7eb6b"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "revision-review-sqlite",
+            "roles": [
+              "local_operator",
+              "admin",
+              "reviewer",
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_mission_contract_approval.py::test_approved_contract_binds_exact_current_task",
+            "apps/api/tests/test_mission_contract_clarification.py::test_clarify_and_replace_a_conflicting_contract"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_mission_contract_approval.py::test_approved_contract_binds_exact_current_task",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_contract_approval.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_mission_contract_clarification.py::test_clarify_and_replace_a_conflicting_contract",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_mission_contract_clarification.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/contract-clarification/gate-results.json",
+          "reason": "OIDC viewer and author cannot return a draft; stale digests, unknown requirements and unmapped Tasks cannot mutate contract or Task state. The independent reviewer approves only revised, covered work."
+        }
+      ],
+      "notes": "Implemented mandatory requirement, decision and criterion coverage validation against exact same-Mission Tasks from the current approved plan, with stable check IDs and fail-closed missing coverage. Codex plan/API evidence remains pending.\nVerified exact check and Task coverage refusal in both database engines. Contradictions and cycle admission remain open. See docs/acceptance/source-lock-reflow-20261207.md (PR #141).\nCycle rejection is atomic on both databases. The first approval binds a Task despite mutually exclusive mandatory counts without clarification (#145). See docs/acceptance/compact-thread-20261207.md (PR #144).\nSupported explicit cardinality predicates passed independently. Integrated approval and atomic rejection remain blocked by #150. Arbitrary semantic contradictions remain outside the bounded detector. See docs/acceptance/task-continuation-20261207.md (PR #151).\nExplicit count conflicts and cycle rejection pass on both engines. Exclusive PDF-only and CSV-only requirements still approve and bind the Task on both engines, so broader contradiction acceptance remains open. See docs/acceptance/assets/continuation-rerun-20261213/results.json.\nA-04 accepted on the bounded deterministic format and count grammar plus explicit independent reviewer clarification/change workflow for other identified conflicts (#145). Invalid coverage, stale review, cyclic graph and unresolved conflict preserve the exact prior state and Task pins. The PostgreSQL, migration, browser and narrower gate measurements are documented in docs/acceptance/assets/contract-clarification/README.md."
     },
     "A-05": {
       "status": "in_progress",

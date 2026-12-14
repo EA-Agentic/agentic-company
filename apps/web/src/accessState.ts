@@ -1,4 +1,8 @@
 export type Capabilities = {mode: string; role: string; role_source?: "platform" | "manual" | "managed" | "local"; managed_fresh_for?: number | null; edit: boolean; review: boolean; manage: boolean; operations: {method: string; route: string}[]};
+// Account for time in flight when using the server's remaining lease duration.
+export function managedLeaseDeadline(requestStarted: number, seconds: number | null | undefined): number {
+  return requestStarted + (typeof seconds === 'number' && Number.isSafeInteger(seconds) && seconds > 0 ? Math.min(seconds, 180) * 1000 : 0);
+}
 const cache = new Map<string, Capabilities>();
 export function setAccess(id: string, data: Capabilities | null) { if (data) cache.set(id, data); else cache.delete(id); }
 export function clearAccess() { cache.clear(); }
