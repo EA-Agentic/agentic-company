@@ -1687,7 +1687,7 @@ export const api = {
     ),
   taskConsult: (wid: string, mid: string, tid: string, payload: {
     expected_version: number; request_key: string; to_agent_id: string;
-    purpose: string; expected_result: string; delegation_return_id?: string;
+    purpose: string; expected_result: string; delegation_return_id?: string; expected_document_receipt_sha256?: string;
   }) => request<{ collaboration_id: string; state: string }>(
     `/workspaces/${encodeURIComponent(wid)}/missions/${encodeURIComponent(mid)}/tasks/${encodeURIComponent(tid)}/consult`,
     { method: 'POST', body: JSON.stringify(payload) },

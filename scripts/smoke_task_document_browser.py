@@ -169,6 +169,8 @@ def run(browser, url, width, height, theme, output):
     exact = page.get_by_role("link", name="Open returned document revision 1")
     expect(exact).to_have_attribute("href", CHILD_ROUTE + "?document=" + DOC)
     assert page.get_by_role("button", name="Use this return for parent consultation").count() == 0
+    page.get_by_role("button", name="Use reviewed document for parent consultation").click()
+    assert page.get_by_label("Reviewed child return").input_value() == f"{COLLAB}:" + "1" * 64
     assert len(recorded["return"]) == 1 and not errors and not unexpected, (errors, unexpected)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.screenshot(path=output / f"{width}-{theme}-return.png", full_page=True)

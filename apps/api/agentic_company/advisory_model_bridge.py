@@ -10,6 +10,7 @@ from sqlalchemy import select, text, update
 from agentic_company.advisory_payload import advisory_messages_sha256
 from agentic_company.task_context_packet import checked_handoff_packet, check_current_handoff_packet, packet_json, packet_suffix, text_sha256
 from agentic_company.chat_admission import admission_for_agent
+from agentic_company.document_consultation import document_handoff_current
 from agentic_company.collaboration_graph import AdvisoryAnswer
 from agentic_company.db import (AdvisoryModelHandoffRow, CollaborationRequestRow, CollaborationRunRow,
                         ModelBudgetRow, ModelRunRow, WorkspaceRow)
@@ -112,6 +113,8 @@ def _reserve(session, row, admission, config, *, secured):
         check_current_handoff_packet(session, row, consultation)
     except ValueError:
         raise ModelRunError("TASK_CONTEXT_PACKET_CHANGED") from None
+    if not document_handoff_current(session, row.workspace_id, row.collaboration_id):
+        raise ModelRunError("ADVISORY_CONTEXT_CHANGED")
     binding = validate_advisory_project(session, consultation, secured=secured)
     run = prepare_priced_model_run(session, row.workspace_id, row.id, row.agent_id,
                                    admission.input_token_bound, admission.output_token_bound,
@@ -185,6 +188,8 @@ def _finish(factory, handoff_id, workspace_id, run_id, *, state, error_code=None
         else:
             if not mark_model_outcome_unknown(session, workspace_id, run_id):
                 raise ModelRunError("RESULT_NOT_ELIGIBLE")
+        if answer is not None and not document_handoff_current(session, workspace_id, row.collaboration_id):
+            state, error_code, answer = "invalid", "DELEGATED_RETURN_CHANGED", None
         row.state, row.error_code = state, error_code
         row.answer_json = answer.model_dump_json() if answer else None
 
