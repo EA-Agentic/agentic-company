@@ -123,13 +123,14 @@ def upgrade():
                   WHERE d.workspace_id=a.workspace_id AND d.artifact_id=a.id AND NOT EXISTS (
                       SELECT 1 FROM public.mission_task_native_admissions anchor
                        WHERE anchor.workspace_id=wid AND anchor.run_id=rid
-                         AND anchor.origin_pins_json::jsonb->>d.id=public.agentic_company_native_origin_pin(wid,d.id)))
+                         AND jsonb_exists(anchor.origin_pins_json::jsonb,d.id)))
              """
     guarded = direct[:start] + origin_check + direct[end:]
     stale = """IF EXISTS (SELECT 1 FROM public.mission_task_native_admissions anchor,
                     LATERAL jsonb_each_text(anchor.origin_pins_json::jsonb) pin
                     WHERE anchor.workspace_id=wid AND anchor.run_id=rid
-                      AND pin.value IS DISTINCT FROM public.agentic_company_native_origin_pin(wid,pin.key))
+                      AND (pin.value IS NULL OR pin.value !~ '^[0-9a-f]{64}$'
+                           OR pin.value IS DISTINCT FROM public.agentic_company_native_origin_pin(wid,pin.key)))
                THEN RETURN false; END IF;
                """
     op.execute(guarded.replace("FOR ref IN SELECT", stale + "FOR ref IN SELECT"))
