@@ -10,3 +10,7 @@
 .resource-history-change>div{min-width:0}
 .resource-history-change pre,.resource-history section pre{background:var(--ux-raised);color:var(--ux-text);border:1px solid var(--ux-line);border-radius:6px;padding:8px;margin:4px 0}
 @media(min-width:700px){.resource-history-change{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-history-change h4{grid-column:1/-1}}
+
+.resource-history-evaluation {display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.resource-history-evaluation table {border-collapse:collapse;max-width:100%;margin-block:8px}
+.resource-history-evaluation th,.resource-history-evaluation td {text-align:start;padding:4px 8px;border-bottom:1px solid var(--ux-line)}

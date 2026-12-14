@@ -1,0 +1,23 @@
+# Configuration design journey and extension freeze review
+
+The native Settings and Team journeys were inspected with synthetic records on the built React application and real FastAPI/SQLite routes. The approved shell remains the visual reference. The static design prototype is illustration only. The captures below came from the running application.
+
+| Observed state | Narrow (390 × 844) | Desktop (1280 × 844) |
+| --- | --- | --- |
+| Initialized empty tree, change list and release list | [Empty](assets/config-journeys/empty-390.jpg) | [Empty](assets/config-journeys/empty-1280.jpg) |
+| Exact candidate, typed diff, unrun evaluation | [Review](assets/config-journeys/review-390.jpg) | [Review](assets/config-journeys/review-1280.jpg) |
+| Structural evaluation and actual per-check results | [Evaluation](assets/config-journeys/pipeline-390.jpg) | [Evaluation](assets/config-journeys/pipeline-1280.jpg) |
+| Source branch moved, review withheld | [Stale](assets/config-journeys/stale-390.jpg) | [Stale](assets/config-journeys/stale-1280.jpg) |
+| Release bound to a protected commit | [Release](assets/config-journeys/release-390.jpg) | [Release](assets/config-journeys/release-1280.jpg) |
+| Exact Agent revisions and field-level diff | [History](assets/config-journeys/agent-diff-390.jpg) | [History](assets/config-journeys/agent-diff-1280.jpg) |
+| Non-member, inaccessible workspace and hidden metadata | [Access](assets/config-journeys/forbidden-390.jpg) | [Access](assets/config-journeys/forbidden-1280.jpg) |
+
+The populated desktop view uses the existing seven-destination shell, typography, outlined controls and section hierarchy. On narrow screens the shell collapses and exact hashes wrap within panels. An empty release list is shown only after a successful read. An unrun evaluation is labeled explicitly. Moving the source prevents approval of its old candidate; the view directs the reviewer to preview the current revisions. A keyboard Enter compared Agent v1 and v2. Both widths rendered the actual release digest, candidate, positive structural checks, and hidden-data state without horizontal page overflow. The fixture verifies the branded image loaded. Earlier rehearsal exposed the fixture serving HTML for the brand image and its protected API denying direct SPA fallback; the corrected harness serves built assets while retaining the complete authenticated API middleware.
+
+The recorded local release review is explicitly labeled as local confirmation. Denial uses a non-member with a signed identity on a separate OIDC-mode application and a disposable test identity transport. Its API rejects the branch request and the browser hides the workspace and resource controls. This review covers the design brief and actual supported journeys. Product-wide human approval, external functional evaluation, production promotion and the supplemental redesign have separate ownership and evidence.
+
+## Reproduction
+
+Build the web application with its pinned dependencies, then run `python docs/acceptance/assets/config-journeys/browser.py` from the repository root with `PYTHONPATH=apps/api:apps/api/tests:scripts`, Playwright and Chrome. Each run creates fresh fixtures. Preserve the committed captures when testing subsequent revisions.
+
+The source of the production Skill activation, release rollback and historical Run provenance is documented in [the runtime Skill report](RUNTIME_SKILL_ACTIVATION.md). Scope the design gate independently from acceptance of other managed resource kinds or the whole release system.

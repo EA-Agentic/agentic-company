@@ -72,7 +72,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
   function update(fn:()=>Promise<unknown>){void action(async current=>{await fn();if(current())await refresh(current);});}
   const comparison=run?.receipt.comparison;
   const baseline=new Map(comparison?.results.baseline.cases.map(item=>[item.id,item.state] as const)??[]);
-  return <section aria-label="Candidate evaluation">
+  return <section className="resource-history-evaluation" aria-label="Candidate evaluation">
     <h4>Candidate evaluation and isolated Arena</h4>
     <p>Compare the exact baseline and candidate using structural checks and fixed synthetic policy cases.
       No provider, external tool, deployment or model-quality measurement runs here.</p>
@@ -80,6 +80,7 @@ function Evaluation({workspaceId,change,archived}:{workspaceId:string;change:Con
     {busy&&<p role="status">Reading or recording evaluation…</p>}{error&&<p role="alert">{error}</p>}
     {loaded&&<p>{required?'Operator requires evaluated changes.':'Evaluation is optional until a candidate is bound.'}
       {' '}An attached evaluation cannot be bypassed through the native merge route.</p>}
+    {loaded&&!run&&<p>No evaluation has run for this exact candidate.</p>}
     {manageable&&loaded&&<details>
       <summary>New immutable suite version</summary>
       <label>Name <input value={name} maxLength={64} disabled={busy} onChange={e=>setName(e.target.value)}/></label>

@@ -3,6 +3,9 @@ from uuid import uuid4
 
 import pytest
 from sqlalchemy import event, text
+from agentic_company.chat_dispatch import dispatch_reserved_chat_run
+from agentic_company.config_repository import digest
+from agentic_company.oidc import SecuritySettings
 from agentic_company.db import SkillActivationEventRow
 
 from agentic_company.runtime_prompt_skills import prompt_skills_for_agent
@@ -140,15 +143,21 @@ def test_runtime_activation_requires_current_workspace_admin(secured):
 
 
 def test_reviewed_validation_selection_binds_exact_native_task(native_task):
-    client, _, _, wid, task_url, task, _, _ = native_task
+    client, _, worker, wid, task_url, task, _, _ = native_task
     root = f"/api/workspaces/{wid}"
     repo = root + "/version-control"
     checked(client.post(repo + "/initialize", json={"request_id": str(uuid4())}))
     agent = task["owner_agent_id"]
-    revision = checked(client.get(f"{root}/organization/agents/{agent}/revisions/1"))
+    skills = root + "/skills"
+    skill = checked(propose(client, skills, {**MANIFEST, "scope": "conversation"}))
+    checked(evaluate(client, skills, skill))
+    checked(activate(client, skills, skill))
+    agent_path = f"{root}/organization/agents/{agent}"
+    entry = checked(client.put(agent_path, json={"expected_version": 1, "role": "Tester", "skills": [skill["slug"]]}))
+    revision = checked(client.get(f"{agent_path}/revisions/{entry['version']}"))
     keys = ("schema_version", "resource_kind", "workspace_id", "resource_id", "revision_id", "revision_number",
             "content_sha256")
-    release = published(client, repo, wid, "agent-baseline", [], [{k: revision[k] for k in keys}])
+    release = published(client, repo, wid, "agent-baseline", [skill], [{k: revision[k] for k in keys}])
     selected = checked(client.post(repo + "/channels/sandbox", json={
         "request_id": str(uuid4()), "release_id": release["id"], "expected_generation": 0,
         "manifest_sha256": release["manifest_sha256"]}))
@@ -168,3 +177,17 @@ def test_reviewed_validation_selection_binds_exact_native_task(native_task):
     assert quote["configuration_release"]["agent_revision"]["revision_id"] == revision["revision_id"]
     observed = checked(client.get(path))
     assert observed["configuration_release"] == quote["configuration_release"]
+    assert observed["configuration_release"]["skill_dependency_sha256"] == digest(
+        [item["skill_revision"] for item in release["manifest"]["tree"]["dependency_lock"]])
+    inspection = f"{root}/conversations/{result['conversation_id']}/turns/{result['turn_id']}/run"
+    first = checked(client.get(inspection))["configuration_pin"]
+    assert first["identity"]["skills"][0]["revision_id"] == skill["id"]
+    checked(client.put(agent_path, json={"expected_version": entry["version"], "role": "Tester", "enabled": False}))
+
+    def prohibited(*args, **kwargs):
+        pytest.fail("Provider dispatch followed revoked Agent authority")
+
+    dispatch_reserved_chat_run(worker, SecuritySettings(), wid, result["run_id"], send=prohibited)
+    after = checked(client.get(inspection))
+    assert after["configuration_pin"] == first and after["model_calls"] == [] and after["state"] == "cancelled"
+    assert checked(client.get(path))["configuration_release"] == observed["configuration_release"]
