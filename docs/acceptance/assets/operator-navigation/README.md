@@ -31,3 +31,31 @@ AGENTIC_COMPANY_DB_BOOTSTRAP=true PYTHONPATH=apps/api:scripts:apps/api/tests \
   python -m pytest -q docs/acceptance/assets/operator-navigation/test_shell_navigation.py \
   docs/acceptance/assets/routine-attention/browser.py
 ```
+
+## Workspace navigation acceptance
+
+Source `93be6c7dc802b3ecb9073aefce2b47389b35c6d0`, tree
+`fdd1864439723d728fce57140b30b83043d5267d`. All 140 frontend tests and
+the production build passed. All 13 real API/browser checks passed in
+78.43 seconds, with zero skipped. [Case IDs and screenshot hashes](ux03-results.json).
+
+On the original OIDC viewer journey, duplicate React sibling keys left the
+directory switcher visible after entry. At 390px the workspace breadcrumb
+had zero width and Account extended past the right edge. After separating
+the keys and giving the signed-in mobile breadcrumb its own row, the full
+fixture workspace name and account control fit at 320px and 390px. The six
+screenshots show the populated Task in both system themes. Data, tokens and
+identities used in these checks are synthetic.
+
+The first nested history check selected an obsolete button before Mission
+data loaded. The corrected test follows the materialized Task link. An
+earlier 12-case combined run had one keyboard selection failure under load.
+The final selector waits for the permitted Task command to become selected
+before pressing Enter. The URL, restored focus, archive, privilege and scope
+assertions still run.
+
+```sh
+(cd apps/web && npm test && npm run build)
+AGENTIC_COMPANY_DB_BOOTSTRAP=true PYTHONPATH=apps/api:scripts:apps/api/tests \
+  python -m pytest -q docs/acceptance/assets/operator-navigation
+```

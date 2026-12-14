@@ -13287,13 +13287,575 @@
       "notes": "Implementation complete: semantic light/dark palette and shared primitives; component sheet now exposes the complete semantic token set plus normal, focused, disabled, pending, error, empty, ready, loading, forbidden and stale states. Exact contrast/keyboard/zoom/browser evidence remains Codex-owned.\nBuilt component sheet passed button contrast, sequential keyboard focus and Escape focus return in light and dark on desktop and mobile. At 200% zoom the 390px mobile page scrolls to 640px in both themes. Reproduction attached to #114. See docs/acceptance/contract-input-20261207.md (PR #136).\nThe 390px overflow passed on both themes. At 320px and 200% zoom two heading words split in both themes. Short-height Assistant geometry also failed. Keep #114 open. See docs/acceptance/source-lock-reflow-20261207.md (PR #141).\nPR #143 fixes both PR #141 findings. The complete original browser suites pass. At 390 x 300 the focused edit field is occluded with three attachments in both themes (#114); full acceptance stays pending. See docs/acceptance/compact-thread-20261207.md (PR #144).\nAll original compact selectors pass, including center hits for the multiline composer with three attachments in both themes. Wider issue #114 remains open. See docs/acceptance/task-continuation-20261207.md (PR #151).\nAccepted the scoped shared primitives after the measured light/dark contrast, narrow reflow, populated and degraded Home typography, keyboard and compact thread checks. Broader design issue #114 remains separate. See docs/acceptance/assets/continuation-rerun-20261213/results.json."
     },
     "UX-03": {
-      "status": "in_progress",
-      "branch": "feat/m0-m1-code-completion",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/34",
-      "commit": "e1ec9f3e5e0ae927c8b9a33fd521fded6e6ac34b",
+      "status": "done",
+      "branch": "codex/role-navigation-evidence",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/176",
+      "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Implementation complete: expanded/compact shell, route-preserving areas, identity-keyed workspace switcher recents, active-only workspace choices and automatic mobile drawer close on workspace change. Route/Back/new-tab/keyboard/identity acceptance remains Codex-owned."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "ux-03-shell-web-20261214",
+          "gate": "web",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/93be6c7dc802b3ecb9073aefce2b47389b35c6d0"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "shell-web",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "frontend unit suite",
+            "TypeScript and Vite production build"
+          ],
+          "checks": [
+            {
+              "id": "frontend unit suite",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/App.tsx",
+                "apps/web/src/shell/MobileWorkspaceNav.tsx",
+                "apps/web/src/shell/WorkspaceShell.css",
+                "apps/web/tests/workspace-flow.test.mjs"
+              ]
+            },
+            {
+              "id": "TypeScript and Vite production build",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/App.tsx",
+                "apps/web/src/shell/MobileWorkspaceNav.tsx",
+                "apps/web/src/shell/WorkspaceShell.css",
+                "apps/web/tests/workspace-flow.test.mjs"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "cd apps/web && npm test && npm run build",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux03-results.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-03-task-reader-1366-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/93be6c7dc802b3ecb9073aefce2b47389b35c6d0"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "task-reader-1366-dark",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_scoped_navigation_and_archive[dark-1366]"
+          ],
+          "checks": [
+            {
+              "id": "test_scoped_navigation_and_archive[dark-1366]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_role_navigation.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux03-results.json",
+          "browser": {
+            "entry_route": "/",
+            "route": "/workspaces/a40e807c-66fc-4f16-8a5d-d44acf367f28/tasks/46bfe26e-eb22-4b1c-8410-a9f6eeaf828b",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "role": "viewer",
+            "mode": "seeded",
+            "fixture_id": "task-reader-1366-dark"
+          },
+          "artifacts": [
+            {
+              "id": "task-reader-1366-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/task-reader-1366-dark.png",
+              "sha256": "da6845d7ac4addfe4491609640858b38481b10706679e42d0dd678d6027c1884",
+              "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "source_binding_sha256": "d38cd5c2ca21904408bc0dd43a5193f8235e3ee359cd83d0329c2112c3a56fa7",
+              "check_ids": [
+                "test_scoped_navigation_and_archive[dark-1366]"
+              ],
+              "browser": {
+                "entry_route": "/",
+                "route": "/workspaces/a40e807c-66fc-4f16-8a5d-d44acf367f28/tasks/46bfe26e-eb22-4b1c-8410-a9f6eeaf828b",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "role": "viewer",
+                "mode": "seeded",
+                "fixture_id": "task-reader-1366-dark"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-03-task-reader-1366-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/93be6c7dc802b3ecb9073aefce2b47389b35c6d0"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "task-reader-1366-light",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_scoped_navigation_and_archive[light-1366]"
+          ],
+          "checks": [
+            {
+              "id": "test_scoped_navigation_and_archive[light-1366]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_role_navigation.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux03-results.json",
+          "browser": {
+            "entry_route": "/",
+            "route": "/workspaces/e741b18f-17c3-4140-b21c-3b20b9ea5fd7/tasks/ef5b07f9-dd3c-4069-82cb-d0f2bd8a5911",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "role": "viewer",
+            "mode": "seeded",
+            "fixture_id": "task-reader-1366-light"
+          },
+          "artifacts": [
+            {
+              "id": "task-reader-1366-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/task-reader-1366-light.png",
+              "sha256": "001e10b4750a45549551b651374f235083d81402120589beb7d27da98c081720",
+              "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "source_binding_sha256": "d38cd5c2ca21904408bc0dd43a5193f8235e3ee359cd83d0329c2112c3a56fa7",
+              "check_ids": [
+                "test_scoped_navigation_and_archive[light-1366]"
+              ],
+              "browser": {
+                "entry_route": "/",
+                "route": "/workspaces/e741b18f-17c3-4140-b21c-3b20b9ea5fd7/tasks/ef5b07f9-dd3c-4069-82cb-d0f2bd8a5911",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "role": "viewer",
+                "mode": "seeded",
+                "fixture_id": "task-reader-1366-light"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-03-task-reader-320-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/93be6c7dc802b3ecb9073aefce2b47389b35c6d0"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "task-reader-320-dark",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_scoped_navigation_and_archive[dark-320]"
+          ],
+          "checks": [
+            {
+              "id": "test_scoped_navigation_and_archive[dark-320]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_role_navigation.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux03-results.json",
+          "browser": {
+            "entry_route": "/",
+            "route": "/workspaces/460d1e12-d194-4075-be32-4783d4fd839f/tasks/a3b98b11-4b0a-4d7c-891f-4a085501a797",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "role": "viewer",
+            "mode": "seeded",
+            "fixture_id": "task-reader-320-dark"
+          },
+          "artifacts": [
+            {
+              "id": "task-reader-320-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/task-reader-320-dark.png",
+              "sha256": "6de71fe722d784e37ea0e490e1abc531684f3103552a99eed10e312690abd6f5",
+              "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "source_binding_sha256": "d38cd5c2ca21904408bc0dd43a5193f8235e3ee359cd83d0329c2112c3a56fa7",
+              "check_ids": [
+                "test_scoped_navigation_and_archive[dark-320]"
+              ],
+              "browser": {
+                "entry_route": "/",
+                "route": "/workspaces/460d1e12-d194-4075-be32-4783d4fd839f/tasks/a3b98b11-4b0a-4d7c-891f-4a085501a797",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "role": "viewer",
+                "mode": "seeded",
+                "fixture_id": "task-reader-320-dark"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-03-task-reader-320-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/93be6c7dc802b3ecb9073aefce2b47389b35c6d0"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "task-reader-320-light",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_scoped_navigation_and_archive[light-320]"
+          ],
+          "checks": [
+            {
+              "id": "test_scoped_navigation_and_archive[light-320]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_role_navigation.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux03-results.json",
+          "browser": {
+            "entry_route": "/",
+            "route": "/workspaces/d60482c5-52dc-45f1-a325-d2ed223e8238/tasks/2706772f-69c6-4e0d-8524-84fb55fd6c74",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "role": "viewer",
+            "mode": "seeded",
+            "fixture_id": "task-reader-320-light"
+          },
+          "artifacts": [
+            {
+              "id": "task-reader-320-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/task-reader-320-light.png",
+              "sha256": "3e21f847b76a8dd82866b9c5cf648b0596902bd9500e86e42edc5aada26416b5",
+              "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "source_binding_sha256": "d38cd5c2ca21904408bc0dd43a5193f8235e3ee359cd83d0329c2112c3a56fa7",
+              "check_ids": [
+                "test_scoped_navigation_and_archive[light-320]"
+              ],
+              "browser": {
+                "entry_route": "/",
+                "route": "/workspaces/d60482c5-52dc-45f1-a325-d2ed223e8238/tasks/2706772f-69c6-4e0d-8524-84fb55fd6c74",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "role": "viewer",
+                "mode": "seeded",
+                "fixture_id": "task-reader-320-light"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-03-task-reader-390-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/93be6c7dc802b3ecb9073aefce2b47389b35c6d0"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "task-reader-390-dark",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_scoped_navigation_and_archive[dark-390]"
+          ],
+          "checks": [
+            {
+              "id": "test_scoped_navigation_and_archive[dark-390]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_role_navigation.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux03-results.json",
+          "browser": {
+            "entry_route": "/",
+            "route": "/workspaces/4c586e83-92e9-4a5f-8908-005a11de76f4/tasks/9f3e4a88-01f4-40c6-8b74-8ff3057c4398",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "role": "viewer",
+            "mode": "seeded",
+            "fixture_id": "task-reader-390-dark"
+          },
+          "artifacts": [
+            {
+              "id": "task-reader-390-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/task-reader-390-dark.png",
+              "sha256": "cb68188e839c58ee84f5df2f8b610c756545a00e13c90205964cc31d466051bd",
+              "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "source_binding_sha256": "d38cd5c2ca21904408bc0dd43a5193f8235e3ee359cd83d0329c2112c3a56fa7",
+              "check_ids": [
+                "test_scoped_navigation_and_archive[dark-390]"
+              ],
+              "browser": {
+                "entry_route": "/",
+                "route": "/workspaces/4c586e83-92e9-4a5f-8908-005a11de76f4/tasks/9f3e4a88-01f4-40c6-8b74-8ff3057c4398",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "role": "viewer",
+                "mode": "seeded",
+                "fixture_id": "task-reader-390-dark"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-03-task-reader-390-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+          "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/93be6c7dc802b3ecb9073aefce2b47389b35c6d0"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "task-reader-390-light",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_scoped_navigation_and_archive[light-390]"
+          ],
+          "checks": [
+            {
+              "id": "test_scoped_navigation_and_archive[light-390]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/operator-navigation/test_role_navigation.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/operator-navigation",
+          "artifact": "docs/acceptance/assets/operator-navigation/ux03-results.json",
+          "browser": {
+            "entry_route": "/",
+            "route": "/workspaces/bb184c7e-b9f8-47da-bcec-e9a01e0b9a10/tasks/1e143cf4-5a60-4c40-9b53-0eac593c6053",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "role": "viewer",
+            "mode": "seeded",
+            "fixture_id": "task-reader-390-light"
+          },
+          "artifacts": [
+            {
+              "id": "task-reader-390-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/operator-navigation/captures/task-reader-390-light.png",
+              "sha256": "070bd1fe23a172697c0981b7c3375c107fcf23626f25a4dccf3c68a8b74ca713",
+              "commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "source_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "tested_commit": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+              "tested_tree": "fdd1864439723d728fce57140b30b83043d5267d",
+              "source_binding_sha256": "d38cd5c2ca21904408bc0dd43a5193f8235e3ee359cd83d0329c2112c3a56fa7",
+              "check_ids": [
+                "test_scoped_navigation_and_archive[light-390]"
+              ],
+              "browser": {
+                "entry_route": "/",
+                "route": "/workspaces/bb184c7e-b9f8-47da-bcec-e9a01e0b9a10/tasks/1e143cf4-5a60-4c40-9b53-0eac593c6053",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "role": "viewer",
+                "mode": "seeded",
+                "fixture_id": "task-reader-390-light"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Implementation complete: expanded/compact shell, route-preserving areas, identity-keyed workspace switcher recents, active-only workspace choices and automatic mobile drawer close on workspace change. Route/Back/new-tab/keyboard/identity acceptance remains Codex-owned. Verified the seven workspace areas, direct Mission Task path, independent tab, reload and Back, exact workspace denial, mobile keyboard/touch and desktop preference, scoped viewer and archived-admin states. Six seeded screenshots cover both themes at 320, 390 and 1366px. See the exact-source operator navigation receipt."
     },
     "UX-05": {
       "status": "in_progress",

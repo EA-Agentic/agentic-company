@@ -1,0 +1,135 @@
+{
+  "source": "93be6c7dc802b3ecb9073aefce2b47389b35c6d0",
+  "tree": "fdd1864439723d728fce57140b30b83043d5267d",
+  "web": {
+    "passed": 140,
+    "failed": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "browser": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 78.44,
+    "cases": [
+      "test_nested_mission_task_history",
+      "test_scoped_navigation_and_archive[light-320]",
+      "test_scoped_navigation_and_archive[light-390]",
+      "test_scoped_navigation_and_archive[light-1366]",
+      "test_scoped_navigation_and_archive[dark-320]",
+      "test_scoped_navigation_and_archive[dark-390]",
+      "test_scoped_navigation_and_archive[dark-1366]",
+      "test_shell_preserves_scope_and_keyboard_navigation[320-light]",
+      "test_shell_preserves_scope_and_keyboard_navigation[320-dark]",
+      "test_shell_preserves_scope_and_keyboard_navigation[390-light]",
+      "test_shell_preserves_scope_and_keyboard_navigation[390-dark]",
+      "test_shell_preserves_scope_and_keyboard_navigation[1366-light]",
+      "test_shell_preserves_scope_and_keyboard_navigation[1366-dark]"
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/task-reader-1366-dark.png",
+      "sha256": "da6845d7ac4addfe4491609640858b38481b10706679e42d0dd678d6027c1884",
+      "context": {
+        "entry_route": "/",
+        "route": "/workspaces/a40e807c-66fc-4f16-8a5d-d44acf367f28/tasks/46bfe26e-eb22-4b1c-8410-a9f6eeaf828b",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "role": "viewer",
+        "mode": "seeded",
+        "fixture_id": "task-reader-1366-dark"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/task-reader-1366-light.png",
+      "sha256": "001e10b4750a45549551b651374f235083d81402120589beb7d27da98c081720",
+      "context": {
+        "entry_route": "/",
+        "route": "/workspaces/e741b18f-17c3-4140-b21c-3b20b9ea5fd7/tasks/ef5b07f9-dd3c-4069-82cb-d0f2bd8a5911",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "role": "viewer",
+        "mode": "seeded",
+        "fixture_id": "task-reader-1366-light"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/task-reader-320-dark.png",
+      "sha256": "6de71fe722d784e37ea0e490e1abc531684f3103552a99eed10e312690abd6f5",
+      "context": {
+        "entry_route": "/",
+        "route": "/workspaces/460d1e12-d194-4075-be32-4783d4fd839f/tasks/a3b98b11-4b0a-4d7c-891f-4a085501a797",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "role": "viewer",
+        "mode": "seeded",
+        "fixture_id": "task-reader-320-dark"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/task-reader-320-light.png",
+      "sha256": "3e21f847b76a8dd82866b9c5cf648b0596902bd9500e86e42edc5aada26416b5",
+      "context": {
+        "entry_route": "/",
+        "route": "/workspaces/d60482c5-52dc-45f1-a325-d2ed223e8238/tasks/2706772f-69c6-4e0d-8524-84fb55fd6c74",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "role": "viewer",
+        "mode": "seeded",
+        "fixture_id": "task-reader-320-light"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/task-reader-390-dark.png",
+      "sha256": "cb68188e839c58ee84f5df2f8b610c756545a00e13c90205964cc31d466051bd",
+      "context": {
+        "entry_route": "/",
+        "route": "/workspaces/4c586e83-92e9-4a5f-8908-005a11de76f4/tasks/9f3e4a88-01f4-40c6-8b74-8ff3057c4398",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "dark",
+        "role": "viewer",
+        "mode": "seeded",
+        "fixture_id": "task-reader-390-dark"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/task-reader-390-light.png",
+      "sha256": "070bd1fe23a172697c0981b7c3375c107fcf23626f25a4dccf3c68a8b74ca713",
+      "context": {
+        "entry_route": "/",
+        "route": "/workspaces/bb184c7e-b9f8-47da-bcec-e9a01e0b9a10/tasks/1e143cf4-5a60-4c40-9b53-0eac593c6053",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "theme": "light",
+        "role": "viewer",
+        "mode": "seeded",
+        "fixture_id": "task-reader-390-light"
+      }
+    }
+  ]
+}
