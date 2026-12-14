@@ -4,15 +4,15 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-357a70)](LICENSE) [![Status](https://img.shields.io/badge/status-alpha-d9a441)](docs/PUBLIC_READINESS.md) [![Deployment](https://img.shields.io/badge/deployment-self--hosted-357a70)](docs/DEPLOYMENT.md)
 
-[Quickstart](#quickstart) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
+[Quickstart](#quickstart) · [Architecture](#architecture) · [Workrooms](#composable-workrooms) · [Roadmap](#roadmap) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
 ## What is Agentic Company?
 
-**A self-hosted, native-first operating platform for building and running AI-powered organizations.**
+**A self-hosted, native-first operating platform for building, running and governing AI-powered organizations.**
 
-Create a workspace, define business goals, organize human and AI specialists, delegate scoped work, and review the actual results. Agentic Company aims to connect planning, execution, evidence and governance in one system rather than leaving critical work inside disconnected chat histories.
+Create a Workspace, define outcomes, organize human and AI specialists, delegate scoped work, and review the actual results. Our target is a composable platform where teams can assemble their own **Workrooms** from shared capabilities while one native Core governs execution, identity, cost and evidence.
 
 Our guiding principle: **a fluent completion report is not proof of completion.** A model response, a completed business task, verified evidence, an approved deliverable and an external effect are distinct facts.
 
@@ -25,7 +25,7 @@ Our guiding principle: **a fluent completion report is not proof of completion.*
 | Agents generate plausible reports without completing work | Contract-bound missions, explicit tasks and criterion-linked evidence |
 | Tools, model calls and costs are difficult to govern | Scoped grants, reviewed effects, model budgets and auditable receipts |
 | Knowledge and configuration disappear into chat histories | Versioned knowledge, skills and configuration with inspectable provenance |
-| Domain applications duplicate their agent infrastructure | A shared native Core with a planned App SDK and specialized Studios |
+| Domain applications duplicate their agent infrastructure | One shared native Core, reusable domain modules and composable Workrooms (target) |
 | Hosted or framework-specific execution limits independence | Self-hosted software, configurable model connections and optional protocol adapters |
 
 ## Product preview
@@ -43,7 +43,7 @@ Our guiding principle: **a fluent completion report is not proof of completion.*
 | Native execution | Bounded admission, worker roles, Run inspection, scoped tools and effect-specific review; broader orchestration is in development |
 | Knowledge &amp; Skills | Versioned sources and skills, scoped retrieval and provenance; comprehensive native memory is planned |
 | Model &amp; AgentOps | Configurable model profiles, declared limits, usage and budgets; advanced routing and Arena are planned |
-| Security &amp; identity | Workspace roles, experimental OIDC deployment, audit and session management; production qualification remains open |
+| Security &amp; identity | Workspace roles, experimental OIDC deployment, audit and session management; centralized policy/access management and external PDP adapters are planned |
 | Ecosystem &amp; GitOps | Approved MCP catalog discovery and evolving native versioning; broader MCP/A2A/ACP, registries and reviewed release workflows remain staged |
 
 See the [capability inventory](docs/FEATURES.md), [public readiness](docs/PUBLIC_READINESS.md) and [active development evidence](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/acceptance) before relying on any capability.
@@ -73,24 +73,58 @@ flowchart LR
 
 [Current architecture](docs/ARCHITECTURE.md) · [Execution assurance](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/EXECUTION_ASSURANCE.md) · [Protocol interoperability](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/INTEROPERABILITY.md)
 
-## A platform for specialized AI products
+## Composable Workrooms
 
-<img src="docs/assets/oss-studio-architecture.svg" alt="Planned shared Core, App Platform and Studio Framework architecture" width="100%">
+**One Company. One Core. Unlimited Workrooms.** This is the target product direction, not a claim that the Builder or domain modules are available today.
 
-The master program extends the Core with a versioned Application Platform and SDK, a reusable Studio Framework and installable domain-specific products. Studios own their domain logic and presentation, while the Core retains work, identity, authorization, budgets and evidence.
+<img src="docs/assets/oss-workroom-architecture.svg" alt="Target Workroom architecture: Workspace, Builder, capability ecosystem, native Core and governed integrations" width="100%">
 
-| Planned Studio | Intended focus |
+A Workroom is a customizable work environment inside a Workspace — pages, dashboards, forms, Agents, workflows, data views and tools composed from shared capabilities. It is not a separate application runtime, tenant or permission boundary. Core work and native identities remain authoritative.
+
+### Build the environment you need
+
+| Entry point | Intended experience |
 | --- | --- |
-| **WebOps** | Website management, SEO, content, reporting and reviewed publication; first vertical |
-| **Creative** | Asset management, product imagery, creative briefs and review |
-| **Android Engineering** | Repository workflows, isolated build/test and release evidence |
-| **CloudOps** | Cloud/Kubernetes inventory, diagnostics, incident analysis and approved changes |
-| **DataOps** | Catalog, data quality, pipelines and governed analytics |
-| **Commerce** | Catalog, content, inventory analytics and reviewed updates |
+| AI-assisted Builder | Describe an outcome and receive a reviewable Workroom definition assembled from available modules |
+| Visual Builder | Configure navigation, pages, components, dashboards, forms and authorized resource bindings |
+| Developer SDK | Implement and version new domain modules, capabilities, connectors and approved UI components |
+| Templates & Solutions | Start from curated environments, customize them and compose capabilities across domains |
 
-These are planned products, not available installations. Public executable marketplaces, SaaS billing and unrestricted third-party code remain separate product/security decisions.
+<img src="docs/assets/oss-capability-reuse.svg" alt="Planned shared module and capability reuse across WebOps, Creative and Commerce Workrooms" width="100%">
 
-[App & Studio architecture](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/master/ARCHITECTURE.md)
+Develop a reusable capability once when its semantics match; keep specialized domain logic in its owning module. Module installation, Workroom publication and execution grants are distinct. Every actual operation remains subject to live scope, budget, review and audit.
+
+### Example Workrooms and solutions
+
+| Planned template | Example reusable capabilities |
+| --- | --- |
+| WebOps | Website management, SEO, content, reporting, reviewed publication |
+| Creative | Asset catalog, image variants, briefs, provenance and review |
+| CloudOps | Cloud/Kubernetes inventory, diagnostics, scoped change proposals |
+| DataOps | Data catalog, quality checks, pipelines and governed analytics |
+| Engineering | Repository workflows, isolated code/build/test and release evidence |
+| Commerce | Catalog, inventory analytics, media and reviewed updates |
+| Digital Agency | Compose WebOps + Creative + Analytics + infrastructure in one environment |
+
+These are reference compositions, not separately deployed Studios. A genuinely new domain operation requires a real module implementation; a Builder cannot manufacture missing capabilities.
+
+### One Mission, multiple capabilities
+
+<img src="docs/assets/oss-cross-workroom-mission.svg" alt="Illustrative online-store Mission fans out to reusable infrastructure, media, website and commerce tasks and returns evidence for review" width="100%">
+
+An Agent may coordinate authorized capabilities surfaced in different Workrooms under a single native Mission. A user does not need to switch applications to complete the outcome. Workroom definitions reference shared resources; removal of a view does not delete shared data or Agents. Cross-Workroom access never bypasses live authorization.
+
+[Workrooms architecture and terminology](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/WORKROOMS.md) · [Master roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/ROADMAP.md)
+
+## Centralized governance and access management
+
+<img src="docs/assets/oss-policy-control-plane.svg" alt="Planned centralized policy administration with distributed enforcement in Agentic Company and external gateways" width="100%">
+
+**Planned governance direction:** one native authority model, centrally managed policy and access lifecycle, and optional external policy decisions. The Core always enforces its own live scope, grants, budget, approvals and evidence requirements. An external allow cannot override a native deny.
+
+The proposed Policy Control Plane is a candidate separately deployable companion, not a required service. It would manage versioned policies, access requests and reviews, simulations, distribution and audit, with typed enforcement adapters for Agentic Company and external gateways. OPA, Cerbos, Cedar, OpenFGA, Keycloak and AuthZEN are evaluation targets, not claims of supported integrations. Initial work reuses existing native controls and evaluates existing engines; independent product extraction requires demonstrated reuse.
+
+[Governance architecture and GOV workstream](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/GOVERNANCE.md)
 
 ## Model providers and interoperability
 
@@ -145,11 +179,11 @@ The [master development program](https://github.com/ehsanasadi72/agentic-company
 | P06 | Agent Arena and Intelligent Model Routing |
 | P07 | UI/UX and Product Redesign |
 | P08 | Messaging Gateway |
-| P09 | Agentic Application Platform and SDK |
-| P10 | Studio Framework and Builder |
-| P11 | Specialized Studios and Marketplace |
+| P09 | Modular Application Platform, Capability Registry & SDK |
+| P10 | Workroom Builder & Composition Engine |
+| P11 | Reusable Modules, Workroom Templates & Solutions |
 
-P00 readiness is the boundary for dependent expansion. The supplemental [Native Memory program](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/memory) contains 80 development cards and 14 gates; the [Product Design program](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/design/next) contains 64 development cards and 12 gates. Nine additional expansion phases contain 55 high-level work packages. These overlapping plans must not be added into one completion percentage.
+P09–P11 labels reflect the [Workrooms direction](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/WORKROOMS.md). Existing package IDs and evidence remain intact; exact implementation contracts must be reconciled before activation. P00 readiness is the boundary for dependent expansion. The supplemental [Native Memory program](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/memory) contains 80 development cards and 14 gates; the [Product Design program](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/design/next) contains 64 development cards and 12 gates. Nine additional expansion phases contain 55 high-level work packages. These overlapping plans must not be added into one completion percentage.
 
 **Track progress:** [canonical roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/PROGRAM_ROADMAP.md) · [master roadmap](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/master/ROADMAP.md) · [development closure matrix](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/FINAL_DEVELOPMENT_COMPLETION_REPORT.md). Source-start coverage, independent acceptance and release readiness are distinct.
 
@@ -159,9 +193,10 @@ P00 readiness is the boundary for dependent expansion. The supplemental [Native 
 | --- | --- |
 | Getting started | [Deployment](docs/DEPLOYMENT.md), [Workspace](docs/WORKSPACE.md) |
 | Models and tools | [Model connections](docs/MODEL_CONNECTIONS.md), [MCP catalog](docs/MCP_CATALOG.md) |
-| Architecture | [Architecture](docs/ARCHITECTURE.md), [master architecture](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/master/ARCHITECTURE.md) |
+| Architecture | [Architecture](docs/ARCHITECTURE.md), [Workrooms direction](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/WORKROOMS.md), [prior master architecture](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/ARCHITECTURE.md) |
 | Operations and security | [Operations](docs/OPERATIONS.md), [Security](SECURITY.md), [Public readiness](docs/PUBLIC_READINESS.md) |
 | Development | [Repository guide](AGENTS.md), [Roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/PROGRAM_ROADMAP.md), [Changelog](CHANGELOG.md), [Releasing](docs/RELEASING.md) |
+| Public presentation | [Brand & OSS program](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/branding/README.md) |
 | Historical status | [README archive](docs/plan/README_HISTORY_MAIN_20261214.md) |
 
 ## Contributing & collaboration
@@ -171,6 +206,10 @@ Agentic Company is an open-source project in active development. Contributions a
 Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), then discuss a scoped change in [GitHub Issues](https://github.com/ehsanasadi72/agentic-company/issues). Keep actual evidence separate from plans. Do not publish credentials or private deployment information.
 
 We are interested in collaborations with model providers, open-source infrastructure teams, research communities and early adopters who want to build reliable, governable agentic systems. Support in model access, infrastructure, testing and technical feedback can help advance the public roadmap. No partnership or funding is claimed.
+
+## Project presentation and evidence
+
+The public presentation evolves alongside the product. See the [brand and OSS presentation program](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/branding/README.md) for the architecture atlas, visual identity, exact-candidate screenshots, demos and partnership materials. The current screenshot is historical; all new Workroom graphics are explicitly target concepts. No partnership, release or production readiness is claimed.
 
 ## License
 
