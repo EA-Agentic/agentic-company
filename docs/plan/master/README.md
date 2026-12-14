@@ -8,6 +8,10 @@ Owner direction recorded 2026-12-14. This is the coordination plan above the exi
 
 The owner also requests [centralized policy and access management](GOVERNANCE.md): native enforcement, a reusable decision contract, policy administration and optional independent control-plane deployment. GOV-01–07 are planning packages, not accepted cards or a new counted master phase. Reconcile dependencies with P00 and relevant expansion packages before implementation. No external service or repository is mandatory.
 
+## Platform ecosystem direction
+
+See [EA Agentic Platform ecosystem and separation roadmap](ECOSYSTEM.md) for product boundaries, organization bootstrap and conditional extraction of Security Fabric, AI Gateway, Context Engine and ModelOps. Preserve native P00 and all existing contracts; no standalone runtime is authorized by repository documentation.
+
 ## Start here
 
 - [Phase roadmap and implementation packages](ROADMAP.md)
