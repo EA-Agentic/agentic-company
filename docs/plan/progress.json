@@ -23103,9 +23103,9 @@
     },
     "DEL-04": {
       "status": "in_progress",
-      "branch": "codex/delegation-handoff-closure",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/171",
-      "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+      "branch": "codex/native-task-wave",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/175",
+      "commit": "938b1fc2f07b1d1694a8ef0ba2567df24a0e7e33",
       "local_reason": "Integration source is tracked by this Git tree; exact remote commit is recorded by the integration ref.",
       "evidence": [
         {
@@ -23246,9 +23246,147 @@
             "role_context": "restricted_database_roles",
             "schema_revision": "0141_task_native_continuations"
           }
+        },
+        {
+          "schema_version": 1,
+          "id": "del-04-api-unit-native-authority-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "938b1fc2f07b1d1694a8ef0ba2567df24a0e7e33",
+          "source_tree": "371e39b2d3b9e7632904e42a232a20357c100969",
+          "tested_commit": "938b1fc2f07b1d1694a8ef0ba2567df24a0e7e33",
+          "tested_tree": "371e39b2d3b9e7632904e42a232a20357c100969",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/938b1fc2f07b1d1694a8ef0ba2567df24a0e7e33"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-waves-20261214-sqlite",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/native-waves-20261214/sqlite.json",
+          "reason": "Signed native leaf wave validates two independent Tasks, atomic budget rollback, restricted worker dispatch, unknown outcomes retaining capacity and exactly replayed admissions. Typed dependent successor consumption remains open."
+        },
+        {
+          "schema_version": 1,
+          "id": "del-04-api-scope-native-authority-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "938b1fc2f07b1d1694a8ef0ba2567df24a0e7e33",
+          "source_tree": "371e39b2d3b9e7632904e42a232a20357c100969",
+          "tested_commit": "938b1fc2f07b1d1694a8ef0ba2567df24a0e7e33",
+          "tested_tree": "371e39b2d3b9e7632904e42a232a20357c100969",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/938b1fc2f07b1d1694a8ef0ba2567df24a0e7e33"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-waves-20261214-sqlite",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/native-waves-20261214/sqlite.json",
+          "reason": "Signed native leaf wave validates two independent Tasks, atomic budget rollback, restricted worker dispatch, unknown outcomes retaining capacity and exactly replayed admissions. Typed dependent successor consumption remains open."
+        },
+        {
+          "schema_version": 1,
+          "id": "del-04-postgres-native-authority-20261214",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "938b1fc2f07b1d1694a8ef0ba2567df24a0e7e33",
+          "source_tree": "371e39b2d3b9e7632904e42a232a20357c100969",
+          "tested_commit": "938b1fc2f07b1d1694a8ef0ba2567df24a0e7e33",
+          "tested_tree": "371e39b2d3b9e7632904e42a232a20357c100969",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/938b1fc2f07b1d1694a8ef0ba2567df24a0e7e33"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "native-waves-20261214-restricted_postgres",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner",
+              "agentic_company_api"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/native-waves-20261214/restricted_postgres.json",
+          "reason": "Signed native leaf wave validates two independent Tasks, atomic budget rollback, restricted worker dispatch, unknown outcomes retaining capacity and exactly replayed admissions. Typed dependent successor consumption remains open.",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "native-waves-20261214-postgres",
+            "configuration_sha256": "9b61f3972a37c607253d9f21049acfa42018d4b41221eb9a437263ecfc212c30",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0145_native_task_source_fence"
+          }
         }
       ],
-      "notes": "Partial: durable advisory dispatch intents enforce mission state, owner/specialist requirements and a two-active-dispatch-per-Mission cap under graph lock. Unknown or missing linked Runs occupy slots. Reviewed native waves, resource/budget locks, typed automatic dispatch and acceptance remain open.\nPR #113: explicit Local-only atomic bounded advisory ready-wave admission under exact approved plan/contract and Task versions; existing dispatcher claims with capability routing, active ceiling, SQLite serialization, archive and Project fences, column-limited Project-link metadata. Native/typed/OIDC waves, successor scheduling, resource locks, recovery and acceptance remain open.\nSource provenance: PR #113 implemented the documented bounded advisory wave in 7824dae3dd1c43c8944bfe55d59f83ea57a59651. This identifies the partial source and preserves the historical PR #54 reference and acceptance state.\nA reviewed bounded local advisory wave admits independent leaves once, rejects mismatches atomically and waits for dependencies. Typed native successor dispatch, OIDC admission and resource locks remain outside the verified scope. See docs/acceptance/delivery-closure-20261214.md. Earlier source boundary: 7824dae3dd1c43c8944bfe55d59f83ea57a59651."
+      "notes": "Partial: durable advisory dispatch intents enforce mission state, owner/specialist requirements and a two-active-dispatch-per-Mission cap under graph lock. Unknown or missing linked Runs occupy slots. Reviewed native waves, resource/budget locks, typed automatic dispatch and acceptance remain open.\nPR #113: explicit Local-only atomic bounded advisory ready-wave admission under exact approved plan/contract and Task versions; existing dispatcher claims with capability routing, active ceiling, SQLite serialization, archive and Project fences, column-limited Project-link metadata. Native/typed/OIDC waves, successor scheduling, resource locks, recovery and acceptance remain open.\nSource provenance: PR #113 implemented the documented bounded advisory wave in 7824dae3dd1c43c8944bfe55d59f83ea57a59651. This identifies the partial source and preserves the historical PR #54 reference and acceptance state.\nA reviewed bounded local advisory wave admits independent leaves once, rejects mismatches atomically and waits for dependencies. Typed native successor dispatch, OIDC admission and resource locks remain outside the verified scope. See docs/acceptance/delivery-closure-20261214.md. Earlier source boundary: 7824dae3dd1c43c8944bfe55d59f83ea57a59651.\nSigned native leaf wave validates two independent Tasks, atomic budget rollback, restricted worker dispatch, unknown outcomes retaining capacity and exactly replayed admissions. Typed dependent successor consumption remains open. Evidence: docs/acceptance/assets/native-waves-20261214."
     },
     "DEL-05": {
       "status": "in_progress",
