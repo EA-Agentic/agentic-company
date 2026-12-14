@@ -257,6 +257,10 @@ def check_process_role_privileges(cursor, role: str) -> None:
                    "'public.agentic_company_task_native_current(text,text)', 'EXECUTE')")
     if cursor.fetchone()[0] is not (role == "agentic_company_model_worker"):
         raise RuntimeError("Database role privileges do not match process policy")
+    cursor.execute("SELECT has_function_privilege(current_user, "
+                   "'public.agentic_company_native_sources_current(text,text)', 'EXECUTE')")
+    if cursor.fetchone()[0] is not (role == "agentic_company_model_worker"):
+        raise RuntimeError("Database role privileges do not match process policy")
     if role == "agentic_company_model_worker":
         _check_advisory_bridge(cursor, model_worker=True)
         _table_privileges(cursor, MODEL_READ, "SELECT", allowed=True)
