@@ -52,6 +52,15 @@ def visible_artifact(session, workspace_id: str, artifact_id: str, actor: str, *
     return row
 
 
+def readable_artifact(session, workspace_id: str, artifact_id: str, actor: str, *, owner_only=False, lock=False):
+    """Resolve the current document authority when consuming a managed artifact."""
+    from agentic_company.mission_documents import authorize_document_artifact
+
+    row = visible_artifact(session, workspace_id, artifact_id, actor, owner_only=owner_only, lock=lock)
+    authorize_document_artifact(session, row, actor)
+    return row
+
+
 def verified_content(row: ManagedArtifactRow) -> bytes:
     if (row.size_bytes != len(row.content) or len(row.content) > upload_limit(row.media_type) or
             hashlib.sha256(row.content).hexdigest() != row.sha256):
@@ -135,18 +144,14 @@ def register_managed_artifact_routes(app: FastAPI, factory: sessionmaker):
     def get_artifact(workspace_id: str, artifact_id: str, request: Request):
         actor = principal(request)
         with factory() as session:
-            artifact = visible_artifact(session, workspace_id, artifact_id, actor)
-            from agentic_company.mission_documents import authorize_document_artifact
-            authorize_document_artifact(session, artifact, actor)
+            artifact = readable_artifact(session, workspace_id, artifact_id, actor)
             return artifact_view(artifact, actor)
 
     @app.get(base + "/{artifact_id}/content")
     def download_artifact(workspace_id: str, artifact_id: str, request: Request):
         actor = principal(request)
         with factory() as session:
-            row = visible_artifact(session, workspace_id, artifact_id, actor)
-            from agentic_company.mission_documents import authorize_document_artifact
-            authorize_document_artifact(session, row, actor)
+            row = readable_artifact(session, workspace_id, artifact_id, actor)
             verified_content(row)
             return Response(content=row.content,
                 media_type="text/plain; charset=utf-8" if row.media_type.startswith("text/") else "application/octet-stream",

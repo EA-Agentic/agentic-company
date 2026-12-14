@@ -23,7 +23,7 @@ from agentic_company.db import (
     ConversationRow, ConversationTurnRow, ManagedArtifactRow, ModelBudgetReservationRow,
     ModelPriceRevisionRow, ModelRunRow, WorkspaceRow,
 )
-from agentic_company.managed_artifacts import verified_content, visible_artifact
+from agentic_company.managed_artifacts import verified_content, readable_artifact
 from agentic_company.model_budgets import reservation_matches
 from agentic_company.model_prices import estimate_revision_cost
 from agentic_company.model_run_calls import CALL_PROTOCOL, call_rows
@@ -183,7 +183,7 @@ def _view(session, request, wid, rid, oid):
             result["state"] = "unavailable"
         if decision.decision == "accepted":
             try:
-                artifact = visible_artifact(session, wid, decision.artifact_id, actor)
+                artifact = readable_artifact(session, wid, decision.artifact_id, actor)
                 if (artifact.owner_principal_id != candidate.owner or artifact.visibility != "workspace"
                         or artifact.media_type != "text/plain" or artifact.sha256 != candidate.response_sha256
                         or artifact.size_bytes != candidate.size_bytes):
