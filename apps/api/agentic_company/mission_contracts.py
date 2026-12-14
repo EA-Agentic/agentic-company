@@ -19,7 +19,7 @@ from agentic_company.db import (
     QAAuditRow, TaskDeliveryRow,
 )
 from agentic_company.conversations import principal
-from agentic_company.managed_artifacts import verified_content, visible_artifact
+from agentic_company.managed_artifacts import readable_artifact, verified_content, visible_artifact
 from agentic_company.security_models import WorkspaceMemberRow
 
 
@@ -111,6 +111,13 @@ class ContractCreate(BaseModel):
     parent_revision: int | None = Field(default=None, ge=1)
     change_summary: str = Field(min_length=4, max_length=1200)
     contract: MissionContract
+
+
+class ContractChangeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    expected_contract_sha256: str = Field(pattern=SHA_PATTERN)
+    requirement_ids: list[str] = Field(min_length=1, max_length=80)
+    question: str = Field(min_length=4, max_length=1200)
 
 
 class CoverageItem(BaseModel):
@@ -295,11 +302,11 @@ def _verify_evidence(session, workspace_id, mission_id, plan_sha, task_id, paylo
                 row.task_id != task_id or row.plan_sha256 != plan_sha or
                 row.artifact_sha256 != payload.evidence_sha256):
             raise HTTPException(404, "Task report evidence not found")
-        artifact = visible_artifact(session, workspace_id, row.artifact_id, actor)
+        artifact = readable_artifact(session, workspace_id, row.artifact_id, actor)
         verified_content(artifact)
         return "reported", row.artifact_sha256, row.source_revision
     if payload.evidence_type == "artifact":
-        artifact = visible_artifact(session, workspace_id, str(payload.evidence_ref_id), actor, owner_only=True)
+        artifact = readable_artifact(session, workspace_id, str(payload.evidence_ref_id), actor, owner_only=True)
         verified_content(artifact)
         if artifact.sha256 != payload.evidence_sha256:
             raise HTTPException(409, "Artifact evidence hash changed")
@@ -391,8 +398,10 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
                 "id": row.id, "revision": row.revision, "parent_revision": row.parent_revision,
                 "source_plan_sha256": row.source_plan_sha256, "contract_sha256": row.contract_sha256,
                 "state": row.state, "change_summary": row.change_summary,
+                "clarification": json.loads(row.clarification_json) if row.clarification_json else None,
                 "contract": json.loads(row.contract_json),
                 "coverage": json.loads(row.coverage_json) if row.coverage_json else None,
+                "coverage_sha256": _hash(row.coverage_json.encode()) if row.coverage_json else None,
                 "created_by": row.created_by, "approved_by": row.approved_by,
                 "approved_at": row.approved_at, "created_at": row.created_at,
             } for row in rows]}
@@ -435,6 +444,12 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
                 raise HTTPException(409, "Contract base changed; refresh the current approved revision")
             if latest and latest.state == "draft":
                 raise HTTPException(409, "The preceding contract revision still requires review")
+            if latest and latest.clarification_json:
+                finding = json.loads(latest.clarification_json)
+                before = {item.id: item for item in _contract(latest).requirements}
+                after = {item.id: item for item in payload.contract.requirements}
+                if all(before[key] == after.get(key) for key in finding["requirement_ids"]):
+                    raise HTTPException(409, "Revise an identified requirement and summarize the clarification")
             row = MissionContractRevisionRow(
                 workspace_id=workspace_id, mission_id=mission_id, revision=latest_revision + 1,
                 original_request=mission.objective, request_key=str(payload.request_id), parent_revision=payload.parent_revision,
@@ -469,6 +484,44 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
             return {"revision": row.revision, "contract_sha256": row.contract_sha256,
                     "coverage": coverage, "state": "draft"}
 
+    @app.post(base + "/{revision}/request-changes")
+    def request_contract_changes(workspace_id: str, mission_id: str, revision: int,
+                                 payload: ContractChangeRequest, request: Request):
+        from agentic_company.mission_documents import _require_write_authority
+
+        _require_reviewer(request, workspace_id)
+        actor = principal(request)
+        with factory.begin() as session:
+            _require_write_authority(session, request, workspace_id, actor, "review")
+            _, plan_sha = _mission_and_plan(session, workspace_id, mission_id, lock=True)
+            row = session.scalar(select(MissionContractRevisionRow).where(
+                MissionContractRevisionRow.workspace_id == workspace_id,
+                MissionContractRevisionRow.mission_id == mission_id,
+                MissionContractRevisionRow.revision == revision,
+            ).with_for_update())
+            if not row:
+                raise HTTPException(404, "Contract revision not found")
+            if row.source_plan_sha256 != plan_sha or row.contract_sha256 != payload.expected_contract_sha256:
+                raise HTTPException(409, "Contract or approved plan changed")
+            if request.app.state.security.enabled and row.created_by == actor:
+                raise HTTPException(403, "A separate reviewer must review the Mission contract")
+            keys = sorted(set(payload.requirement_ids))
+            if len(keys) != len(payload.requirement_ids) or not set(keys).issubset(
+                    item.id for item in _contract(row).requirements):
+                raise HTTPException(422, "Select distinct requirements from this revision")
+            finding = {"reviewer": actor, "requirement_ids": keys, "question": payload.question}
+            if row.clarification_json:
+                recorded = json.loads(row.clarification_json)
+                if all(recorded[k] == v for k, v in finding.items()):
+                    return recorded
+                raise HTTPException(409, "A different clarification is already recorded")
+            if row.state != "draft":
+                raise HTTPException(409, "Only draft contracts can be returned for clarification")
+            finding["requested_at"] = datetime.now(timezone.utc).isoformat()
+            row.clarification_json = _canonical(finding).decode("utf-8")
+            row.state = "superseded"
+            return finding
+
     @app.post(base + "/{revision}/approve")
     def approve_contract(workspace_id: str, mission_id: str, revision: int,
                          payload: dict, request: Request):
@@ -495,6 +548,8 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
                 raise HTTPException(403, "A separate reviewer must approve the Mission contract")
             if row.source_plan_sha256 != plan_sha or row.contract_sha256 != expected or not row.coverage_json:
                 raise HTTPException(409, "Contract, coverage or approved plan changed")
+            if "expected_coverage_sha256" in payload and payload["expected_coverage_sha256"] != _hash(row.coverage_json.encode()):
+                raise HTTPException(409, "Task coverage changed; review the current mapping")
             contract = _contract(row)
             try:
                 coverage_items = [CoverageItem.model_validate(item) for item in json.loads(row.coverage_json)]

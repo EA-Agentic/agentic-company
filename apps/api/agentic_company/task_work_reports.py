@@ -56,7 +56,7 @@ def reports_for_task(session, task):
 
 
 def record_work_report(session, task, plan_sha, actor, payload: NewWorkReport):
-    from agentic_company.managed_artifacts import verified_content, visible_artifact
+    from agentic_company.managed_artifacts import verified_content, readable_artifact
 
     if task.plan_sha256 != plan_sha or payload.expected_plan_sha256 != plan_sha:
         raise HTTPException(409, "Approved Task plan changed; reload before recording evidence")
@@ -77,7 +77,7 @@ def record_work_report(session, task, plan_sha, actor, payload: NewWorkReport):
         raise HTTPException(409, "Task version changed; reload before recording evidence")
     if len(reports) >= WORK_REPORT_LIMIT:
         raise HTTPException(409, "Task work report limit reached")
-    artifact = visible_artifact(session, task.workspace_id, str(payload.artifact_id), actor,
+    artifact = readable_artifact(session, task.workspace_id, str(payload.artifact_id), actor,
                                 owner_only=True, lock=True)
     if artifact.visibility != "workspace" or artifact.sha256 != payload.artifact_sha256:
         raise HTTPException(409, "A matching workspace-visible attachment is required")
