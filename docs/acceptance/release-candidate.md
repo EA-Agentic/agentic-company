@@ -47,3 +47,11 @@ The inspector checks structural consistency using the existing receipt validator
 ## Remaining gate ownership
 
 REL-03 requires the actual operator-followed [user journeys](../USER_JOURNEYS.md) and [upgrade/recovery packet](../UPGRADE_RELEASE_PACKET.md). REL-04 requires all predecessor gates and exact integrated receipts. GATE-06, E-GATE-05 and A-17 remain unaccepted; Codex records actual evidence under the [final handoff](../plan/CODEX_FINAL_HANDOFF.md). Main, release tags, registries and production deployments remain untouched until separately authorized.
+
+For offline byte verification, add `--attestation-dir /private/attestations`
+alongside `--packet`. Store the original attestation bytes in regular files
+named by their lowercase SHA-256 digest. The inspector checks each unique file
+(up to 128 MiB) and blocks the packet on a missing file or digest mismatch.
+`verified_attestation_files` identifies the actual number checked; null means
+the byte check was not requested. Signer, artifact subject and scan policy
+still need independent verification.
