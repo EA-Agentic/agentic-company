@@ -1,0 +1,297 @@
+{
+  "commit": "ba1443145e215e5bc14f30ad376df4d86dc41a02",
+  "tree": "e01153d3509d858ebe4c745fd0913368b35b0d51",
+  "engine": "sqlite",
+  "passed": 70,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 1,
+  "duration_seconds": 353.669,
+  "checks": [
+    {
+      "id": "apps/api/tests/test_task_continuation_source_authority.py::test_continued_task_withdrawn_input_blocks_delivery[before-send-declared-input]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_continuation_source_authority.py::test_continued_task_withdrawn_input_blocks_delivery[before-publication-declared-input]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_reviewed_document_source_lifecycle.py::test_exact_document_replay_conflict_and_source_withdrawal[declared-input]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_knowledge_document_origins.py::test_imported_document_knowledge_revalidates_its_origin",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_knowledge_origin_migration.py::test_document_membership_view_on_preexisting_imports",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes0-422]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes1-409]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes2-409]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes3-422]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_withdrawn_contract_input_blocks_admitted_task_dispatch[declared-input]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-none]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-skill-deactivated]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-knowledge-replaced]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-send]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-delivery]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_quote_for_a_document_reference_reports_its_worker_boundary",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_restricted_source_predicate_only_reveals_exact_run_eligibility",
+      "status": "SKIP",
+      "detail": "Restricted PostgreSQL login required"
+    },
+    {
+      "id": "apps/api/tests/test_contract_drift.py::test_concurrent_contract_change_and_stale_admission_cannot_expand_active_scope",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_task_child_delivery",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields0]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields1]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields2]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields3]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields4]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_inline_final_rejects_invalid_shape_or_size[fields5]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_framing_keeps_the_reference_only_final_contract",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_unmarked_task_child_preserves_admitted_provider_framing",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_task_text_delivery.py::test_invalid_literal_unicode_is_a_typed_protocol_error",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_continuations.py::test_resume_quote_cannot_be_used_for_another_turn_or_workspace",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_continuations.py::test_paused_before_first_send_resumes_once_and_stays_with_its_turn",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[parent-call-manifest]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[checkpoint-digest]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_continuations.py::test_worker_withholds_continuation_when_committed_boundary_is_invalid[other-turn-parent]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_continuations.py::test_price_change_after_pause_cannot_increase_reserved_allowance",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_native_continuations.py::test_worker_reports_changed_checkpoint_as_requiring_review",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_quote_is_ordered_finite_and_scope_checked",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_worker_binds_both_results_to_the_exact_continuation_payload",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-proven-unsent]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-after-completed-read]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-proven-unsent]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-after-completed-read]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-proven-unsent]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-after-completed-read]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-proven-unsent]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-after-completed-read]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[revoked]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[unknown]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_completed_child_rework_uses_exact_run",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_child_rework.py::test_delegation_parent_change_invalidates_child_confirmation[True]",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[document]",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[input_required]",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_same_attempt_lifecycle[unknown]",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[claimed-unsent]",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[sent]",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stop_boundary[unknown]",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_credit_continuation_keeps_distinct_budget_unit",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-stale-task]",
+      "status": "PASS"
+    },
+    {
+      "id": "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/.py::test_fresh_task_child_final_with_no_available_output",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/.py::test_document_creation_respects_task_output_readiness",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_document_reference_resolution.py::test_nested_document_boundaries",
+      "status": "PASS"
+    }
+  ]
+}
