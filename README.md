@@ -128,7 +128,7 @@ The proposed Policy Control Plane is a candidate separately deployable companion
 
 ## EA Agentic Platform — ecosystem direction
 
-Agentic Company is the active alpha within a planned modular ecosystem. Security Fabric and AI Gateway are independent product concepts; Context Engine and ModelOps are future candidates. The goal is shared versioned integration contracts, not mandatory deployment of the whole suite. Existing native Memory, Governance and work authority remain intact. See the [ecosystem and separation roadmap](docs/plan/master/ECOSYSTEM.md).
+Agentic Company is the active alpha within a planned modular ecosystem. Security Fabric and AI Gateway are independent product concepts; Context Engine and Model Engine are future candidates. The original repository remains the source of truth; the EA-Agentic Company namespace is a documentation pointer, not a source transfer. The goal is shared versioned integration contracts, not mandatory deployment of the whole suite. Existing native Memory, Governance and work authority remain intact. See the [ecosystem and separation roadmap](docs/plan/ecosystem/README.md).
 
 ## Model providers and interoperability
 

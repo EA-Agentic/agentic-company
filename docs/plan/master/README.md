@@ -10,7 +10,7 @@ The owner also requests [centralized policy and access management](GOVERNANCE.md
 
 ## Platform ecosystem direction
 
-See [EA Agentic Platform ecosystem and separation roadmap](ECOSYSTEM.md) for product boundaries, organization bootstrap and conditional extraction of Security Fabric, AI Gateway, Context Engine and ModelOps. Preserve native P00 and all existing contracts; no standalone runtime is authorized by repository documentation.
+See [EA Agentic Platform ecosystem and separation roadmap](../ecosystem/README.md) for product boundaries, organization bootstrap and conditional extraction of Security Fabric, AI Gateway, Context Engine and Model Engine. The [original proposal](ECOSYSTEM.md) is retained with a refinement note. Preserve native P00 and all existing contracts; no standalone runtime is authorized by repository documentation.
 
 ## Start here
 

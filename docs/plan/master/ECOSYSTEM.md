@@ -1,5 +1,7 @@
 # EA Agentic Platform — ecosystem and separation roadmap
 
+> **2026-12-14 refinement:** [Canonical ecosystem program](../ecosystem/README.md) now records verified Organization names, product ownership, migration, contracts and publication policy. Model Engine replaces the working name ModelOps; the actual repositories are gateway and company. Company remains in the original repository; its new namespace is documentation only. The previous bootstrap table below is historical proposal, superseded by the verified [organization inventory](../ecosystem/GITHUB_ORGANIZATION.md). No transfer is authorized.
+
 Owner direction, 2026-12-14. Planning only: no new product implementation, release, migration or integration is claimed. The working umbrella name is **EA Agentic Platform**; **EA Agentic** is the short brand and proposed GitHub namespace `ea-agentic`. "Ecosystem" describes the collection of products and integrations. Name availability, trademark clearance and organization creation are not established here.
 
 **Open Infrastructure for the Agentic Era.**
