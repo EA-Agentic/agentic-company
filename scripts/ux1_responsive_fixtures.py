@@ -16,6 +16,7 @@ URL = 'https://example.invalid/products/very-long-unbroken-reference-12345678901
 def supplemental_reads():
     """Endpoints added after the frozen v1 scenario records."""
     return {
+        f'missions/{MISSION}/contracts': {'items': []},
         'work-tags': {'items': []}, f'work-inbox/{TASK}/tags': {'tags': []},
         f'projects/{PROJECT}/sites': {'items': [], 'next_cursor': None},
         f'goals/{GOAL}/missions': {'items': [], 'next_cursor': None}, f'goals/{GOAL}/progress': None,
