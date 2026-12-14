@@ -18,6 +18,6 @@ The recorded local release review is explicitly labeled as local confirmation. D
 
 ## Reproduction
 
-Build the web application with its pinned dependencies, then run `python docs/acceptance/assets/config-journeys/browser.py` from the repository root with `PYTHONPATH=apps/api:apps/api/tests:scripts`, Playwright and Chrome. Each run creates fresh fixtures. Preserve the committed captures when testing subsequent revisions.
+Build the web application with its pinned dependencies, then run `python docs/acceptance/assets/config-journeys/browser.py` from the repository root with `PYTHONPATH=apps/api:apps/api/tests:scripts`, Playwright and Chrome. Each run creates fresh fixtures. Set `CONFIG_JOURNEY_CAPTURE_DIR` to a disposable directory when retesting subsequent revisions.
 
 The source of the production Skill activation, release rollback and historical Run provenance is documented in [the runtime Skill report](RUNTIME_SKILL_ACTIVATION.md). Scope the design gate independently from acceptance of other managed resource kinds or the whole release system.

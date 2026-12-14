@@ -23,7 +23,10 @@ def serve(app, dist):
         return FileResponse(dist / "agentic-company.svg", media_type="image/svg+xml")
 
     return serve_spa(app, dist)
-assets = Path(__file__).resolve().parent
+
+
+assets = Path(os.environ.get("CONFIG_JOURNEY_CAPTURE_DIR", Path(__file__).resolve().parent))
+assets.mkdir(parents=True, exist_ok=True)
 
 
 def capture(page, label, width, focus):
