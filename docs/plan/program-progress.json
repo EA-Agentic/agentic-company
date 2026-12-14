@@ -2475,13 +2475,137 @@
       "notes": "Implementation complete: Version Control and Agent Studio History/Diff journeys and populated/empty/conflict/forbidden states are specified and mapped to the accepted design authority. FND-05 visual acceptance and plan/docs review remain pending. Verified the scoped acceptance conditions in PR #170. See the exact-source configuration journey and provenance report."
     },
     "E-GATE-00": {
-      "status": "in_progress",
-      "branch": "feat/m0-m1-code-completion",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/34",
-      "commit": "e1ec9f3e5e0ae927c8b9a33fd521fded6e6ac34b",
+      "status": "done",
+      "branch": "codex/config-journey-verification",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/170",
+      "commit": "bf02ede9c833174304c9a953edfd33446e86cc3d",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Implementation complete: extension scope, card ownership, dependencies and ledger exit checks are defined. Plan/docs evidence and dependency acceptance remain pending."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "e-gate-00-plan-20261214",
+          "gate": "plan",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "bf02ede9c833174304c9a953edfd33446e86cc3d",
+          "source_tree": "42ef53e9116865ce2bcb2eb2c6e5b5a99ce1df14",
+          "tested_commit": "bf02ede9c833174304c9a953edfd33446e86cc3d",
+          "tested_tree": "42ef53e9116865ce2bcb2eb2c6e5b5a99ce1df14",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/bf02ede9c833174304c9a953edfd33446e86cc3d"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "config-journeys-20261214",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "canonical program and core plan validation",
+            "ownership uniqueness, source pin and plan tests"
+          ],
+          "checks": [
+            {
+              "id": "canonical program and core plan validation",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/program_plan.py",
+                "scripts/implementation_plan.py",
+                "scripts/tests/test_program_plan.py",
+                "scripts/tests/test_implementation_plan.py"
+              ]
+            },
+            {
+              "id": "ownership uniqueness, source pin and plan tests",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "scripts/program_plan.py",
+                "scripts/implementation_plan.py",
+                "scripts/tests/test_program_plan.py",
+                "scripts/tests/test_implementation_plan.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python3 scripts/implementation_plan.py validate && python3 scripts/program_plan.py validate && python -m pytest -q scripts/tests/test_program_plan.py scripts/tests/test_implementation_plan.py",
+          "artifact": "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+        },
+        {
+          "schema_version": 1,
+          "id": "e-gate-00-docs-20261214",
+          "gate": "docs",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "bf02ede9c833174304c9a953edfd33446e86cc3d",
+          "source_tree": "42ef53e9116865ce2bcb2eb2c6e5b5a99ce1df14",
+          "tested_commit": "bf02ede9c833174304c9a953edfd33446e86cc3d",
+          "tested_tree": "42ef53e9116865ce2bcb2eb2c6e5b5a99ce1df14",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/bf02ede9c833174304c9a953edfd33446e86cc3d"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "config-journeys-20261214",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "strict documentation build",
+            "public language check",
+            "diff whitespace"
+          ],
+          "checks": [
+            {
+              "id": "strict documentation build",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "mkdocs.yml",
+                "scripts/check_public_language.py",
+                "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+              ]
+            },
+            {
+              "id": "public language check",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "mkdocs.yml",
+                "scripts/check_public_language.py",
+                "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+              ]
+            },
+            {
+              "id": "diff whitespace",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "mkdocs.yml",
+                "scripts/check_public_language.py",
+                "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python3 scripts/check_public_language.py && git diff --check origin/develop..HEAD && python -m mkdocs build --strict",
+          "artifact": "docs/acceptance/CONFIGURATION_JOURNEYS.md"
+        }
+      ],
+      "notes": "Implementation complete: extension scope, card ownership, dependencies and ledger exit checks are defined. Plan/docs evidence and dependency acceptance remain pending. Verified the scoped acceptance conditions in PR #170. See the exact-source configuration journey and provenance report."
     },
     "A-03": {
       "status": "done",
