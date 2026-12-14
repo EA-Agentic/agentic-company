@@ -1,0 +1,200 @@
+{
+  "source": "1f2b027b0c17e898e0414423d023b2e56fc1568b",
+  "checks": [
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_task_child_delivery",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_unavailable_task_final_denies_preview_and_direct_creation",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields0]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields1]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields2]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields3]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields4]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_inline_final_rejects_invalid_shape_or_size[fields5]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_unmarked_framing_keeps_the_reference_only_final_contract",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_unmarked_task_child_preserves_admitted_provider_framing",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_document_projections_require_a_current_decision_receipt",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_native_task_text_delivery",
+      "case": "test_invalid_literal_unicode_is_a_typed_protocol_error",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_managed_artifacts",
+      "case": "test_upload_import_search_and_idempotency",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_managed_artifacts",
+      "case": "test_upload_rejects_unsafe_and_oversize",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_managed_artifacts",
+      "case": "test_private_image_attachment_in_chat",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_managed_artifacts",
+      "case": "test_revoking_artifact_hides_every_import_and_removes_search_chunks",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_managed_artifacts",
+      "case": "test_artifact_scope_and_integrity",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_managed_artifacts",
+      "case": "test_artifact_migration_scope_and_downgrade_guard",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_import_queue_publishes_once_and_drops_a_cancelled_claim",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_replacement_restart_preserves_revision_and_fences_old_claim",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_import_rechecks_current_signed_editor_when_finishing",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_worker_exit_before_and_after_import_commit",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_failed_pdf_job_keeps_an_empty_source_list[invalid-pdf]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_failed_pdf_job_keeps_an_empty_source_list[output-limit]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_failed_pdf_job_keeps_an_empty_source_list[parser-timeout]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_failed_pdf_job_keeps_an_empty_source_list[worker-exit]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_import_applies_text_limit_before_processing_and_bounds_owner_queue",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_workspace_queue_limit_is_independent_of_owner_limit[active-jobs]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_workspace_queue_limit_is_independent_of_owner_limit[active-bytes]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_knowledge_import_jobs",
+      "case": "test_pdf_child_bounds_resources_before_parser_failure",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_work_reports",
+      "case": "test_work_report_is_visible_without_completing_task_or_releasing_dependencies",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_task_work_reports",
+      "case": "test_work_report_requires_current_scope_and_verified_shared_content",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_work_outputs",
+      "case": "test_report_reference_paginates_and_rechecks_download_integrity",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_work_outputs",
+      "case": "test_reviewed_patch_and_static_qa_use_exact_legacy_sources",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_work_outputs",
+      "case": "test_cited_research_output_matches_run_and_rechecks_authority[workspace]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_work_outputs",
+      "case": "test_cited_research_output_matches_run_and_rechecks_authority[project]",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_work_outputs",
+      "case": "test_private_conversation_scope_does_not_invent_outputs",
+      "state": "passed"
+    },
+    {
+      "suite": "tests.test_work_outputs",
+      "case": "test_functional_qa_output_rechecks_the_current_trusted_recipe",
+      "state": "passed"
+    }
+  ],
+  "counts": {
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0
+  }
+}
