@@ -107,7 +107,7 @@ def _prior():
 
 
 def upgrade():
-    op.add_column("mission_task_native_admissions", sa.Column("origin_pins_json", sa.Text()))
+    op.add_column("mission_task_native_admissions", sa.Column("origin_proof_sha256", sa.String(64)))
     if op.get_bind().dialect.name != "postgresql":
         return
     op.execute("ALTER FUNCTION public.agentic_company_native_sources_current(text,text) RENAME TO agentic_company_native_direct_sources")
@@ -116,24 +116,30 @@ def upgrade():
     op.execute("REVOKE ALL ON FUNCTION public.agentic_company_native_origin_pin(text,text) FROM PUBLIC")
     direct = _prior()
     start = direct.index("AND NOT EXISTS (SELECT 1 FROM public.mission_document_outputs d")
-    end = direct.index("FOR SHARE OF a NOWAIT", start)
-    # A missing baseline or unavailable origin must always count as a denial.
-    origin_check = """AND NOT EXISTS (
-                 SELECT 1 FROM public.mission_document_outputs d
-                  WHERE d.workspace_id=a.workspace_id AND d.artifact_id=a.id AND NOT EXISTS (
-                      SELECT 1 FROM public.mission_task_native_admissions anchor
-                       WHERE anchor.workspace_id=wid AND anchor.run_id=rid
-                         AND jsonb_exists(anchor.origin_pins_json::jsonb,d.id)))
-             """
-    guarded = direct[:start] + origin_check + direct[end:]
-    stale = """IF EXISTS (SELECT 1 FROM public.mission_task_native_admissions anchor,
-                    LATERAL jsonb_each_text(anchor.origin_pins_json::jsonb) pin
-                    WHERE anchor.workspace_id=wid AND anchor.run_id=rid
-                      AND (pin.value IS NULL OR pin.value !~ '^[0-9a-f]{64}$'
-                           OR pin.value IS DISTINCT FROM public.agentic_company_native_origin_pin(wid,pin.key)))
-               THEN RETURN false; END IF;
-               """
-    op.execute(guarded.replace("FOR ref IN SELECT", stale + "FOR ref IN SELECT"))
+    end = direct.index("        END IF;\n    END LOOP;", start)
+    # Lock each checked backing before discovering its possible document
+    # origin. An added or lost origin must change the inventory digest.
+    collect = """FOR UPDATE OF a NOWAIT;
+            IF NOT FOUND THEN RETURN false; END IF;
+            FOR doc IN SELECT id FROM public.mission_document_outputs
+                       WHERE workspace_id=wid AND artifact_id=backing ORDER BY id
+            LOOP
+                proof := public.agentic_company_native_origin_pin(wid,doc);
+                IF proof IS NULL THEN RETURN false; END IF;
+                inventory := inventory || jsonb_build_object(doc,proof);
+            END LOOP;
+"""
+    guarded = (direct[:start] + collect + direct[end:]).replace(
+        "    body jsonb;", """    body jsonb;
+    doc text;
+    proof text;
+    expected_origin text;
+    inventory jsonb := '{}'::jsonb;""").replace(
+        "INTO body, actor_id, local_private", ", b.origin_proof_sha256 INTO body, actor_id, local_private, expected_origin")
+    compare = """SELECT encode(sha256(convert_to(string_agg(k || ':' || v, chr(10) ORDER BY k COLLATE "C"),'UTF8')),'hex')
+                   INTO proof FROM jsonb_each_text(inventory) AS pins(k,v);
+                 RETURN proof IS NOT DISTINCT FROM expected_origin;"""
+    op.execute(guarded.replace("RETURN true;", compare))
     op.execute("REVOKE ALL ON FUNCTION public.agentic_company_native_sources_current(text,text) FROM PUBLIC")
     op.execute("""DO $$ BEGIN
       IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='agentic_company_model_worker') THEN
@@ -147,7 +153,7 @@ def upgrade():
 
 
 def downgrade():
-    if op.get_bind().scalar(sa.text("SELECT count(*) FROM mission_task_native_admissions WHERE origin_pins_json IS NOT NULL")):
+    if op.get_bind().scalar(sa.text("SELECT count(*) FROM mission_task_native_admissions WHERE origin_proof_sha256 IS NOT NULL")):
         raise RuntimeError("Refusing to discard recorded native document input proofs")
     if op.get_bind().dialect.name == "postgresql":
         op.execute("DROP FUNCTION public.agentic_company_native_sources_current(text,text)")
@@ -158,4 +164,4 @@ def downgrade():
             GRANT EXECUTE ON FUNCTION public.agentic_company_native_sources_current(text,text) TO agentic_company_model_worker;
           END IF;
         END $$""")
-    op.drop_column("mission_task_native_admissions", "origin_pins_json")
+    op.drop_column("mission_task_native_admissions", "origin_proof_sha256")

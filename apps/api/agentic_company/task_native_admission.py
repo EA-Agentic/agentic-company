@@ -443,7 +443,7 @@ def _resolved_input_packet(session, request, task, scope, payload):
 
 
 def _origin_pin_record(pins):
-    return json.dumps(pins, sort_keys=True, separators=(",", ":")) if pins else None
+    return _hash("\n".join(f"{key}:{pins[key]}" for key in sorted(pins))) if pins else None
 
 
 def _quote(session, request, wid, mid, tid, actor, payload):
@@ -503,7 +503,7 @@ def _quote(session, request, wid, mid, tid, actor, payload):
               "output_token_bound": quote.output_token_bound, "reserved_amount": quote.reservation_amount,
               "currency": quote.currency}
     if origin_pins:
-        values["origin_pins_json"] = _origin_pin_record(origin_pins)
+        values["origin_proof_sha256"] = _origin_pin_record(origin_pins)
     if input_parent is not None:
         # A fresh explicit reservation is required. Keep the prior execution
         # profile and never widen the model, skill, token or price envelope.
@@ -782,7 +782,7 @@ def require_task_native_run_current(session, settings, run, turn, conversation, 
             current_origins = require_native_task_sources(
                 session, row.workspace_id, mission, _contract(contract), row.actor,
                 allow_private=row.security_mode == "local")
-            if _origin_pin_record(current_origins) != row.origin_pins_json:
+            if _origin_pin_record(current_origins) != row.origin_proof_sha256:
                 raise ValueError()
             if any(getattr(row, key) != value for key, value in scope.items()):
                 raise ValueError()
@@ -829,10 +829,10 @@ def task_native_attachment_pin(session, task, turn, run, actor):
             raise HTTPException(409, "Native Task input provenance unavailable")
         lineage.add(row.run_id)
         try:
-            if row.origin_pins_json:
+            if row.origin_proof_sha256:
                 origins = require_native_task_sources(session, row.workspace_id, mission, contract, row.actor,
                                                      allow_private=row.security_mode == "local")
-                if _origin_pin_record(origins) != row.origin_pins_json:
+                if _origin_pin_record(origins) != row.origin_proof_sha256:
                     raise HTTPException(409, "Native Task document input origin changed")
             else:
                 require_contract_sources(session, row.workspace_id, mission, contract, row.actor,
@@ -900,7 +900,7 @@ def _resume_quote(session, request, wid, mid, tid, actor, payload, *, lock_turn=
     origin_pins = require_native_task_sources(session, wid, mission, _contract(contract), actor,
                              allow_private=not request.app.state.security.enabled)
     root = session.get(TaskNativeAdmissionRow, payload.resume_from_run_id, populate_existing=True)
-    if (not root or _origin_pin_record(origin_pins) != root.origin_pins_json or
+    if (not root or _origin_pin_record(origin_pins) != root.origin_proof_sha256 or
             any(getattr(root, key) != value for key, value in scope.items()) or
             root.security_mode != request.app.state.security.settings.mode or _continuation(session, root)):
         raise HTTPException(409, "Current native Task root without a continuation required")
