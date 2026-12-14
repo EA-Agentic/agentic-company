@@ -1,6 +1,7 @@
 """Fresh workers recover the exact leaf packet without unrelated private messages."""
 import hashlib
 import json
+import multiprocessing
 import os
 from uuid import uuid4
 
@@ -14,6 +15,22 @@ from agentic_company.oidc import SecuritySettings
 from test_chat_tool_dispatch import answer
 from test_model_connections import master_key  # noqa: F401
 from test_task_native_execution import native_task, start_task  # noqa: F401
+
+
+def _replacement_worker(channel, url, expected_role, wid, run_id, model, original_prompt):
+    engine, worker = make_session_factory(url, expected_role=expected_role)
+    messages = []
+    def send(_url, _key, payload, **_kwargs):
+        messages.append(payload["messages"])
+        return answer(model)
+    try:
+        outcome = dispatch_reserved_chat_run(worker, SecuritySettings(), wid, run_id, send=send)
+        user_messages = [msg["content"] for call in messages for msg in call if msg["role"] == "user"]
+        channel.send((outcome.state, len(messages), user_messages == [original_prompt],
+                      "A confidential message outside this Task." in json.dumps(messages)))
+    finally:
+        engine.dispose()
+        channel.close()
 
 
 @pytest.mark.parametrize("native_task", ["declared-input"], indirect=True)
@@ -57,22 +74,30 @@ def test_new_worker_recovers_exact_native_packet(native_task, withdraw):
         assert api.delete(f"/api/workspaces/{wid}/artifacts/{refs[0]['object_id']}").status_code == 204
     model_url = os.getenv("AGENTIC_COMPANY_TEST_DB_MODEL_URL")
     url_for_worker = model_url or db.kw["bind"].url.render_as_string(hide_password=False)
-    engine, worker = make_session_factory(url_for_worker, expected_role="agentic_company_model_worker" if model_url else None)
-    sent = []
-    def send(_url, _key, payload, **_kwargs):
-        sent.append(payload)
-        return answer(model)
+    context = multiprocessing.get_context("spawn")
+    reader, writer = context.Pipe(duplex=False)
+    replacement = context.Process(target=_replacement_worker,
+        args=(writer, url_for_worker, "agentic_company_model_worker" if model_url else None,
+              wid, child.json()["run_id"], model, quote["prompt"]))
     try:
-        outcome = dispatch_reserved_chat_run(worker, SecuritySettings(), wid, child.json()["run_id"], send=send)
+        replacement.start()
+        writer.close()
+        assert reader.poll(30), "Replacement worker did not report its dispatch"
+        state, count, exact_prompt, leaked = reader.recv()
+        replacement.join(10)
+        assert replacement.exitcode == 0
     finally:
-        engine.dispose()
-    assert len(sent) == int(not withdraw)
+        reader.close()
+        writer.close()
+        if replacement.is_alive():
+            replacement.terminate()
+            replacement.join(10)
+        replacement.close()
+    assert count == int(not withdraw) and not leaked
     if withdraw:
-        assert outcome.state == "blocked" and api.get(path).json()["response_sha256"] is None
+        assert state == "blocked" and api.get(path).json()["response_sha256"] is None
     else:
-        assert outcome.state == "completed"
-        assert [x["content"] for x in sent[0]["messages"] if x["role"] == "user"] == [quote["prompt"]]
-        assert marker not in json.dumps(sent[0])
+        assert state == "completed" and exact_prompt
     with db() as session:
         assert session.query(ModelRunCallRow).filter_by(run_id=root["run_id"]).count() == 0
     assert api.get(path).json()["settlement_state"] == "settled"

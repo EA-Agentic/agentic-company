@@ -4,7 +4,7 @@ A newly admitted native text Task starts with one bounded message containing its
 
 Historical Task prompts remain pinned to their original bytes; a continuation uses the persisted prompt without rebuilding it from version 2. Advisory dependency receipts use the existing advisory context packet. A typed document or QA prerequisite continues to block native leaf admission. Reading raw referenced content or consuming an arbitrary dependency graph requires a separately approved implementation.
 
-The test starts an unrelated private conversation, admits a new Task with a declared artifact, pauses before send and checks that missing and wrong checkpoints cannot consume the confirmation. It then admits the unchanged checkpoint. A new model-worker engine in a separate connection pool dispatches exactly the original reviewed prompt. Withdrawing the declared input before the new worker runs instead results in zero sends and a settled reservation.
+The test starts an unrelated private conversation, admits a new Task with a declared artifact, pauses before send and checks that missing and wrong checkpoints cannot consume the confirmation. It then admits the unchanged checkpoint. A fresh spawned Python process creates its own model-worker engine and connection pool and dispatches exactly the original reviewed prompt. Withdrawing the declared input before the new worker runs instead results in zero sends and a settled reservation.
 
 ```bash
 export PYTHONPATH=apps/api:scripts:apps/api/tests
