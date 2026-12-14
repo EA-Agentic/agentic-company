@@ -3,7 +3,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from agentic_company.db import KnowledgeRevisionRow, NativeDecisionRow
 from agentic_company.knowledge_origin import require_knowledge_origin
@@ -39,6 +39,11 @@ def test_imported_document_knowledge_revalidates_its_origin(native_task):
         with pytest.raises(HTTPException) as unavailable:
             require_knowledge_origin(session, revision, None)
         assert unavailable.value.status_code == 404
+        if session.get_bind().dialect.name == "postgresql":
+            assert not session.scalar(text("SELECT has_table_privilege('mission_document_outputs', 'SELECT')"))
+            with pytest.raises(HTTPException) as withheld:
+                require_knowledge_origin(session, revision, "local-operator")
+            assert withheld.value.status_code == 404
     with factory.begin() as session:
         receipt = session.get(NativeDecisionRow, (wid, run["turn_id"]))
         receipt.decision_sha256 = "0" * 64
