@@ -64,3 +64,12 @@ The same native Project check runs at preview, confirmation and reconstruction.
 Revocation and regrant invalidate the old selection. Non-Project selections
 retain their original digest. Verification used SQLite and a disposable
 PostgreSQL API/model-worker pair. Model-generated summaries remain open.
+
+Original CTX-03 proposal verification exercised accepted, edited and rejected
+excerpts from a settled, controlled-provider reply. Exact duplicate staging
+initially changed the SQLite timestamp representation. The corrected view
+returns UTC consistently. Eleven focused proposal, record and search tests
+passed in 32.05 seconds without skips. The cases verify explicit consent for
+sharing, private visibility, model-suggested confidence after editing, and
+replay after forgetting without content reinsertion. These cases do not
+establish automatic suggestion generation.
