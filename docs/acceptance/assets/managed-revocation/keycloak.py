@@ -207,8 +207,6 @@ def keycloak(scratch, identity_origin, fixture, bootstrap_password):
             network,
             "--add-host",
             f"fixture-callback.invalid:{gateway}",
-            "--publish",
-            f"127.0.0.1:{urlsplit(identity_origin).port}:8443",
             "-e",
             "KC_CACHE=local",
             "-e",
@@ -233,7 +231,29 @@ def keycloak(scratch, identity_origin, fixture, bootstrap_password):
             "start",
             "--import-realm",
         )
-        yield name, gateway
+        address = cmd(
+            "docker",
+            "inspect",
+            "--format",
+            "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}",
+            name,
+            capture=True,
+        ).strip()
+        # Internal bridges disable published ports. Relay only the browser's
+        # loopback listener; the fixture container has no external route.
+        with subprocess.Popen(
+            [
+                "socat",
+                f"TCP-LISTEN:{urlsplit(identity_origin).port},bind=127.0.0.1,reuseaddr,fork",
+                f"TCP:{address}:8443",
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        ) as relay:
+            try:
+                yield name, gateway
+            finally:
+                relay.terminate()
     except Exception:
         state = cmd(
             "docker",
