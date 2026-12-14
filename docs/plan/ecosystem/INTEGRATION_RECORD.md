@@ -38,3 +38,19 @@ All six destinations were empty at inspection. The first README commit initializ
 - Review: core documentation, relevant planning files, tree and ledgers inspected; exhaustive independent acceptance-evidence audit was not performed. Bulk link scan exceeded tool-call limit. Git source/path review and asset identity are not rendered QA or test results. Codex must check strict docs build, links/anchors, XML/contrast/narrow widths, and exact README equivalence/provenance; record results separately. No tests, builds, deployment, release, transfer, new runtime or acceptance changes performed.
 - Branding: interim assets are proposed, owner approval and visual QA open. New product source licenses, exact engine comparisons and trademark clearance remain open. No claims of operational security or interoperability.
 - ECO-00 documentation publication is integrated for existing six repositories; full stage acceptance remains open pending profile and review gates. Original P00 and all original programs continue independently.
+
+## Organization profile publication receipt — 2026-12-14
+
+The owner created a public [EA-Agentic/.github](https://github.com/EA-Agentic/.github) repository. GitHub MCP confirmed the empty repository, default branch main, and pull/push access. The canonical template was already merged; publication used exact develop revision [55b26015a6d327bbb2cfc3410a950a5e39c2b614](https://github.com/ehsanasadi72/agentic-company/commit/55b26015a6d327bbb2cfc3410a950a5e39c2b614). The earlier missing-repository blocker is now resolved.
+
+| Receipt | Verified value |
+|---|---|
+| Bootstrap commit | [`50f454fa6a47f2ff69416572161414553f264728`](https://github.com/EA-Agentic/.github/commit/50f454fa6a47f2ff69416572161414553f264728) |
+| Profile PR | [#1](https://github.com/EA-Agentic/.github/pull/1) — merged |
+| PR head commit | [`644f1518c5b8b824dc8bcd04905f95a5b160822a`](https://github.com/EA-Agentic/.github/commit/644f1518c5b8b824dc8bcd04905f95a5b160822a) |
+| Merge commit and verified main | [`2aecb3611ac1b3abef8fd9f8461d226d13ad6e91`](https://github.com/EA-Agentic/.github/commit/2aecb3611ac1b3abef8fd9f8461d226d13ad6e91) |
+| Profile paths | profile/README.md, profile/assets/hero.svg, profile/assets/architecture.svg |
+| Hero SVG blob | `741aca9accee8b458fa02bdbbd70c4c784daf08e` — matches canonical |
+| Architecture SVG blob | `32d9ecd43f98e7c0b297bed70be34b3b2f55daea` — matches canonical |
+
+The bootstrap README used canonical revision-pinned image URLs. PR #1 changed only the three profile paths and switched to repository-local assets. The merged README exactly matches the canonical template plus a provenance link. Postmerge main and both SVG blob identities were checked. Organization publication now covers all seven intended repositories (six product/platform repositories plus the profile repository). This is Git/source verification only: public profile rendering and visual acceptance have not been independently checked. No application, test, build, deployment, release, transfer, or acceptance ledger changes. Original main remains `ac719914a37e647af734660aeca2ff419c0f407a`. Branch deletion remains unavailable through the connector. All existing ECO-00 review, licensing, branding and P00 gates remain open where previously unaccepted.
