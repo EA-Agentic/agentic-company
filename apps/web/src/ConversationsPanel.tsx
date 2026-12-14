@@ -1303,7 +1303,7 @@ function StartTurnControl({ workspaceId, conversationId, agentId, agentName, pro
           </option>)}
         </select>
       </label>}
-      {!project.project_id&&!turn.run_id&&<ConversationCompaction workspaceId={workspaceId} conversationId={conversationId}
+      {!turn.run_id&&<ConversationCompaction workspaceId={workspaceId} conversationId={conversationId}
         targetId={turn.message_id} messages={messages} recorded={readiness?.compaction_sha256} disabled={busy}
         onRecorded={()=>{setReadiness(null);void refresh();}}/>}
       <RunReferencePicker workspaceId={workspaceId} conversationId={conversationId} projectScoped={!!project.project_id}
