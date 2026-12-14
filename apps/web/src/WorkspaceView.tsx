@@ -2,7 +2,7 @@ import ReviewInbox from './ReviewInbox';
 import SkillImprovements from './SkillImprovements';
 import ProcessImprovements from './ProcessImprovements';
 import SetupGuide from './SetupGuide';
-import { ActionButton, useAccess } from './Access';
+import { ActionButton, useAccess, useWorkspaceAccessDenied } from './Access';
 import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { Blueprint, ProjectContext, Workspace } from './api';
 import type { Route, WorkspaceTab } from './routes';
@@ -45,6 +45,7 @@ export default function WorkspaceView({ workspace, blueprint, identityId, route,
     onWorkspaceChange: (workspace: Workspace) => void;
 }) {
     const access = useAccess();
+    const workspaceAccessDenied = useWorkspaceAccessDenied();
     const store = useMissions(workspace.id);
     const [objective, setObjective] = useState('');
     const [assistantDraft, setAssistantDraft] = useState('');
@@ -138,9 +139,8 @@ export default function WorkspaceView({ workspace, blueprint, identityId, route,
     {route.tab === 'tasks' && (route.newTask ? <>
       <a className="text-button workspace-back-link" href={workspacePath(workspace.id, 'tasks')} onClick={open(workspacePath(workspace.id, 'tasks'))}>← All tasks</a>
       {workspace.archived_at ? <p role="status">Task creation is unavailable in this archived workspace.</p>
-        : !access ? <p role="status">Checking workspace access…</p>
-        : !access.edit ? <p role="status">Creating a task requires editor access.</p>
-        : <ManualTasks key={workspace.id + 'new'} workspaceId={workspace.id} navigate={navigate} showList={false}
+        : workspaceAccessDenied || (access && !access.edit) ? <p role="status">Creating a task requires editor access.</p>
+        : <ManualTasks key={identityId + ':' + workspace.id + ':new'} workspaceId={workspace.id} navigate={navigate} showList={false}
         onCreated={taskId => navigate(manualTaskPath(workspace.id, taskId))}/>}
     </> : <div className={`workspace-task-layout${route.taskId ? ' has-task-detail' : ''}`}>
       <WorkInbox archived={!!workspace.archived_at} key={`${identityId}:${workspace.id}`} workspaceId={workspace.id} identityId={identityId}
