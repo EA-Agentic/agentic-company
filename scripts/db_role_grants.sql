@@ -45,6 +45,9 @@ GRANT INSERT ON TABLE task_qa_reviews TO agentic_company_api;
 REVOKE UPDATE, DELETE ON TABLE task_qa_jobs FROM agentic_company_api;
 GRANT UPDATE (state, version) ON TABLE task_qa_jobs TO agentic_company_api;
 
+-- Knowledge origins expose revision membership only, never document bytes.
+GRANT SELECT ON knowledge_document_origins TO agentic_company_api, agentic_company_model_worker;
+
 -- The model worker reads only the context, authority, binding and budget data
 -- needed to revalidate a previously admitted private chat Run.
 GRANT SELECT ON TABLE

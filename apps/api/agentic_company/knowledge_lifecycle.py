@@ -9,6 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import sessionmaker
 
+from agentic_company.knowledge_origin import require_knowledge_origin
 from agentic_company.conversations import principal, valid_text
 from agentic_company.db import KnowledgeChunkRow, KnowledgeRevisionRow, KnowledgeSourceRow
 from agentic_company.knowledge_chunk_v1 import PARSER_VERSION
@@ -42,6 +43,7 @@ def current_source(session, workspace_id: str, source_id: str, actor: str,
             raise ValueError()
     except (ValueError, UnicodeError):
         raise HTTPException(503, "Knowledge revision integrity unavailable") from None
+    require_knowledge_origin(session, revision, actor)
     return source, revision
 
 
