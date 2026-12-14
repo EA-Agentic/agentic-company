@@ -1,5 +1,7 @@
 # Unified product roadmap
 
+The [development closure matrix](FINAL_DEVELOPMENT_COMPLETION_REPORT.md) maps the 171 canonical cards to implementation evidence and open checks.
+
 **Product promise:** delegate an outcome and receive the requested result, with a traceable contract, controlled execution, objective evidence and an exact review. A fluent completion report is not completion.
 
 This is the program-level execution index, not a rewrite of the original backlog. It combines the [100 core cards](TASKS.md), [54 ecosystem cards](ECOSYSTEM_EXTENSION.md) and 17 [execution-assurance cards](EXECUTION_ASSURANCE.md). Each ID occurs in one milestone. The original task specs, evidence and dependency graph remain authoritative; [program.json](program.json) is the mapping and additional assurance specification. New cards use [program-progress.json](program-progress.json), with typed evidence before any completion claim. The previous P0-P6 and E0-E5 views remain useful source-level indexes, not additional work to count twice.

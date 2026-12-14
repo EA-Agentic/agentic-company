@@ -26,6 +26,8 @@ Derived from program.json and both progress ledgers. **Done** means accepted evi
 | M9 — Release & Adoption | 5 | 0 | 2 | 3 | 0 | 40.0% | 0.0% |
 | **Total** | 171 | 44 | 111 | 12 | 4 | 90.6% | 25.7% |
 
+- [Development closure and 171-card review matrix](docs/plan/FINAL_DEVELOPMENT_COMPLETION_REPORT.md) records the integrated changes and the outstanding functional checks.
+
 - Source follow-up after the latest acceptance: PR #155 addresses the known unavailable-output document eligibility and exclusive-format contradiction; PR #156 adds the strict prompt-versioned native text delivery path. [Task text contract](docs/plan/NATIVE_TASK_TEXT_DELIVERY_20261213.md). The optional [reviewed release requirement](docs/plan/TASK_RELEASE_BINDING_20261213.md) matches live Task admission to exact validation-release dependencies, not runtime activation. All these source changes await independent verification; no additional acceptance is asserted.
 
 - [Corrected continuation and acceptance rerun](docs/acceptance/continuation-rerun-20261213.md): UX-02 and ORG-01 accepted. A-04 and RUN-06 retain reproduced production gaps.
