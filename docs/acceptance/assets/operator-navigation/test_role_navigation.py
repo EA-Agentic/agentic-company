@@ -1,6 +1,8 @@
 """Verify the shell and command palette against live OIDC workspace roles."""
+import json
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 import pytest
@@ -17,8 +19,9 @@ def test_scoped_navigation_and_archive(secured, width, theme):
     wid = workspace(client, token, name="Navigation workshop")
     other = workspace(client, token, name="Separate workspace")
     grant(client, token, wid, "reader", "viewer")
+    title = "Shipment " + ("batch-" * 12) + "\u05d0\u05d1 123"
     created = client.post(f"/api/workspaces/{wid}/manual-tasks", headers={"Authorization": "Bearer " + token()},
-                          json={"request_id": str(uuid4()), "title": "Shipment 123",
+                          json={"request_id": str(uuid4()), "title": title,
                                 "expected_result": "Inspect the incoming shipment and record the verified count."})
     assert created.status_code == 201, created.text
     with serve(app, Path("apps/web/dist").resolve()) as url, sync_playwright() as pw:
@@ -42,9 +45,9 @@ def test_scoped_navigation_and_archive(secured, width, theme):
                     nav = page.get_by_role("navigation", name="Workspace areas")
                 nav.get_by_role("link", name=label, exact=True).click()
                 expect(page).to_have_url(f"{base}/{route}")
-            page.get_by_role("link", name="Shipment 123").first.click()
+            page.get_by_role("link", name=title).first.click()
             expect(page).to_have_url(base + "/tasks/" + created.json()["id"])
-            expect(page.get_by_role("heading", name="Shipment 123")).to_be_visible()
+            expect(page.get_by_role("heading", name=title)).to_be_visible()
             masthead = page.locator(".app-masthead")
             expect(masthead.locator(".workspace-switcher-button")).to_have_count(0)
             crumb = masthead.get_by_role("link", name="Navigation workshop", exact=True)
@@ -52,10 +55,15 @@ def test_scoped_navigation_and_archive(secured, width, theme):
             assert crumb.evaluate("el => el.scrollWidth <= el.clientWidth")
             account = masthead.locator(".account-menu summary").first
             assert account.bounding_box()["x"] + account.bounding_box()["width"] <= width
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             output = os.getenv("NAVIGATION_CAPTURE_DIR")
             if output:
                 Path(output).mkdir(parents=True, exist_ok=True)
-                page.screenshot(path=str(Path(output) / f"task-reader-{width}-{theme}.png"), animations="disabled")
+                prefix = Path(output) / f"task-reader-{width}-{theme}"
+                page.screenshot(path=str(prefix.with_suffix(".png")), animations="disabled")
+                prefix.with_suffix(".json").write_text(json.dumps({
+                    "entry_route": "/", "route": urlsplit(page.url).path,
+                    "viewport": page.viewport_size, "theme": theme, "role": "viewer"}))
             page.go_back()
             expect(page).to_have_url(base + "/tasks")
             page.keyboard.press("Control+k")
@@ -66,7 +74,7 @@ def test_scoped_navigation_and_archive(secured, width, theme):
                 expect(dialog.get_by_role("option")).to_have_count(0)
             page.keyboard.press("Escape")
             page.goto(f"{url}/workspaces/{other}/tasks")
-            expect(page.get_by_role("heading", name="Shipment 123")).to_have_count(0)
+            expect(page.get_by_role("heading", name=title)).to_have_count(0)
             archive = client.patch(f"/api/workspaces/{wid}/lifecycle", headers={"Authorization": "Bearer " + token()},
                                    json={"expected_version": 1, "status": "archived"})
             assert archive.is_success, archive.text
