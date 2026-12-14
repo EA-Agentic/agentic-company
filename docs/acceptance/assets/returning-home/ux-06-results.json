@@ -1,0 +1,230 @@
+{
+  "source": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+  "tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+  "web": {
+    "passed": 142,
+    "failed": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "browser": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 68.227,
+    "cases": [
+      "test_returning_home_opens_exact_task_after_partial_read_failure[320-light]",
+      "test_returning_home_opens_exact_task_after_partial_read_failure[320-dark]",
+      "test_returning_home_opens_exact_task_after_partial_read_failure[390-light]",
+      "test_returning_home_opens_exact_task_after_partial_read_failure[390-dark]",
+      "test_returning_home_opens_exact_task_after_partial_read_failure[1366-light]",
+      "test_returning_home_opens_exact_task_after_partial_read_failure[1366-dark]"
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/partial-1366-dark.png",
+      "sha256": "09a4b5b7606e6d6da920b2543a22ac6b1bc0d0ccf04dd26a82343ee2bca87b9a",
+      "context": {
+        "route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "partial-1366-dark",
+        "entry_route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/partial-1366-light.png",
+      "sha256": "aab40de10613c22834185a6a7907121fbf1914c7abbb46981f18ac9ca09b425d",
+      "context": {
+        "route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "partial-1366-light",
+        "entry_route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/partial-320-dark.png",
+      "sha256": "ad062128acfcad2bbf4362adf4374c2a3e6b972d6c9c949967f5c84c40fa019a",
+      "context": {
+        "route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "partial-320-dark",
+        "entry_route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/partial-320-light.png",
+      "sha256": "c46dc66eb010ae838bc3ae92b9b6638e33bd3e77d7f696aceab6c73a82d2c503",
+      "context": {
+        "route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "partial-320-light",
+        "entry_route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/partial-390-dark.png",
+      "sha256": "cd73109e68a09072a2e0b0f57782304b68fa4bd595e6649b323ac280edce6c65",
+      "context": {
+        "route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "partial-390-dark",
+        "entry_route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/partial-390-light.png",
+      "sha256": "f522607d2406e1dc964a7bd4dd2b95bcea6759d28ed45d8b8f989be533fa85ca",
+      "context": {
+        "route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "partial-390-light",
+        "entry_route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/populated-1366-dark.png",
+      "sha256": "77ddfd49ae9745fcf86e1f925c1059d23341a7fc818949dff8d5b1efbdc5d1fc",
+      "context": {
+        "route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "populated-1366-dark",
+        "entry_route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/populated-1366-light.png",
+      "sha256": "d4a5e49273b630bd04757151eff433948a2bd9fe88ea16b66b6cf1fea03b0eac",
+      "context": {
+        "route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "populated-1366-light",
+        "entry_route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/populated-320-dark.png",
+      "sha256": "f52bae2511c77723ba13e4947e22ad04f0a06cc75baead4fa55b4986d1d3dba1",
+      "context": {
+        "route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "populated-320-dark",
+        "entry_route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/populated-320-light.png",
+      "sha256": "4f686d15c78f1734b4b3d6208b2666fed40bb144d3ced613f8c4b0a3577460dc",
+      "context": {
+        "route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "populated-320-light",
+        "entry_route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/populated-390-dark.png",
+      "sha256": "e6477ab3d01fcf34dad72381c11886882db43fdce7322c5f7fcd6fd23b9f9b7e",
+      "context": {
+        "route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "populated-390-dark",
+        "entry_route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/returning-home/captures/populated-390-light.png",
+      "sha256": "5f0a9a5fdaaaaac81325dddb7332e006fc129dff5856640038b41d34ea4a524b",
+      "context": {
+        "route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "admin",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "populated-390-light",
+        "entry_route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview"
+      }
+    }
+  ]
+}
