@@ -54,6 +54,7 @@ def run(browser, url, width, height, theme, output):
     records = recovery_records()
     records["capabilities"]["operations"] = [
         {"method": "POST", "route": "/api/workspaces/{workspace_id}/missions/{mission_id}/documents"},
+        {"method": "POST", "route": "/api/workspaces/{wid}/missions/{mid}/tasks/{tid}/consult"},
         {"method": "POST", "route": "/api/workspaces/{wid}/missions/{mid}/tasks/{tid}/interactions/{collaboration_id}/document-return"},
     ]
     records[f"work-inbox/{CHILD}/tags"] = {"tags": []}
@@ -82,7 +83,7 @@ def run(browser, url, width, height, theme, output):
               "created_at": STAMP, "task_delivery": True, "task_version": 3, "task_attempt": 1}
     link = {"kind": "delegate", "task_id": TASK, "child_task_id": CHILD, "collaboration_id": COLLAB,
             "to_agent_id": SPECIALIST, "request_state": "accepted", "state": "child_created"}
-    recorded = {"attach": [], "return": []}
+    recorded = {"attach": [], "return": [], "consult": []}
     phases = {"bad_preview": True}
 
     def respond(route):
@@ -123,7 +124,18 @@ def run(browser, url, width, height, theme, output):
                 "parent_version": 4, "child_version": 3, "output_id": DOC,
                 "expected_revision": 1, "expected_review_version": 1, "expected_sha256": DIGEST, "confirm": True}
             recorded["return"].append(body)
+            parent["waiting_for_delegated_child_ids"] = []
             route.fulfill(status=201, json=receipt)
+        elif path == f"{MISSION_KEY}/tasks/{TASK}/consult" and method == "POST":
+            body = route.request.post_data_json
+            assert body["request_key"].startswith("task-")
+            UUID(body["request_key"][5:])
+            assert body["expected_version"] == parent["version"]
+            assert body["to_agent_id"] == SPECIALIST
+            assert body["delegation_return_id"] == COLLAB
+            assert body["expected_document_receipt_sha256"] == receipt["receipt_sha256"]
+            recorded["consult"].append(body)
+            route.fulfill(status=202, json={"collaboration_id": "7425df95-83f4-4c09-8796-95c04a362cd7", "state": "waiting"})
         else:
             route.fallback()
 
@@ -171,11 +183,17 @@ def run(browser, url, width, height, theme, output):
     assert page.get_by_role("button", name="Use this return for parent consultation").count() == 0
     page.get_by_role("button", name="Use reviewed document for parent consultation").click()
     assert page.get_by_label("Reviewed child return").input_value() == f"{COLLAB}:" + "1" * 64
+    page.locator(".mission-task-consult textarea").first.fill("Review the selected child document")
+    page.locator(".mission-task-consult textarea").last.fill("Provide a bounded parent recommendation")
+    expect(page.get_by_role("button", name="Consult specialist")).to_be_enabled()
+    with page.expect_response(lambda response: response.url.endswith("/consult") and response.status == 202):
+        page.get_by_role("button", name="Consult specialist").click()
+    assert len(recorded["consult"]) == 1
     assert len(recorded["return"]) == 1 and not errors and not unexpected, (errors, unexpected)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.screenshot(path=output / f"{width}-{theme}-return.png", full_page=True)
     page.close()
-    return {"width": width, "height": height, "theme": theme, "attach_post": 1, "return_post": 1,
+    return {"width": width, "height": height, "theme": theme, "attach_post": 1, "return_post": 1, "parent_consultation_post": 1,
             "invalid_preview_rejected": True, "exact_deep_link": True, "markup_is_literal_in_both_previews": True}
 
 
