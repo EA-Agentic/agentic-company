@@ -370,6 +370,7 @@ WORKSPACE_ROUTE_POLICY = {
     ("POST", "/api/workspaces/{}/missions/{}/plan/revisions"): "edit",
     ("POST", "/api/workspaces/{}/missions/{}/tasks"): "edit",
     ("POST", "/api/workspaces/{}/missions/{}/tasks/dispatch-plan"): "edit",
+    ("POST", "/api/workspaces/{}/missions/{}/tasks/native-wave"): "edit",
     ("POST", "/api/workspaces/{}/missions/{}/tasks/dispatch-wave"): "edit",
     ("POST", "/api/workspaces/{}/missions/{}/tasks/from-plan"): "edit",
     ("POST", "/api/workspaces/{}/missions/{}/tasks/{}/adopt-handoff"): "edit",
