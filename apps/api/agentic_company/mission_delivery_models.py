@@ -39,6 +39,7 @@ class MissionContractRevisionRow(Base):
     source_plan_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     contract_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     contract_json: Mapped[str] = mapped_column(Text, nullable=False)
+    clarification_json: Mapped[str | None] = mapped_column(Text, nullable=True, deferred=True)
     coverage_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     state: Mapped[str] = mapped_column(String(16), nullable=False)
     change_summary: Mapped[str] = mapped_column(String(1200), nullable=False)

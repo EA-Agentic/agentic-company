@@ -8,7 +8,26 @@ from agentic_company.agent_revision_codec import canonical_json
 from agentic_company.db import AgentProfileRow, SkillRevisionRow
 from agentic_company.model_runs import ModelRunError
 from agentic_company.resource_history import agent_ref, record_profile_revision, skill_ref
-from agentic_company.version_control_models import AgentProfileRevisionRow, NativeRunConfigurationPinRow
+from agentic_company.version_control_models import AgentProfileRevisionRow, NativeRunConfigurationPinRow, WorkspaceConfigActivationRow
+
+
+def _applied_skills(row, pins):
+    """Match only the actual pinned Skill generations affected by this activation."""
+    if row is None:
+        return None
+    from agentic_company.config_runtime_activation import _receipt
+    receipt = _receipt(row)
+    applied = []
+    for step in receipt["preview"]["skills"]:
+        changed = step["before"] != step["after"]
+        expected = (step["slug"], step["after"]["revision_id"], step["generation"] + int(changed))
+        if expected in pins:
+            applied.append(step["slug"])
+    if applied:
+        return {"release_id": row.release_id, "generation": row.generation,
+                "manifest_sha256": receipt["preview"]["manifest_sha256"],
+                "activation_sha256": row.preview_sha256, "skills": applied}
+    return None
 
 
 def record_admission_pin(session, run, skills):
@@ -25,6 +44,13 @@ def record_admission_pin(session, run, skills):
                  "agent": agent_ref(revision), "skills": [skill_ref(row) for row, _, _ in skills.revisions],
                  "configuration_sha256": hashlib.sha256(run.config_snapshot_json.encode()).hexdigest(),
                  "skill_pins_sha256": hashlib.sha256((run.prompt_skill_pins_json or "").encode()).hexdigest()}
+        if skills.revisions:
+            row = session.scalar(select(WorkspaceConfigActivationRow).where(
+                WorkspaceConfigActivationRow.workspace_id == run.workspace_id
+            ).order_by(WorkspaceConfigActivationRow.generation.desc()).limit(1))
+            applied = _applied_skills(row, {(r.slug, r.id, g) for r, _, g in skills.revisions})
+            if applied:
+                value.update(schema_version=2, runtime_skill_activation=applied)
         raw = canonical_json(value).decode()
         sha = hashlib.sha256(raw.encode()).hexdigest()
         existing = session.get(NativeRunConfigurationPinRow, (run.workspace_id, run.id))
@@ -44,7 +70,10 @@ def inspect_admission_pin(session, run):
         return None
     try:
         value = json.loads(row.content_json)
-        if not isinstance(value, dict) or set(value) != {"schema_version", "workspace_id", "run_id", "agent", "skills", "configuration_sha256", "skill_pins_sha256"} or value["schema_version"] != 1:
+        fields = {"schema_version", "workspace_id", "run_id", "agent", "skills", "configuration_sha256", "skill_pins_sha256"}
+        if isinstance(value, dict) and value.get("schema_version") == 2:
+            fields.add("runtime_skill_activation")
+        if not isinstance(value, dict) or set(value) != fields or value["schema_version"] not in (1, 2):
             raise ValueError("Pin schema")
         if (hashlib.sha256(row.content_json.encode()).hexdigest() != row.content_sha256
             or canonical_json(value).decode() != row.content_json
@@ -60,6 +89,12 @@ def inspect_admission_pin(session, run):
         pins = json.loads(run.prompt_skill_pins_json)["revisions"] if run.prompt_skill_pins_json else []
         if not isinstance(value["skills"], list) or not isinstance(pins, list) or len(value["skills"]) != len(pins):
             raise ValueError("Skill revision count")
+        if value["schema_version"] == 2:
+            identity = value["runtime_skill_activation"]
+            activation = session.get(WorkspaceConfigActivationRow, (run.workspace_id, identity["generation"]))
+            applied = _applied_skills(activation, {(p["slug"], p["revision_id"], p["generation"]) for p in pins})
+            if not applied or applied != identity:
+                raise ValueError("Skill activation identity")
         for ref, pin in zip(value["skills"], pins):
             skill = session.get(SkillRevisionRow, pin["revision_id"], populate_existing=True)
             if (skill is None or skill.workspace_id != run.workspace_id or skill.slug != pin["slug"]

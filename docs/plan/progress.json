@@ -21691,10 +21691,10 @@
       "status": "in_progress",
       "branch": "feat/m2-run-04-native-decisions",
       "pr": "https://github.com/ehsanasadi72/agentic-company/pull/54",
-      "commit": null,
+      "commit": "7824dae3dd1c43c8944bfe55d59f83ea57a59651",
       "local_reason": "Integration source is tracked by this Git tree; exact remote commit is recorded by the integration ref.",
       "evidence": [],
-      "notes": "Partial: durable advisory dispatch intents enforce mission state, owner/specialist requirements and a two-active-dispatch-per-Mission cap under graph lock. Unknown or missing linked Runs occupy slots. Reviewed native waves, resource/budget locks, typed automatic dispatch and acceptance remain open.\nPR #113: explicit Local-only atomic bounded advisory ready-wave admission under exact approved plan/contract and Task versions; existing dispatcher claims with capability routing, active ceiling, SQLite serialization, archive and Project fences, column-limited Project-link metadata. Native/typed/OIDC waves, successor scheduling, resource locks, recovery and acceptance remain open."
+      "notes": "Partial: durable advisory dispatch intents enforce mission state, owner/specialist requirements and a two-active-dispatch-per-Mission cap under graph lock. Unknown or missing linked Runs occupy slots. Reviewed native waves, resource/budget locks, typed automatic dispatch and acceptance remain open.\nPR #113: explicit Local-only atomic bounded advisory ready-wave admission under exact approved plan/contract and Task versions; existing dispatcher claims with capability routing, active ceiling, SQLite serialization, archive and Project fences, column-limited Project-link metadata. Native/typed/OIDC waves, successor scheduling, resource locks, recovery and acceptance remain open.\nSource provenance: PR #113 implemented the documented bounded advisory wave in 7824dae3dd1c43c8944bfe55d59f83ea57a59651. This identifies the partial source and preserves the historical PR #54 reference and acceptance state."
     },
     "DEL-05": {
       "status": "in_progress",

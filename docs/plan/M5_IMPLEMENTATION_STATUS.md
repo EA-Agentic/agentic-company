@@ -63,3 +63,7 @@ No database migration. Exact object proof is separate from native content digest
 ## 2026-12-13 — Explicit native Task release matching
 
 Added a quote-bound, opt-in bridge from the current reviewed Sandbox/Staging validation selection to matching live native text Task admission and exact continuation provenance. [Source contract](TASK_RELEASE_BINDING_20261213.md). Existing selection remains non-activating. No live configuration mutations, new worker grants or full activation/rollback are claimed. Acceptance remains unchanged.
+
+## 2026-12-14 — Protected workspace advisory Skill activation
+
+[Runtime setup and boundaries](RUNTIME_SKILL_ACTIVATION.md) and [implementation verification](../acceptance/RUNTIME_SKILL_ACTIVATION.md) cover PR #163. A scoped administrator can preview and atomically activate a compatible Skill release, examine the Run's contributing Skill release pin, and restore an earlier compatible release. Migration 0143 preserves append-only activation events. Scope is limited to already-active advisory Skills on a designated isolated workspace. Agent changes and unsupported resource kinds fail closed. E-REL-02 and E-GATE-02 remain open.
