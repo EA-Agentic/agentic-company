@@ -449,7 +449,7 @@ def _quote(session, request, wid, mid, tid, actor, payload):
     # declared sources before issuing any new exact native quote.
     from agentic_company.contract_sources import require_native_task_sources
     from agentic_company.mission_contracts import _contract
-    require_native_task_sources(session, wid, mission, _contract(contract), actor,
+    origin_pins = require_native_task_sources(session, wid, mission, _contract(contract), actor,
                              allow_private=not request.app.state.security.enabled)
     input_parent = None
     input_resolutions = None
@@ -498,6 +498,8 @@ def _quote(session, request, wid, mid, tid, actor, payload):
               "capacity_revision_id": quote.capacity_revision_id, "input_token_bound": quote.input_token_bound,
               "output_token_bound": quote.output_token_bound, "reserved_amount": quote.reservation_amount,
               "currency": quote.currency}
+    if origin_pins:
+        values["origin_pins_json"] = json.dumps(origin_pins, sort_keys=True, separators=(",", ":"))
     if input_parent is not None:
         # A fresh explicit reservation is required. Keep the prior execution
         # profile and never widen the model, skill, token or price envelope.
@@ -773,8 +775,11 @@ def require_task_native_run_current(session, settings, run, turn, conversation, 
                                             row.actor, expected_version=row.task_version, active_only=True)
             from agentic_company.mission_contracts import _contract
             from agentic_company.contract_sources import require_native_task_sources
-            require_native_task_sources(session, row.workspace_id, mission, _contract(contract), row.actor,
-                                        allow_private=row.security_mode == "local")
+            current_origins = require_native_task_sources(
+                session, row.workspace_id, mission, _contract(contract), row.actor,
+                allow_private=row.security_mode == "local")
+            if (current_origins or {}) != json.loads(row.origin_pins_json or "{}"):
+                raise ValueError()
             if any(getattr(row, key) != value for key, value in scope.items()):
                 raise ValueError()
         return True
@@ -811,7 +816,7 @@ def task_native_attachment_pin(session, task, turn, run, actor):
     if not contract_row or contract_row.contract_sha256 != row.contract_sha256:
         raise HTTPException(409, "Native Task input provenance changed")
     from agentic_company.mission_contracts import _contract
-    from agentic_company.contract_sources import require_contract_sources
+    from agentic_company.contract_sources import require_contract_sources, require_native_task_sources
     contract = _contract(contract_row)
     if contract.source_refs:
         mission = session.get(MissionRow, row.mission_id, populate_existing=True)
@@ -820,8 +825,14 @@ def task_native_attachment_pin(session, task, turn, run, actor):
             raise HTTPException(409, "Native Task input provenance unavailable")
         lineage.add(row.run_id)
         try:
-            require_contract_sources(session, row.workspace_id, mission, contract, row.actor,
-                                     allow_private=row.security_mode == "local")
+            if row.origin_pins_json:
+                origins = require_native_task_sources(session, row.workspace_id, mission, contract, row.actor,
+                                                     allow_private=row.security_mode == "local")
+                if (origins or {}) != json.loads(row.origin_pins_json):
+                    raise HTTPException(409, "Native Task document input origin changed")
+            else:
+                require_contract_sources(session, row.workspace_id, mission, contract, row.actor,
+                                         allow_private=row.security_mode == "local")
         finally:
             lineage.remove(row.run_id)
     child = _continuation(session, row) if row.run_id != run.id else None
@@ -882,10 +893,11 @@ def _resume_quote(session, request, wid, mid, tid, actor, payload, *, lock_turn=
         raise HTTPException(422, "Checkpoint continuation retains the original Task and release")
     task, mission, contract, scope = _scope(session, wid, mid, tid, actor,
                                             expected_version=payload.expected_task_version, active_only=True)
-    require_native_task_sources(session, wid, mission, _contract(contract), actor,
+    origin_pins = require_native_task_sources(session, wid, mission, _contract(contract), actor,
                              allow_private=not request.app.state.security.enabled)
     root = session.get(TaskNativeAdmissionRow, payload.resume_from_run_id, populate_existing=True)
-    if (not root or any(getattr(root, key) != value for key, value in scope.items()) or
+    if (not root or (origin_pins or {}) != json.loads(root.origin_pins_json or "{}") or
+            any(getattr(root, key) != value for key, value in scope.items()) or
             root.security_mode != request.app.state.security.settings.mode or _continuation(session, root)):
         raise HTTPException(409, "Current native Task root without a continuation required")
     statement = select(ConversationTurnRow).where(
