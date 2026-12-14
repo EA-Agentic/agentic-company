@@ -1,0 +1,141 @@
+{
+  "source": "1da0f8bf28579b8cfbcef25d76bd11cec25f8689",
+  "tree": "5c671132a6d59111689e30548ae825847aa48f6b",
+  "web": {
+    "passed": 141,
+    "failed": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "browser": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 172.63,
+    "cases": [
+      "test_command_selection_after_membership_change[320-light]",
+      "test_command_selection_after_membership_change[320-dark]",
+      "test_command_selection_after_membership_change[390-light]",
+      "test_command_selection_after_membership_change[390-dark]",
+      "test_command_selection_after_membership_change[1366-light]",
+      "test_command_selection_after_membership_change[1366-dark]",
+      "test_nested_mission_task_history",
+      "test_scoped_navigation_and_archive[light-320]",
+      "test_scoped_navigation_and_archive[light-390]",
+      "test_scoped_navigation_and_archive[light-1366]",
+      "test_scoped_navigation_and_archive[dark-320]",
+      "test_scoped_navigation_and_archive[dark-390]",
+      "test_scoped_navigation_and_archive[dark-1366]",
+      "test_shell_preserves_scope_and_keyboard_navigation[320-light]",
+      "test_shell_preserves_scope_and_keyboard_navigation[320-dark]",
+      "test_shell_preserves_scope_and_keyboard_navigation[390-light]",
+      "test_shell_preserves_scope_and_keyboard_navigation[390-dark]",
+      "test_shell_preserves_scope_and_keyboard_navigation[1366-light]",
+      "test_shell_preserves_scope_and_keyboard_navigation[1366-dark]"
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/revoked-1366-dark.png",
+      "sha256": "73f63cf9fd95649b0e2b10a760ce50a77e37d4bfcc664438a23d2b3c1194a094",
+      "context": {
+        "route": "/workspaces/f2eccc48-2eb4-49f7-96aa-dc77bde5b407/overview",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "viewer",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "revoked-1366-dark",
+        "entry_route": "/workspaces/f2eccc48-2eb4-49f7-96aa-dc77bde5b407/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/revoked-1366-light.png",
+      "sha256": "96fd8c0366bd3df4f7ec50fa8bbc7d64359691734ffbbf369042e16206935ed2",
+      "context": {
+        "route": "/workspaces/52ba56d3-36b5-4d30-9bf8-9fe78ef60b02/overview",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "viewer",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "revoked-1366-light",
+        "entry_route": "/workspaces/52ba56d3-36b5-4d30-9bf8-9fe78ef60b02/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/revoked-320-dark.png",
+      "sha256": "87ccecab8118daf149d2c880adfc6f773d1416b3445524a6b47fe4cbce90e16f",
+      "context": {
+        "route": "/workspaces/88404d26-6ccc-4671-860a-b5c1246426b5/overview",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "viewer",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "revoked-320-dark",
+        "entry_route": "/workspaces/88404d26-6ccc-4671-860a-b5c1246426b5/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/revoked-320-light.png",
+      "sha256": "4716d1140fa9e840004a19b6d9d9734ffc61cb2b5b15946914966c1950a86f27",
+      "context": {
+        "route": "/workspaces/b3452581-287d-41ba-bad6-3f7dbdf2c94e/overview",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "viewer",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "revoked-320-light",
+        "entry_route": "/workspaces/b3452581-287d-41ba-bad6-3f7dbdf2c94e/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/revoked-390-dark.png",
+      "sha256": "6a48385ac1441bb4cb4a8be09c6da652159fd13833f04d5e6d0f8e776ad7c0de",
+      "context": {
+        "route": "/workspaces/ad7b07fc-26d3-4156-a2eb-ce46753be84a/overview",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "viewer",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "revoked-390-dark",
+        "entry_route": "/workspaces/ad7b07fc-26d3-4156-a2eb-ce46753be84a/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/operator-navigation/captures/revoked-390-light.png",
+      "sha256": "15b67ded8a0d1d48c4a1b1b084a0a8e87cef907204dc24e1d374d7b84d3cc4a6",
+      "context": {
+        "route": "/workspaces/fdce8da0-fa60-4053-bafb-1c931272b99f/overview",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "viewer",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "revoked-390-light",
+        "entry_route": "/workspaces/fdce8da0-fa60-4053-bafb-1c931272b99f/overview"
+      }
+    }
+  ]
+}
