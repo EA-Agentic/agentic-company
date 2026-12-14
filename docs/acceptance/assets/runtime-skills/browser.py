@@ -13,7 +13,7 @@ from test_skills import MANIFEST, activate, close, evaluate, propose, start
 serve = run_path("docs/acceptance/assets/contract-clarification/browser.py")["serve"]
 
 
-def check(directory, width):
+def check(directory, width, theme):
     client, _, wid, skills = start(directory)
     try:
         repo = f"/api/workspaces/{wid}/version-control"
@@ -30,6 +30,7 @@ def check(directory, width):
                 serve(client.app, Path("apps/web/dist").resolve()) as url, sync_playwright() as pw:
             with pw.chromium.launch(executable_path="/usr/bin/google-chrome") as browser:
                 page = browser.new_page(viewport={"width": width, "height": 844})
+                page.add_init_script(f"localStorage.setItem('agentic-company:appearance', '{theme}')")
                 errors = []
                 page.on("pageerror", lambda exc: errors.append(str(exc)))
                 page.goto(f"{url}/workspaces/{wid}/settings")
@@ -45,14 +46,16 @@ def check(directory, width):
                     page.get_by_text(f"Workspace runtime generation {generation} recorded for {tag}.", exact=True).wait_for()
                     current = checked(client.get(skills + "/" + initial["slug"] + "/active"))
                     assert current["revision_id"] == revision["id"]
+                assert page.locator("html").get_attribute("data-appearance") == theme
                 assert not errors, errors
                 assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
-        print(f"PASS {width}px: reviewed baseline, replacement and rollback with native pointer readback")
+        print(f"PASS {width}px {theme}: reviewed baseline, replacement and rollback with native pointer readback")
     finally:
         close(client)
 
 
 if __name__ == "__main__":
     for width in (390, 1280):
-        with TemporaryDirectory() as directory:
-            check(Path(directory), width)
+        for theme in ("light", "dark"):
+            with TemporaryDirectory() as directory:
+                check(Path(directory), width, theme)
