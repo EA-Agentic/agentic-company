@@ -1,0 +1,22 @@
+# GitHub Organization and publication policy
+
+GitHub MCP installation inventory 2026-12-14 confirmed `EA-Agentic` and `ehsanasadi72` with all repositories selected and reported pull/push access. Six Organization repositories were visible and size 0, default branch main. Existing canonical repository remains [ehsanasadi72/agentic-company](https://github.com/ehsanasadi72/agentic-company); no transfer, mirror, deletion, renaming or history rewrite.
+
+| Repository | Bootstrap |
+|---|---|
+| [platform](https://github.com/EA-Agentic/platform) | Ecosystem overview and compatibility targets |
+| [company](https://github.com/EA-Agentic/company) | Documentation-only pointer to original Company |
+| [security-fabric](https://github.com/EA-Agentic/security-fabric) | Concept README |
+| [gateway](https://github.com/EA-Agentic/gateway) | Concept README |
+| [context-engine](https://github.com/EA-Agentic/context-engine) | Concept README |
+| [model-engine](https://github.com/EA-Agentic/model-engine) | Concept README |
+| .github | Not found in accessible inventory; profile/README.md pending creation |
+
+## Git workflow
+
+1. Review exact develop ref, docs, existing PRs and branch states. Use a short-lived docs branch from exact current develop. Merge a focused PR only after source review and repository rules.
+2. Publish from merged canonical templates. For an empty destination, the first documentation-only commit necessarily establishes its default branch; later changes use focused PRs. If a destination is non-empty, inspect existing history and use a branch/PR without overwriting unique work.
+3. Record each destination path, source canonical revision, commit/PR, review, merge and blockers back in [Integration Record](INTEGRATION_RECORD.md).
+4. Do not promote main application source, fabricate tests, copy canonical source, delete branches with unique commits or force push. Connector does not expose create-repository or delete-ref actions; request owner/Codex for these specific operations.
+
+Existing Apache-2.0 license remains Company policy. New products are documentation concepts; license review before source publication. No public release, star/download or security-performance claims.

@@ -54,3 +54,7 @@ BRAND-01/02/03 establish the reference; BRAND-04/05 and BRAND-08 can iterate tog
 ## Current source handoff
 
 The README includes the new Workroom model, four source diagrams and updated hero; actual historical product assets remain labeled. The previous Studio diagram is retained as a historical asset, not the current overview. Codex should review the exact merged commit and all new references, inspect text/edges/contrast and mobile widths, run strict docs build and report results separately. The public README may be mirrored as a documentation-only change on main; do not merge develop application code or publish a release.
+
+## Ecosystem scope refinement — 2026-12-14
+
+The owner prioritizes BRAND-01, BRAND-02, BRAND-03 and BRAND-04, with BRAND-08 in parallel. BRAND-05 is deferred, BRAND-06 optional with real captures only, and BRAND-07/09/10 paused. See the [ecosystem branding record](../plan/ecosystem/branding/README.md) for proposed family visuals and the [research matrix](../plan/ecosystem/research/COMPETITIVE_RESEARCH.md). The historical table above remains a baseline; current priority overrides it without modifying any acceptance evidence. Existing Company branding remains intact.
