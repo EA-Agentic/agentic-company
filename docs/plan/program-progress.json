@@ -3762,12 +3762,126 @@
     },
     "A-06": {
       "status": "in_progress",
-      "branch": "feat/m2-m3-runtime-hardening",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/56",
-      "commit": "fabb09404dc82c64b2af578659fcfd3e22ae641e",
+      "branch": "codex/task-context-handoff",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/193",
+      "commit": "8655f638a721b1aa1d8962c2c2929795752bc124",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Partial: versioned bounded advisory Task context packet (0118), approved plan/contract/Project and prerequisite proof hashes, canonical handoff digest, reconstruction at inspection/recovery and revalidation at SQLite and PostgreSQL claim boundaries. Typed document/QA source attachment and broader native execution packets remain open; no acceptance."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "a06-leaf-packet-api-unit-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "8655f638a721b1aa1d8962c2c2929795752bc124",
+          "source_tree": "f81381bfef88b40c2ec4660ec3670a679d5a2b59",
+          "tested_commit": "8655f638a721b1aa1d8962c2c2929795752bc124",
+          "tested_tree": "f81381bfef88b40c2ec4660ec3670a679d5a2b59",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/8655f638a721b1aa1d8962c2c2929795752bc124"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "spawn-sqlite",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-declared-input]",
+            "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[True-declared-input]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-declared-input]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[True-declared-input]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/native-leaf-packet/results.json",
+          "reason": "Fresh independent native model worker recovers exact reviewed leaf context, excludes unrelated private history and rejects stale source."
+        },
+        {
+          "schema_version": 1,
+          "id": "a06-leaf-packet-api-scope-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "2d26336a3bd78b2c30815f690e82832fdba32a53",
+          "source_tree": "4c1687d4f31fcea35ca9b550e4bbf3cf2ed111f2",
+          "tested_commit": "2d26336a3bd78b2c30815f690e82832fdba32a53",
+          "tested_tree": "4c1687d4f31fcea35ca9b550e4bbf3cf2ed111f2",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/2d26336a3bd78b2c30815f690e82832fdba32a53"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "scope-sqlite",
+            "roles": [
+              "editor",
+              "viewer",
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+            "apps/api/tests/test_task_continuation_source_authority.py::test_continued_task_withdrawn_input_blocks_delivery[before-send-declared-input]",
+            "apps/api/tests/test_task_continuation_source_authority.py::test_continued_task_withdrawn_input_blocks_delivery[before-publication-declared-input]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_continuation_source_authority.py::test_continued_task_withdrawn_input_blocks_delivery[before-send-declared-input]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_continuation_source_authority.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_continuation_source_authority.py::test_continued_task_withdrawn_input_blocks_delivery[before-publication-declared-input]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_continuation_source_authority.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/native-leaf-packet/results.json",
+          "reason": "OIDC downgraded editor cannot send, withdrawn sources block dispatch and suppress publication under the same attempt."
+        }
+      ],
+      "notes": "Partial: versioned bounded advisory Task context packet (0118), approved plan/contract/Project and prerequisite proof hashes, canonical handoff digest, reconstruction at inspection/recovery and revalidation at SQLite and PostgreSQL claim boundaries. Typed document/QA source attachment and broader native execution packets remain open; no acceptance. PR #193 makes the native leaf source inventory and restart boundary explicit. A separately spawned worker recovered the exact approved packet using current authority. Both database engines and the OIDC scope cases passed. Typed prerequisite ingestion beyond supported leaf and advisory profiles remains open. See docs/acceptance/assets/native-leaf-packet."
     },
     "A-07": {
       "status": "in_progress",

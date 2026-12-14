@@ -1,0 +1,107 @@
+[
+  {
+    "fixture": "spawn-sqlite",
+    "source": "8655f638a721b1aa1d8962c2c2929795752bc124",
+    "tree": "f81381bfef88b40c2ec4660ec3670a679d5a2b59",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 13.733,
+    "checks": [
+      "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-declared-input]",
+      "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[True-declared-input]"
+    ]
+  },
+  {
+    "fixture": "scope-sqlite",
+    "source": "2d26336a3bd78b2c30815f690e82832fdba32a53",
+    "tree": "4c1687d4f31fcea35ca9b550e4bbf3cf2ed111f2",
+    "exit_code": 0,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 9.657,
+    "checks": [
+      "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+      "apps/api/tests/test_task_continuation_source_authority.py::test_continued_task_withdrawn_input_blocks_delivery[before-send-declared-input]",
+      "apps/api/tests/test_task_continuation_source_authority.py::test_continued_task_withdrawn_input_blocks_delivery[before-publication-declared-input]"
+    ]
+  },
+  {
+    "fixture": "spawn-postgres",
+    "source": "8655f638a721b1aa1d8962c2c2929795752bc124",
+    "tree": "f81381bfef88b40c2ec4660ec3670a679d5a2b59",
+    "exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 15.594,
+    "checks": [
+      "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-declared-input]",
+      "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[True-declared-input]"
+    ]
+  },
+  {
+    "fixture": "checkpoint-sqlite",
+    "source": "2d26336a3bd78b2c30815f690e82832fdba32a53",
+    "tree": "4c1687d4f31fcea35ca9b550e4bbf3cf2ed111f2",
+    "exit_code": 0,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 17.645,
+    "checks": [
+      "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-declared-input]",
+      "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[True-declared-input]",
+      "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+      "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+      "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+      "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-stale-task]",
+      "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]"
+    ]
+  },
+  {
+    "fixture": "checkpoint-postgres",
+    "source": "2d26336a3bd78b2c30815f690e82832fdba32a53",
+    "tree": "4c1687d4f31fcea35ca9b550e4bbf3cf2ed111f2",
+    "exit_code": 0,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 22.757,
+    "checks": [
+      "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-declared-input]",
+      "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[True-declared-input]",
+      "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-revoked-source]",
+      "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-nonzero-settlement]",
+      "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-foreign-parent]",
+      "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-stale-task]",
+      "docs/acceptance/assets/task-continuation-20261207/native/test_same_attempt.py::test_stale_confirmation_never_relinks[declared-input-wrong-output-bound]"
+    ]
+  },
+  {
+    "fixture": "missing checkpoint response expectation",
+    "source": "a470ae1e7bb77bd5f28d1e98392057f02544a9b6",
+    "sqlite": {
+      "failed": 2,
+      "passed": 0
+    },
+    "restricted_postgres": {
+      "failed": 2,
+      "passed": 5
+    },
+    "observed": "422 exact confirmation required. The fixture incorrectly expected stale confirmation 409. Corrected the expected status and exact detail."
+  },
+  {
+    "fixture": "spawned test module imports",
+    "source": "bbca771150ecf12dacb4a353e6efa1368885b319",
+    "sqlite": {
+      "passed": 2
+    },
+    "restricted_postgres": {
+      "failed": 2
+    },
+    "observed": "Worker test-module imports initialized the global API against the default SQLite URL with restricted PostgreSQL role enabled. Use a worker-only subprocess entry point; retain actual restricted roles."
+  }
+]
