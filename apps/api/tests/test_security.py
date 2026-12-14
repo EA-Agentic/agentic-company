@@ -40,11 +40,11 @@ def secured(tmp_path, monkeypatch, signing_key):
 
 
 @contextmanager
-def secured_client(database_url, signing_key, *, bootstrap=False):
+def secured_client(database_url, signing_key, *, bootstrap=False, service_audience=""):
     settings = SecuritySettings(mode="oidc", issuer="https://identity.example/realms/agentic_company",
                                 client_id="agentic-company-browser", audience="agentic-company-api",
                                 public_url="https://agentic-company.example", client_secret="test-only-secret",
-                                admin_subjects=frozenset({"admin"}))
+                                admin_subjects=frozenset({"admin"}), service_audience=service_audience)
     jwk = jwt.algorithms.RSAAlgorithm.to_jwk(signing_key.public_key(), as_dict=True)
     jwk.update(kid="test-key", use="sig", alg="RS256")
     state = {"nonce": "", "subject": "admin", "override": {}, "requests": [], "keys": [jwk]}

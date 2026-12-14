@@ -97,3 +97,7 @@ visibility changes the browser first checks expiry, including when a poll
 is already outstanding. Server-side membership and delivery checks remain
 authoritative. The web suite passed 140 tests and the production build passed.
 This does not validate live directory refresh or establish a production SLA.
+
+## December 14 managed identity acceptance
+
+E-IDN-03 passed signed Keycloak session revocation, expired membership during an IdP outage, stream withdrawal and queued editor authority checks. The browser and API guards used the normal managed Viewer path. Workload credential issuance is separately tracked by E-IDN-04. [Measured results](../acceptance/MANAGED_REVOCATION.md).

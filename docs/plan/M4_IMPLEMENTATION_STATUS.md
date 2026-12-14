@@ -69,3 +69,12 @@ passed with 52 equal-timestamp receipts. Two real-API browser cases passed
 against the production build at desktop and mobile widths (16.33 seconds).
 The tested changes are in commit 4ac46c48. This extends history inspection
 without changing a canonical card's acceptance.
+
+Repeated creation and schedule materialization had returned the same receipt
+ID with different timestamps on SQLite: the reloaded timestamp lacked its
+UTC offset. Both serializers now normalize persisted UTC times. The signed
+owner/reviewer test covers exact replay, rejection of changed request content,
+one occurrence per slot, immutable version-one history after a budget change,
+stale approval and reviewer withdrawal. The final focused run passed two SQLite
+tests and one restricted-PostgreSQL test. The regression included one
+unconfigured-capability profile (no tools); broader AUTO-01 scenarios remain open.

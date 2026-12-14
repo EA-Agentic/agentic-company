@@ -71,3 +71,7 @@ Added a quote-bound, opt-in bridge from the current reviewed Sandbox/Staging val
 ## Release dependency inspection
 
 The workspace release inspector displays the protected source commit digest, full resource digests and recorded dependency links from the selected immutable release. The keyboard-accessible disclosure uses the release's Agent–Skill lock and extended resource dependency entries. The API remains responsible for authorization and manifest integrity. A real SQLite/API browser rehearsal opened the disclosure on both 390px and 1280px screens and matched its Agent–Skill dependency, version and digest to the published fixture. The production web build and 140 frontend tests passed. The first browser rehearsal found an ambiguous selector matching the outer Settings disclosure as well as the release disclosure. The rerun targets the selected disclosure and all four browser groups passed. Broader native GitOps acceptance remains subject to each card's prerequisites.
+
+## December 14 configuration history gate
+
+E-GATE-01 combines verified Agent history and immutable native Run pins with the accepted managed membership boundary. Five SQLite and five restricted PostgreSQL tests, four browser groups and both plan and documentation gates passed. [Integrated evidence](../acceptance/CONFIGURATION_HISTORY_GATE.md).
