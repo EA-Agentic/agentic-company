@@ -85,10 +85,10 @@ export default function ManualTasks({workspaceId, taskId, navigate, showList=tru
     const live = () => active && context === readContextVersion();
     const invalidate = () => {
       active=false; generation.current++; scopeGeneration.current++; writeLock.current=false;
-      setTasks([]); setAgents([]); setEditing(null); setTitle(''); setResult(''); setOwner(''); setDueOn('');
-      setPriority('normal'); setAttempted(false); setBusy(false); setError(null); setNotice(''); requestId.current=crypto.randomUUID();
+      setTasks([]); setAgents([]); setEditing(null); setBusy(false); setError(null); setNotice('');
     };
     setTasks([]); setAgents([]); setAgentsError(false); setLoading(true); setError(null); setEditing(null); setNotice('');
+    if (!access) { writeLock.current = false; setBusy(false); }
     if (access) {
       if (taskId || showList) void refresh(); else setLoading(false);
       void api.orgAgents(workspaceId).then(items => {if (live()) setAgents(items);}).catch(() => {if (live()) setAgentsError(true);});
@@ -154,7 +154,7 @@ export default function ManualTasks({workspaceId, taskId, navigate, showList=tru
     const key=(event:KeyboardEvent)=>{if(event.key==='Escape' && !event.defaultPrevented && taskId && !document.querySelector('dialog[open]')){event.preventDefault();dismiss();}};
     window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
   });
-  if(!access)return <p role="status">Confirm workspace access to load this task.</p>;
+  if (!access) return <p role="status">{!taskId && !showList ? 'Checking workspace access…' : 'Confirm workspace access to load this task.'}</p>;
   return <section className="manual-tasks" aria-label="Standalone tasks">
     {taskId ? <a className="manual-task-back" href={back} onClick={event=>{if(event.button===0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey){event.preventDefault();dismiss();}}}>← Back to work</a> : <>
     <ActionForm noValidate className="manual-task-form manual-task-create" permission="edit" onSubmit={event => {event.preventDefault(); void submit();}}>
