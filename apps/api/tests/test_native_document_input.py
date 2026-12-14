@@ -67,6 +67,7 @@ def consumer_task(api, db, wid, source_task, original, reference):
         ("plain", "origin-removed"),
         ("private", "none"),
         ("inline", "before-send"),
+        ("inline", "while-paused"),
         ("inline", "after-send"),
         ("knowledge", "none"),
         ("knowledge", "decision-integrity"),
@@ -114,6 +115,38 @@ def test_cross_mission_document_input_keeps_its_live_origin(native_task, origin,
         reference.update(kind="knowledge", object_id=imported.json()["id"])
     target, target_task = consumer_task(api, db, wid, task, original, reference)
     _, run = start_task(api, db, wid, target + "/native-run", target_task, prior_admissions=1)
+    if damage == "while-paused":
+        from agentic_company.task_native_models import TaskNativeContinuationRow
+
+        route = target + "/native-run"
+        pause = {"expected_task_version": run["task_version"], "run_id": run["run_id"]}
+        paused = api.post(route + "/pause", json=pause)
+        assert paused.status_code == 200 and paused.json()["settlement_state"] == "settled"
+        resume = {
+            "expected_task_version": run["task_version"],
+            "resume_from_run_id": run["run_id"],
+            "output_tokens": 128,
+        }
+        before = api.post(route + "/quote", json=resume)
+        assert before.status_code == 200, before.text
+        charge = before.json()
+        confirmation = {
+            **resume,
+            "request_id": str(uuid4()),
+            "expected_quote_sha256": charge["quote_sha256"],
+            "expected_resume_checkpoint_sha256": charge["resume_checkpoint_sha256"],
+            "confirm_provider_send": True,
+            "confirm_reservation_amount": charge["reservation_amount"],
+            "budget_unit": charge["budget_unit"],
+        }
+        upstream = original["contract"]["source_refs"][0]["object_id"]
+        assert api.delete(f"/api/workspaces/{wid}/artifacts/{upstream}").status_code == 204
+        assert api.post(route + "/quote", json=resume).status_code == 409
+        assert api.post(route, json=confirmation).status_code == 409
+        with db() as session:
+            assert session.query(TaskNativeContinuationRow).filter_by(workspace_id=wid).count() == 0
+            assert session.get(ModelBudgetRow, wid).reserved_microusd == 0
+        return
     if damage == "origin-removed":
         from agentic_company.mission_delivery_models import MissionDocumentOutputRow
 
