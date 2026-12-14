@@ -79,8 +79,29 @@ BEGIN
     IF NOT FOUND THEN RETURN NULL; END IF;
     SELECT to_jsonb(b) INTO native_pin FROM public.mission_task_native_admissions b WHERE b.workspace_id=wid AND b.run_id=original_run FOR SHARE NOWAIT;
     IF admitted <> (native_pin IS NOT NULL) THEN RETURN NULL; END IF;
-    IF admitted AND (NOT public.agentic_company_task_native_current(wid,original_run)
-                     OR NOT public.agentic_company_native_sources_current(wid,original_run)) THEN RETURN NULL; END IF;
+    -- A reviewed document is consumed after the delegation has transitioned from
+    -- child_created to returned. Verify the settled admission and its return
+    -- here; the provider-send predicate correctly rejects this terminal link.
+    IF admitted AND (NOT public.agentic_company_native_sources_current(wid,original_run)
+        OR NOT EXISTS (
+            SELECT 1 FROM public.mission_task_native_admissions b
+            JOIN public.mission_task_document_returns x ON x.id=ret AND x.workspace_id=b.workspace_id
+                 AND x.collaboration_id=b.collaboration_id AND x.mission_id=b.mission_id
+                 AND x.child_task_id=b.task_id AND x.parent_task_id=b.parent_task_id
+            JOIN public.mission_document_outputs d ON d.id=x.output_id AND d.run_id=b.run_id
+                 AND d.turn_id=b.turn_id AND d.conversation_id=b.conversation_id AND d.created_by=b.actor
+            JOIN public.mission_tasks p ON p.id=b.parent_task_id AND p.state='active' AND p.owner_agent_id=b.parent_agent_id
+                 AND p.attempts=b.parent_attempt AND p.version=b.parent_task_version
+                 AND (p.owner_principal_id IS NULL OR p.owner_principal_id=b.actor)
+            JOIN public.mission_tasks t ON t.id=b.task_id AND t.owner_agent_id=b.agent_id
+                 AND t.version=b.task_version AND t.attempts=b.task_attempt AND t.plan_sha256=b.plan_sha256
+                 AND t.contract_revision=b.contract_revision AND t.contract_sha256=b.contract_sha256
+            JOIN public.mission_contract_revisions cr ON cr.workspace_id=wid AND cr.mission_id=b.mission_id
+                 AND cr.revision=b.contract_revision AND cr.state='approved' AND cr.contract_sha256=b.contract_sha256
+            WHERE b.workspace_id=wid AND b.run_id=original_run
+                AND NOT EXISTS (SELECT 1 FROM public.mission_task_dependencies dep WHERE dep.task_id=b.task_id)
+                AND NOT EXISTS (SELECT 1 FROM public.mission_task_consultations followup WHERE followup.task_id=b.task_id)
+        )) THEN RETURN NULL; END IF;
     IF EXISTS (SELECT 1 FROM public.mission_task_native_continuations cont WHERE cont.workspace_id=wid AND (cont.root_run_id=original_run OR cont.run_id=original_run)) THEN RETURN NULL; END IF;
     SELECT to_jsonb(n) INTO decision FROM public.native_decisions n WHERE n.workspace_id=wid AND n.run_id=original_run FOR SHARE NOWAIT;
     IF decision IS NOT NULL AND (decision->>'kind' <> 'final' OR jsonb_array_length(coalesce((decision->>'decision_json')::jsonb->'output_refs','[]'))<>0) THEN RETURN NULL; END IF;

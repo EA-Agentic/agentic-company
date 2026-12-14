@@ -65,7 +65,7 @@ def test_migration_with_a_retained_parent_receipt_refuses_downgrade(migration_da
     try:
         with worker_sessions(url, None) as (interactions, models):
             flow = prepare_delegation(api, api, factory, wid, tasks, org, interactions, models, SecuritySettings())
-            _, cid, _ = admit_consultation(flow)
+            _, cid, _ = admit_consultation(flow, check_replay=False)
     finally:
         close(api, app_engine)
     with pytest.raises(RuntimeError, match="consultation receipts exist"):

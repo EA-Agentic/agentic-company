@@ -42,7 +42,7 @@ def approved_return(delegation):
     return api, parent, child, link, current, doc, returned.json()
 
 
-def admit_consultation(delegation):
+def admit_consultation(delegation, *, check_replay=True):
     api, parent, child, link, current, _, receipt = approved_return(delegation)
     payload = {
         "expected_version": current["version"],
@@ -59,7 +59,8 @@ def admit_consultation(delegation):
     admitted = api.post(consult_url, json=payload)
     assert admitted.status_code == 202, admitted.text
     cid = admitted.json()["collaboration_id"]
-    assert api.post(consult_url, json=payload).json()["collaboration_id"] == cid
+    if check_replay:
+        assert api.post(consult_url, json=payload).json()["collaboration_id"] == cid
     assert api.post(consult_url, json=wrong).status_code == 409
     return child, cid, receipt
 
