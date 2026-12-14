@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 — Configuration review and Run provenance
+
+- Show initialized empty, evaluated and stale candidate states in the configured workspace. Verify history, review, pipeline, release and denied access on desktop and narrow screens.
+- Verify exact native Run release and dependency pins after live authority changes. Record the three original-program acceptance decisions with [source-bound evidence](docs/acceptance/CONFIGURATION_JOURNEYS.md).
+
 ## 2026-12-14 — Workspace operations and validation
 
 - Rotate native advisory dispatch across workspaces, page MCP catalogs within fixed limits, and surface owner-scoped routine review updates in Goals.
