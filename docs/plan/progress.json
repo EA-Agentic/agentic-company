@@ -21217,9 +21217,9 @@
     },
     "DEL-02": {
       "status": "in_progress",
-      "branch": "feat/m2-native-task-document-delivery",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/109",
-      "commit": "c5e14ed403063ea1c2b0884ceb6f9b19a2331d01",
+      "branch": "codex/delegation-handoff-closure",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/171",
+      "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
       "local_reason": null,
       "evidence": [
         {
@@ -21420,9 +21420,228 @@
             "role_context": "restricted_database_roles",
             "schema_revision": "0139_task_document_returns"
           }
+        },
+        {
+          "schema_version": 1,
+          "id": "del-02-api-unit-delivery-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "source_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "tested_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "tested_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9faf467810baae1655f67294da90b1adda47ac4a"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "delivery-sqlite-20261214",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+            "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+            "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+            "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_reviewed_document_revisions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            }
+          ],
+          "executed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/delivery-closure-20261214/sqlite.json",
+          "reason": "Task-native return, exact reviewed bytes and immutable successor revision passed. This slice does not establish protected derived Knowledge access, post-confirmation authority at the provider boundary or a current browser verdict."
+        },
+        {
+          "schema_version": 1,
+          "id": "del-02-api-scope-delivery-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "source_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "tested_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "tested_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9faf467810baae1655f67294da90b1adda47ac4a"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "delivery-sqlite-20261214",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+            "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+            "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+            "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_reviewed_document_revisions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            }
+          ],
+          "executed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/delivery-closure-20261214/sqlite.json",
+          "reason": "Task-native return, exact reviewed bytes and immutable successor revision passed. This slice does not establish protected derived Knowledge access, post-confirmation authority at the provider boundary or a current browser verdict."
+        },
+        {
+          "schema_version": 1,
+          "id": "del-02-postgres-delivery-20261214",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "source_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "tested_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "tested_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9faf467810baae1655f67294da90b1adda47ac4a"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "delivery-postgres-20261214",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner",
+              "agentic_company_api"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+            "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+            "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+            "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_reviewed_document_revisions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_unavailable_task_final_denies_preview_and_direct_creation",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_native_task_text_delivery.py::test_document_projections_require_a_current_decision_receipt",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_native_task_text_delivery.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            }
+          ],
+          "executed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/delivery-closure-20261214/postgres.json",
+          "reason": "Task-native return, exact reviewed bytes and immutable successor revision passed. This slice does not establish protected derived Knowledge access, post-confirmation authority at the provider boundary or a current browser verdict.",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "delivery-postgres-20261214",
+            "configuration_sha256": "e17fd8f6cfaa61f0c28414ed04dadbd0868239269f120b39b7cf9f72d5e56933",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0141_task_native_continuations"
+          }
         }
       ],
-      "notes": "Production implementation added durable versioned Markdown/text document outputs backed by managed artifact bytes, exact native turn/run/context manifest identity, explicit private/workspace visibility, Mission/Task source binding and scoped pagination in the Work outputs feed. Changed or revoked sources suppress the content link and direct artifact bytes. Codex API-unit/API-scope/PostgreSQL/browser evidence remains pending.\nPR #57: Native document delivery now has scoped source discovery, full exact source inspection, SHA-bound preview, Mission/Task entry points, scoped document pagination and visibility consent. Private conversation provenance is hidden from shared document readers. Other artifact formats and typed native delegation remain outside this slice. Codex acceptance pending.\nPR #109: Human-owned completed settled response from the assigned Agent within the current started Task attempt can be explicitly attached by expected Task version. Pin attempt-start event, owner, actor, plan, contract, Project, turn and Run. Current reads recheck source/reservation/digest; input-required and withheld responses are ineligible. Existing origin-linked outputs remain supported. Automatic Task-native Run admission remains open; operator attachment is not proof of Task-origin execution. Source only; Codex acceptance pending.\nCurrent exact attachment and reviewed document return passed on SQLite and restricted PostgreSQL with Local operator confirmation. The intercepted browser flow passed desktop/mobile and both themes. Stale Task version still returns an internal error (issue #120); authenticated independent document review and automatic typed Task wiring remain open. See docs/acceptance/native-gates-20261206.md.\nVerified stale Task version conflicts and exact current attachment under both databases. Native Task admission and delivery gates remain open. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\nPR #128 proves exact persisted admission provenance in an attached native Task response on both engines. The wider Task-native delivery and independent workflow acceptance remains open. See docs/acceptance/native-lifecycle-20261206.md and PR #123."
+      "notes": "Production implementation added durable versioned Markdown/text document outputs backed by managed artifact bytes, exact native turn/run/context manifest identity, explicit private/workspace visibility, Mission/Task source binding and scoped pagination in the Work outputs feed. Changed or revoked sources suppress the content link and direct artifact bytes. Codex API-unit/API-scope/PostgreSQL/browser evidence remains pending.\nPR #57: Native document delivery now has scoped source discovery, full exact source inspection, SHA-bound preview, Mission/Task entry points, scoped document pagination and visibility consent. Private conversation provenance is hidden from shared document readers. Other artifact formats and typed native delegation remain outside this slice. Codex acceptance pending.\nPR #109: Human-owned completed settled response from the assigned Agent within the current started Task attempt can be explicitly attached by expected Task version. Pin attempt-start event, owner, actor, plan, contract, Project, turn and Run. Current reads recheck source/reservation/digest; input-required and withheld responses are ineligible. Existing origin-linked outputs remain supported. Automatic Task-native Run admission remains open; operator attachment is not proof of Task-origin execution. Source only; Codex acceptance pending.\nCurrent exact attachment and reviewed document return passed on SQLite and restricted PostgreSQL with Local operator confirmation. The intercepted browser flow passed desktop/mobile and both themes. Stale Task version still returns an internal error (issue #120); authenticated independent document review and automatic typed Task wiring remain open. See docs/acceptance/native-gates-20261206.md.\nVerified stale Task version conflicts and exact current attachment under both databases. Native Task admission and delivery gates remain open. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\nPR #128 proves exact persisted admission provenance in an attached native Task response on both engines. The wider Task-native delivery and independent workflow acceptance remains open. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\nTask-native return, exact reviewed bytes and immutable successor revision passed. This slice does not establish protected derived Knowledge access, post-confirmation authority at the provider boundary or a current browser verdict. See docs/acceptance/delivery-closure-20261214.md."
     },
     "DEL-03": {
       "status": "done",
@@ -21689,12 +21908,152 @@
     },
     "DEL-04": {
       "status": "in_progress",
-      "branch": "feat/m2-run-04-native-decisions",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/54",
-      "commit": null,
+      "branch": "codex/delegation-handoff-closure",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/171",
+      "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
       "local_reason": "Integration source is tracked by this Git tree; exact remote commit is recorded by the integration ref.",
-      "evidence": [],
-      "notes": "Partial: durable advisory dispatch intents enforce mission state, owner/specialist requirements and a two-active-dispatch-per-Mission cap under graph lock. Unknown or missing linked Runs occupy slots. Reviewed native waves, resource/budget locks, typed automatic dispatch and acceptance remain open.\nPR #113: explicit Local-only atomic bounded advisory ready-wave admission under exact approved plan/contract and Task versions; existing dispatcher claims with capability routing, active ceiling, SQLite serialization, archive and Project fences, column-limited Project-link metadata. Native/typed/OIDC waves, successor scheduling, resource locks, recovery and acceptance remain open."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "del-04-api-unit-delivery-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "source_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "tested_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "tested_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9faf467810baae1655f67294da90b1adda47ac4a"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "delivery-sqlite-20261214",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_reviewed_dispatch_wave.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/delivery-closure-20261214/sqlite.json",
+          "reason": "A reviewed bounded local advisory wave admits independent leaves once, rejects mismatches atomically and waits for dependencies. Typed native successor dispatch, OIDC admission and resource locks remain outside the verified scope."
+        },
+        {
+          "schema_version": 1,
+          "id": "del-04-api-scope-delivery-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "source_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "tested_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "tested_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9faf467810baae1655f67294da90b1adda47ac4a"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "delivery-sqlite-20261214",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_reviewed_dispatch_wave.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/delivery-closure-20261214/sqlite.json",
+          "reason": "A reviewed bounded local advisory wave admits independent leaves once, rejects mismatches atomically and waits for dependencies. Typed native successor dispatch, OIDC admission and resource locks remain outside the verified scope."
+        },
+        {
+          "schema_version": 1,
+          "id": "del-04-postgres-delivery-20261214",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "source_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "tested_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "tested_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9faf467810baae1655f67294da90b1adda47ac4a"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "delivery-postgres-20261214",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner",
+              "agentic_company_api",
+              "agentic_company_dispatcher"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_reviewed_dispatch_wave.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/delivery-closure-20261214/postgres.json",
+          "reason": "A reviewed bounded local advisory wave admits independent leaves once, rejects mismatches atomically and waits for dependencies. Typed native successor dispatch, OIDC admission and resource locks remain outside the verified scope.",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "delivery-postgres-20261214",
+            "configuration_sha256": "e17fd8f6cfaa61f0c28414ed04dadbd0868239269f120b39b7cf9f72d5e56933",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0141_task_native_continuations"
+          }
+        }
+      ],
+      "notes": "Partial: durable advisory dispatch intents enforce mission state, owner/specialist requirements and a two-active-dispatch-per-Mission cap under graph lock. Unknown or missing linked Runs occupy slots. Reviewed native waves, resource/budget locks, typed automatic dispatch and acceptance remain open.\nPR #113: explicit Local-only atomic bounded advisory ready-wave admission under exact approved plan/contract and Task versions; existing dispatcher claims with capability routing, active ceiling, SQLite serialization, archive and Project fences, column-limited Project-link metadata. Native/typed/OIDC waves, successor scheduling, resource locks, recovery and acceptance remain open.\nA reviewed bounded local advisory wave admits independent leaves once, rejects mismatches atomically and waits for dependencies. Typed native successor dispatch, OIDC admission and resource locks remain outside the verified scope. See docs/acceptance/delivery-closure-20261214.md."
     },
     "DEL-05": {
       "status": "in_progress",
@@ -21828,13 +22187,342 @@
       "notes": "Partial: child creation inherits current approved contract pins and only inheritable Mission Project scope; request and return paths recheck scope, contract, hop depth and exact advisory receipts. Reviewed document delegation and native execution authorization remain open; Codex acceptance pending. PR #59 adds exact delivered Task consultation admission and bounded recursive descendant receipt revalidation; narrow interaction-worker metadata grants and startup policy. Typed-document return and native authorization remain open; Codex acceptance pending.\nPR #109: API-only immutable reviewed-document return variant with exact accepted recipient, parent/child attempt and contract, current independent review, shared document/source identity, scoped request/generation uniqueness, and receipt SHA. Migration 0139, role/schema fences, current parent review and Relations UI; stale typed receipts may be reissued only under fresh authority. Parent can inspect the exact returned document. Automatic model consumption and mixed typed/advisory worker continuation are not implemented. Source only; Codex acceptance pending.\nCurrent exact attachment and reviewed document return passed on SQLite and restricted PostgreSQL with Local operator confirmation. The intercepted browser flow passed desktop/mobile and both themes. Stale Task version still returns an internal error (issue #120); authenticated independent document review and automatic typed Task wiring remain open. See docs/acceptance/native-gates-20261206.md.\nSigned independent principals verified reviewed document return, Workspace scope, reissuance after reviewer demotion and no parent Task completion. Automatic typed consumption remains open. See docs/acceptance/native-lifecycle-20261206.md and PR #123."
     },
     "DEL-06": {
-      "status": "in_progress",
-      "branch": "feat/m2-evidence-integrity",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/55",
-      "commit": "bc8f537e3ec460c2f04a47e67e0785cfeda6719b",
+      "status": "done",
+      "branch": "codex/delegation-handoff-closure",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/171",
+      "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Partial: current QA proof is revalidated in Work summary/inbox, detail, criterion evidence and review admission; historical results distinguish recorded outcome from current functional success. Full delivery and release gates remain open; Codex acceptance pending."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "del-06-api-unit-delivery-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "source_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "tested_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "tested_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9faf467810baae1655f67294da90b1adda47ac4a"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "delivery-sqlite-20261214",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_qa_flow.py::test_signed_pass_is_evidence_ready_not_task_done",
+            "apps/api/tests/test_task_qa_flow.py::test_signed_failure_is_persisted_and_not_review_accepted",
+            "apps/api/tests/test_task_qa_flow.py::test_rework_review_keeps_actual_passing_test_result",
+            "apps/api/tests/test_task_qa_flow.py::test_tampered_counters_cannot_be_verified_with_valid_signer",
+            "apps/api/tests/test_task_qa_bridge.py::test_task_qa_requires_explicit_opt_in_trusted_pin_and_human_review",
+            "apps/api/tests/test_task_qa_bridge.py::test_static_failure_cannot_be_mislabeled_as_functional_qa",
+            "apps/api/tests/test_task_qa_gate.py::test_verified_pass_is_review_ready_never_done_or_released",
+            "apps/api/tests/test_task_qa_gate.py::test_zero_collected_test_harness_error_is_blocked_not_failed"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_qa_flow.py::test_signed_pass_is_evidence_ready_not_task_done",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_flow.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_flow.py::test_signed_failure_is_persisted_and_not_review_accepted",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_flow.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_flow.py::test_rework_review_keeps_actual_passing_test_result",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_flow.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_flow.py::test_tampered_counters_cannot_be_verified_with_valid_signer",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_flow.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_bridge.py::test_task_qa_requires_explicit_opt_in_trusted_pin_and_human_review",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_bridge.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_bridge.py::test_static_failure_cannot_be_mislabeled_as_functional_qa",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_bridge.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_verified_pass_is_review_ready_never_done_or_released",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_zero_collected_test_harness_error_is_blocked_not_failed",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            }
+          ],
+          "executed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/delivery-closure-20261214/sqlite.json",
+          "reason": "Docker pass and failing domains traced the exact approved edit and independent QA receipt through Task and delivery projections. Missing runner configuration, zero tests, expired lease, wrong recipe, stale source and static-only cases have isolated checks. Passing tests do not confer release readiness."
+        },
+        {
+          "schema_version": 1,
+          "id": "del-06-api-scope-delivery-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "source_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "tested_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "tested_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9faf467810baae1655f67294da90b1adda47ac4a"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "delivery-sqlite-20261214",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_qa_flow.py::test_queue_wrong_authority_generation_does_not_reuse_job",
+            "apps/api/tests/test_task_qa_flow.py::test_tampered_signer_blocked_and_no_receipt_mutated",
+            "apps/api/tests/test_task_qa_flow.py::test_foreign_or_expired_lease_refused",
+            "apps/api/tests/test_task_qa_flow.py::test_changed_source_after_claim_blocks_old_receipt",
+            "apps/api/tests/test_task_qa_flow.py::test_review_requires_human_identity_note_version_and_no_replay_change",
+            "apps/api/tests/test_task_qa_registry.py::test_operator_recipe_pin_cannot_be_substituted_by_signed_claim",
+            "apps/api/tests/test_task_qa_registry.py::test_authority_changed_blocks_even_correct_original_receipt"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_qa_flow.py::test_queue_wrong_authority_generation_does_not_reuse_job",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_flow.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_flow.py::test_tampered_signer_blocked_and_no_receipt_mutated",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_flow.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_flow.py::test_foreign_or_expired_lease_refused",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_flow.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_flow.py::test_changed_source_after_claim_blocks_old_receipt",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_flow.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_flow.py::test_review_requires_human_identity_note_version_and_no_replay_change",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_flow.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_registry.py::test_operator_recipe_pin_cannot_be_substituted_by_signed_claim",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_registry.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_registry.py::test_authority_changed_blocks_even_correct_original_receipt",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_registry.py"
+              ]
+            }
+          ],
+          "executed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/delivery-closure-20261214/sqlite.json",
+          "reason": "Docker pass and failing domains traced the exact approved edit and independent QA receipt through Task and delivery projections. Missing runner configuration, zero tests, expired lease, wrong recipe, stale source and static-only cases have isolated checks. Passing tests do not confer release readiness."
+        },
+        {
+          "schema_version": 1,
+          "id": "del-06-postgres-delivery-20261214",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "source_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "tested_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "tested_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9faf467810baae1655f67294da90b1adda47ac4a"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "delivery-postgres-20261214",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner",
+              "agentic_company_api"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_qa_acceptance.py::test_shared_runner_qa_in_two_domains[marketplace-subtotal + units * 125-2250-True]",
+            "apps/api/tests/test_task_qa_acceptance.py::test_shared_runner_qa_in_two_domains[arcade-subtotal + units * 75-2200-False]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_qa_acceptance.py::test_shared_runner_qa_in_two_domains[marketplace-subtotal + units * 125-2250-True]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_acceptance.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_acceptance.py::test_shared_runner_qa_in_two_domains[arcade-subtotal + units * 75-2200-False]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_acceptance.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/delivery-closure-20261214/postgres.json",
+          "reason": "Docker pass and failing domains traced the exact approved edit and independent QA receipt through Task and delivery projections. Missing runner configuration, zero tests, expired lease, wrong recipe, stale source and static-only cases have isolated checks. Passing tests do not confer release readiness.",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "delivery-postgres-20261214",
+            "configuration_sha256": "e17fd8f6cfaa61f0c28414ed04dadbd0868239269f120b39b7cf9f72d5e56933",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0141_task_native_continuations"
+          }
+        },
+        {
+          "schema_version": 1,
+          "id": "del-06-docker-delivery-20261214",
+          "gate": "docker",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "source_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "tested_commit": "9faf467810baae1655f67294da90b1adda47ac4a",
+          "tested_tree": "031636f7ad6d4a17d1c1aba97288d44f1dcc2d30",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/9faf467810baae1655f67294da90b1adda47ac4a"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "delivery-postgres-20261214",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner",
+              "agentic_company_api"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_qa_acceptance.py::test_shared_runner_qa_in_two_domains[marketplace-subtotal + units * 125-2250-True]",
+            "apps/api/tests/test_task_qa_acceptance.py::test_shared_runner_qa_in_two_domains[arcade-subtotal + units * 75-2200-False]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_qa_acceptance.py::test_shared_runner_qa_in_two_domains[marketplace-subtotal + units * 125-2250-True]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_acceptance.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_acceptance.py::test_shared_runner_qa_in_two_domains[arcade-subtotal + units * 75-2200-False]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_qa_acceptance.py"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/delivery-closure-20261214/postgres.json",
+          "reason": "Docker pass and failing domains traced the exact approved edit and independent QA receipt through Task and delivery projections. Missing runner configuration, zero tests, expired lease, wrong recipe, stale source and static-only cases have isolated checks. Passing tests do not confer release readiness.",
+          "service": {
+            "kind": "docker",
+            "transport": "real_service",
+            "instance_id": "delivery-docker-20261214",
+            "configuration_sha256": "e17fd8f6cfaa61f0c28414ed04dadbd0868239269f120b39b7cf9f72d5e56933",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0141_task_native_continuations",
+            "image_digests": [
+              "sha256:518b454ba6602ca84cfb43eff115c6299968dc1f1feb3ff3a917fdd8e948ee75"
+            ]
+          }
+        }
+      ],
+      "notes": "Partial: current QA proof is revalidated in Work summary/inbox, detail, criterion evidence and review admission; historical results distinguish recorded outcome from current functional success. Full delivery and release gates remain open; Codex acceptance pending.\nDocker pass and failing domains traced the exact approved edit and independent QA receipt through Task and delivery projections. Missing runner configuration, zero tests, expired lease, wrong recipe, stale source and static-only cases have isolated checks. Passing tests do not confer release readiness. See docs/acceptance/delivery-closure-20261214.md."
     },
     "ORG-01": {
       "status": "done",
