@@ -55,3 +55,9 @@ The existing label request and receipt digest remain compatible. The legacy stor
 ## 2026-12-06 — [PR #108](https://github.com/ehsanasadi72/agentic-company/pull/108)
 
 Migration 0138 implements exact owner-consented output inspection, withdrawal and independent text publication for the existing tool-free Workspace routine occurrence. One terminal decision, no model invocation, functional QA claim, or broader Project/tool profile. See [source audit](SOURCE_COMPLETION_AUDIT_20261206.md) and [Codex handoff](CODEX_PR108_HANDOFF.md). No new acceptance.
+
+AUTO-05 now exposes owner-scoped decision updates from Goals. Owners can open
+the corresponding routine and acknowledge its exact cue. The list selects
+current decisions before applying its page limit and supports keyset paging.
+Optional updates respect presentation preferences. Broader lifecycle and
+notification-channel delivery remain open.

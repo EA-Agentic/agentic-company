@@ -1,7 +1,7 @@
 """Owner-scoped routine attention cues and per-principal presentation preferences."""
-from fastapi import HTTPException, Request, Response
+from fastapi import HTTPException, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import select
+from sqlalchemy import and_, select
 from agentic_company.config_repository import digest, require_workspace, write_actor
 from agentic_company.security import request_principal
 from agentic_company.routine_models import (
@@ -65,27 +65,32 @@ def register_attention_preferences(app, factory):
             return {"generation": row.generation, "show_optional": row.show_optional}
 
     @app.get(base + "/routine-attention")
-    def cues(wid: str, request: Request, response: Response):
+    def cues(wid: str, request: Request, response: Response,
+             after: str | None = Query(None, max_length=36), limit: int = Query(100, ge=1, le=100)):
         response.headers["Cache-Control"] = "no-store"
         actor = request_principal(request)
         with factory() as session:
             require_workspace(session, wid)
             pref = _pref(session, wid, actor)
-            rows = session.scalars(select(RoutineRow).where(
-                RoutineRow.workspace_id == wid, RoutineRow.owner == actor
-            ).order_by(RoutineRow.id).limit(101)).all()
+            query = select(RoutineRow, RoutineEventRow).join(RoutineEventRow, and_(
+                RoutineEventRow.workspace_id == RoutineRow.workspace_id,
+                RoutineEventRow.routine_id == RoutineRow.id,
+                RoutineEventRow.generation == RoutineRow.generation,
+            )).where(RoutineRow.workspace_id == wid, RoutineRow.owner == actor,
+                     RoutineEventRow.kind.in_(("accept", "changes_required", "pause", "archive")))
+            if after is not None:
+                query = query.where(RoutineRow.id > after)
+            rows = session.execute(query.order_by(RoutineRow.id).limit(limit + 1)).all()
             items = []
-            for row in rows[:100]:
-                event = _decision(session, row)
+            for row, event in rows[:limit]:
                 cue = _cue(row, event)
-                if cue is None:
-                    continue
                 read = session.get(RoutineAttentionReadRow, (wid, actor, row.id, cue)) is not None
                 critical = event.kind == "changes_required"
                 items.append({"routine_id": row.id, "generation": row.generation,
                               "kind": event.kind, "cue": cue, "read": read,
                               "present": critical or pref["show_optional"]})
-            return {"items": items, "truncated": len(rows)>100}
+            return {"items": items, "truncated": len(rows) > limit,
+                    "next_after": items[-1]["routine_id"] if len(rows) > limit else None}
 
     @app.put(base + "/routine-attention/{rid}/read")
     def mark_read(wid: str, rid: str, payload: ReadCue, request: Request):
