@@ -20,7 +20,9 @@ def test_document_membership_view_on_preexisting_imports(migration_database):
     with engine.begin() as conn:
         receipt = seed_root(conn)
         wid = receipt["workspace_id"]
-        binding = conn.execute(select(metadata.tables["mission_task_native_admissions"])).mappings().one()
+        admissions = metadata.tables["mission_task_native_admissions"].c
+        binding = conn.execute(select(admissions.mission_id, admissions.conversation_id,
+                                      admissions.turn_id, admissions.run_id)).mappings().one()
 
         def insert(table, **values):
             return conn.execute(metadata.tables[table].insert().values(
