@@ -70,7 +70,12 @@ def allowed(directory, browser, width):
             capture(page, "empty", width, empty)
             first = checked(propose(client, skills))
             checked(evaluate(client, skills, first))
-            release = published(client, repo, wid, "reviewed-baseline", [first])
+            reviewer = checked(client.post(root + "/organization/agents", json={
+                "name": "Review specialist", "role": "Reviewer", "skills": [first["slug"]]}))
+            revision = checked(client.get(root + f"/organization/agents/{reviewer['id']}/revisions/1"))
+            fields = ("schema_version", "resource_kind", "workspace_id", "resource_id", "revision_number",
+                      "revision_id", "content_sha256")
+            release = published(client, repo, wid, "reviewed-baseline", [first], [{k:revision[k] for k in fields}])
             main = next(b for b in checked(client.get(repo + "/branches"))["items"] if b["name"] == "main")
             post("/branches", name="candidate", source="main", expected_source_generation=main["generation"],
                  expected_source_head=main["head_commit_id"])
@@ -114,6 +119,12 @@ def allowed(directory, browser, width):
             page.get_by_role("button", name="Load releases").click()
             page.get_by_role("button", name="Inspect release").click()
             page.get_by_text(release["manifest_sha256"], exact=True).wait_for()
+            contents = page.get_by_text("Inspect release contents (2 resources)", exact=True)
+            contents.press("Enter")
+            panel = contents.locator("..")
+            assert release["manifest"]["commit_sha256"] in panel.inner_text()
+            assert f"Requires skill {first['slug']} v1" in panel.inner_text()
+            assert first["content_sha256"] in panel.inner_text()
             capture(page, "release", width, page.get_by_role("button", name="Read current selection"))
             agent = checked(client.post(root + "/organization/agents", json={"name": "Configuration specialist",
                                                                              "role": "Reader"}))
