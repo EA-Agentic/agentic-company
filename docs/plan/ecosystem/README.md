@@ -1,17 +1,18 @@
 # EA Agentic Platform — ecosystem program
 
-**Independent Products. Unified Platform.**  
+**Independent Products. Unified Platform.**
+
 Open Infrastructure for the Agentic Era.
 
 A unified, open-source, self-hosted, provider-independent ecosystem for building, connecting, securing, operating and evolving AI and agentic systems. Open-source is the ecosystem intent; companion source licenses must be reviewed before implementation publication.
 
-The canonical source of truth is [Agentic Company](https://github.com/ehsanasadi72/agentic-company). This directory refines the existing [ECO-00–05](../master/ECOSYSTEM.md), not a new backlog or a runtime assignment. Owner direction: 2026-12-14. Source snapshot: [bc8696271cee72afe88219d89fbaac3df9ffc14d](https://github.com/ehsanasadi72/agentic-company/commit/bc8696271cee72afe88219d89fbaac3df9ffc14d). Preserve all historical decisions, card IDs, dependencies, records and branches.
+The canonical source is [EA-Agentic/company](https://github.com/EA-Agentic/company). Repository ID `1476040642` and the original history were retained. See the [transfer record](INTEGRATION_RECORD.md). This directory refines the existing [ECO-00–05](../master/ECOSYSTEM.md), not a new backlog or a runtime assignment. Owner direction: 2026-12-14. Source snapshot: [bc8696271cee72afe88219d89fbaac3df9ffc14d](https://github.com/ehsanasadi72/agentic-company/commit/bc8696271cee72afe88219d89fbaac3df9ffc14d). Preserve all historical decisions, card IDs, dependencies, records and branches.
 
 ![Target ecosystem architecture](assets/ecosystem.svg)
 
 | Product | Mission | Current status |
 |---|---|---|
-| [Agentic Company](https://github.com/EA-Agentic/company) | Build and run | Namespace pointer; canonical alpha |
+| [Agentic Company](https://github.com/EA-Agentic/company) | Build and run | Canonical application repository; alpha |
 | [Security Fabric](https://github.com/EA-Agentic/security-fabric) | Secure and govern | Concept only |
 | [AI Gateway](https://github.com/EA-Agentic/gateway) | Connect and route | Concept only |
 | [Context Engine](https://github.com/EA-Agentic/context-engine) | Remember and reason | Concept only |

@@ -4,7 +4,7 @@
 
 **Build · Secure · Connect · Remember · Evolve**
 
-[Canonical development](https://github.com/ehsanasadi72/agentic-company) · [Architecture](#architecture) · [Roadmap](#roadmap)
+[Canonical development](https://github.com/EA-Agentic/company) · [Architecture](#architecture) · [Roadmap](#roadmap)
 
 </div>
 
@@ -14,7 +14,7 @@
 
 A unified, open-source, self-hosted, provider-independent ecosystem vision for building, connecting, securing, operating and evolving AI and agentic systems.
 
-> **Current status:** Agentic Company is an existing alpha in the original repository. The Organization namespaces are documentation and architecture concepts; no standalone runtime, distribution, release or integration is claimed.
+> **Current status:** Agentic Company is an alpha in the canonical organization repository. The companion repositories document proposed product architectures.
 
 ## Vision and problem
 
@@ -36,13 +36,13 @@ Platform coordinates compatibility, docs and optional distribution. It does not 
 
 ## Roadmap
 
-ECO-00 documentation and Organization; ECO-01 native Company stabilization; ECO-02 Security and Gateway; ECO-03 Context after native Memory; ECO-04 local Model Engine; ECO-05 optional distribution after independent qualification. All extraction requires stable contracts, a demonstrated independent consumer and reviewed migration/rollback. See [canonical roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md).
+ECO-00 documentation and Organization; ECO-01 native Company stabilization; ECO-02 Security and Gateway; ECO-03 Context after native Memory; ECO-04 local Model Engine; ECO-05 optional distribution after independent qualification. All extraction requires stable contracts, a demonstrated independent consumer and reviewed migration/rollback. See [canonical roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md).
 
 ## Ecosystem relationship
 
 | Product | Mission | Current status |
 |---|---|---|
-| [Agentic Company](https://github.com/EA-Agentic/company) | Build and run | Namespace pointer; canonical alpha |
+| [Agentic Company](https://github.com/EA-Agentic/company) | Build and run | Canonical application repository; alpha |
 | [Security Fabric](https://github.com/EA-Agentic/security-fabric) | Secure and govern | Concept only |
 | [AI Gateway](https://github.com/EA-Agentic/gateway) | Connect and route | Concept only |
 | [Context Engine](https://github.com/EA-Agentic/context-engine) | Remember and reason | Concept only |
@@ -52,4 +52,4 @@ Each product is intended to be useful independently. Native integrations use ver
 
 ## Contributing and collaboration
 
-Review the [canonical ecosystem plan](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/ecosystem/README.md), [integration contracts](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and [separation roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md). Propose focused changes with a source-backed design, ownership, failure/security and migration considerations. This namespace does not create a new development backlog. No partnership, funding, release or validated integration is claimed. New source licensing must be recorded before implementation publication.
+Review the [canonical ecosystem plan](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/README.md), [integration contracts](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and [separation roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md). Propose focused changes with a source-backed design, ownership, failure/security and migration considerations. This namespace does not create a new development backlog. No partnership, funding, release or validated integration is claimed. New source licensing must be recorded before implementation publication.
