@@ -1,7 +1,7 @@
 """Immutable, attempt-bound native Task admission identities."""
 from datetime import datetime, timezone
 
-from sqlalchemy import BigInteger, CheckConstraint, DateTime, ForeignKeyConstraint, Integer, String, UniqueConstraint
+from sqlalchemy import BigInteger, CheckConstraint, DateTime, ForeignKeyConstraint, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from agentic_company.db import Base
@@ -57,6 +57,7 @@ class TaskNativeAdmissionRow(Base):
     contract_revision: Mapped[int] = mapped_column(Integer, nullable=False)
     contract_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     coverage_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    dependency_inputs_json: Mapped[str | None] = mapped_column(Text)
     origin_proof_sha256: Mapped[str | None] = mapped_column(String(64))
     objective_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     task_content_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
