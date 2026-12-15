@@ -15502,13 +15502,573 @@
       "notes": "Implementation complete: returning Home prioritizes recorded decisions, next action, work in focus and personal open tasks; partial/forbidden sources remain unknown rather than false zero. Mission-source failure no longer leaves the focus section in a permanent loading state. Populated/partial-failure/return-route evidence remains Codex-owned. Verified assigned Task navigation and Back, recovery from partial Home read failure, suppression of unavailable counts and role-appropriate viewer navigation across the desktop and two mobile widths in both themes."
     },
     "UX-07": {
-      "status": "in_progress",
-      "branch": "fix/session-scoped-assistant-drafts",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/48",
-      "commit": "5e952673a1a31dcd7b20c86b15d57be0c47284e8",
+      "status": "done",
+      "branch": "codex/composer-draft-detour",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/196",
+      "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Implementation correction: the private draft scope now includes the authenticated read-context generation. Session/read-context invalidation clears retained text, attachments and pending request metadata; same-identity permission refreshes preserve drafts because they do not advance that generation. Identity and Workspace isolation remain. Codex web/browser evidence is pending."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "ux-07-composer-web-20261214",
+          "gate": "web",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "composer-web",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "frontend unit suite",
+            "TypeScript and Vite production build"
+          ],
+          "checks": [
+            {
+              "id": "frontend unit suite",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/ConversationsPanel.tsx",
+                "apps/web/src/assistantThreadDrafts.ts",
+                "apps/web/src/ConversationAttachments.tsx"
+              ]
+            },
+            {
+              "id": "TypeScript and Vite production build",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/ConversationsPanel.tsx",
+                "apps/web/src/assistantThreadDrafts.ts",
+                "apps/web/src/ConversationAttachments.tsx"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "cd apps/web && npm test && npm run build",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-1366-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-1366-dark",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[1366-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[1366-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/2fde8559-1d51-4c18-b04d-2d250246b2bb/assistant",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "return-1366-dark",
+            "entry_route": "/workspaces/2fde8559-1d51-4c18-b04d-2d250246b2bb/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-1366-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-1366-dark.png",
+              "sha256": "b66d4c3734dc5e0650b2195d37f35133ec9c3cec7b5680d5d07a2dc91b6ae5f9",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[1366-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/2fde8559-1d51-4c18-b04d-2d250246b2bb/assistant",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "return-1366-dark",
+                "entry_route": "/workspaces/2fde8559-1d51-4c18-b04d-2d250246b2bb/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-1366-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-1366-light",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[1366-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[1366-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/1593a4b4-f34a-4e2f-9b51-ba7f96fe8c3e/assistant",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "return-1366-light",
+            "entry_route": "/workspaces/1593a4b4-f34a-4e2f-9b51-ba7f96fe8c3e/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-1366-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-1366-light.png",
+              "sha256": "ab514367f88142bb7055a313d8d5e3afc5e11bca29c9a56a0d65a5c47ac3efef",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[1366-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/1593a4b4-f34a-4e2f-9b51-ba7f96fe8c3e/assistant",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "return-1366-light",
+                "entry_route": "/workspaces/1593a4b4-f34a-4e2f-9b51-ba7f96fe8c3e/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-320-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-320-dark",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[320-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[320-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/5b84881e-d54d-4394-8c7a-95e836f95236/assistant",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "return-320-dark",
+            "entry_route": "/workspaces/5b84881e-d54d-4394-8c7a-95e836f95236/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-320-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-320-dark.png",
+              "sha256": "702149e49214fddd170622391b3a2956fde49d8fed1c590c96fd59ce964091f2",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[320-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/5b84881e-d54d-4394-8c7a-95e836f95236/assistant",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "return-320-dark",
+                "entry_route": "/workspaces/5b84881e-d54d-4394-8c7a-95e836f95236/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-320-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-320-light",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[320-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[320-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/66a8b742-e09b-48e9-aa02-1d971654d70a/assistant",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "return-320-light",
+            "entry_route": "/workspaces/66a8b742-e09b-48e9-aa02-1d971654d70a/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-320-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-320-light.png",
+              "sha256": "786b2f166af922260d4648f493b0b7cadb479fe4bed1669880dabcce85242658",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[320-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/66a8b742-e09b-48e9-aa02-1d971654d70a/assistant",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "return-320-light",
+                "entry_route": "/workspaces/66a8b742-e09b-48e9-aa02-1d971654d70a/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-390-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-390-dark",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[390-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[390-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/0aa8adfe-6172-45bc-978e-84cc7e67d077/assistant",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "return-390-dark",
+            "entry_route": "/workspaces/0aa8adfe-6172-45bc-978e-84cc7e67d077/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-390-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-390-dark.png",
+              "sha256": "9d3836269b3c099cc1441ae0f4e16830bfc2de9bce53a2993504214871960dfc",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[390-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/0aa8adfe-6172-45bc-978e-84cc7e67d077/assistant",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "return-390-dark",
+                "entry_route": "/workspaces/0aa8adfe-6172-45bc-978e-84cc7e67d077/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-390-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-390-light",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[390-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[390-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/d27a30f9-ca6d-4eaa-8a6d-05ec42e1bafc/assistant",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "return-390-light",
+            "entry_route": "/workspaces/d27a30f9-ca6d-4eaa-8a6d-05ec42e1bafc/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-390-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-390-light.png",
+              "sha256": "ef278994140ffaedd8f5cf117ec46fc51013d70e764440ff5e71092a6f3d5f78",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[390-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/d27a30f9-ca6d-4eaa-8a6d-05ec42e1bafc/assistant",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "return-390-light",
+                "entry_route": "/workspaces/d27a30f9-ca6d-4eaa-8a6d-05ec42e1bafc/overview"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Implementation correction: the private draft scope now includes the authenticated read-context generation. Session/read-context invalidation clears retained text, attachments and pending request metadata; same-identity permission refreshes preserve drafts because they do not advance that generation. Identity and Workspace isolation remain. Codex web/browser evidence is pending. Verified Home text, Project and attached files across the Assistant and Team detour. The same signed-in editor recovers the unsent draft after session expiry. A confirmed downgrade discards it. Verified partial upload and lost confirmation replay, delayed completion after Workspace switch and actual image clipboard paste."
     },
     "UX-09": {
       "status": "in_progress",

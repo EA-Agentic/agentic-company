@@ -1,5 +1,7 @@
 # Separation roadmap — ECO-00–05
 
+> The owner-authorized canonical repository transfer is recorded in [Integration Record](INTEGRATION_RECORD.md). ECO-01 still depends on P00 readiness and exact Company evidence.
+
 Preserve identifiers and gate ordering from [master/ECOSYSTEM.md](../master/ECOSYSTEM.md). These are coordination stages, not counted implementation cards. P00 readiness and existing dependencies control production implementation. Planning can proceed without changing the original ledgers.
 
 | Stage | Work packet | Exit evidence | Current status |

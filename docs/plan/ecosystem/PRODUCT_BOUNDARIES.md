@@ -4,7 +4,7 @@ All companion capabilities below are planned. Existing Company capabilities are 
 
 ## Agentic Company
 
-**Current status:** Documentation-only namespace. The canonical repository is the active alpha.
+**Current status:** [EA-Agentic/company](https://github.com/EA-Agentic/company) contains the original alpha application. The original documentation bootstrap is preserved under [EA-Agentic/company-bootstrap](https://github.com/EA-Agentic/company-bootstrap).
 
 ### Target feature architecture
 - Native Agent Runtime and Harness; SuperAgents; multi-agent orchestration

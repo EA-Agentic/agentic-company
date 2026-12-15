@@ -1,5 +1,7 @@
 # Session handoff — 2026-12-14
 
+> Use [EA-Agentic/company](https://github.com/EA-Agentic/company) for new development. Validate current permissions and any future package or Pages publication against the final organization scope.
+
 Scope: ECO-00 documentation and Organization bootstrap, owner-authorized. Initial exact develop: bc8696271cee72afe88219d89fbaac3df9ffc14d. Main stays unchanged. PRs #205–209 confirmed merged; unrelated open PRs and branches must not be modified. The source tree was inventoried; core architecture, master ecosystem/governance/workrooms, program/design/memory documents and ledgers were consulted. Individual historical evidence artifacts were not exhaustively audited; preserve them byte-for-byte.
 
 ## Execution
