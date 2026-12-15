@@ -47,6 +47,10 @@ class PrivilegeCursor:
             return (self.schema_create,)
         if "has_table_privilege" in self.query:
             table, permission = self.params
+            if table == "parent_document_consultations":
+                grant = (table, permission)
+                allowed = self.role == "agentic_company_api" and permission in {"SELECT", "INSERT"}
+                return (grant in self.extra or (grant not in self.denied and allowed),)
             if self.role != "agentic_company_api" and table in {
                 "security_workspace_invitations", "work_discussion_revisions",
                 "identity_policy_revisions", "identity_observations", "identity_managed_memberships",
@@ -208,8 +212,15 @@ class PrivilegeCursor:
             if self.params:
                 signature, = self.params
                 grant = (signature, "EXECUTE")
-                allowed = (signature == "public.agentic_company_native_origin_pin(text,text)"
-                           and self.role == "agentic_company_api")
+                roles = {
+                    "public.agentic_company_native_origin_pin(text,text)": {"agentic_company_api"},
+                    "public.agentic_company_parent_doc_proof(text,text,text,text)": {"agentic_company_api"},
+                    "public.agentic_company_parent_doc_context(text,text)": {
+                        "agentic_company_api", "agentic_company_advisory_worker",
+                    },
+                    "public.agentic_company_parent_doc_current(text,text)": {"agentic_company_model_worker"},
+                }
+                allowed = self.role in roles.get(signature, ())
                 return (grant in self.extra or (grant not in self.denied and allowed),)
             if NATIVE_TASK_SCOPE_FUNCTION in self.query:
                 grant = (NATIVE_TASK_SCOPE_FUNCTION, "EXECUTE")
@@ -220,7 +231,7 @@ class PrivilegeCursor:
 
     def fetchall(self):
         if "pg_tables" in self.query:
-            return [("workspaces",), ("alembic_version",)]
+            return [("workspaces",), ("alembic_version",), ("parent_document_consultations",)]
         if "pg_sequences" in self.query:
             return [("model_run_state_events_id_seq",)]
         raise AssertionError(self.query)
@@ -377,4 +388,32 @@ def test_restored_document_proofs_require_exact_process_privileges(role, option,
     signature = f"public.agentic_company_{function}(text,text)"
     cursor = PrivilegeCursor(role, **{option: {(signature, "EXECUTE")}})
     with pytest.raises(RuntimeError, match="document input policy"):
+        check_process_role_privileges(cursor, role)
+
+
+@pytest.mark.parametrize(("role", "option", "function"), [
+    ("agentic_company_api", "denied", "parent_doc_proof(text,text,text,text)"),
+    ("agentic_company_advisory_worker", "denied", "parent_doc_context(text,text)"),
+    ("agentic_company_model_worker", "denied", "parent_doc_current(text,text)"),
+    ("agentic_company_model_worker", "extra", "parent_doc_context(text,text)"),
+    ("agentic_company_advisory_worker", "extra", "parent_doc_proof(text,text,text,text)"),
+    ("agentic_company_model_worker", "extra",
+     "claim_advisory_without_document(text,text,text,text,text,integer,integer)"),
+])
+def test_parent_document_functions_require_exact_process_privileges(role, option, function):
+    grant = (f"public.agentic_company_{function}", "EXECUTE")
+    cursor = PrivilegeCursor(role, **{option: {grant}})
+    with pytest.raises(RuntimeError, match="document consultation policy"):
+        check_process_role_privileges(cursor, role)
+
+
+@pytest.mark.parametrize(("role", "option", "permission"), [
+    ("agentic_company_api", "denied", "INSERT"),
+    ("agentic_company_api", "extra", "UPDATE"),
+    ("agentic_company_advisory_worker", "extra", "SELECT"),
+    ("agentic_company_model_worker", "extra", "SELECT"),
+])
+def test_parent_document_bindings_are_api_owned_and_immutable(role, option, permission):
+    cursor = PrivilegeCursor(role, **{option: {("parent_document_consultations", permission)}})
+    with pytest.raises(RuntimeError, match="process policy"):
         check_process_role_privileges(cursor, role)
