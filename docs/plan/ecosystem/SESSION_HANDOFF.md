@@ -27,3 +27,5 @@ Use the [2026-12-15 preflight](TRANSFER_PREFLIGHT_20261215.md). Begin with the a
 The bootstrap rename is now verified at [EA-Agentic/company-bootstrap](https://github.com/EA-Agentic/company-bootstrap) with its original repository ID and branch heads. The [rename receipt](TRANSFER_PREFLIGHT_20261215.md#bootstrap-rename-receipt) records the remaining native ownership transfer blocker.
 
 Native ownership transfer of source repository ID `1476040642` to [EA-Agentic/agentic-company](https://github.com/EA-Agentic/agentic-company) is verified. See the [transfer receipt](TRANSFER_PREFLIGHT_20261215.md#ownership-transfer-receipt). The final repository name `company` is pending.
+
+Read the [canonical publication receipts](INTEGRATION_RECORD.md#canonical-readme-publication-receipts) for the synchronized companion and organization documentation. Remaining migration verification concerns administrator-only settings.

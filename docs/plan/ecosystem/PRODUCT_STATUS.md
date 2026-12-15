@@ -37,3 +37,5 @@ The six Organization repositories now contain documentation only. Their verified
 The [2026-12-15 preflight](TRANSFER_PREFLIGHT_20261215.md) verified the Git backups and namespace identities. Product runtime and acceptance status are unchanged.
 
 Native ownership transfer of source repository ID `1476040642` to [EA-Agentic/agentic-company](https://github.com/EA-Agentic/agentic-company) is verified. See the [transfer receipt](TRANSFER_PREFLIGHT_20261215.md#ownership-transfer-receipt). The final repository name `company` is pending.
+
+The canonical application and the six public documentation destinations are synchronized. See [publication verification](INTEGRATION_RECORD.md#canonical-readme-publication-receipts). Product readiness and acceptance are reported by their existing ledgers.
