@@ -46,7 +46,7 @@ Our guiding principle: **a fluent completion report is not proof of completion.*
 | Security &amp; identity | Workspace roles, experimental OIDC deployment, audit and session management; centralized policy/access management and external PDP adapters are planned |
 | Ecosystem &amp; GitOps | Approved MCP catalog discovery and evolving native versioning; broader MCP/A2A/ACP, registries and reviewed release workflows remain staged |
 
-See the [capability inventory](docs/FEATURES.md), [public readiness](docs/PUBLIC_READINESS.md) and [active development evidence](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/acceptance) before relying on any capability.
+See the [capability inventory](docs/FEATURES.md), [public readiness](docs/PUBLIC_READINESS.md) and [active development evidence](https://github.com/EA-Agentic/company/tree/develop/docs/acceptance) before relying on any capability.
 
 ## Architecture
 
@@ -71,7 +71,7 @@ flowchart LR
 
 *Target lifecycle; individual runtime slices and gates have separate evidence.*
 
-[Current architecture](docs/ARCHITECTURE.md) · [Execution assurance](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/EXECUTION_ASSURANCE.md) · [Protocol interoperability](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/INTEROPERABILITY.md)
+[Current architecture](docs/ARCHITECTURE.md) · [Execution assurance](https://github.com/EA-Agentic/company/blob/develop/docs/plan/EXECUTION_ASSURANCE.md) · [Protocol interoperability](https://github.com/EA-Agentic/company/blob/develop/docs/plan/INTEROPERABILITY.md)
 
 ## Composable Workrooms
 
@@ -114,7 +114,7 @@ These are reference compositions, not separately deployed Studios. A genuinely n
 
 An Agent may coordinate authorized capabilities surfaced in different Workrooms under a single native Mission. A user does not need to switch applications to complete the outcome. Workroom definitions reference shared resources; removal of a view does not delete shared data or Agents. Cross-Workroom access never bypasses live authorization.
 
-[Workrooms architecture and terminology](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/WORKROOMS.md) · [Master roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/ROADMAP.md)
+[Workrooms architecture and terminology](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/WORKROOMS.md) · [Master roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/ROADMAP.md)
 
 ## Centralized governance and access management
 
@@ -124,7 +124,7 @@ An Agent may coordinate authorized capabilities surfaced in different Workrooms 
 
 The proposed Policy Control Plane is a candidate separately deployable companion, not a required service. It would manage versioned policies, access requests and reviews, simulations, distribution and audit, with typed enforcement adapters for Agentic Company and external gateways. OPA, Cerbos, Cedar, OpenFGA, Keycloak and AuthZEN are evaluation targets, not claims of supported integrations. Initial work reuses existing native controls and evaluates existing engines; independent product extraction requires demonstrated reuse.
 
-[Governance architecture and GOV workstream](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/GOVERNANCE.md)
+[Governance architecture and GOV workstream](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/GOVERNANCE.md)
 
 ## EA Agentic Platform — ecosystem direction
 
@@ -138,15 +138,15 @@ We welcome collaboration on provider integrations (including Kimi), reproducible
 
 - [Configure a model](docs/MODEL_CONNECTIONS.md)
 - [MCP catalog](docs/MCP_CATALOG.md)
-- [Protocol roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/INTEROPERABILITY.md)
+- [Protocol roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/INTEROPERABILITY.md)
 
 ## Quickstart
 
 Prerequisites: Linux x86-64, Git, Docker Engine with Compose 2.24+, Python 3.12+ and Make.
 
 ```bash
-git clone https://github.com/ehsanasadi72/agentic-company.git
-cd agentic-company
+git clone https://github.com/EA-Agentic/company.git
+cd company
 git switch develop
 make local-init
 make local-doctor
@@ -161,7 +161,7 @@ Open the printed **Sample tasks** link and follow the fictional workshop from dr
 python3 scripts/demo_workspace.py --scenario software
 ```
 
-Use `make local-down` to stop the services while retaining data. For the active candidate, use the [develop branch](https://github.com/ehsanasadi72/agentic-company/tree/develop) and its matching instructions. Do not deploy the alpha as a production service without qualification.
+Use `make local-down` to stop the services while retaining data. For the active candidate, use the [develop branch](https://github.com/EA-Agentic/company/tree/develop) and its matching instructions. Do not deploy the alpha as a production service without qualification.
 
 [Deployment and troubleshooting](docs/DEPLOYMENT.md) · [First workspace](docs/WORKSPACE.md) · [Model setup](docs/MODEL_CONNECTIONS.md)
 
@@ -171,7 +171,7 @@ The original 171-card M0–M9 program covers Foundation, Workspace UX, Verified 
 
 <img src="docs/assets/program-roadmap.svg" alt="Original M0–M9 program roadmap" width="100%">
 
-The [master development program](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/master) (recorded 2026-12-14) coordinates the next stages:
+The [master development program](https://github.com/EA-Agentic/company/tree/develop/docs/plan/master) (recorded 2026-12-14) coordinates the next stages:
 
 | Phase | Program |
 | --- | --- |
@@ -188,9 +188,13 @@ The [master development program](https://github.com/ehsanasadi72/agentic-company
 | P10 | Workroom Builder & Composition Engine |
 | P11 | Reusable Modules, Workroom Templates & Solutions |
 
-P09–P11 labels reflect the [Workrooms direction](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/WORKROOMS.md). Existing package IDs and evidence remain intact; exact implementation contracts must be reconciled before activation. P00 readiness is the boundary for dependent expansion. The supplemental [Native Memory program](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/memory) contains 80 development cards and 14 gates; the [Product Design program](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/design/next) contains 64 development cards and 12 gates. Nine additional expansion phases contain 55 high-level work packages. These overlapping plans must not be added into one completion percentage.
+P09–P11 labels reflect the [Workrooms direction](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/WORKROOMS.md). Existing package IDs and evidence remain intact; exact implementation contracts must be reconciled before activation. P00 readiness is the boundary for dependent expansion. The supplemental [Native Memory program](https://github.com/EA-Agentic/company/tree/develop/docs/plan/memory) contains 80 development cards and 14 gates; the [Product Design program](https://github.com/EA-Agentic/company/tree/develop/docs/design/next) contains 64 development cards and 12 gates. Nine additional expansion phases contain 55 high-level work packages. These overlapping plans must not be added into one completion percentage.
 
-**Track progress:** [canonical roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/PROGRAM_ROADMAP.md) · [master roadmap](https://github.com/ehsanasadi72/agentic-company/tree/develop/docs/plan/master/ROADMAP.md) · [development closure matrix](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/FINAL_DEVELOPMENT_COMPLETION_REPORT.md). Source-start coverage, independent acceptance and release readiness are distinct.
+**Track progress:** [canonical roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/PROGRAM_ROADMAP.md) · [master roadmap](https://github.com/EA-Agentic/company/tree/develop/docs/plan/master/ROADMAP.md) · [development closure matrix](https://github.com/EA-Agentic/company/blob/develop/docs/plan/FINAL_DEVELOPMENT_COMPLETION_REPORT.md). Source-start coverage, independent acceptance and release readiness are distinct.
+
+## Ecosystem
+
+[EA Agentic Platform](https://github.com/EA-Agentic/platform) coordinates the companion products and their integration contracts. The [organization overview](https://github.com/EA-Agentic) shows which products are concepts and where the Company source lives. The [repository transfer record](docs/plan/ecosystem/INTEGRATION_RECORD.md) records the verified source migration and the preserved bootstrap.
 
 ## Documentation
 
@@ -198,23 +202,23 @@ P09–P11 labels reflect the [Workrooms direction](https://github.com/ehsanasadi
 | --- | --- |
 | Getting started | [Deployment](docs/DEPLOYMENT.md), [Workspace](docs/WORKSPACE.md) |
 | Models and tools | [Model connections](docs/MODEL_CONNECTIONS.md), [MCP catalog](docs/MCP_CATALOG.md) |
-| Architecture | [Architecture](docs/ARCHITECTURE.md), [Workrooms direction](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/WORKROOMS.md), [prior master architecture](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/master/ARCHITECTURE.md) |
+| Architecture | [Architecture](docs/ARCHITECTURE.md), [Workrooms direction](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/WORKROOMS.md), [prior master architecture](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/ARCHITECTURE.md) |
 | Operations and security | [Operations](docs/OPERATIONS.md), [Security](SECURITY.md), [Public readiness](docs/PUBLIC_READINESS.md) |
-| Development | [Repository guide](AGENTS.md), [Roadmap](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/PROGRAM_ROADMAP.md), [Changelog](CHANGELOG.md), [Releasing](docs/RELEASING.md) |
-| Public presentation | [Brand & OSS program](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/branding/README.md) |
+| Development | [Repository guide](AGENTS.md), [Roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/PROGRAM_ROADMAP.md), [Changelog](CHANGELOG.md), [Releasing](docs/RELEASING.md) |
+| Public presentation | [Brand & OSS program](https://github.com/EA-Agentic/company/blob/develop/docs/branding/README.md) |
 | Historical status | [README archive](docs/plan/README_HISTORY_DEVELOP_20261214.md) |
 
 ## Contributing & collaboration
 
 Agentic Company is an open-source project in active development. Contributions are welcome, especially reproducible bug reports, documentation, provider compatibility, MCP interoperability, evaluation fixtures, accessibility and self-hosted deployment feedback.
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), then discuss a scoped change in [GitHub Issues](https://github.com/ehsanasadi72/agentic-company/issues). Keep actual evidence separate from plans. Do not publish credentials or private deployment information.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), then discuss a scoped change in [GitHub Issues](https://github.com/EA-Agentic/company/issues). Keep actual evidence separate from plans. Do not publish credentials or private deployment information.
 
 We are interested in collaborations with model providers, open-source infrastructure teams, research communities and early adopters who want to build reliable, governable agentic systems. Support in model access, infrastructure, testing and technical feedback can help advance the public roadmap. No partnership or funding is claimed.
 
 ## Project presentation and evidence
 
-The public presentation evolves alongside the product. See the [brand and OSS presentation program](https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/branding/README.md) for the architecture atlas, visual identity, exact-candidate screenshots, demos and partnership materials. The current screenshot is historical; all new Workroom graphics are explicitly target concepts. No partnership, release or production readiness is claimed.
+The public presentation evolves alongside the product. See the [brand and OSS presentation program](https://github.com/EA-Agentic/company/blob/develop/docs/branding/README.md) for the architecture atlas, visual identity, exact-candidate screenshots, demos and partnership materials. The current screenshot is historical; all new Workroom graphics are explicitly target concepts. No partnership, release or production readiness is claimed.
 
 ## License
 

@@ -1,5 +1,7 @@
 # GitHub Organization and publication policy
 
+> The original application now lives at [EA-Agentic/company](https://github.com/EA-Agentic/company) with ID `1476040642`. [EA-Agentic/company-bootstrap](https://github.com/EA-Agentic/company-bootstrap) retains the documentation repository with ID `1496696732`.
+
 GitHub MCP installation inventory 2026-12-14 confirmed `EA-Agentic` and `ehsanasadi72` with all repositories selected and reported pull/push access. Six Organization repositories were visible and size 0, default branch main. Existing canonical repository remains [ehsanasadi72/agentic-company](https://github.com/ehsanasadi72/agentic-company); no transfer, mirror, deletion, renaming or history rewrite.
 
 | Repository | Bootstrap |
