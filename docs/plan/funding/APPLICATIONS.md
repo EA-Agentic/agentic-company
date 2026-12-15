@@ -15,7 +15,7 @@ These are internal preparation briefs. None is cleared for submission. For each,
 | APP-CLOUD-01 | AWS Activate Founders or Microsoft direct. Cost the disposable CI, restore and recovery workload by region and covered SKU. Bound retention and delete resources after the check. | Qualifying entity or individual route, verified account/billing, supported legal and service region, real usage forecast, explicit spend cap. |
 | APP-CLAUDE-01 | Claude for OSS. Use the strongest verifiable role, registry, outside contribution or discretionary evidence. Use the personal plan for approved public maintenance where eligible. | One evidenced path, geographic screen and existing subscription expiry/billing behavior. |
 
-The shortlist is based on available public evidence. Keep unranked routes in the opportunity register with the reason for deprioritization. NLnet's AI exclusions and human-authorship policy apply to any future independently scoped proposal. No proposal for that fund is drafted here.
+The shortlist is based on available public evidence. Keep unranked routes in the opportunity register with the reason for deprioritization. NLnet's current GenAI restrictions cover proposals, interactive evaluation, grant-funded artifacts and reimbursable AI costs. Company uses AI-assisted development and has no verified fit for Restack; do not prepare a proposal with AI, attempt to disguise its involvement or claim reimbursement. No NLnet proposal is drafted here.
 
 ## Package checklist
 
@@ -30,5 +30,7 @@ The shortlist is based on available public evidence. Keep unranked routes in the
 Public status on 2026-12-15: eight preparation briefs, zero verified applicant packages, zero submitted applications, zero awards and zero credit activations recorded by FUND.
 
 Private register fields: application key, program source and check date, eligible subject reference, package revision/hash, reviewed-by and approval reference, submission date, next follow-up, deadline, provider status, offer terms, renewal date and restricted receipt pointer. Public ledger may record only status, date, public evidence and redacted reason. Application status moves from draft to screened to owner-approved to submitted. A provider response then sets requested-info, declined or offered. Owner-approved activation is a separate step. Expiry, withdrawal, renewal and closure retain historical decision dates.
+
+Screen the Qoder and OpenAI personal/OSS routes first, then Kimi if the owner chooses a genuine community commitment. Treat OpenRouter as referral-blocked until genuine startup status and an approved referral are verified. Check the Alibaba time-sensitive campaign before its stated 2026-12-31 credit-issue window closes only if the owner has a real eligible use case and agrees to its billing terms; do not incur spend for rebates.
 
 Refresh shortlist public criteria on 2027-01-14 or earlier if the owner requests submission, provider rules change or a deadline approaches. The published NLnet cut-off is informational while the track is on hold. Follow-up happens only under the provider's rules and confirmed owner authorization.

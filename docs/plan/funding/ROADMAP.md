@@ -1,6 +1,6 @@
 # FUND roadmap
 
-Planning snapshot: 2026-12-15. `Complete` confirms the specific internal deliverable and its linked evidence. `Pending` is open work. `Blocked` requires a concrete external result or owner action. Percentages are complete tasks divided by three per phase, rounded to whole percentages. Funding milestones, Company acceptance and provider decisions have separate records.
+Planning snapshot: 2026-12-15. `Complete` confirms the specific internal deliverable and its linked evidence. `Pending` is open work. `Blocked` requires a concrete external result or owner action. Percentages are complete tasks divided by three per phase, rounded to whole percentages. Total program deliverables: 16 of 24 complete (66.7%); no applicant, award or allocation has been verified. Funding milestones, Company acceptance and provider decisions have separate records.
 
 P0 is immediate or an authorization gate. P1 is independent follow-up. Task dependencies are explicit. The coordinator maintains the records in Git; the actual applicant or upstream contributor owns the associated verification. New external action requires owner approval.
 
@@ -32,7 +32,7 @@ P0 is immediate or an authorization gate. P1 is independent follow-up. Task depe
   Next: Use the checklist on one shortlisted route.
 - **FUND-02-03 · P0 · blocked — Verify real applicant and workload per shortlisted route.** Dependencies: `FUND-02-02`. Acceptance: The actual applicant privately corroborates all required route fields and records a redacted verdict. [Record](ELIGIBILITY.md#decision-checklist).
   Blocker: Applicant, destination, account facts and workload are unverified.
-  Next: Owner screens Qoder and OpenAI first; verify OpenRouter referral if relevant.
+  Next: Owner screens Qoder and OpenAI first, then Kimi if community commitment fits; verify OpenRouter referral before treating it as actionable.
 
 ## FUND-03 — Improve public repository and brand credibility
 
@@ -49,10 +49,10 @@ P0 is immediate or an authorization gate. P1 is independent follow-up. Task depe
 - **FUND-04-01 · P0 · complete — Review ContextForge contribution rules and select candidates.** Dependencies: None. Acceptance: Link the pinned guide and current open issues; distinguish unassigned, triage and reserved work. [Record](OSS_CONTRIBUTIONS.md#upstream-shortlist).
   Next: Check issue activity and linked PRs immediately before selection.
 - **FUND-04-02 · P0 · complete — Define focused deliverables and upstream evidence gates.** Dependencies: `FUND-04-01`. Acceptance: Capture scope, synthetic tests, upstream review and DCO expectations without taking work from any contributor. [Record](OSS_CONTRIBUTIONS.md#contribution-sequence).
-  Next: Use the first available docs issue for a bounded contribution.
+  Next: Recheck #6034 and #7703; confirm scope with maintainers through an owner-authorized contribution action. Do not duplicate reserved issues.
 - **FUND-04-03 · P1 · blocked — Complete one reviewable upstream contribution.** Dependencies: `FUND-04-02`. Acceptance: Fresh assignment check, actual scoped patch, tests, authorized submission, upstream review and genuine merged receipt. [Record](OSS_CONTRIBUTIONS.md#contribution-sequence).
   Blocker: Upstream scope/availability, authorized external action and merge are pending.
-  Next: Recheck priority issue and obtain the appropriate contributor and approval.
+  Next: Recheck #6034 or #7703, including comments and overlapping PRs, and obtain contributor and scope approval.
 
 ## FUND-05 — Collect verifiable project and contributor evidence
 

@@ -100,7 +100,7 @@
           "blockers": [
             "Applicant, destination, account facts and workload are unverified."
           ],
-          "next_step": "Owner screens Qoder and OpenAI first; verify OpenRouter referral if relevant."
+          "next_step": "Owner screens Qoder and OpenAI first, then Kimi if community commitment fits; verify OpenRouter referral before treating it as actionable."
         }
       ]
     },
@@ -182,7 +182,7 @@
           "status": "complete",
           "evidence": "OSS_CONTRIBUTIONS.md#contribution-sequence",
           "blockers": [],
-          "next_step": "Use the first available docs issue for a bounded contribution."
+          "next_step": "Recheck #6034 and #7703; confirm scope with maintainers through an owner-authorized contribution action. Do not duplicate reserved issues."
         },
         {
           "id": "FUND-04-03",
@@ -197,7 +197,7 @@
           "blockers": [
             "Upstream scope/availability, authorized external action and merge are pending."
           ],
-          "next_step": "Recheck priority issue and obtain the appropriate contributor and approval."
+          "next_step": "Recheck #6034 or #7703, including comments and overlapping PRs, and obtain contributor and scope approval."
         }
       ]
     },

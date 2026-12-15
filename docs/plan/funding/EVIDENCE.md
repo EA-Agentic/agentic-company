@@ -11,8 +11,9 @@
 | PUB-05 | [ContextForge rules and public issue shortlist](OSS_CONTRIBUTIONS.md) checked on 2026-12-15. | Research evidence. No completed external contribution accrued in this workstream. |
 | PUB-06 | First-party program pages, terms, limitations and watch-list statuses recorded in [Opportunities](OPPORTUNITIES.md) and [Eligibility](ELIGIBILITY.md). | Terms visible at review. Private eligibility, approval and award remain open. |
 | PUB-07 | [Prior OSS support notes](../ecosystem/research/OSS_SUPPORT.md), [master direction](../master/README.md) and [unified roadmap](../PROGRAM_ROADMAP.md) reconciled. | Original program IDs and ledgers remain authoritative. |
+| PUB-08 | GitHub [repository metadata](https://api.github.com/repos/EA-Agentic/company) on 2026-12-15 returned repository ID `1476040642`, creation date 2026-11-28, Apache-2.0, zero stars and zero forks. | Point-in-time public signals for Company only, not combined portfolio metrics, maintainer eligibility or absence of users. Do not convert own project PRs to external PR evidence. |
 
-No independent adoption benchmark, download count, usage telemetry, customer reference or upstream contribution count is asserted. For a future dated evidence receipt record: public URL, evidence type, observation time, commit or release, verified actor relation, exact query/count period, denominator and known caveat. Use primary registries, review links and reproducible CI artifacts. Verify permission and redact any nonpublic data before publication. Review current accepted work and exportable repository references for each application. Historical screenshots count only as the labeled version; planned diagrams are concepts.
+No independent adoption benchmark, download count, usage telemetry, customer reference or upstream contribution count is asserted. The Company snapshot supplies no evidence that numerical popularity thresholds are met. Check broader eligible portfolio and actual applicant role privately using public links; absence of evidence is not proof of ineligibility. For a future dated evidence receipt record: public URL, evidence type, observation time, commit or release, verified actor relation, exact query/count period, denominator and known caveat. Use primary registries, review links and reproducible CI artifacts. Verify permission and redact any nonpublic data before publication. Review current accepted work and exportable repository references for each application. Historical screenshots count only as the labeled version; planned diagrams are concepts.
 
 ## Allocation, expiration and usage policy
 
@@ -26,6 +27,16 @@ No independent adoption benchmark, download count, usage telemetry, customer ref
 ### Synthetic accounting example
 
 A hypothetical 100-unit credit allocation has 48 settled and 12 reserved units. Available capacity before expiry is 40 units. Settling six of the reserved units and releasing the remaining six gives 54 settled and 46 available. If the award expires before release, new credit-backed capacity is zero independent of the nominal unused amount. A quota exhausted during an experiment stops the credit-only workload. These figures are illustrative and carry no provider receipt.
+
+## Shareable readiness packet
+
+- Source identity and license: use PUB-01, the public repository, current version and precise capability claims.
+- Demonstrable work: use PUB-03 and its exact synthetic test scope; do not substitute a concept diagram for a product screenshot or live service evidence.
+- Public support: use [contribution guidance](https://github.com/EA-Agentic/company/blob/361ddc9aab22e5f0013cbd2f3c8d31823e978ede/CONTRIBUTING.md) and [security reporting policy](https://github.com/EA-Agentic/company/blob/361ddc9aab22e5f0013cbd2f3c8d31823e978ede/SECURITY.md). Preserve owner-approved brand identity and review actual public experience under BRAND-01–04 and BRAND-08.
+- Adoption: PUB-08 is a dated repository signal only. Obtain verified role, eligible dependencies/downloads, unique contributors and external merged PRs under each program's exact definition. Do not add badges based on a pending application.
+- Budget proof: measure CI hours, inference token classes and the smallest synthetic workload that provides useful evidence. Keep model usage zero until an actual authorized budget or eligible allocation exists.
+
+This is a source-backed packet outline, not an owner-approved brand review or application. The remaining asset, applicant and measurement gates in FUND-03/05 stay open.
 
 ### Validation scope
 
