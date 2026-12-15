@@ -1,0 +1,177 @@
+{
+  "as_of": "2026-12-15",
+  "canonical": {
+    "repository": "EA-Agentic/company",
+    "pr": 219,
+    "merge_sha": "f153f3da1db71797e6837d118899dcd8e4087f3d",
+    "ci_run": 49637568943,
+    "docs_run": 49637568880,
+    "ci": "success",
+    "documentation": "success"
+  },
+  "destinations": [
+    {
+      "name": "platform",
+      "number": 3,
+      "head": "0c6ed34c93555222a6cee0504a2e17d87efbb7bc",
+      "base": "e48da80bbe9b1810a630bd291d913585b2475153",
+      "sha": "8141be84dd1718e421d9061ad38f62d9a1c48d6a",
+      "files": [
+        "README.md",
+        "assets/hero.svg"
+      ],
+      "blobSHAs": [
+        "47606c4e5738f14d54c30b8d5253eb7d702b59ba",
+        "c56b211149e8a1dbe5bff39c5e4df84809bad14b",
+        "32d9ecd43f98e7c0b297bed70be34b3b2f55daea"
+      ],
+      "canonical": "f153f3da1db71797e6837d118899dcd8e4087f3d",
+      "readback": "exact",
+      "visual_qa": "NOT_RUN",
+      "branch_cleanup": "NOT_VERIFIED"
+    },
+    {
+      "name": ".github",
+      "number": 3,
+      "head": "1b1254f0c65aac8c36a75e530d2d32a5183d5e8f",
+      "base": "e066a95a396e9f511a72d7fd91854398f99e2109",
+      "sha": "37c0f97229d2c9032255aa96fe329ffb1c0f6d28",
+      "files": [
+        "profile/README.md",
+        "profile/assets/hero.svg"
+      ],
+      "blobSHAs": [
+        "b6b21f15ef3ea8d2119345a7b6288a128f9e6909",
+        "2c421244462a81844fe55d7b5fd80c8e27366f0c",
+        "32d9ecd43f98e7c0b297bed70be34b3b2f55daea"
+      ],
+      "canonical": "f153f3da1db71797e6837d118899dcd8e4087f3d",
+      "readback": "exact",
+      "visual_qa": "NOT_RUN",
+      "branch_cleanup": "NOT_VERIFIED"
+    },
+    {
+      "name": "company-bootstrap",
+      "number": 3,
+      "head": "58280e42960d59e7571a573137a03e74cbc45409",
+      "base": "7a3be280d87c27f230a07d3be7b7cc1be933f170",
+      "sha": "6ff11c90ee06a35711afb9e138bea215e89ff9a6",
+      "files": [
+        "README.md",
+        "assets/hero.svg"
+      ],
+      "blobSHAs": [
+        "8efc4d64540a47d72ae155919cfd5577a832335e",
+        "6a86c952335e92506a0f66eedeb99d9a93b8f69a",
+        "8adc183a588da9e5ec0013118b3fa3148bb62e14"
+      ],
+      "canonical": "f153f3da1db71797e6837d118899dcd8e4087f3d",
+      "readback": "exact",
+      "visual_qa": "NOT_RUN",
+      "branch_cleanup": "NOT_VERIFIED"
+    },
+    {
+      "name": "gateway",
+      "number": 3,
+      "head": "24d7d9de4a34ccb3e43bcd82bd946742586c0670",
+      "base": "633f8a44cacba34ea70a6153b981a719ce0c8a71",
+      "sha": "2fc063877ea4fe79883a31437199d2f8d38c54f3",
+      "files": [
+        "README.md",
+        "assets/architecture.svg",
+        "assets/hero.svg"
+      ],
+      "blobSHAs": [
+        "5b956d4e44406b668ba41c242e1bc3a63ade8b14",
+        "257fde8128d0a2d3161d7c3edab5bca26a3b2f1f",
+        "d9bcdb0dc7d938cbea920e7a71f65d40f2a21581"
+      ],
+      "canonical": "f153f3da1db71797e6837d118899dcd8e4087f3d",
+      "readback": "exact",
+      "visual_qa": "NOT_RUN",
+      "branch_cleanup": "NOT_VERIFIED"
+    },
+    {
+      "name": "security-fabric",
+      "number": 3,
+      "head": "4fdf0301144fe0cf1b57a1dd6c2ccc4c096f43c0",
+      "base": "2dbd21ff841c90c23f7f7f80cf349b5203082b0a",
+      "sha": "afd29437e63ca18881bb3962a62fc3f03683692f",
+      "files": [
+        "README.md",
+        "assets/architecture.svg",
+        "assets/hero.svg"
+      ],
+      "blobSHAs": [
+        "98e8b1891730e4bd3d154d2a991fb4448d03acbc",
+        "406d68ba5c24cec1ab7a4c3c6dd4ec87e74e9a29",
+        "c9ad7473eeb6a31b8e08cdc0a1f590ddb98ccd99"
+      ],
+      "canonical": "f153f3da1db71797e6837d118899dcd8e4087f3d",
+      "readback": "exact",
+      "visual_qa": "NOT_RUN",
+      "branch_cleanup": "NOT_VERIFIED"
+    },
+    {
+      "name": "context-engine",
+      "number": 3,
+      "head": "cc0b7c5a55112fd235796c7d3a45c82707c660d2",
+      "base": "842398be8e71ab587a7599385837a92a8427a0b4",
+      "sha": "8eecc7da7d07c3284c8b77159db837263605a774",
+      "files": [
+        "README.md",
+        "assets/architecture.svg",
+        "assets/hero.svg"
+      ],
+      "blobSHAs": [
+        "050ef0b5cbaa1ca884936adfefbb235749fb5d9e",
+        "451320f4bb3bc312bb6d4b777db40b0fe1f75c5a",
+        "2cb4932290f9f8e251822ade696634ea8f9c8a53"
+      ],
+      "canonical": "f153f3da1db71797e6837d118899dcd8e4087f3d",
+      "readback": "exact",
+      "visual_qa": "NOT_RUN",
+      "branch_cleanup": "NOT_VERIFIED"
+    },
+    {
+      "name": "model-engine",
+      "number": 3,
+      "head": "1c02322fd2ec733d42cfa6d2d9ec2afa07d7c3c9",
+      "base": "6b426b8443adb3e69146536bcb851d04f6bd95e3",
+      "sha": "ae5d4191a69531f886e85099766270e5054d9488",
+      "files": [
+        "README.md",
+        "assets/architecture.svg",
+        "assets/hero.svg"
+      ],
+      "blobSHAs": [
+        "6fc171a9deb92080e1c32fc2fe968b8335f04d5b",
+        "381b395fea7b6f181761b3e2a434879a23966cf3",
+        "48de6278ad8727041940092d5e8521b4ca384d76"
+      ],
+      "canonical": "f153f3da1db71797e6837d118899dcd8e4087f3d",
+      "readback": "exact",
+      "visual_qa": "NOT_RUN",
+      "branch_cleanup": "NOT_VERIFIED"
+    }
+  ],
+  "company_main": {
+    "pr": 218,
+    "state": "blocked_ci",
+    "ci_run": 49637554710,
+    "documentation_run": 49637554825,
+    "ci_failed_jobs": [
+      152875258654,
+      152875258908
+    ],
+    "changed_paths": [
+      "README.md"
+    ]
+  },
+  "owner_decisions": {
+    "concept_license": "no_new_license",
+    "provider": "none_selected",
+    "external_actions": "not_authorized"
+  },
+  "historical_acceptance_changed": false
+}
