@@ -8,6 +8,12 @@ Verified on 2026-12-15 at 12:05 Asia/Tehran. The owner-side rename now resolves 
 
 The installed connector returned HTTP 403 for production branch-protection records on both `main` and `develop`. It read the CI workflow and ruleset collection. The browser tab remained on GitHub sign-in. Privileged settings therefore remain unverified. Resume with an authenticated owner session for the settings export and native transfer. Complete post-transfer reconciliation before changing public canonical links or the default Pages and registry addresses.
 
+## Ownership transfer receipt
+
+Verified on 2026-12-15 Asia/Tehran. The source repository now resolves as [EA-Agentic/agentic-company](https://github.com/EA-Agentic/agentic-company) with ID `1476040642`. The personal address returns HTTP 301 to the transferred repository. The intended final name `EA-Agentic/company` still redirects to the documentation bootstrap, whose ID and original Git heads are preserved. Rename the transferred application repository from `agentic-company` to `company` in its repository Settings to finish the canonical address change.
+
+All 49 initial source heads match the backup, including the original main and develop commits. Public GitHub API comparison found the same 13 Issues and every original PR with matching IDs and states. PR #213 is the additional PR at the observed checkpoint (200 total). There were zero tags and releases at both observations. All four public Actions workflow IDs and states match. The Documentation workflow and all six CI jobs on `31c403832ccd1952a2b9e97cf37591d99462a3d5` show success through the transferred repository. Privileged settings comparison remains unverified. These observations establish transfer and public data continuity under the intermediate name. Active canonical link changes remain pending the final rename and identity verification.
+
 ## Observed inventory and verification
 
 | Item | Original application | Documentation bootstrap |
@@ -49,7 +55,7 @@ Percentages are completed checks over the short checklist shown here. They measu
 | Phase | Progress | Checked and remaining |
 | --- | ---: | --- |
 | 1. Audit | 2/3 (67%) | Source plans and public Git inventory verified. Privileged settings remain blocked. |
-| 2. Transfer | 3/5 (60%) | Identities, backup restoration and bootstrap rename verified. Ownership transfer and post-transfer comparison remain blocked. |
+| 2. Transfer | 4/6 (67%) | Identities, backup restoration, bootstrap rename and ownership transfer verified. The final repository rename and privileged comparison remain open. |
 | 3. Organization | 2/3 (67%) | Seven public namespaces and documentation presence verified. Company source placement and final settings remain blocked. |
 | 4. Synchronization | 1/3 (33%) | Dependency and active-link inventory recorded. Company and companion synchronization await cutover. |
 | 5. Access | 1/3 (33%) | Connector access for both installations verified. Privileged administration and post-transfer access remain blocked. |

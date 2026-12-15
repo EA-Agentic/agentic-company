@@ -285,6 +285,30 @@
       "state": "open"
     }
   ],
+  "ownership_transfer_verification": {
+    "additional_pull_requests": [
+      213
+    ],
+    "date": "2026-12-15",
+    "issues_preserved": 13,
+    "observed_namespace": "EA-Agentic/agentic-company",
+    "old_url_http": 301,
+    "old_url_redirect": "https://github.com/EA-Agentic/agentic-company",
+    "original_heads_preserved": 49,
+    "original_pull_requests_preserved": 199,
+    "pages_enabled_public_flag_before_and_after": false,
+    "privileged_settings_comparison": "NOT_RUN",
+    "releases": 0,
+    "repository_id": 1476040642,
+    "tags": 0,
+    "target_slug_state": "REDIRECTS_TO_BOOTSTRAP",
+    "tested_pr_sha": "31c403832ccd1952a2b9e97cf37591d99462a3d5",
+    "visible_workflow_results": {
+      "ci_jobs_passed": 6,
+      "documentation": "PASS"
+    },
+    "workflow_identities_and_states_preserved": 4
+  },
   "phase": "before_transfer",
   "public_organization_repositories": [
     {
