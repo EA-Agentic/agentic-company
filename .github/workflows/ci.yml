@@ -150,6 +150,10 @@ jobs:
         run: |
           CONFIG_JOURNEY_CAPTURE_DIR="$LOCAL_JOURNEY_EVIDENCE_DIR/configuration" \
             python docs/acceptance/assets/config-journeys/browser.py
+      - name: Verify manual Task recovery and uncertain save identity
+        env:
+          PYTHONPATH: apps/api:apps/api/tests:scripts
+        run: python -m pytest -q docs/acceptance/assets/manual-task-recovery/test_browser.py
       - name: Retain synthetic screenshots and result manifest
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

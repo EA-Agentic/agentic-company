@@ -14429,13 +14429,1077 @@
       "notes": "Implementation complete: outcome-first Home composer, optional Project/files context, keyless manual task path and empty-state task creation. Mission-source refresh now settles its generation on success or failure so Home can show the parent-owned error state instead of loading indefinitely. No-model Local/browser acceptance remains Codex-owned. Verified a first manual Task from the directory in a blank Workspace without model or optional setup, exact Work readback and keyboard validation, archived and viewer entry, and reconciliation after loss of a committed create response."
     },
     "UX-06": {
-      "status": "in_progress",
-      "branch": "feat/m0-m1-code-completion",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/34",
-      "commit": "e1ec9f3e5e0ae927c8b9a33fd521fded6e6ac34b",
+      "status": "done",
+      "branch": "codex/returning-work-navigation",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/199",
+      "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Implementation complete: returning Home prioritizes recorded decisions, next action, work in focus and personal open tasks; partial/forbidden sources remain unknown rather than false zero. Mission-source failure no longer leaves the focus section in a permanent loading state. Populated/partial-failure/return-route evidence remains Codex-owned."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "ux-06-returning-web-20261214",
+          "gate": "web",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "returning-web",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "frontend unit suite",
+            "TypeScript and Vite production build"
+          ],
+          "checks": [
+            {
+              "id": "frontend unit suite",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/WorkspaceDashboard.tsx",
+                "apps/web/src/overviewModel.ts",
+                "apps/web/src/homeOverview.ts"
+              ]
+            },
+            {
+              "id": "TypeScript and Vite production build",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/WorkspaceDashboard.tsx",
+                "apps/web/src/overviewModel.ts",
+                "apps/web/src/homeOverview.ts"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "cd apps/web && npm test && npm run build",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-partial-1366-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "partial-1366-dark",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[1366-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[1366-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "partial-1366-dark",
+            "entry_route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview"
+          },
+          "artifacts": [
+            {
+              "id": "partial-1366-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/partial-1366-dark.png",
+              "sha256": "09a4b5b7606e6d6da920b2543a22ac6b1bc0d0ccf04dd26a82343ee2bca87b9a",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[1366-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "partial-1366-dark",
+                "entry_route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-partial-1366-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "partial-1366-light",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[1366-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[1366-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "partial-1366-light",
+            "entry_route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview"
+          },
+          "artifacts": [
+            {
+              "id": "partial-1366-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/partial-1366-light.png",
+              "sha256": "aab40de10613c22834185a6a7907121fbf1914c7abbb46981f18ac9ca09b425d",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[1366-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "partial-1366-light",
+                "entry_route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-partial-320-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "partial-320-dark",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[320-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[320-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "partial-320-dark",
+            "entry_route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview"
+          },
+          "artifacts": [
+            {
+              "id": "partial-320-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/partial-320-dark.png",
+              "sha256": "ad062128acfcad2bbf4362adf4374c2a3e6b972d6c9c949967f5c84c40fa019a",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[320-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "partial-320-dark",
+                "entry_route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-partial-320-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "partial-320-light",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[320-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[320-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "partial-320-light",
+            "entry_route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview"
+          },
+          "artifacts": [
+            {
+              "id": "partial-320-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/partial-320-light.png",
+              "sha256": "c46dc66eb010ae838bc3ae92b9b6638e33bd3e77d7f696aceab6c73a82d2c503",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[320-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "partial-320-light",
+                "entry_route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-partial-390-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "partial-390-dark",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[390-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[390-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "partial-390-dark",
+            "entry_route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview"
+          },
+          "artifacts": [
+            {
+              "id": "partial-390-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/partial-390-dark.png",
+              "sha256": "cd73109e68a09072a2e0b0f57782304b68fa4bd595e6649b323ac280edce6c65",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[390-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "partial-390-dark",
+                "entry_route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-partial-390-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "partial-390-light",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[390-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[390-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "partial-390-light",
+            "entry_route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview"
+          },
+          "artifacts": [
+            {
+              "id": "partial-390-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/partial-390-light.png",
+              "sha256": "f522607d2406e1dc964a7bd4dd2b95bcea6759d28ed45d8b8f989be533fa85ca",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[390-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "partial-390-light",
+                "entry_route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-populated-1366-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "populated-1366-dark",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[1366-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[1366-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "populated-1366-dark",
+            "entry_route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview"
+          },
+          "artifacts": [
+            {
+              "id": "populated-1366-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/populated-1366-dark.png",
+              "sha256": "77ddfd49ae9745fcf86e1f925c1059d23341a7fc818949dff8d5b1efbdc5d1fc",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[1366-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "populated-1366-dark",
+                "entry_route": "/workspaces/2ac194be-5fad-4cb2-82bf-fa162ef11790/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-populated-1366-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "populated-1366-light",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[1366-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[1366-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "populated-1366-light",
+            "entry_route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview"
+          },
+          "artifacts": [
+            {
+              "id": "populated-1366-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/populated-1366-light.png",
+              "sha256": "d4a5e49273b630bd04757151eff433948a2bd9fe88ea16b66b6cf1fea03b0eac",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[1366-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "populated-1366-light",
+                "entry_route": "/workspaces/a990b114-aba8-46c6-bafd-870d71a78031/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-populated-320-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "populated-320-dark",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[320-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[320-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "populated-320-dark",
+            "entry_route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview"
+          },
+          "artifacts": [
+            {
+              "id": "populated-320-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/populated-320-dark.png",
+              "sha256": "f52bae2511c77723ba13e4947e22ad04f0a06cc75baead4fa55b4986d1d3dba1",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[320-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "populated-320-dark",
+                "entry_route": "/workspaces/1f87e68b-9c5e-4fb8-be6e-56de3f8ac008/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-populated-320-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "populated-320-light",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[320-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[320-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "populated-320-light",
+            "entry_route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview"
+          },
+          "artifacts": [
+            {
+              "id": "populated-320-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/populated-320-light.png",
+              "sha256": "4f686d15c78f1734b4b3d6208b2666fed40bb144d3ced613f8c4b0a3577460dc",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[320-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "populated-320-light",
+                "entry_route": "/workspaces/655e3073-0e65-47d5-9e6f-9cb69e3baf34/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-populated-390-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "populated-390-dark",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[390-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[390-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "populated-390-dark",
+            "entry_route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview"
+          },
+          "artifacts": [
+            {
+              "id": "populated-390-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/populated-390-dark.png",
+              "sha256": "e6477ab3d01fcf34dad72381c11886882db43fdce7322c5f7fcd6fd23b9f9b7e",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[390-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "populated-390-dark",
+                "entry_route": "/workspaces/85e500cd-9eae-4b1e-afc7-0bfca57f7982/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-06-populated-390-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+          "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/a40d221a2f528e70ff97eac919b549e5dd07ed17"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "populated-390-light",
+            "roles": [
+              "admin"
+            ]
+          },
+          "selected_checks": [
+            "test_returning_home_opens_exact_task_after_partial_read_failure[390-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_returning_home_opens_exact_task_after_partial_read_failure[390-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/returning-home/test_returning.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/returning-home/test_returning.py",
+          "artifact": "docs/acceptance/assets/returning-home/ux-06-results.json",
+          "browser": {
+            "route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "admin",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "populated-390-light",
+            "entry_route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview"
+          },
+          "artifacts": [
+            {
+              "id": "populated-390-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/returning-home/captures/populated-390-light.png",
+              "sha256": "5f0a9a5fdaaaaac81325dddb7332e006fc129dff5856640038b41d34ea4a524b",
+              "commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "source_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "tested_commit": "a40d221a2f528e70ff97eac919b549e5dd07ed17",
+              "tested_tree": "72840737c140aa68b49b3fcfdc5015a9944f9925",
+              "source_binding_sha256": "ce4b1e6be9f990974c1ea735dd4e47db697a02566d7c397d9c8dab2a689d06a1",
+              "check_ids": [
+                "test_returning_home_opens_exact_task_after_partial_read_failure[390-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "admin",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "populated-390-light",
+                "entry_route": "/workspaces/3ca1a2af-2092-4ecf-951f-745e0de473ae/overview"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Implementation complete: returning Home prioritizes recorded decisions, next action, work in focus and personal open tasks; partial/forbidden sources remain unknown rather than false zero. Mission-source failure no longer leaves the focus section in a permanent loading state. Populated/partial-failure/return-route evidence remains Codex-owned. Verified assigned Task navigation and Back, recovery from partial Home read failure, suppression of unavailable counts and role-appropriate viewer navigation across the desktop and two mobile widths in both themes."
     },
     "UX-07": {
       "status": "in_progress",
