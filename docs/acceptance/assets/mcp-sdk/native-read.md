@@ -13,3 +13,7 @@ AGENTIC_COMPANY_DB_BOOTSTRAP=true PYTHONPATH=apps/api:scripts:apps/api/tests pyt
 ```
 
 This evidence is scoped to the original TOOL-04 contract. Final acceptance also needs its documentation and native research/document compatibility gates.
+
+## Revalidation after the repository transfer
+
+Source `9cbe76a1a62fdcf301e387245a9dcb24a2c86d31`, tree `6f430f29f48a61d647d874cdb95ed0b6ba1d2cec`, was checked in a disposable SQLite API fixture. All 32 cases across native MCP invocation, registry, standalone research and document delivery, and provider egress passed, with zero skipped, in 25.40 seconds. No MCP endpoint was configured for the standalone research and document cases. Strict MkDocs also passed. This preserves the bounded TOOL-04 result and leaves independent full protocol acceptance open.
