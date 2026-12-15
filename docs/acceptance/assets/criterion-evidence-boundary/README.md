@@ -13,3 +13,7 @@ python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py /tmp/
 ```
 
 [Machine-readable results and earlier failures](results.json)
+
+## Revalidation after the repository transfer
+
+Source `ab616c177d8cc0a1d679de9d1c5df423a855262b`, tree `32ff6da7d05d8d1bcd5477fd38caa927ac2abbd3`. The updated integration retained the criterion evidence documentation in the canonical Company README. All 27 SQLite API, QA and Mission approval cases passed with zero skipped. The six restricted PostgreSQL cases also passed with zero skips, including genuine signed Task QA and revised test identity checks.
