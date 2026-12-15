@@ -30,6 +30,16 @@ REVOKE UPDATE, DELETE ON TABLE routine_run_admissions, routine_output_candidates
 GRANT SELECT ON TABLE mission_task_native_admissions, mission_task_native_continuations TO agentic_company_model_worker;
 REVOKE ALL ON FUNCTION public.agentic_company_task_native_current(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.agentic_company_task_native_current(text,text) TO agentic_company_model_worker;
+REVOKE UPDATE, DELETE ON TABLE parent_document_consultations FROM agentic_company_api;
+GRANT SELECT, INSERT ON TABLE parent_document_consultations TO agentic_company_api;
+-- Protected functions regain default PUBLIC EXECUTE after a no-ACL restore.
+REVOKE ALL ON FUNCTION public.agentic_company_parent_doc_proof(text,text,text,text),
+  public.agentic_company_parent_doc_context(text,text),
+  public.agentic_company_parent_doc_current(text,text),
+  public.agentic_company_claim_advisory_without_document(text,text,text,text,text,integer,integer) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.agentic_company_parent_doc_proof(text,text,text,text), public.agentic_company_parent_doc_context(text,text) TO agentic_company_api;
+GRANT EXECUTE ON FUNCTION public.agentic_company_parent_doc_context(text,text) TO agentic_company_advisory_worker;
+GRANT EXECUTE ON FUNCTION public.agentic_company_parent_doc_current(text,text) TO agentic_company_model_worker;
 REVOKE ALL ON FUNCTION public.agentic_company_native_sources_current(text,text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.agentic_company_native_direct_sources(text,text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.agentic_company_native_origin_pin(text,text) FROM PUBLIC;
