@@ -1,5 +1,7 @@
 # Master phase roadmap
 
+> **Product direction update — 2026-12-14:** Read [Workrooms and capability composition](WORKROOMS.md) before interpreting P09–P11. Workrooms are composed experiences; reusable domain modules own capabilities. The original App/Studio package descriptions and machine catalog below remain the baseline until scoped contract reconciliation; do not activate conflicting packets. No gate, dependency, runtime or acceptance is changed by this documentation update.
+
 This is the readable view of [master-program.json](master-program.json). IDs are separate from existing canonical phases. For execution rules and activation see [master authority](README.md) and [Codex handoff](CODEX_HANDOFF.md). All new expansion packages begin planned / NOT_RUN. Exact implementation paths, locks, tests and child-card dependencies are frozen after source audit using [the packet template](WORK_PACKET.md).
 
 | Phase | Program | Depends on | Work breakdown |
@@ -18,6 +20,14 @@ This is the readable view of [master-program.json](master-program.json). IDs are
 | MASTER-P11 | Specialized Studios and Marketplace | MASTER-P04, MASTER-P05, MASTER-P06, MASTER-P08, MASTER-P10 | 7 expansion packages |
 
 Dependencies are outcome-level entry gates, not an instruction to run unrelated tasks serially. P00 has priority; after readiness, independent design/runtime work may proceed in parallel with explicit ownership. Preserve exact original dependencies within delegated programs. No new master phase can be accepted merely because its documents or child-card list exist.
+
+## Cross-cutting governance direction
+
+See [GOV-01–07: Centralized policy and access management](GOVERNANCE.md). Reuse A-02, existing identity, grants, budgets and enforcement; maintain native P00 gates. Evaluate existing policy engines and management planes, prove a second gateway consumer, and only then consider a standalone companion. This supplemental scope is not a new counted phase or a modification of accepted evidence.
+
+## Ecosystem separation roadmap
+
+[ECO-00–05](ECOSYSTEM.md) coordinate documentation, stable native integration seams and future independent products. These are supplemental coordination gates, not additional canonical cards or permission to bypass P00.
 
 ## MASTER-P00 — Original Agentic Company Core
 
