@@ -18,3 +18,7 @@ Recorded 2026-12-14. This register extends the [existing decisions](../DECISIONS
 | ECO-ADR-12 | Proposed | New repository source licensing, public contribution policy and distribution | Review licenses before source publication; no assumed legal clearance or partnership |
 
 Any new or disputed decision is proposed until reviewed. Reference the exact commit, affected contracts, alternatives and acceptance/rollback consequences in a future ADR. No new runtime work is activated.
+
+## Repository ownership execution
+
+ECO-ADR-02 preserved the personal repository pending a separately approved transfer. The owner subsequently approved the native GitHub transfer. The application now resides at `EA-Agentic/company` with its original repository ID, Git history, Issues and PRs. The bootstrap remains separately preserved. See [Integration Record](INTEGRATION_RECORD.md).

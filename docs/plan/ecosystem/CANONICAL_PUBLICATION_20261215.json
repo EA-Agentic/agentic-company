@@ -1,0 +1,711 @@
+{
+  "browser_validation": [
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 7,
+        "images": [
+          {
+            "alt": "EA Agentic Platform \u2014 Open Infrastructure for the Agentic Era",
+            "naturalWidth": 1200,
+            "renderedWidth": 846
+          },
+          {
+            "alt": "Five products with optional integration contracts; target architecture",
+            "naturalWidth": 1000,
+            "renderedWidth": 846
+          }
+        ],
+        "scrollWidth": 846,
+        "width": 846
+      },
+      "repo": "organization",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 7,
+        "images": [
+          {
+            "alt": "EA Agentic Platform \u2014 Open Infrastructure for the Agentic Era",
+            "naturalWidth": 1200,
+            "renderedWidth": 846
+          },
+          {
+            "alt": "Five products with optional integration contracts; target architecture",
+            "naturalWidth": 1000,
+            "renderedWidth": 846
+          }
+        ],
+        "scrollWidth": 846,
+        "width": 846
+      },
+      "repo": "organization",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 7,
+        "images": [
+          {
+            "alt": "EA Agentic Platform \u2014 Open Infrastructure for the Agentic Era",
+            "naturalWidth": 1200,
+            "renderedWidth": 292
+          },
+          {
+            "alt": "Five products with optional integration contracts; target architecture",
+            "naturalWidth": 1000,
+            "renderedWidth": 292
+          }
+        ],
+        "scrollWidth": 292,
+        "width": 292
+      },
+      "repo": "organization",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "mobile"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 7,
+        "images": [
+          {
+            "alt": "EA Agentic Platform \u2014 Open Infrastructure for the Agentic Era",
+            "naturalWidth": 1200,
+            "renderedWidth": 292
+          },
+          {
+            "alt": "Five products with optional integration contracts; target architecture",
+            "naturalWidth": 1000,
+            "renderedWidth": 292
+          }
+        ],
+        "scrollWidth": 292,
+        "width": 292
+      },
+      "repo": "organization",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "mobile"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 7,
+        "images": [
+          {
+            "alt": "EA Agentic Platform \u2014 Open Infrastructure for the Agentic Era",
+            "naturalWidth": 1200,
+            "renderedWidth": 838
+          },
+          {
+            "alt": "Five products with optional integration contracts; target architecture",
+            "naturalWidth": 1000,
+            "renderedWidth": 838
+          }
+        ],
+        "scrollWidth": 838,
+        "width": 838
+      },
+      "repo": "platform",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 7,
+        "images": [
+          {
+            "alt": "EA Agentic Platform \u2014 Open Infrastructure for the Agentic Era",
+            "naturalWidth": 1200,
+            "renderedWidth": 838
+          },
+          {
+            "alt": "Five products with optional integration contracts; target architecture",
+            "naturalWidth": 1000,
+            "renderedWidth": 838
+          }
+        ],
+        "scrollWidth": 838,
+        "width": 838
+      },
+      "repo": "platform",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 7,
+        "images": [
+          {
+            "alt": "EA Agentic Platform \u2014 Open Infrastructure for the Agentic Era",
+            "naturalWidth": 1200,
+            "renderedWidth": 324
+          },
+          {
+            "alt": "Five products with optional integration contracts; target architecture",
+            "naturalWidth": 1000,
+            "renderedWidth": 324
+          }
+        ],
+        "scrollWidth": 324,
+        "width": 324
+      },
+      "repo": "platform",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "mobile"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 7,
+        "images": [
+          {
+            "alt": "EA Agentic Platform \u2014 Open Infrastructure for the Agentic Era",
+            "naturalWidth": 1200,
+            "renderedWidth": 324
+          },
+          {
+            "alt": "Five products with optional integration contracts; target architecture",
+            "naturalWidth": 1000,
+            "renderedWidth": 324
+          }
+        ],
+        "scrollWidth": 324,
+        "width": 324
+      },
+      "repo": "platform",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "mobile"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "AI Gateway \u2014 Governed connectivity for models, tools and agents.",
+            "naturalWidth": 1200,
+            "renderedWidth": 838
+          },
+          {
+            "alt": "AI Gateway conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 838
+          }
+        ],
+        "scrollWidth": 838,
+        "width": 838
+      },
+      "repo": "gateway",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "AI Gateway \u2014 Governed connectivity for models, tools and agents.",
+            "naturalWidth": 1200,
+            "renderedWidth": 838
+          },
+          {
+            "alt": "AI Gateway conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 838
+          }
+        ],
+        "scrollWidth": 838,
+        "width": 838
+      },
+      "repo": "gateway",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "AI Gateway \u2014 Governed connectivity for models, tools and agents.",
+            "naturalWidth": 1200,
+            "renderedWidth": 324
+          },
+          {
+            "alt": "AI Gateway conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 324
+          }
+        ],
+        "scrollWidth": 324,
+        "width": 324
+      },
+      "repo": "gateway",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "mobile"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "AI Gateway \u2014 Governed connectivity for models, tools and agents.",
+            "naturalWidth": 1200,
+            "renderedWidth": 324
+          },
+          {
+            "alt": "AI Gateway conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 324
+          }
+        ],
+        "scrollWidth": 324,
+        "width": 324
+      },
+      "repo": "gateway",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "mobile"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Security Fabric \u2014 Trust enforced at every boundary.",
+            "naturalWidth": 1200,
+            "renderedWidth": 838
+          },
+          {
+            "alt": "Security Fabric conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 838
+          }
+        ],
+        "scrollWidth": 838,
+        "width": 838
+      },
+      "repo": "security-fabric",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Security Fabric \u2014 Trust enforced at every boundary.",
+            "naturalWidth": 1200,
+            "renderedWidth": 838
+          },
+          {
+            "alt": "Security Fabric conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 838
+          }
+        ],
+        "scrollWidth": 838,
+        "width": 838
+      },
+      "repo": "security-fabric",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Security Fabric \u2014 Trust enforced at every boundary.",
+            "naturalWidth": 1200,
+            "renderedWidth": 324
+          },
+          {
+            "alt": "Security Fabric conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 324
+          }
+        ],
+        "scrollWidth": 324,
+        "width": 324
+      },
+      "repo": "security-fabric",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "mobile"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Security Fabric \u2014 Trust enforced at every boundary.",
+            "naturalWidth": 1200,
+            "renderedWidth": 324
+          },
+          {
+            "alt": "Security Fabric conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 324
+          }
+        ],
+        "scrollWidth": 324,
+        "width": 324
+      },
+      "repo": "security-fabric",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "mobile"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Context Engine \u2014 Governed context with durable provenance.",
+            "naturalWidth": 1200,
+            "renderedWidth": 838
+          },
+          {
+            "alt": "Context Engine conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 838
+          }
+        ],
+        "scrollWidth": 838,
+        "width": 838
+      },
+      "repo": "context-engine",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Context Engine \u2014 Governed context with durable provenance.",
+            "naturalWidth": 1200,
+            "renderedWidth": 838
+          },
+          {
+            "alt": "Context Engine conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 838
+          }
+        ],
+        "scrollWidth": 838,
+        "width": 838
+      },
+      "repo": "context-engine",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Context Engine \u2014 Governed context with durable provenance.",
+            "naturalWidth": 1200,
+            "renderedWidth": 324
+          },
+          {
+            "alt": "Context Engine conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 324
+          }
+        ],
+        "scrollWidth": 324,
+        "width": 324
+      },
+      "repo": "context-engine",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "mobile"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Context Engine \u2014 Governed context with durable provenance.",
+            "naturalWidth": 1200,
+            "renderedWidth": 324
+          },
+          {
+            "alt": "Context Engine conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 324
+          }
+        ],
+        "scrollWidth": 324,
+        "width": 324
+      },
+      "repo": "context-engine",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "mobile"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Model Engine \u2014 The local and self-hosted model lifecycle.",
+            "naturalWidth": 1200,
+            "renderedWidth": 838
+          },
+          {
+            "alt": "Model Engine conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 838
+          }
+        ],
+        "scrollWidth": 838,
+        "width": 838
+      },
+      "repo": "model-engine",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Model Engine \u2014 The local and self-hosted model lifecycle.",
+            "naturalWidth": 1200,
+            "renderedWidth": 838
+          },
+          {
+            "alt": "Model Engine conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 838
+          }
+        ],
+        "scrollWidth": 838,
+        "width": 838
+      },
+      "repo": "model-engine",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "desktop"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(255, 255, 255)",
+        "darkScheme": false,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Model Engine \u2014 The local and self-hosted model lifecycle.",
+            "naturalWidth": 1200,
+            "renderedWidth": 324
+          },
+          {
+            "alt": "Model Engine conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 324
+          }
+        ],
+        "scrollWidth": 324,
+        "width": 324
+      },
+      "repo": "model-engine",
+      "status": "PASSED",
+      "theme": "light",
+      "viewport": "mobile"
+    },
+    {
+      "measurement": {
+        "bg": "rgb(13, 17, 23)",
+        "darkScheme": true,
+        "headings": 9,
+        "images": [
+          {
+            "alt": "Model Engine \u2014 The local and self-hosted model lifecycle.",
+            "naturalWidth": 1200,
+            "renderedWidth": 324
+          },
+          {
+            "alt": "Model Engine conceptual architecture",
+            "naturalWidth": 900,
+            "renderedWidth": 324
+          }
+        ],
+        "scrollWidth": 324,
+        "width": 324
+      },
+      "repo": "model-engine",
+      "status": "PASSED",
+      "theme": "dark",
+      "viewport": "mobile"
+    }
+  ],
+  "destination_receipts": {
+    "context-engine": {
+      "before": "69c325aed6b9908ce7041eba07b4ea4597f2189f",
+      "canonical": "4220f0b115e581ede9df18ed4f82e071c3d5074e",
+      "changed_paths": [
+        "README.md"
+      ],
+      "head": "498f6aa54c80e1bd06de919a0a9e0333a5993a35",
+      "merged": "842398be8e71ab587a7599385837a92a8427a0b4",
+      "pr": "https://github.com/EA-Agentic/context-engine/pull/2",
+      "prior_provenance": "6a6db900e01502752e44572762f61c670ce2c71f",
+      "readme": "README.md",
+      "readme_blob": "b28788e3b6ca41fa720b2fbe539cf70b3a01057b",
+      "repository": "EA-Agentic/context-engine",
+      "topic_removed": true,
+      "workflow_files": []
+    },
+    "gateway": {
+      "before": "05d0bceebab262a8c67311f23b86e617e9782af1",
+      "canonical": "4220f0b115e581ede9df18ed4f82e071c3d5074e",
+      "changed_paths": [
+        "README.md"
+      ],
+      "head": "02ded5f88de8364c0aca76ceb267b89b612d85d6",
+      "merged": "633f8a44cacba34ea70a6153b981a719ce0c8a71",
+      "pr": "https://github.com/EA-Agentic/gateway/pull/2",
+      "prior_provenance": "6a6db900e01502752e44572762f61c670ce2c71f",
+      "readme": "README.md",
+      "readme_blob": "fb991dfb22da2e41ea63f8b0b9315d278804b0eb",
+      "repository": "EA-Agentic/gateway",
+      "topic_removed": true,
+      "workflow_files": []
+    },
+    "model-engine": {
+      "before": "8e1d9bdaa6344e5574cb9fc25e91dfc247f3e316",
+      "canonical": "4220f0b115e581ede9df18ed4f82e071c3d5074e",
+      "changed_paths": [
+        "README.md"
+      ],
+      "head": "a9868274c5c2ef9d8883c9e2a37374734f621b61",
+      "merged": "6b426b8443adb3e69146536bcb851d04f6bd95e3",
+      "pr": "https://github.com/EA-Agentic/model-engine/pull/2",
+      "prior_provenance": "6a6db900e01502752e44572762f61c670ce2c71f",
+      "readme": "README.md",
+      "readme_blob": "3473ecdf5bb421f51f818048dd872450fbdae84b",
+      "repository": "EA-Agentic/model-engine",
+      "topic_removed": true,
+      "workflow_files": []
+    },
+    "organization": {
+      "before": "2aecb3611ac1b3abef8fd9f8461d226d13ad6e91",
+      "canonical": "4220f0b115e581ede9df18ed4f82e071c3d5074e",
+      "changed_paths": [
+        "profile/README.md"
+      ],
+      "head": "3d281aa7743d398b3fd65de4e957ed0ac7b3d629",
+      "merged": "e066a95a396e9f511a72d7fd91854398f99e2109",
+      "pr": "https://github.com/EA-Agentic/.github/pull/2",
+      "prior_provenance": "55b26015a6d327bbb2cfc3410a950a5e39c2b614",
+      "readme": "profile/README.md",
+      "readme_blob": "b7f8273d8671d582905cd5d7326261e86bfc28ac",
+      "repository": "EA-Agentic/.github",
+      "topic_removed": true,
+      "workflow_files": []
+    },
+    "platform": {
+      "before": "b9e1eb466803da2f6b658062c616bc78a8273169",
+      "canonical": "4220f0b115e581ede9df18ed4f82e071c3d5074e",
+      "changed_paths": [
+        "README.md"
+      ],
+      "head": "4d9f2ba4387a357d57edbffec399955ea962ac99",
+      "merged": "e48da80bbe9b1810a630bd291d913585b2475153",
+      "pr": "https://github.com/EA-Agentic/platform/pull/2",
+      "prior_provenance": "6a6db900e01502752e44572762f61c670ce2c71f",
+      "readme": "README.md",
+      "readme_blob": "5493762e523003711991dc437e7445fba3172d49",
+      "repository": "EA-Agentic/platform",
+      "topic_removed": true,
+      "workflow_files": []
+    },
+    "security-fabric": {
+      "before": "83c9b231b702c545acaab5b682e76b1bb9d5da98",
+      "canonical": "4220f0b115e581ede9df18ed4f82e071c3d5074e",
+      "changed_paths": [
+        "README.md"
+      ],
+      "head": "5252641dbcf84c64dd45bd474a238b0d4bcd9eaa",
+      "merged": "2dbd21ff841c90c23f7f7f80cf349b5203082b0a",
+      "pr": "https://github.com/EA-Agentic/security-fabric/pull/2",
+      "prior_provenance": "6a6db900e01502752e44572762f61c670ce2c71f",
+      "readme": "README.md",
+      "readme_blob": "6d63a324145600ee4072ce92646bae06d4453a78",
+      "repository": "EA-Agentic/security-fabric",
+      "topic_removed": true,
+      "workflow_files": []
+    }
+  },
+  "initial_browser_validation": {
+    "reason": "Image selector read the wrong DOM property in the validation harness. The corrected rerun covers all 24 checks.",
+    "status": "FAIL"
+  },
+  "privileged_policy_comparison": "NOT_RUN",
+  "readme_assets_unchanged": 12,
+  "source": "4220f0b115e581ede9df18ed4f82e071c3d5074e",
+  "topic_branches_deleted_after_ancestry": 6,
+  "unique_checked_links": 38
+}
