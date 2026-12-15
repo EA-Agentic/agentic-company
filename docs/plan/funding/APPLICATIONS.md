@@ -34,3 +34,38 @@ Private register fields: application key, program source and check date, eligibl
 Screen the Qoder and OpenAI personal/OSS routes first, then Kimi if the owner chooses a genuine community commitment. Treat OpenRouter as referral-blocked until genuine startup status and an approved referral are verified. Check the Alibaba time-sensitive campaign before its stated 2026-12-31 credit-issue window closes only if the owner has a real eligible use case and agrees to its billing terms; do not incur spend for rebates.
 
 Refresh shortlist public criteria on 2027-01-14 or earlier if the owner requests submission, provider rules change or a deadline approaches. The published NLnet cut-off is informational while the track is on hold. Follow-up happens only under the provider's rules and confirmed owner authorization.
+
+## First route work packet
+
+The following is a reusable internal field map for APP-QOD-01; it does not include actual applicant data or confidential form answers. The [official Developer Pass rules](https://docs.qoder.com/events/opensource) were read again on 2026-12-15. If the owner selects a different route, keep this on hold and use the equivalent checklist. No submission is authorized by preparation.
+
+| Official field or gate | Public preparation | Required private confirmation |
+| --- | --- | --- |
+| GitHub profile | Public repository history and account attribution in [PUB-13](EVIDENCE.md#requirement-specific-public-activity-receipt). | Applicant controls the profile; verify visible account age of at least two years and good standing. |
+| Personal Qoder email | No account email stored in Git. | Correct personal account, actual supported region and permitted personal use; confirm age, account standing and prior award status. |
+| Representative repository | [Company](https://github.com/EA-Agentic/company), active alpha under Apache-2.0. Use only one unless more genuine maintained repositories demonstrate fit. | Applicant reviews actual participation and disclosure. |
+| Contribution type and description | Consider the discretionary small OSS/developer-tool track, not a numerical threshold. Project overview and technical proof: [public package](EVIDENCE.md#public-package). | Confirm actual role, responsibility and AI assistance; review exact answers. |
+| Usage plan | Personal coding-tool use for public maintenance: one bounded MCP regression case, one scoped authority/evidence case, and documentation updates, subject to project gates. | Measure a representative session and actual native credit debit before forecasting; agree to limited scope and spend cutoff. No standalone API, resale or shared organization quota. |
+| Approval | No authorization to submit is recorded. | Owner reviews final private answer bundle and authorizes this exact destination/revision. |
+
+Do not treat the first packet as form completion. Qoder's free/unpaid account offer is limited to one month; an existing paid personal account may instead receive an add-on valid three months. Both have 20,000 credits; native credits cannot be equated to API tokens. Published review target is five to seven business days with approved-applicant notification only. An award can take effect automatically upon approval, so owner review of eligibility, existing billing and provider terms must occur **before submission**. No credit entitlement is assumed and no account action occurred.
+
+### Workload forecast worksheet
+
+Use a representative approved maintenance session, not a generic token multiplier. Record fixture revision, number of requests, duration, observed native credit debit, meter source and excluded charges. Forecast credit consumption as the sum of (measured native credit debit per task class × approved repeats), plus a separately labeled contingency. For API routes, calculate input/output/cached tokens by published unit price and add independently priced fees; for infrastructure use observed CPU/GPU hours and priced SKU/region, including storage, egress and taxes if applicable. Unmeasured rows remain unknown rather than zero. Current authorized real spend and credit allocation are both zero.
+
+The first candidate workload is a synthetic reproducibility/maintenance sequence using the pinned [technical receipts](EVIDENCE.md#public-package). Codex may rerun local checks only under existing validation ownership; no model, cloud or third-party calls are needed to verify the existing fixtures. Provider-native usage measurement requires a separately approved eligible account and billing arrangement.
+
+### Private register operational template
+
+Create entries in the owner's restricted register, not in this public repository. All values are initially unset unless verified. The event chain must retain the actual source record and time zone.
+
+| Record | Required fields before state transition |
+| --- | --- |
+| Screening | Route ID, current rule date, private verified subject reference, account/region/workload gates, public evidence revision, redacted verdict. |
+| Package approval | Exact reviewed private package digest, approver, approval date, destination, disclosure scope, billing cutoff and authorization reference. |
+| Submission | Actual acknowledgement/receipt reference, timestamp, package digest, provider schedule, next follow-up, private record location. |
+| Response or closure | Response timestamp, status, next action, renewal/closure date, receipt reference, owner decision. No response is not a rejection or an award. |
+| Award and activation | Official issued receipt, authorized beneficiary, units, grant and expiry time zone, permitted usage, restrictions, separate custodian and activation/cutoff decision. No new allocation without the controls in [Evidence](EVIDENCE.md#allocation-expiration-and-usage-policy). |
+
+For Qoder, only schedule a real follow-up after the actual submission timestamp; check the stated business-day window and do not send repeated messages when the program only notifies successful applicants. No application lifecycle entry has advanced to screened, approved, submitted, offered or activated. The template is preparation for FUND-07-02, FUND-07-03 and FUND-08-03, not completion of those acceptance criteria.

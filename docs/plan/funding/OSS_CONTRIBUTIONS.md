@@ -29,3 +29,19 @@ Potential next topics are a terminology/flow guide for issuer configuration, DCR
 5. Contribute follow-up maintenance only where it serves the upstream project. Avoid duplicate PRs, unrelated refactors and metric-driven work. Keep contribution evidence separate from partnership claims.
 
 This review records candidate selection only. No upstream assignment, comment, implementation, PR, merge or relationship was created for FUND.
+
+## Focused scope preflight
+
+Rechecked the tracker on 2026-12-15: #6034 is still open, unassigned, non-triage and has no comments; a fresh PR search containing the issue number returned no match. The upstream main remains `7e8c1a31afd32dc372573d57e5477f9742c8361d`. Recheck for semantic overlap, assignment and maintainer scope just before any outward action.
+
+Read [the DCR guide at the examined revision](https://github.com/IBM/mcp-context-forge/blob/7e8c1a31afd32dc372573d57e5477f9742c8361d/docs/docs/manage/dcr.md) and [the migration](https://github.com/IBM/mcp-context-forge/blob/7e8c1a31afd32dc372573d57e5477f9742c8361d/mcpgateway/alembic/versions/7ab59991e017_fix_oauth_tokens_unique_constraint.py) against the three documentation items in the issue:
+
+- Index explanation: distinguish the legacy explicit unique index on the application-user key from the replacement unique constraint and its backing index; preserve the prior provider-user key history. Clarify the dialect context without asserting a new migration.
+- Manual SQL examples: clarify that the examples are operator-selected remediation, whereas downgrade code detects conflicting provider-user pairs before changing constraints; the migration does not automatically delete tokens. Keep the existing data-loss warning and review examples only on a disposable synthetic fixture.
+- Error text: use the actual RuntimeError prefix, `Cannot downgrade migration 7ab59991e017`; confirm final wording against current code.
+
+**Proposed constrained deliverable:** one documentation-only change to `docs/docs/manage/dcr.md`. This is a scope proposal, not a patch or a claim that the larger issue is fixed. Do not change historical migration logic, token data, runtime behavior or public security posture. Use `Refs #6034` rather than a closing reference for this subset. Upstream maintainers must agree on partial scope before implementation. They may prefer another contributor or request a split issue.
+
+**Unsent coordination draft:** Would a small documentation-only PR for the three DCR guide clarifications in #6034 be useful as an independent first step? I would keep migration refactoring and test-helper changes out of that PR, retain the downgrade data-loss warning, and validate the documentation against the actual migration. Please let me know if this scope is already being handled or should be split into another issue.
+
+If authorized and accepted, the actual contributor works in a clean upstream checkout, rechecks paths, authors the focused diff, runs upstream documentation validation and any maintainer-selected lint/test commands, records exact command receipts, personally reviews the change and signs the DCO. No comment, assignment, fork, PR, sign-off or test was performed by this preflight. FUND-04-03 remains blocked until a genuine merged contribution is recorded.
