@@ -43,6 +43,14 @@ nav:
           - App and Studio architecture: plan/master/ARCHITECTURE.md
           - Codex execution: plan/master/CODEX_HANDOFF.md
           - Work packet: plan/master/WORK_PACKET.md
+      - AI funding and OSS support:
+          - Program overview: plan/funding/README.md
+          - Phase roadmap: plan/funding/ROADMAP.md
+          - Opportunity register: plan/funding/OPPORTUNITIES.md
+          - Eligibility: plan/funding/ELIGIBILITY.md
+          - Upstream contribution: plan/funding/OSS_CONTRIBUTIONS.md
+          - Application preparation: plan/funding/APPLICATIONS.md
+          - Evidence and credit governance: plan/funding/EVIDENCE.md
       - Branch integration: plan/INTEGRATION.md
       - Execution assurance: plan/EXECUTION_ASSURANCE.md
       - Visual target checkpoint: plan/VISUAL_TARGET.md

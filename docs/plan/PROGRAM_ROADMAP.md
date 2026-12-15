@@ -12,6 +12,10 @@ This is the program-level execution index, not a rewrite of the original backlog
 
 The owner identifies UI/UX clarity and professional brand presentation as a top product priority and requests a complete redesign plan after expressing dissatisfaction with the previous overall result. The [supplemental product design program](../design/next/README.md) defines 12 phases, 64 source-development cards and 12 separate Codex gates, with 32 screen contracts, 16 journeys, 24 component contracts, proposed tokens, four visual blueprints and updated repository design skills. All future entries are planned / NOT_RUN. The [source mapping](../design/next/BASELINE_AUDIT.md#canonical-program-mapping) preserves the original 171-card denominator, existing acceptance, historical FND-05 records and open #114 follow-up. This plan is not a production redesign, a new milestone or an activation of the paused Memory program. Read [the detailed roadmap](../design/next/ROADMAP.md) before future assignments.
 
+## AI funding and OSS support
+
+The [FUND program](funding/README.md) tracks credits, grants, sponsorship, upstream contribution and application readiness for EA Agentic. Its [eight-phase roadmap](funding/ROADMAP.md) and [progress ledger](funding/funding-progress.json) have a separate denominator and evidence contract. The 171 canonical cards, historical snapshots and acceptance decisions remain intact. External applications, provider contact, billing activation and claims require owner approval.
+
 ## Milestones
 
 ### Planned Native Memory expansion

@@ -198,6 +198,8 @@ P09–P11 labels reflect the [Workrooms direction](https://github.com/EA-Agentic
 
 [EA Agentic Platform](https://github.com/EA-Agentic/platform) coordinates the companion products and their integration contracts. The [organization overview](https://github.com/EA-Agentic) shows which products are concepts and where the Company source lives. The [repository transfer record](docs/plan/ecosystem/INTEGRATION_RECORD.md) records the verified source migration and the preserved bootstrap.
 
+See the [EA Agentic funding and OSS support program](docs/plan/funding/README.md) for official opportunity research, contribution plans and application readiness.
+
 ## Documentation
 
 | Topic | Guide |

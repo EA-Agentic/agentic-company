@@ -58,3 +58,5 @@ The README includes the new Workroom model, four source diagrams and updated her
 ## Ecosystem scope refinement — 2026-12-14
 
 The owner prioritizes BRAND-01, BRAND-02, BRAND-03 and BRAND-04, with BRAND-08 in parallel. BRAND-05 is deferred, BRAND-06 optional with real captures only, and BRAND-07/09/10 paused. See the [ecosystem branding record](../plan/ecosystem/branding/README.md) for proposed family visuals and the [research matrix](../plan/ecosystem/research/COMPETITIVE_RESEARCH.md). The historical table above remains a baseline; current priority overrides it without modifying any acceptance evidence. Existing Company branding remains intact.
+
+The [FUND program](../plan/funding/README.md) owns funding research and application preparation. BRAND-10 remains paused in its original scope. Funding briefs may use verified existing brand assets under the current priorities above.
