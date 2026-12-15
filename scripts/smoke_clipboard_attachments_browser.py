@@ -18,6 +18,8 @@ def check(base: str, workspace_id: str, chrome: str):
             home = f"{base.rstrip('/')}/workspaces/{workspace_id}/overview"
             page.goto(home, wait_until="networkidle")
             composer = page.get_by_role("textbox", name="Ask the Assistant")
+            controls = page.locator("summary").filter(has_text="Context & files")
+            controls.click()
             project = page.get_by_role("combobox", name="Project context", exact=True)
             expect(project).to_have_value("")
             option = project.locator('option[value]:not([value=""])').first
@@ -62,6 +64,8 @@ def check(base: str, workspace_id: str, chrome: str):
             expect(drafts.locator('img')).to_be_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.go_back()
+            if not project.is_visible():
+                controls.click()
             expect(composer).to_have_value('Check the pasted storefront screenshot.')
             expect(project).to_have_value(project_id)
             expect(drafts.locator('img')).to_be_visible()

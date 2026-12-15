@@ -53,7 +53,8 @@ class ChatDispatchOutcome:
 
 def frame_chat_text_messages(session, run, messages, per_call_input, *, project_id, skills=None):
     """Build the same first-call text framing for dispatch and inspection."""
-    messages = list(messages)
+    from agentic_company.native_dependency_inputs import synthesis_messages
+    messages = [*messages, *synthesis_messages(session, run)]
     if run.resume_from_run_id:
         try:
             messages.insert(0, resume_context_message(session, run, project_id=project_id))

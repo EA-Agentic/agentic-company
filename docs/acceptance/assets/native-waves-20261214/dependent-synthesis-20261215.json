@@ -1,0 +1,431 @@
+{
+  "date": "2026-12-15",
+  "timezone": "Asia/Tehran",
+  "scope": "Native reviewed-document dependent wave and synthesis migration 0148",
+  "source": "6b6c8777dc7e893ef1fc54f12eb1d0e0a549d185",
+  "tree": "d91de01900a8f0f62a9b72d3802e4832dc696530",
+  "integrated_develop": "f4edcf77f544fde95e34f6c5272b150548e2c488",
+  "integrated_parent_pr_head": "bc869bea8dec5c3d4111d399d8361856cd06f3ba",
+  "baseline": {
+    "source": "90051deee11d4e157aeaab3e085c0816119cdbf4",
+    "tree": "9448274d503e06765c0156968f3d5fa1c2391f2f",
+    "passed": 32,
+    "failed": 14,
+    "skipped": 0,
+    "failure_selectors": [
+      "apps/api/tests/test_database_process_role.py::test_api_role_cannot_write_migration_history",
+      "apps/api/tests/test_database_process_role.py::test_model_role_denies_missing_read_or_extra_write",
+      "apps/api/tests/test_database_process_role.py::test_native_task_scope_is_reserved_for_the_model_worker",
+      "apps/api/tests/test_database_process_role.py::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-denied-native_origin_pin]",
+      "apps/api/tests/test_database_process_role.py::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-extra-native_direct_sources]",
+      "apps/api/tests/test_database_process_role.py::test_restored_document_proofs_require_exact_process_privileges[agentic_company_model_worker-extra-native_origin_pin]",
+      "apps/api/tests/test_database_process_role.py::test_parent_document_functions_require_exact_process_privileges[agentic_company_api-denied-parent_doc_proof(text,text,text,text)]",
+      "apps/api/tests/test_database_process_role.py::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-denied-parent_doc_current(text,text)]",
+      "apps/api/tests/test_database_process_role.py::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-extra-parent_doc_context(text,text)]",
+      "apps/api/tests/test_database_process_role.py::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-extra-claim_advisory_without_document(text,text,text,text,text,integer,integer)]",
+      "apps/api/tests/test_database_process_role.py::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_api-denied-INSERT]",
+      "apps/api/tests/test_database_process_role.py::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_api-extra-UPDATE]",
+      "apps/api/tests/test_database_process_role.py::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_model_worker-extra-SELECT]",
+      "apps/api/tests/test_parent_document_migration.py::test_migration_with_a_retained_parent_receipt_refuses_downgrade"
+    ]
+  },
+  "fixture": "Disposable SQLite and restricted PostgreSQL with synthetic responses",
+  "recovery": {
+    "status": "PASS",
+    "scope": "Disposable PostgreSQL pg_dump and pg_restore without ACL into a separate container",
+    "retained": "Exact native admission pin bytes and head schema",
+    "reprovisioned_process_roles": 13
+  },
+  "sqlite": {
+    "passed": 68,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 4,
+    "cases": [
+      {
+        "selector": "tests.test_database_process_role::test_role_guard_rejects_invalid_role_name",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_role_guard_cannot_be_satisfied_by_sqlite",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_api_role_cannot_write_migration_history",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_api_role_cannot_read_archive_bytes_or_write_operator_evidence",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_snapshot_worker]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_patch_workers_cannot_reassign_the_requester_or_approver[agentic_company_patch_model_worker]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_model_role_denies_missing_read_or_extra_write",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_native_task_scope_is_reserved_for_the_model_worker",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant0]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant1]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant2]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_model_role_rejects_grants_that_bypass_image_admission[grant3]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_executor_role_rejects_schema_create_or_model_secret_read",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_git_role_rejects_model_read_and_unowned_job_creation",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_qa_role_cannot_approve_or_modify_mission",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_snapshot_role_cannot_read_model_secrets_or_create_drafts",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_planner_role_reads_only_the_settled_plan_projection",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_dispatcher]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_coordinator]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_task_delivery]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_task_coordinator_roles_reject_model_read_and_approval_write[agentic_company_interactions]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_planner_worker]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_advisory_worker]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_model_workflow_roles_reject_ddl_and_checkpoint_migration_write[agentic_company_patch_model_worker]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_candidates]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[routine_output_decisions]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_model_role_rejects_read_authority_for_reviewed_outputs[mission_task_document_returns]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-denied-native_origin_pin]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_api-extra-native_direct_sources]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_model_worker-extra-native_origin_pin]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_restored_document_proofs_require_exact_process_privileges[agentic_company_executor-extra-native_direct_sources]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_api-denied-parent_doc_proof(text,text,text,text)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_advisory_worker-denied-parent_doc_context(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-denied-parent_doc_current(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-extra-parent_doc_context(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_advisory_worker-extra-parent_doc_proof(text,text,text,text)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_parent_document_functions_require_exact_process_privileges[agentic_company_model_worker-extra-claim_advisory_without_document(text,text,text,text,text,integer,integer)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_api-denied-INSERT]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_api-extra-UPDATE]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_advisory_worker-extra-SELECT]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_parent_document_bindings_are_api_owned_and_immutable[agentic_company_model_worker-extra-SELECT]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_api-denied-public.agentic_company_synthesis_material(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_model_worker-denied-public.agentic_company_synthesis_material(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_advisory_worker-extra-public.agentic_company_synthesis_material(text,text)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_api-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_model_worker-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_database_process_role::test_synthesis_functions_require_exact_process_privileges[agentic_company_dispatcher-extra-public.agentic_company_synthesis_inputs(text,text,boolean)]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_migration::test_parent_document_migration_preserves_existing_workspace",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_migration::test_migration_with_a_retained_parent_receipt_refuses_downgrade",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_synthesis_migration::test_synthesis_upgrade_preserves_admissions_and_refuses_to_discard_pins",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_synthesis_migration::test_current_synthesis_functions_expose_only_the_bounded_material_reader[API-True]",
+        "status": "SKIPPED"
+      },
+      {
+        "selector": "tests.test_native_synthesis_migration::test_current_synthesis_functions_expose_only_the_bounded_material_reader[MODEL-True]",
+        "status": "SKIPPED"
+      },
+      {
+        "selector": "tests.test_native_synthesis_migration::test_current_synthesis_functions_expose_only_the_bounded_material_reader[ADVISORY-False]",
+        "status": "SKIPPED"
+      },
+      {
+        "selector": "tests.test_native_synthesis_migration::test_current_synthesis_functions_expose_only_the_bounded_material_reader[INTERACTIONS-False]",
+        "status": "SKIPPED"
+      },
+      {
+        "selector": "tests.test_native_dependent_wave::test_synthesis_consumes_only_current_reviewed_native_document[none-typed_evidence]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_dependent_wave::test_synthesis_consumes_only_current_reviewed_native_document[before-send-typed_evidence]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_dependent_wave::test_synthesis_consumes_only_current_reviewed_native_document[after-send-typed_evidence]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_consultation_uses_exact_reviewed_document[none]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_consultation_uses_exact_reviewed_document[before-claim]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_consultation_uses_exact_reviewed_document[before-publication]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_model_bridge_rechecks_parent_document[none]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_model_bridge_rechecks_parent_document[before-reservation]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_model_bridge_rechecks_parent_document[after-send]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_uses_document_from_an_admitted_delegated_leaf[True]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_gate_migrations::test_work_policy_preserves_populated_schema_and_queryable_outcome_view",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_gate_migrations::test_decision_pause_and_continuation_revisions_round_trip",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_gate_migrations::test_document_return_upgrade_preserves_existing_workspace_and_exact_constraints",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_gate_migrations::test_agent_history_backfills_only_actual_current_generation",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_gate_migrations::test_native_task_admission_upgrade_preserves_workspace_and_prior_document_schema",
+        "status": "PASS"
+      }
+    ]
+  },
+  "postgres": {
+    "passed": 22,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "selector": "tests.test_native_synthesis_migration::test_synthesis_upgrade_preserves_admissions_and_refuses_to_discard_pins",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_synthesis_migration::test_current_synthesis_functions_expose_only_the_bounded_material_reader[API-True]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_synthesis_migration::test_current_synthesis_functions_expose_only_the_bounded_material_reader[MODEL-True]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_synthesis_migration::test_current_synthesis_functions_expose_only_the_bounded_material_reader[ADVISORY-False]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_synthesis_migration::test_current_synthesis_functions_expose_only_the_bounded_material_reader[INTERACTIONS-False]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_dependent_wave::test_synthesis_consumes_only_current_reviewed_native_document[none-typed_evidence]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_dependent_wave::test_synthesis_consumes_only_current_reviewed_native_document[before-send-typed_evidence]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_dependent_wave::test_synthesis_consumes_only_current_reviewed_native_document[after-send-typed_evidence]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_migration::test_parent_document_migration_preserves_existing_workspace",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_migration::test_migration_with_a_retained_parent_receipt_refuses_downgrade",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_consultation_uses_exact_reviewed_document[none]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_consultation_uses_exact_reviewed_document[before-claim]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_consultation_uses_exact_reviewed_document[before-publication]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_model_bridge_rechecks_parent_document[none]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_model_bridge_rechecks_parent_document[before-reservation]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_model_bridge_rechecks_parent_document[after-send]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_parent_document_consultations::test_parent_uses_document_from_an_admitted_delegated_leaf[True]",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_continuation_migration::test_0141_upgrade_restore_and_guard",
+        "status": "PASS"
+      },
+      {
+        "selector": "tests.test_native_continuation_migration::test_0141_restricted_role_access",
+        "status": "PASS"
+      }
+    ]
+  }
+}

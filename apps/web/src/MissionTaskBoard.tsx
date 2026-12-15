@@ -19,6 +19,12 @@ import { SkillImprovementDraft } from './SkillImprovements';
 
 type Props = { workspaceId: string; missionId: string; taskId?: string; navigate: (path: string) => void };
 
+function returnSelectionKey(item: TaskInteraction) {
+  return item.child_return?.evidence_kind === 'reviewed_document'
+    ? `${item.collaboration_id}:${item.child_return.receipt_sha256}`
+    : item.collaboration_id;
+}
+
 export default function MissionTaskBoard({ workspaceId, missionId, taskId, navigate }: Props) {
   const access = useAccess();
   const store = useMissionTasks(workspaceId, missionId);
@@ -184,8 +190,10 @@ export default function MissionTaskBoard({ workspaceId, missionId, taskId, navig
           const purpose = consultPurpose[task.id] ?? ('Investigate: ' + task.title);
           const expected = consultResult[task.id] ?? task.expected_result;
           const verifiedReturns = (delegations[task.id] ?? []).filter(item =>
-            item.kind === 'delegate' && item.return_status === 'verified' && item.child_return?.evidence_kind === 'consultation');
+            item.kind === 'delegate' && item.return_status === 'verified' && (item.child_return?.evidence_kind === 'consultation' || item.child_return?.evidence_kind === 'reviewed_document'));
           const selectedReturn = continuationReturn[task.id] ?? '';
+          const selectedChild = verifiedReturns.find(item => returnSelectionKey(item) === selectedReturn);
+          const selectedDocument = selectedChild?.child_return?.evidence_kind === 'reviewed_document' ? selectedChild : undefined;
           const consultationLimitReached = (task.consultation_count ?? 0) >= (task.consultation_limit ?? 6);
           const note = reviewNotes[task.id] ?? '';
           const reviewIdentity = [task.id, task.version, task.plan_sha256, task.evidence_sha256].join(':');
@@ -348,10 +356,11 @@ export default function MissionTaskBoard({ workspaceId, missionId, taskId, navig
                 {verifiedReturns.length > 0 && <label>Reviewed child return <select
                   value={selectedReturn} onChange={e => setContinuationReturn(v => ({...v, [task.id]: e.target.value}))}>
                   <option value="">No child return</option>
-                  {verifiedReturns.map(item => <option key={item.collaboration_id} value={item.collaboration_id}>
-                    {taskNames[item.child_task_id ?? ''] ?? item.child_task_id?.slice(0, 8) ?? 'Child'} · verified
+                  {verifiedReturns.map(item => <option key={item.collaboration_id} value={returnSelectionKey(item)}>
+                    {taskNames[item.child_task_id ?? ''] ?? item.child_task_id?.slice(0, 8) ?? 'Child'} · {item.child_return?.evidence_kind === 'reviewed_document' ? `document revision ${item.child_return.document_revision}` : 'verified consultation'}
                   </option>)}
                 </select></label>}
+                {selectedReturn && !selectedChild && <p role="status">The selected return changed. Choose the current reviewed return.</p>}
                 {task.consultation_id && task.attempts <= 1 && !selectedReturn &&
                   <p>Choose a verified child return to continue this Task.</p>}
                 <label>Specialist <select value={consultAgent} onChange={e =>
@@ -365,10 +374,11 @@ export default function MissionTaskBoard({ workspaceId, missionId, taskId, navig
                   onChange={e => setConsultResult(v => ({ ...v, [task.id]: e.target.value }))}/></label>
                 <ActionButton permission="edit" disabled={busy || !consultAgent ||
                   (task.consultation_id !== null && task.attempts <= 1 && !selectedReturn) ||
-                  (!!selectedReturn && task.waiting_for_delegated_child_ids.length > 0) || purpose.trim().length < 10 ||
+                  (!!selectedReturn && (!selectedChild || task.waiting_for_delegated_child_ids.length > 0)) ||
+                  (!!selectedDocument && selectedDocument.to_agent_id !== consultAgent) || purpose.trim().length < 10 ||
                   expected.trim().length < 10} onClick={() => void act(async () => {
                     const identity = JSON.stringify([workspaceId, missionId, task.id, task.version,
-                      consultAgent, purpose.trim(), expected.trim(), selectedReturn]);
+                      consultAgent, purpose.trim(), expected.trim(), selectedReturn, selectedDocument?.child_return?.receipt_sha256]);
                     const pending = consultRequests.current.get(task.id);
                     const requestKey = pending?.identity === identity ? pending.requestKey
                       : 'task-' + crypto.randomUUID().replaceAll('-', '');
@@ -378,7 +388,8 @@ export default function MissionTaskBoard({ workspaceId, missionId, taskId, navig
                       request_key: requestKey,
                       to_agent_id: consultAgent, purpose: purpose.trim(),
                       expected_result: expected.trim(),
-                      delegation_return_id: selectedReturn || undefined,
+                      delegation_return_id: selectedChild?.collaboration_id,
+                      expected_document_receipt_sha256: selectedDocument?.child_return?.receipt_sha256,
                     });
                     consultRequests.current.delete(task.id);
                   })}>Consult specialist</ActionButton>
@@ -446,10 +457,14 @@ export default function MissionTaskBoard({ workspaceId, missionId, taskId, navig
                     workspaceId={workspaceId} missionId={missionId} parentId={task.id} parentVersion={task.version}
                     childId={item.child_task_id} childVersion={tasks.find(child=>child.id===item.child_task_id)!.version}
                     collaborationId={item.collaboration_id} onRecorded={()=>{invalidateRelations();void refresh();}}/>}
-                {item.kind === 'delegate' && item.return_status === 'verified' && item.child_return?.evidence_kind==='consultation' &&
+                {item.kind === 'delegate' && item.return_status === 'verified' && item.child_return != null &&
                   task.state === 'active' && <ActionButton permission="edit" type="button"
-                    onClick={() => setContinuationReturn(v => ({...v, [task.id]: item.collaboration_id}))}>
-                    Use this return for parent consultation
+                    onClick={() => {setContinuationReturn(v => ({...v, [task.id]: returnSelectionKey(item)}));
+                      if (item.child_return?.evidence_kind === 'reviewed_document' && item.to_agent_id) {
+                        setSpecialist(v => ({...v, [task.id]: item.to_agent_id!}));
+                      }
+                    }}>
+                    {item.child_return.evidence_kind === 'reviewed_document' ? 'Use reviewed document for parent consultation' : 'Use this return for parent consultation'}
                   </ActionButton>}
                 {item.kind === 'delegate' && item.request_state === 'pending' && item.to_agent_id && <div>
                   <p>Local single-user operator action. Recipient identity is not authenticated.</p>

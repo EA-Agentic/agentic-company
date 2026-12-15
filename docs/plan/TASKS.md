@@ -33,7 +33,7 @@ A suggestion is not a started task. Completion requires recorded evidence for ev
 | [UX-03](tasks-P1.md#ux-03) | Make shell readable and navigation persistent | P1 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [UX-02](tasks-P1.md#ux-02) |
 | [UX-05](tasks-P1.md#ux-05) | Design first-use Home and starter task | P1 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [UX-02](tasks-P1.md#ux-02), [UX-03](tasks-P1.md#ux-03) |
 | [UX-06](tasks-P1.md#ux-06) | Prioritize returning Home decisions and continuation | P1 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [UX-05](tasks-P1.md#ux-05) |
-| [UX-07](tasks-P1.md#ux-07) | Preserve request and attachments across entry paths | P1 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-05](tasks-P1.md#ux-05) |
+| [UX-07](tasks-P1.md#ux-07) | Preserve request and attachments across entry paths | P1 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [UX-05](tasks-P1.md#ux-05) |
 | [UX-09](tasks-P1.md#ux-09) | Compose uniform action readiness from server authority | P1 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-02](tasks-P1.md#ux-02), [API-01](tasks-P1.md#api-01) |
 | [UX-04](tasks-P1.md#ux-04) | Add local page and action command menu | P1 | P2 | done | [FND-02](tasks-P0.md#fnd-02), [UX-03](tasks-P1.md#ux-03) |
 | [API-03](tasks-P2.md#api-03) | Review an exact immutable document revision | P2 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [DEL-01](tasks-P2.md#del-01), [DEL-02](tasks-P2.md#del-02) |
@@ -53,7 +53,7 @@ A suggestion is not a started task. Completion requires recorded evidence for ev
 | [DEL-02](tasks-P2.md#del-02) | Produce a native document draft as a durable output | P2 | P1 | done | [FND-02](tasks-P0.md#fnd-02), [DEL-01](tasks-P2.md#del-01), [RUN-03](tasks-P2.md#run-03), [RUN-04](tasks-P2.md#run-04), [CTX-01](tasks-P2.md#ctx-01) |
 | [DEL-03](tasks-P2.md#del-03) | Separate dependency satisfaction by evidence type | P2 | P1 | done | [FND-02](tasks-P0.md#fnd-02), [DEL-01](tasks-P2.md#del-01), [RUN-02](tasks-P2.md#run-02) |
 | [DEL-04](tasks-P2.md#del-04) | Dispatch ready native tasks under an approved mission policy | P2 | P1 | in_progress | [FND-02](tasks-P0.md#fnd-02), [DEL-03](tasks-P2.md#del-03), [RUN-02](tasks-P2.md#run-02), [RUN-05](tasks-P2.md#run-05) |
-| [DEL-05](tasks-P2.md#del-05) | Return reviewed document outputs from native delegation | P2 | P1 | in_progress | [FND-02](tasks-P0.md#fnd-02), [DEL-02](tasks-P2.md#del-02), [DEL-03](tasks-P2.md#del-03), [API-03](tasks-P2.md#api-03) |
+| [DEL-05](tasks-P2.md#del-05) | Return reviewed document outputs from native delegation | P2 | P1 | done | [FND-02](tasks-P0.md#fnd-02), [DEL-02](tasks-P2.md#del-02), [DEL-03](tasks-P2.md#del-03), [API-03](tasks-P2.md#api-03) |
 | [DEL-06](tasks-P2.md#del-06) | Close the native software delivery path with truthful QA status | P2 | P1 | done | [FND-02](tasks-P0.md#fnd-02), [DEL-01](tasks-P2.md#del-01), [DEL-03](tasks-P2.md#del-03) |
 | [ORG-01](tasks-P2.md#org-01) | Offer native role presets through existing team templates | P2 | P1 | done | [FND-02](tasks-P0.md#fnd-02), [API-01](tasks-P1.md#api-01), [RUN-07](tasks-P2.md#run-07) |
 | [RUN-03](tasks-P2.md#run-03) | Extend the existing loop to sequential authorized read tools | P2 | P1 | done | [FND-02](tasks-P0.md#fnd-02), [RUN-02](tasks-P2.md#run-02) |

@@ -1,0 +1,133 @@
+{
+  "source": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+  "tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+  "web": {
+    "passed": 141,
+    "failed": 0,
+    "skipped": 0,
+    "build_exit": 0
+  },
+  "browser": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 79.727,
+    "cases": [
+      "test_home_to_team_and_back_keeps_unsent_request[320-light]",
+      "test_home_to_team_and_back_keeps_unsent_request[320-dark]",
+      "test_home_to_team_and_back_keeps_unsent_request[390-light]",
+      "test_home_to_team_and_back_keeps_unsent_request[390-dark]",
+      "test_home_to_team_and_back_keeps_unsent_request[1366-light]",
+      "test_home_to_team_and_back_keeps_unsent_request[1366-dark]",
+      "test_partial_upload_and_lost_confirmation_reuse_private_request",
+      "test_expired_editor_session_preserves_unsent_draft_only_for_same_identity",
+      "test_late_saved_request_cannot_open_another_workspaces_thread",
+      "test_clipboard_image_and_home_handoff",
+      "test_confirmed_downgrade_discards_draft_before_editor_access_returns"
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "docs/acceptance/assets/composer-detour/captures/return-1366-dark.png",
+      "sha256": "b66d4c3734dc5e0650b2195d37f35133ec9c3cec7b5680d5d07a2dc91b6ae5f9",
+      "context": {
+        "route": "/workspaces/2fde8559-1d51-4c18-b04d-2d250246b2bb/assistant",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "local_operator",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "return-1366-dark",
+        "entry_route": "/workspaces/2fde8559-1d51-4c18-b04d-2d250246b2bb/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/composer-detour/captures/return-1366-light.png",
+      "sha256": "ab514367f88142bb7055a313d8d5e3afc5e11bca29c9a56a0d65a5c47ac3efef",
+      "context": {
+        "route": "/workspaces/1593a4b4-f34a-4e2f-9b51-ba7f96fe8c3e/assistant",
+        "viewport": {
+          "width": 1366,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "local_operator",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "return-1366-light",
+        "entry_route": "/workspaces/1593a4b4-f34a-4e2f-9b51-ba7f96fe8c3e/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/composer-detour/captures/return-320-dark.png",
+      "sha256": "702149e49214fddd170622391b3a2956fde49d8fed1c590c96fd59ce964091f2",
+      "context": {
+        "route": "/workspaces/5b84881e-d54d-4394-8c7a-95e836f95236/assistant",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "local_operator",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "return-320-dark",
+        "entry_route": "/workspaces/5b84881e-d54d-4394-8c7a-95e836f95236/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/composer-detour/captures/return-320-light.png",
+      "sha256": "786b2f166af922260d4648f493b0b7cadb479fe4bed1669880dabcce85242658",
+      "context": {
+        "route": "/workspaces/66a8b742-e09b-48e9-aa02-1d971654d70a/assistant",
+        "viewport": {
+          "width": 320,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "local_operator",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "return-320-light",
+        "entry_route": "/workspaces/66a8b742-e09b-48e9-aa02-1d971654d70a/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/composer-detour/captures/return-390-dark.png",
+      "sha256": "9d3836269b3c099cc1441ae0f4e16830bfc2de9bce53a2993504214871960dfc",
+      "context": {
+        "route": "/workspaces/0aa8adfe-6172-45bc-978e-84cc7e67d077/assistant",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "local_operator",
+        "theme": "dark",
+        "mode": "seeded",
+        "fixture_id": "return-390-dark",
+        "entry_route": "/workspaces/0aa8adfe-6172-45bc-978e-84cc7e67d077/overview"
+      }
+    },
+    {
+      "file": "docs/acceptance/assets/composer-detour/captures/return-390-light.png",
+      "sha256": "ef278994140ffaedd8f5cf117ec46fc51013d70e764440ff5e71092a6f3d5f78",
+      "context": {
+        "route": "/workspaces/d27a30f9-ca6d-4eaa-8a6d-05ec42e1bafc/assistant",
+        "viewport": {
+          "width": 390,
+          "height": 768,
+          "device_scale_factor": 1
+        },
+        "role": "local_operator",
+        "theme": "light",
+        "mode": "seeded",
+        "fixture_id": "return-390-light",
+        "entry_route": "/workspaces/d27a30f9-ca6d-4eaa-8a6d-05ec42e1bafc/overview"
+      }
+    }
+  ]
+}

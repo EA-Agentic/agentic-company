@@ -1,0 +1,29 @@
+{
+  "source": "12bb6b244d3327c55fc0e7f99f3539b25ae21f84",
+  "produced_from_develop": "a6c08c1d329d418645521eb4115cd52acec30b36",
+  "selector": "docs/acceptance/assets/document-parent-20261214/test_parent_document.py::test_parent_consultation_uses_exact_reviewed_document",
+  "runs": [
+    {
+      "engine": "sqlite",
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 5.144,
+      "expected": 202,
+      "actual": 409,
+      "detail": "Verified child return required before continuation"
+    },
+    {
+      "engine": "restricted_postgres",
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 5.572,
+      "expected": 202,
+      "actual": 409,
+      "detail": "Verified child return required before continuation"
+    }
+  ]
+}

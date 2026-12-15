@@ -45,6 +45,9 @@ def now():
 def checked_parent_return(session, request: CollaborationRequestRow,
                           task_link: MissionTaskConsultationRow, *, inspection=False) -> dict:
     """Recheck a human-selected child receipt before model send and result commit."""
+    if not task_link.delegation_return_id:
+        from agentic_company.document_consultation import current_document_context
+        return current_document_context(session, request)
     return_link = session.get(TaskInteractionRow, task_link.delegation_return_id)
     if (not return_link or task_link.collaboration_id != request.id or
             task_link.workspace_id != request.workspace_id or
@@ -91,7 +94,7 @@ def _load_advisory_context(session, request: CollaborationRequestRow, agent: Age
             raise ValueError("TASK_CONSULTATION_SCOPE_CHANGED")
         if task_link.context_packet_version is not None:
             task_packet = build_task_packet(session, request, task_link, task, approved, plan)
-    returned = checked_parent_return(session, request, task_link, inspection=inspection) if task_link and task_link.delegation_return_id else None
+    returned = checked_parent_return(session, request, task_link, inspection=inspection) if task_link else None
     rework = checked_rework_context(session, request, task_link, inspection=inspection) if task_link and task_link.review_version else None
     revisions, skill_selection = select_prompt_skills(session, agent, "consultation")
     selected_skills = [{"slug": revision.slug, "version": revision.version,
@@ -343,7 +346,7 @@ def finish(factory: sessionmaker, rid: str, token: str,
         task_link = session.scalar(select(MissionTaskConsultationRow).where(
             MissionTaskConsultationRow.collaboration_id == rid,
             MissionTaskConsultationRow.workspace_id == request.workspace_id))
-        if task_link and task_link.delegation_return_id:
+        if task_link and (task_link.delegation_return_id or return_receipt_sha256):
             try:
                 returned = checked_parent_return(session, request, task_link)
             except ValueError:
