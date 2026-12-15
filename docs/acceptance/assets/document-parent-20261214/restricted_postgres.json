@@ -1,0 +1,96 @@
+{
+  "commit": "b9634e5222a940f14d24503c536504df99389c22",
+  "tree": "2795f640c550d2f4dfde9a66b840a2cd09d3ec9b",
+  "engine": "PostgreSQL",
+  "passed": 21,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 176.122,
+  "checks": [
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[none-postgres]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[claim-postgres]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[finish-postgres]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[none]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-claim]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-publication]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[none]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[before-reservation]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[after-send]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_uses_document_from_an_admitted_delegated_leaf[True]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_migration.py::test_parent_document_migration_preserves_existing_workspace",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_migration.py::test_migration_with_a_retained_parent_receipt_refuses_downgrade",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes0-422]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes1-409]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes2-409]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes3-422]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership",
+      "status": "PASS"
+    }
+  ]
+}

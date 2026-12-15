@@ -15502,13 +15502,573 @@
       "notes": "Implementation complete: returning Home prioritizes recorded decisions, next action, work in focus and personal open tasks; partial/forbidden sources remain unknown rather than false zero. Mission-source failure no longer leaves the focus section in a permanent loading state. Populated/partial-failure/return-route evidence remains Codex-owned. Verified assigned Task navigation and Back, recovery from partial Home read failure, suppression of unavailable counts and role-appropriate viewer navigation across the desktop and two mobile widths in both themes."
     },
     "UX-07": {
-      "status": "in_progress",
-      "branch": "fix/session-scoped-assistant-drafts",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/48",
-      "commit": "5e952673a1a31dcd7b20c86b15d57be0c47284e8",
+      "status": "done",
+      "branch": "codex/composer-draft-detour",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/196",
+      "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Implementation correction: the private draft scope now includes the authenticated read-context generation. Session/read-context invalidation clears retained text, attachments and pending request metadata; same-identity permission refreshes preserve drafts because they do not advance that generation. Identity and Workspace isolation remain. Codex web/browser evidence is pending."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "ux-07-composer-web-20261214",
+          "gate": "web",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "composer-web",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "frontend unit suite",
+            "TypeScript and Vite production build"
+          ],
+          "checks": [
+            {
+              "id": "frontend unit suite",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/ConversationsPanel.tsx",
+                "apps/web/src/assistantThreadDrafts.ts",
+                "apps/web/src/ConversationAttachments.tsx"
+              ]
+            },
+            {
+              "id": "TypeScript and Vite production build",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/ConversationsPanel.tsx",
+                "apps/web/src/assistantThreadDrafts.ts",
+                "apps/web/src/ConversationAttachments.tsx"
+              ]
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "cd apps/web && npm test && npm run build",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-1366-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-1366-dark",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[1366-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[1366-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/2fde8559-1d51-4c18-b04d-2d250246b2bb/assistant",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "return-1366-dark",
+            "entry_route": "/workspaces/2fde8559-1d51-4c18-b04d-2d250246b2bb/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-1366-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-1366-dark.png",
+              "sha256": "b66d4c3734dc5e0650b2195d37f35133ec9c3cec7b5680d5d07a2dc91b6ae5f9",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[1366-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/2fde8559-1d51-4c18-b04d-2d250246b2bb/assistant",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "return-1366-dark",
+                "entry_route": "/workspaces/2fde8559-1d51-4c18-b04d-2d250246b2bb/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-1366-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-1366-light",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[1366-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[1366-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/1593a4b4-f34a-4e2f-9b51-ba7f96fe8c3e/assistant",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "return-1366-light",
+            "entry_route": "/workspaces/1593a4b4-f34a-4e2f-9b51-ba7f96fe8c3e/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-1366-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-1366-light.png",
+              "sha256": "ab514367f88142bb7055a313d8d5e3afc5e11bca29c9a56a0d65a5c47ac3efef",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[1366-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/1593a4b4-f34a-4e2f-9b51-ba7f96fe8c3e/assistant",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "return-1366-light",
+                "entry_route": "/workspaces/1593a4b4-f34a-4e2f-9b51-ba7f96fe8c3e/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-320-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-320-dark",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[320-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[320-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/5b84881e-d54d-4394-8c7a-95e836f95236/assistant",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "return-320-dark",
+            "entry_route": "/workspaces/5b84881e-d54d-4394-8c7a-95e836f95236/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-320-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-320-dark.png",
+              "sha256": "702149e49214fddd170622391b3a2956fde49d8fed1c590c96fd59ce964091f2",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[320-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/5b84881e-d54d-4394-8c7a-95e836f95236/assistant",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "return-320-dark",
+                "entry_route": "/workspaces/5b84881e-d54d-4394-8c7a-95e836f95236/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-320-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-320-light",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[320-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[320-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/66a8b742-e09b-48e9-aa02-1d971654d70a/assistant",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "return-320-light",
+            "entry_route": "/workspaces/66a8b742-e09b-48e9-aa02-1d971654d70a/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-320-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-320-light.png",
+              "sha256": "786b2f166af922260d4648f493b0b7cadb479fe4bed1669880dabcce85242658",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[320-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/66a8b742-e09b-48e9-aa02-1d971654d70a/assistant",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "return-320-light",
+                "entry_route": "/workspaces/66a8b742-e09b-48e9-aa02-1d971654d70a/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-390-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-390-dark",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[390-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[390-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/0aa8adfe-6172-45bc-978e-84cc7e67d077/assistant",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "dark",
+            "mode": "seeded",
+            "fixture_id": "return-390-dark",
+            "entry_route": "/workspaces/0aa8adfe-6172-45bc-978e-84cc7e67d077/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-390-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-390-dark.png",
+              "sha256": "9d3836269b3c099cc1441ae0f4e16830bfc2de9bce53a2993504214871960dfc",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[390-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/0aa8adfe-6172-45bc-978e-84cc7e67d077/assistant",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "dark",
+                "mode": "seeded",
+                "fixture_id": "return-390-dark",
+                "entry_route": "/workspaces/0aa8adfe-6172-45bc-978e-84cc7e67d077/overview"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-07-return-390-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+          "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b1156a7a37f717806356fc9fce2c0e9bc4cffbbc"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "return-390-light",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "test_home_to_team_and_back_keeps_unsent_request[390-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_home_to_team_and_back_keeps_unsent_request[390-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/composer-detour/test_setup_return.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/composer-detour/test_setup_return.py",
+          "artifact": "docs/acceptance/assets/composer-detour/ux-07-results.json",
+          "browser": {
+            "route": "/workspaces/d27a30f9-ca6d-4eaa-8a6d-05ec42e1bafc/assistant",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "role": "local_operator",
+            "theme": "light",
+            "mode": "seeded",
+            "fixture_id": "return-390-light",
+            "entry_route": "/workspaces/d27a30f9-ca6d-4eaa-8a6d-05ec42e1bafc/overview"
+          },
+          "artifacts": [
+            {
+              "id": "return-390-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/composer-detour/captures/return-390-light.png",
+              "sha256": "ef278994140ffaedd8f5cf117ec46fc51013d70e764440ff5e71092a6f3d5f78",
+              "commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "source_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "tested_commit": "b1156a7a37f717806356fc9fce2c0e9bc4cffbbc",
+              "tested_tree": "26cbb50e3cdacc34496029cca4a48a36922240d1",
+              "source_binding_sha256": "a0de73ed889a7a3446e55cf45e9ba212b27520d98233056b6fe677fc7f0194fc",
+              "check_ids": [
+                "test_home_to_team_and_back_keeps_unsent_request[390-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/d27a30f9-ca6d-4eaa-8a6d-05ec42e1bafc/assistant",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "role": "local_operator",
+                "theme": "light",
+                "mode": "seeded",
+                "fixture_id": "return-390-light",
+                "entry_route": "/workspaces/d27a30f9-ca6d-4eaa-8a6d-05ec42e1bafc/overview"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Implementation correction: the private draft scope now includes the authenticated read-context generation. Session/read-context invalidation clears retained text, attachments and pending request metadata; same-identity permission refreshes preserve drafts because they do not advance that generation. Identity and Workspace isolation remain. Codex web/browser evidence is pending. Verified Home text, Project and attached files across the Assistant and Team detour. The same signed-in editor recovers the unsent draft after session expiry. A confirmed downgrade discards it. Verified partial upload and lost confirmation replay, delayed completion after Workspace switch and actual image clipboard paste."
     },
     "UX-09": {
       "status": "done",
@@ -26718,10 +27278,10 @@
       "notes": "Partial: durable advisory dispatch intents enforce mission state, owner/specialist requirements and a two-active-dispatch-per-Mission cap under graph lock. Unknown or missing linked Runs occupy slots. Reviewed native waves, resource/budget locks, typed automatic dispatch and acceptance remain open.\nPR #113: explicit Local-only atomic bounded advisory ready-wave admission under exact approved plan/contract and Task versions; existing dispatcher claims with capability routing, active ceiling, SQLite serialization, archive and Project fences, column-limited Project-link metadata. Native/typed/OIDC waves, successor scheduling, resource locks, recovery and acceptance remain open.\nSource provenance: PR #113 implemented the documented bounded advisory wave in 7824dae3dd1c43c8944bfe55d59f83ea57a59651. This identifies the partial source and preserves the historical PR #54 reference and acceptance state.\nA reviewed bounded local advisory wave admits independent leaves once, rejects mismatches atomically and waits for dependencies. Typed native successor dispatch, OIDC admission and resource locks remain outside the verified scope. See docs/acceptance/delivery-closure-20261214.md. Earlier source boundary: 7824dae3dd1c43c8944bfe55d59f83ea57a59651.\nSigned native leaf wave validates two independent Tasks, atomic budget rollback, restricted worker dispatch, unknown outcomes retaining capacity and exactly replayed admissions. Typed dependent successor consumption remains open. Evidence: docs/acceptance/assets/native-waves-20261214."
     },
     "DEL-05": {
-      "status": "in_progress",
-      "branch": "feat/m2-native-task-document-delivery",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/109",
-      "commit": "c5e14ed403063ea1c2b0884ceb6f9b19a2331d01",
+      "status": "done",
+      "branch": "codex/document-parent-consumption",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/188",
+      "commit": "b9634e5222a940f14d24503c536504df99389c22",
       "local_reason": null,
       "evidence": [
         {
@@ -26844,9 +27404,687 @@
             "role_context": "restricted_database_roles",
             "schema_revision": "0139_task_document_returns"
           }
+        },
+        {
+          "schema_version": 1,
+          "id": "del-05-api-unit-native-authority-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "b9634e5222a940f14d24503c536504df99389c22",
+          "source_tree": "2795f640c550d2f4dfde9a66b840a2cd09d3ec9b",
+          "tested_commit": "b9634e5222a940f14d24503c536504df99389c22",
+          "tested_tree": "2795f640c550d2f4dfde9a66b840a2cd09d3ec9b",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b9634e5222a940f14d24503c536504df99389c22"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "document-parent-20261214-sqlite",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_interactions.py::test_delegation_creates_bounded_child_without_parent_completion",
+            "apps/api/tests/test_task_interactions.py::test_nested_delegation_stops_at_three_hops_and_keeps_parent_owner",
+            "apps/api/tests/test_task_interactions.py::test_worker_rejects_tampered_delegation_hop_before_child_creation",
+            "apps/api/tests/test_task_interactions.py::test_handoff_updates_task_only_after_accepted_recipient_response",
+            "apps/api/tests/test_task_interactions.py::test_escalation_and_report_require_relation_and_do_not_grant_authority",
+            "apps/api/tests/test_task_interactions.py::test_parent_advisory_review_cannot_bypass_accepted_child",
+            "apps/api/tests/test_task_interactions.py::test_delegation_returns_real_child_advisory_proof_before_parent_review",
+            "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[none-sqlite]",
+            "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[claim-sqlite]",
+            "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[finish-sqlite]",
+            "apps/api/tests/test_task_interactions.py::test_parent_cannot_accept_while_delegation_awaits_recipient",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[none]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-claim]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-publication]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]",
+            "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[none]",
+            "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[before-reservation]",
+            "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[after-send]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_uses_document_from_an_admitted_delegated_leaf[True]",
+            "apps/api/tests/test_parent_document_migration.py::test_parent_document_migration_preserves_existing_workspace",
+            "apps/api/tests/test_parent_document_migration.py::test_migration_with_a_retained_parent_receipt_refuses_downgrade",
+            "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes0-422]",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes1-409]",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes2-409]",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes3-422]",
+            "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_delegation_creates_bounded_child_without_parent_completion",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_nested_delegation_stops_at_three_hops_and_keeps_parent_owner",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_worker_rejects_tampered_delegation_hop_before_child_creation",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_handoff_updates_task_only_after_accepted_recipient_response",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_escalation_and_report_require_relation_and_do_not_grant_authority",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_parent_advisory_review_cannot_bypass_accepted_child",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_delegation_returns_real_child_advisory_proof_before_parent_review",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[none-sqlite]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[claim-sqlite]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[finish-sqlite]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_parent_cannot_accept_while_delegation_awaits_recipient",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[none]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-claim]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-publication]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[none]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[before-reservation]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[after-send]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_uses_document_from_an_admitted_delegated_leaf[True]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_migration.py::test_parent_document_migration_preserves_existing_workspace",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_migration.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_migration.py::test_migration_with_a_retained_parent_receipt_refuses_downgrade",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_migration.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes0-422]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes1-409]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes2-409]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes3-422]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            }
+          ],
+          "executed": 29,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/document-parent-20261214/sqlite.json",
+          "reason": "A reviewed document from an admitted delegated leaf was consumed by its parent through the selected specialist. Current authority was rechecked before model reservation and response publication. Current signed review, reissue and safe rollback were verified. The supported consultation profile is one direct delegation with a bounded shared text source."
+        },
+        {
+          "schema_version": 1,
+          "id": "del-05-api-scope-native-authority-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "b9634e5222a940f14d24503c536504df99389c22",
+          "source_tree": "2795f640c550d2f4dfde9a66b840a2cd09d3ec9b",
+          "tested_commit": "b9634e5222a940f14d24503c536504df99389c22",
+          "tested_tree": "2795f640c550d2f4dfde9a66b840a2cd09d3ec9b",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b9634e5222a940f14d24503c536504df99389c22"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "document-parent-20261214-sqlite",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_interactions.py::test_escalation_and_report_require_relation_and_do_not_grant_authority",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-claim]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-publication]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]",
+            "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[before-reservation]",
+            "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[after-send]",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes0-422]",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes1-409]",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes2-409]",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes3-422]",
+            "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_escalation_and_report_require_relation_and_do_not_grant_authority",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-claim]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-publication]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[before-reservation]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[after-send]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes0-422]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes1-409]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes2-409]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes3-422]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            }
+          ],
+          "executed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/document-parent-20261214/sqlite.json",
+          "reason": "A reviewed document from an admitted delegated leaf was consumed by its parent through the selected specialist. Current authority was rechecked before model reservation and response publication. Current signed review, reissue and safe rollback were verified. The supported consultation profile is one direct delegation with a bounded shared text source."
+        },
+        {
+          "schema_version": 1,
+          "id": "del-05-postgres-native-authority-20261214",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "b9634e5222a940f14d24503c536504df99389c22",
+          "source_tree": "2795f640c550d2f4dfde9a66b840a2cd09d3ec9b",
+          "tested_commit": "b9634e5222a940f14d24503c536504df99389c22",
+          "tested_tree": "2795f640c550d2f4dfde9a66b840a2cd09d3ec9b",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/b9634e5222a940f14d24503c536504df99389c22"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "document-parent-20261214-restricted_postgres",
+            "roles": [
+              "authenticated API client",
+              "test fixture owner",
+              "agentic_company_api"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[none-postgres]",
+            "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[claim-postgres]",
+            "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[finish-postgres]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[none]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-claim]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-publication]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]",
+            "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[none]",
+            "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[before-reservation]",
+            "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[after-send]",
+            "apps/api/tests/test_parent_document_consultations.py::test_parent_uses_document_from_an_admitted_delegated_leaf[True]",
+            "apps/api/tests/test_parent_document_migration.py::test_parent_document_migration_preserves_existing_workspace",
+            "apps/api/tests/test_parent_document_migration.py::test_migration_with_a_retained_parent_receipt_refuses_downgrade",
+            "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes0-422]",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes1-409]",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes2-409]",
+            "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes3-422]",
+            "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[none-postgres]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[claim-postgres]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[finish-postgres]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_interactions.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[none]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-claim]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-publication]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[none]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[before-reservation]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[after-send]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_uses_document_from_an_admitted_delegated_leaf[True]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_consultations.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_migration.py::test_parent_document_migration_preserves_existing_workspace",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_migration.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_parent_document_migration.py::test_migration_with_a_retained_parent_receipt_refuses_downgrade",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_parent_document_migration.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes0-422]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes1-409]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes2-409]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes3-422]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_task_document_returns.py"
+              ]
+            }
+          ],
+          "executed": 21,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/document-parent-20261214/restricted_postgres.json",
+          "reason": "A reviewed document from an admitted delegated leaf was consumed by its parent through the selected specialist. Current authority was rechecked before model reservation and response publication. Current signed review, reissue and safe rollback were verified. The supported consultation profile is one direct delegation with a bounded shared text source.",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "document-parent-20261214-postgres",
+            "configuration_sha256": "2ecd0de755d7fdb17339892712647edd9902c7c9d5f2b95830f228d583ee910e",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0147_parent_document_consult"
+          }
         }
       ],
-      "notes": "Partial: child creation inherits current approved contract pins and only inheritable Mission Project scope; request and return paths recheck scope, contract, hop depth and exact advisory receipts. Reviewed document delegation and native execution authorization remain open; Codex acceptance pending. PR #59 adds exact delivered Task consultation admission and bounded recursive descendant receipt revalidation; narrow interaction-worker metadata grants and startup policy. Typed-document return and native authorization remain open; Codex acceptance pending.\nPR #109: API-only immutable reviewed-document return variant with exact accepted recipient, parent/child attempt and contract, current independent review, shared document/source identity, scoped request/generation uniqueness, and receipt SHA. Migration 0139, role/schema fences, current parent review and Relations UI; stale typed receipts may be reissued only under fresh authority. Parent can inspect the exact returned document. Automatic model consumption and mixed typed/advisory worker continuation are not implemented. Source only; Codex acceptance pending.\nCurrent exact attachment and reviewed document return passed on SQLite and restricted PostgreSQL with Local operator confirmation. The intercepted browser flow passed desktop/mobile and both themes. Stale Task version still returns an internal error (issue #120); authenticated independent document review and automatic typed Task wiring remain open. See docs/acceptance/native-gates-20261206.md.\nSigned independent principals verified reviewed document return, Workspace scope, reissuance after reviewer demotion and no parent Task completion. Automatic typed consumption remains open. See docs/acceptance/native-lifecycle-20261206.md and PR #123."
+      "notes": "Partial: child creation inherits current approved contract pins and only inheritable Mission Project scope; request and return paths recheck scope, contract, hop depth and exact advisory receipts. Reviewed document delegation and native execution authorization remain open; Codex acceptance pending. PR #59 adds exact delivered Task consultation admission and bounded recursive descendant receipt revalidation; narrow interaction-worker metadata grants and startup policy. Typed-document return and native authorization remain open; Codex acceptance pending.\nPR #109: API-only immutable reviewed-document return variant with exact accepted recipient, parent/child attempt and contract, current independent review, shared document/source identity, scoped request/generation uniqueness, and receipt SHA. Migration 0139, role/schema fences, current parent review and Relations UI; stale typed receipts may be reissued only under fresh authority. Parent can inspect the exact returned document. Automatic model consumption and mixed typed/advisory worker continuation are not implemented. Source only; Codex acceptance pending.\nCurrent exact attachment and reviewed document return passed on SQLite and restricted PostgreSQL with Local operator confirmation. The intercepted browser flow passed desktop/mobile and both themes. Stale Task version still returns an internal error (issue #120); authenticated independent document review and automatic typed Task wiring remain open. See docs/acceptance/native-gates-20261206.md.\nSigned independent principals verified reviewed document return, Workspace scope, reissuance after reviewer demotion and no parent Task completion. Automatic typed consumption remains open. See docs/acceptance/native-lifecycle-20261206.md and PR #123.\nA reviewed document from an admitted delegated leaf was consumed by its parent through the selected specialist. Current authority was rechecked before model reservation and response publication. Current signed review, reissue and safe rollback were verified. The supported consultation profile is one direct delegation with a bounded shared text source. Evidence: docs/acceptance/assets/document-parent-20261214."
     },
     "DEL-06": {
       "status": "done",
