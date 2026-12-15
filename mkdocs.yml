@@ -37,6 +37,12 @@ nav:
   - Native platform plan:
       - Start here: plan/README.md
       - Unified program roadmap: plan/PROGRAM_ROADMAP.md
+      - Master development program:
+          - Authority and overview: plan/master/README.md
+          - Master phase roadmap: plan/master/ROADMAP.md
+          - App and Studio architecture: plan/master/ARCHITECTURE.md
+          - Codex execution: plan/master/CODEX_HANDOFF.md
+          - Work packet: plan/master/WORK_PACKET.md
       - Branch integration: plan/INTEGRATION.md
       - Execution assurance: plan/EXECUTION_ASSURANCE.md
       - Visual target checkpoint: plan/VISUAL_TARGET.md

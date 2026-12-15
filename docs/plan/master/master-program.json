@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "program_id": "agentic-company-master-v1",
+  "recorded_on": "2026-12-14",
+  "baseline": {
+    "commit": "2e3c625dee3edfad866d97d7f0147057dcab2cb6",
+    "tree": "b97cfe9a3e83d324e3ed94d606750bf9a0e1cf47",
+    "recorded_on": "2026-12-14",
+    "canonical_cards": 171,
+    "counts": {
+      "done": 57,
+      "not_started": 12,
+      "in_progress": 99,
+      "untracked": 3
+    },
+    "started_or_accepted": 156,
+    "accepted": 57,
+    "source_start_coverage_percent": 91.2,
+    "acceptance_percent": 33.3,
+    "memory_ledger_states": {
+      "planned": 94
+    },
+    "design_ledger_states": {
+      "planned": 76
+    }
+  },
+  "authority": "README.md",
+  "execution": "CODEX_HANDOFF.md",
+  "architecture": "ARCHITECTURE.md",
+  "notes": [
+    "MASTER-P identifiers are coordination groups, not replacement M0-M9 or original P0-P6 IDs.",
+    "P00, P01 and P07 delegate to existing authoritative catalogs/ledgers; do not duplicate their cards.",
+    "The remaining work packages are new high-level expansion scope, not pre-audited exact source cards. Freeze source-level packets with dependencies and acceptance before coding.",
+    "Existing implemented overlapping features count only against their authoritative source and evidence; no summed denominator across programs.",
+    "P00 source and applicable gates take priority. Downstream activation follows recorded readiness, scope and gate policy; planning is not completion."
+  ],
+  "phase_count": 12,
+  "proposed_expansion_work_package_count": 55,
+  "phases": [
+    {
+      "id": "MASTER-P00",
+      "title": "Original Agentic Company Core",
+      "depends_on": [],
+      "outcome": "Close the original production implementation and integrated validation before expanding product scope.",
+      "exit_gate": "Reconcile all 171 cards; no known in-scope source gaps; applicable gates executed on exact integrated source; independently distinguish external-only blockers and release qualification.",
+      "authority": "../program.json + ../backlog.json + ../progress.json + ../program-progress.json",
+      "work_packages": []
+    },
+    {
+      "id": "MASTER-P01",
+      "title": "Native Memory Engine",
+      "depends_on": [
+        "MASTER-P00"
+      ],
+      "outcome": "Native lifecycle, retrieval, knowledge graph, scoped learning and verified memory management.",
+      "exit_gate": "Execute the existing 80-card supplemental catalog and 14 gates with its own ledger, mapping overlap to Core. Test isolation, retrieval quality, source revocation and erasure/recovery.",
+      "authority": "../memory/memory-program.json + ../memory/memory-progress.json",
+      "work_packages": []
+    },
+    {
+      "id": "MASTER-P02",
+      "title": "SuperAgent Harness",
+      "depends_on": [
+        "MASTER-P00",
+        "MASTER-P01"
+      ],
+      "outcome": "A bounded, durable native reasoning/execution loop for real long-running work, with clear checkpoints and authority.",
+      "exit_gate": "Normal UI/API mission-to-reviewed-output journey using supported model tiers; interruption, timeout, token/budget limits, tool failure, stale context, unknown sends and replay tested on both supported databases. No fabricated model quality evidence.",
+      "authority": "master work packages",
+      "work_packages": [
+        {
+          "id": "MP02-01",
+          "title": "Runtime contract and profile inventory",
+          "deliverables": "Map existing planners, private native runs, advisory, tool loops, QA, routine and effect paths. Freeze a common run inspection contract, supported execution profiles, typed intents and per-profile control limits.",
+          "acceptance": "No competing execution authority; existing historical receipts remain valid; unsupported actions fail closed; every path has an owner and budget/permission boundary.",
+          "limits": "Converge existing workers first; extract a service only for a demonstrated need."
+        },
+        {
+          "id": "MP02-02",
+          "title": "Context compiler and provenance",
+          "deliverables": "Compose current authorized Task/contract, conversation, Skill, model, tools, memory and artifact inputs into a bounded deterministic context packet with provenance, exclusion reasons and source revision pins.",
+          "acceptance": "Exact send/context hashes; revocation and cross-scope tests; bounded compaction and truncation; no automatic injection of private or unreviewed content.",
+          "limits": "Treat external content as data, not instruction authority; no secret exposure."
+        },
+        {
+          "id": "MP02-03",
+          "title": "Planning, typed decisions and bounded loops",
+          "deliverables": "Implement native plan/act/observe/replan steps, typed input requests and final results, supported tool policies, explicit human wait and finite effort profiles.",
+          "acceptance": "Actual execution handles a plan change, tool failure and required input; terminal work includes real output or a named blocker; finite budgets/call count enforced.",
+          "limits": "No unrestricted autonomous expansion; no model-defined permission or fake receipt."
+        },
+        {
+          "id": "MP02-04",
+          "title": "Checkpoint and recovery",
+          "deliverables": "Persist exact step/attempt lineage, durable checkpoints, stop intents and deterministic continuation, distinguishing known unsent, known completed and uncertain effects.",
+          "acceptance": "Restart and concurrent replay cannot duplicate a send/effect or reset allowance; unknown outcomes go to reconciliation; version changes force review.",
+          "limits": "Reuse existing reservation, model-call and effect-specific state owners."
+        },
+        {
+          "id": "MP02-05",
+          "title": "Model capabilities and tool mediation",
+          "deliverables": "Enforce declared capability/transport limits, output schemas, tool allowsets, quota, timeout and independent approval at actual dispatch.",
+          "acceptance": "Unsupported structured output, tool/schema tampering, exhaustion and changed permissions fail safely; no unsafe fallback.",
+          "limits": "Keep provider/model choices behind existing registry; no new paid calls without consent."
+        },
+        {
+          "id": "MP02-06",
+          "title": "Harness benchmark and normal UI",
+          "deliverables": "Add real inspection of steps, context sources, costs, checkpoints and blockers; build a repeatable scenario suite for cheap and capable models.",
+          "acceptance": "Report success, latency, cost, recovery and invalid action counts on matched tasks; separate fixture, live provider and human evidence.",
+          "limits": "No universal quality or savings claim; optimize only measured bottlenecks."
+        }
+      ]
+    },
+    {
+      "id": "MASTER-P03",
+      "title": "Advanced Multi-Agent Orchestration",
+      "depends_on": [
+        "MASTER-P02"
+      ],
+      "outcome": "Native company coordination over a durable Task DAG with exact handoffs, controlled parallelism and reviewed child results.",
+      "exit_gate": "Run an end-to-end multi-specialist mission with independent ready work, dependent synthesis, child-result consumption and a failed/reworked branch; prove scope, budget, cancellation and restart isolation.",
+      "authority": "master work packages",
+      "work_packages": [
+        {
+          "id": "MP03-01",
+          "title": "Graph and execution policy",
+          "deliverables": "Unify current Mission/Task dependencies and approved contract coverage with explicit evidence-typed edges, generation checks and bounded scheduling policy.",
+          "acceptance": "Cycle, missing input, changed plan, stale approval and unsupported edge kind cannot become runnable.",
+          "limits": "No second universal DAG or external orchestrator dependency."
+        },
+        {
+          "id": "MP03-02",
+          "title": "Ready waves and resource arbitration",
+          "deliverables": "Implement dependency-ready intent creation, finite per-Mission/Agent/Workspace concurrency, durable resource locks, fair selection and cancellation.",
+          "acceptance": "Two independent permitted tasks progress concurrently; dependent work waits for exact accepted inputs; no duplicate claims after worker restart.",
+          "limits": "Use existing transaction, queue and budget owners; no invisible paid fan-out."
+        },
+        {
+          "id": "MP03-03",
+          "title": "Delegation and authority",
+          "deliverables": "Extend native controlled delegation, recipient acceptance, bounded depth, inherited scope, explicit owners and typed evidence returns.",
+          "acceptance": "A delegated specialist returns a real reviewed artifact; descendant failure, revoked relation, stale child version and foreign Project block parent continuation.",
+          "limits": "Delegated authority is an intersection, never a new grant."
+        },
+        {
+          "id": "MP03-04",
+          "title": "Parent synthesis and context consumption",
+          "deliverables": "Consume only current authorized, independently reviewed child outputs in the parent's exact context packet, retaining provenance and bounded material.",
+          "acceptance": "Actual model receives the exact approved content; source/permission changes block or withhold; incomplete descendants prevent completion.",
+          "limits": "No arbitrary private output copying or fabricated document reference."
+        },
+        {
+          "id": "MP03-05",
+          "title": "Replan, rework and failure policy",
+          "deliverables": "Implement explicit task replacement, retry/rework policy, alternative assignment and branch cancellation with versioned decisions.",
+          "acceptance": "Partial success remains visible; unknown effects are not blindly retried; new plan cannot inherit old approval unless exact policy allows it.",
+          "limits": "No automatic resurrection of cancelled/revoked authority."
+        },
+        {
+          "id": "MP03-06",
+          "title": "Orchestration UX and integrated evidence",
+          "deliverables": "Show dependency and coordination state, owners, blockers, costs, next action, actual deliverables and review routes.",
+          "acceptance": "Real browser journey includes plan review, bounded execution, paused/reworked task, exact synthesis and independent acceptance.",
+          "limits": "Keep human-facing task progress separate from provider and external-effect states."
+        }
+      ]
+    },
+    {
+      "id": "MASTER-P04",
+      "title": "Advanced Workbench and Computer Use",
+      "depends_on": [
+        "MASTER-P02"
+      ],
+      "outcome": "A governed execution environment for repository, file, terminal, browser and document work.",
+      "exit_gate": "Prove one multi-file engineering task and one bounded research/document task in disposable isolated profiles, including revoked access, timeout, restart, exact artifact bytes and independent QA.",
+      "authority": "master work packages",
+      "work_packages": [
+        {
+          "id": "MP04-01",
+          "title": "Workbench jobs and artifact contract",
+          "deliverables": "Extend existing isolated job/receipt bridges with durable job identity, execution image pin, input/output manifest, explicit authority, worker lease and bounded result schema.",
+          "acceptance": "Duplicate submission returns same job; exact source and artifact hashes are rechecked; foreign workspace reads denied.",
+          "limits": "No model access to host socket, broad filesystem or hidden credentials."
+        },
+        {
+          "id": "MP04-02",
+          "title": "Multi-file code workspace",
+          "deliverables": "Provide scoped checkout/snapshot, candidate overlay, bounded edit proposals, review/diff, apply and exact-revision QA using existing repository flows.",
+          "acceptance": "Multi-file operation is atomic or recoverable; stale source, path traversal, symlink escape and changed approval denied.",
+          "limits": "Never apply to protected main or deploy from a model message."
+        },
+        {
+          "id": "MP04-03",
+          "title": "Terminal and isolated runners",
+          "deliverables": "Support reviewed command/capability profiles with explicit environment, CPU/memory/time/output and network ceilings; separate trusted result receipts.",
+          "acceptance": "Sandbox escape attempts, timeout, crash and cancellation cannot produce a false pass or unbounded task.",
+          "limits": "No default unrestricted shell or host execution."
+        },
+        {
+          "id": "MP04-04",
+          "title": "Browser and controlled interaction",
+          "deliverables": "Extend approved HTTPS/offline screenshot profiles to bounded navigation/action profiles where justified, with per-origin policy, safe downloads and user-confirmed sensitive actions.",
+          "acceptance": "Prompt injection, private-network access, redirect, credential isolation and unapproved external write tests; exact screenshot/artifact provenance.",
+          "limits": "General desktop access, arbitrary browsing and external effects are conditional, not default permissions."
+        },
+        {
+          "id": "MP04-05",
+          "title": "Document and media pipelines",
+          "deliverables": "Provide supported generation, conversion, preview, export and independent review of versioned text/documents/images through explicit render or provider adapters.",
+          "acceptance": "Actual bytes, type, content hash, source and review identity match; unsupported formats and failed rendering are visible; accessibility and quality evidence separate.",
+          "limits": "No fabricated image/document, hidden paid generation or loss of original assets."
+        },
+        {
+          "id": "MP04-06",
+          "title": "Recovery, cleanup and Workbench UI",
+          "deliverables": "Link runs, jobs, files, diffs, previews, logs, resource limits and evidence in an authorized UI; reclaim expired leases and reconcile orphaned effects.",
+          "acceptance": "Crash-before/after-publication scenarios, retention and restore work; users distinguish preview, applied result, selected-test QA and release.",
+          "limits": "Retain unknown state until trusted reconciliation."
+        }
+      ]
+    },
+    {
+      "id": "MASTER-P05",
+      "title": "Advanced Workflow and Automation",
+      "depends_on": [
+        "MASTER-P03",
+        "MASTER-P04"
+      ],
+      "outcome": "Reviewed versioned workflows and routines that drive the same native work and effect lifecycle.",
+      "exit_gate": "Verify an event-triggered workflow and scheduled recurring workflow through real steps, human wait, approval, outputs, restart and duplicate event handling; no scheduler replay of unknown effects.",
+      "authority": "master work packages",
+      "work_packages": [
+        {
+          "id": "MP05-01",
+          "title": "Workflow representation and versioning",
+          "deliverables": "Define a typed bounded step graph using existing Routine, Mission, Task and tool contracts; version immutable workflow definitions and reviewed activation.",
+          "acceptance": "Schema, cycle, invalid branch, unresolved dependency and unsafe parameter checks; historical workflow executions retain version.",
+          "limits": "No custom programming language or unrestricted visual IDE without measured justification."
+        },
+        {
+          "id": "MP05-02",
+          "title": "Triggers and event ingestion",
+          "deliverables": "Unify supported schedules, manual starts and signed external events with durable occurrence IDs, time-zone handling, deduplication and scope.",
+          "acceptance": "DST gaps/folds, replay, out-of-order events, invalid signature and concurrent scheduler restart do not duplicate work.",
+          "limits": "Events request work, not new authorization."
+        },
+        {
+          "id": "MP05-03",
+          "title": "Step execution, waits and branching",
+          "deliverables": "Support typed input/output bindings, conditions, parallel ready steps, bounded retries, timeouts and human decision steps over existing lifecycle.",
+          "acceptance": "Workflow survives restart at a human wait; invalid outputs block dependent work; unknown effect remains unreplayed.",
+          "limits": "Respect all native Run, Project and effect approval limits."
+        },
+        {
+          "id": "MP05-04",
+          "title": "Budget, quotas and cancellation",
+          "deliverables": "Enforce finite workflow/occurrence allowance, overlap policy, resource leases, revocation and per-step settlement.",
+          "acceptance": "Budget races, revoked input and cancellation produce durable correct status; no unlimited retry allowance.",
+          "limits": "Workflow pause/rollback does not reverse external effects."
+        },
+        {
+          "id": "MP05-05",
+          "title": "Builder, templates and notifications",
+          "deliverables": "Provide reusable workflow definitions, preview, exact version comparison, inspection, attention and approved notification routes.",
+          "acceptance": "User can configure and follow a real workflow; stale config cannot silently activate; duplicate notification is controlled.",
+          "limits": "Use existing UI contracts and current role checks."
+        },
+        {
+          "id": "MP05-06",
+          "title": "Operations and verification",
+          "deliverables": "Expose occurrence history, trigger receipts, failure reasons, recovery controls and scoped logs; add deterministic integration/fault tests.",
+          "acceptance": "Exact real route evidence for recurring research and one reviewed external operation in disposable environment.",
+          "limits": "No default paid or production calls."
+        }
+      ]
+    },
+    {
+      "id": "MASTER-P06",
+      "title": "Agent Arena and Intelligent Model Routing",
+      "depends_on": [
+        "MASTER-P01",
+        "MASTER-P02",
+        "MASTER-P03",
+        "MASTER-P05"
+      ],
+      "outcome": "Evidence-driven model/Agent/Skill selection and controlled improvement with cost and quality accountability.",
+      "exit_gate": "Demonstrate reproducible matched evaluation runs, a reviewed routing policy, bounded fallback and a reversible controlled promotion without duplicate external effects.",
+      "authority": "master work packages",
+      "work_packages": [
+        {
+          "id": "MP06-01",
+          "title": "Evaluation data and result contracts",
+          "deliverables": "Build versioned datasets, task fixtures, rubrics, evaluator identities, reference evidence and reproducible configuration pins over existing native evaluation suites.",
+          "acceptance": "Train/test separation, scope, dataset contamination and changed evaluator checks; historical results stay immutable.",
+          "limits": "Do not equate synthetic structure checks with live model quality."
+        },
+        {
+          "id": "MP06-02",
+          "title": "Arena comparison and scoring",
+          "deliverables": "Compare exact Agent/model/Skill/harness combinations on matched held-out tasks; capture quality, cost, latency, tool and safety outcomes.",
+          "acceptance": "Results include failure/skipped counts and uncertainty; avoid ranking on incomparable tasks or unsupported transports.",
+          "limits": "No fabricated benchmark numbers or unapproved spending."
+        },
+        {
+          "id": "MP06-03",
+          "title": "Routing policy and capability registry",
+          "deliverables": "Define versioned capability constraints and explicit policy using task needs, measured quality, budget, latency and availability.",
+          "acceptance": "Deterministic explainable choice for identical inputs/policy; incompatible models excluded; user can inspect why.",
+          "limits": "No dependence on a single vendor; model label alone does not establish capability."
+        },
+        {
+          "id": "MP06-04",
+          "title": "Fallback and accounting",
+          "deliverables": "Integrate exact pre-send eligibility, fallback only at known safe boundaries, per-attempt provenance, currency-aware usage and limits.",
+          "acceptance": "Unknown or ambiguous provider send cannot auto-fallback; exhausted budgets and revoked config block work; no hidden extra charge.",
+          "limits": "Do not retry uncertain external effects or convert currencies silently."
+        },
+        {
+          "id": "MP06-05",
+          "title": "Controlled improvement and promotion",
+          "deliverables": "Version Agent/Skill/process proposals with evidence; independent evaluation and human approval; shadow/canary policy, bounded cohort and rollback.",
+          "acceptance": "Shadow avoids duplicate effects; failed eval blocks activation; rollback does not resurrect revoked grants or spent allowance.",
+          "limits": "No autonomous self-modification or model-created approval."
+        },
+        {
+          "id": "MP06-06",
+          "title": "Arena and routing UI",
+          "deliverables": "Expose comparable results, exact evidence, budget estimate vs settlement, routing explanation and release state.",
+          "acceptance": "Browser journey selects evaluation, reviews candidate, accepts/rejects or rolls back exact policy.",
+          "limits": "Do not claim production superiority without independently measured results."
+        }
+      ]
+    },
+    {
+      "id": "MASTER-P07",
+      "title": "UI/UX and Product Redesign",
+      "depends_on": [
+        "MASTER-P00"
+      ],
+      "outcome": "A coherent, accessible, professional product design system for Core and reusable Studio surfaces.",
+      "exit_gate": "Execute the existing 64 development cards and 12 design gates with concrete reference selection, both themes, narrow/laptop layouts, keyboard and accessibility. Owner visual acceptance remains distinct.",
+      "authority": "../../design/next/design-program.json + ../../design/next/design-progress.json",
+      "work_packages": []
+    },
+    {
+      "id": "MASTER-P08",
+      "title": "Messaging Gateway",
+      "depends_on": [
+        "MASTER-P02",
+        "MASTER-P05",
+        "MASTER-P07"
+      ],
+      "outcome": "Scoped multi-channel intake, notification and task continuation on the same native runtime.",
+      "exit_gate": "A supported channel can identify an authorized principal, create a durable intake, request human decisions through safe links and receive scoped notifications. Duplicate events, revoked links, injection and transport failure are verified.",
+      "authority": "master work packages",
+      "work_packages": [
+        {
+          "id": "MP08-01",
+          "title": "Channel/identity contract",
+          "deliverables": "Define typed channel connections, tenant/workspace scope, identity association, verified service actor, opt-in and explicit permissions.",
+          "acceptance": "Foreign tenant, spoofed sender and revoked binding cannot read or initiate work; manual/local path remains usable.",
+          "limits": "Do not treat display names or channel membership as platform authority."
+        },
+        {
+          "id": "MP08-02",
+          "title": "Transport adapters",
+          "deliverables": "Provide a native adapter SDK and one bounded reference channel using documented signed webhook/polling behavior; extend additional channels only from explicit supported contracts.",
+          "acceptance": "Signature, replay, ordering, timeout, attachment limit and reconnect cases; honest per-channel support matrix.",
+          "limits": "No blanket claim of every messaging service; real accounts and credentials require consent."
+        },
+        {
+          "id": "MP08-03",
+          "title": "Intake and task linkage",
+          "deliverables": "Translate normalized incoming messages to current authorized conversation/intake/work routes with idempotent identity and attachment provenance.",
+          "acceptance": "Repeated message does not create multiple intents; unsafe content cannot grant tools or approvals; no automatic costly dispatch without policy.",
+          "limits": "Channel event is untrusted data; preserve provider delivery uncertainty."
+        },
+        {
+          "id": "MP08-04",
+          "title": "Outbound delivery and decisions",
+          "deliverables": "Implement finite notification policies, retry/deduplication, explicit scoped deep links and channel delivery receipts.",
+          "acceptance": "No leakage of private Task/source data; denied actions and opt-out respected; external delivery state separate from native work.",
+          "limits": "Approval occurs through exact authorized Core action; messaging response is not a bypass."
+        },
+        {
+          "id": "MP08-05",
+          "title": "Gateway operations and UX",
+          "deliverables": "Connection setup, diagnostics, audit, rate limits, revocation, redaction and recovery; route events to existing attention/workflow system.",
+          "acceptance": "Real supported channel sandbox plus simulated failure tests, integration guide and operational runbook.",
+          "limits": "Do not send unsolicited or production messages from verification."
+        }
+      ]
+    },
+    {
+      "id": "MASTER-P09",
+      "title": "Agentic Application Platform and SDK",
+      "depends_on": [
+        "MASTER-P01",
+        "MASTER-P03",
+        "MASTER-P05",
+        "MASTER-P06",
+        "MASTER-P07"
+      ],
+      "outcome": "An explicit, versioned App integration and installation platform that lets independently deployed domain applications provision and consume native Core resources.",
+      "exit_gate": "Install, configure, run, upgrade, reconcile and uninstall a reference app in two isolated workspaces through documented API/SDK, preserving current Core authorization, data and audit.",
+      "authority": "master work packages",
+      "work_packages": [
+        {
+          "id": "MP09-01",
+          "title": "App domain and capability contract",
+          "deliverables": "Define App definition, immutable manifest/version, workspace installation, binding/resource ownership, required capabilities and version compatibility. Reuse typed native resource registries.",
+          "acceptance": "Canonical schema/digest, duplicate IDs, incompatible versions, unknown resource types and foreign workspace denied.",
+          "limits": "App identity is distinct from human, Agent and service identity; registry listing grants nothing."
+        },
+        {
+          "id": "MP09-02",
+          "title": "Declarative installation planner",
+          "deliverables": "Implement pure preview of resources, dependency order, drift/conflicts, requested grants and exact expected generations; explicit authorized apply with durable operation and idempotency.",
+          "acceptance": "Install/replay, concurrent install, partial failure, manual-edit conflict and missing prerequisite tests; no duplicate resources or implicit paid work.",
+          "limits": "No executable install hooks, secret values in manifest or auto-granting requested scopes."
+        },
+        {
+          "id": "MP09-03",
+          "title": "Scoped App identity and authorization",
+          "deliverables": "Use current OIDC/service-grant boundaries; versioned App installation principal, audience-limited scoped access, least-privilege app/actor intersection and revocation.",
+          "acceptance": "Cross-workspace/app isolation, expired/revoked token, wrong audience, user impersonation and delegated grant tests.",
+          "limits": "Core retains policy and tool enforcement; never expose master keys or trust app UI."
+        },
+        {
+          "id": "MP09-04",
+          "title": "Public integration API and SDK",
+          "deliverables": "Version documented API contracts, typed TypeScript SDK and Python where demonstrated; support scoped work creation, quote/approval, run inspection, artifacts, configuration and readiness.",
+          "acceptance": "Contract and compatibility tests against actual Core routes; exact identity, error/replay and pagination semantics; no direct Core DB access.",
+          "limits": "No new shadow runtime, duplicate state machine or generic admin bypass."
+        },
+        {
+          "id": "MP09-05",
+          "title": "Events and integration lifecycle",
+          "deliverables": "Provide scoped events/outbox, durable cursor, authenticated callbacks or stream, backoff/replay and event/version identity; support disconnected reconciliation.",
+          "acceptance": "Duplicates, stale cursors, authorization changes, out-of-order and unavailable consumer recovery tested.",
+          "limits": "At-least-once delivery with idempotent consumers; no guarantee of exactly-once network delivery."
+        },
+        {
+          "id": "MP09-06",
+          "title": "App Registry, upgrade and removal",
+          "deliverables": "Version trusted local/private manifest catalog, dependency lock, explicit migration plan, update preview, drift-aware upgrades, reversible supported config and safe removal.",
+          "acceptance": "Upgrade preserves user-managed resources; rollback rechecks current grants; uninstall disables integration and retains required evidence; blocked deletions explained.",
+          "limits": "Public executable marketplace, untrusted arbitrary bundles and production deployment require separate review."
+        },
+        {
+          "id": "MP09-07",
+          "title": "Reference integration and documentation",
+          "deliverables": "Deliver a minimal independently deployed reference app using only SDK/API and the approved manifest/provisioning path, with installation management UI and operator docs.",
+          "acceptance": "From clean installation to authorized reviewed result and upgrade/uninstall, including two-workspace isolation and service failure.",
+          "limits": "No fake App install or reference-only demo presented as production feature."
+        }
+      ]
+    },
+    {
+      "id": "MASTER-P10",
+      "title": "Studio Framework and Builder",
+      "depends_on": [
+        "MASTER-P09",
+        "MASTER-P07"
+      ],
+      "outcome": "A shared product UI/domain integration framework and declarative builder that reduces repeated development across specialized Studios.",
+      "exit_gate": "Generate and install a second distinct Studio shell from a versioned definition, operate real native Tasks and reports through the SDK, and preserve accessibility, security, upgrades and independent deployment.",
+      "authority": "master work packages",
+      "work_packages": [
+        {
+          "id": "MP10-01",
+          "title": "Shared Studio shell and design system",
+          "deliverables": "Extract reusable typed navigation, forms, task/run/review panels, accessibility, error/empty states, themes and auth/session handling from the reviewed design system.",
+          "acceptance": "Two distinct Studio compositions reuse the same versioned components; keyboard, responsive and permission-refresh behavior pass.",
+          "limits": "Start with existing React/TypeScript conventions; do not rebuild all Core UI or require new framework without evidence."
+        },
+        {
+          "id": "MP10-02",
+          "title": "Declarative pages and dashboard/report renderer",
+          "deliverables": "Define safe versioned page/layout/widget/query/report schemas with scoped server queries, filters, charts and export; allow registered trusted extensions.",
+          "acceptance": "Synthetic fixture and real API results distinct; arbitrary executable JS/HTML and cross-workspace data access rejected; actual exports hash-bound.",
+          "limits": "No arbitrary code evaluation from manifests; prefer supported components before custom plugins."
+        },
+        {
+          "id": "MP10-03",
+          "title": "Studio resource and workflow bindings",
+          "deliverables": "Map manifest logical aliases to installed Agent/Team/Skill/Workflow/Tool resources and app-owned domain objects, with stable IDs and readiness.",
+          "acceptance": "Version drift, missing resources, revoked grants and partial install visible; buttons invoke the same Core approval path.",
+          "limits": "App does not own execution or authorization state."
+        },
+        {
+          "id": "MP10-04",
+          "title": "Studio Builder and template authoring",
+          "deliverables": "Build validated form/config authoring, preview, version, diff and export of reusable Studio definitions; install through P09 planner.",
+          "acceptance": "A non-developer can compose a valid dashboard/Studio from supported building blocks; invalid/untrusted definitions fail closed.",
+          "limits": "Builder creates declarative artifacts, not arbitrary privileged source execution."
+        },
+        {
+          "id": "MP10-05",
+          "title": "Extension and packaging SDK",
+          "deliverables": "Define extension API, compatibility/contract tests, independent build/deploy, signed manifest/artifact provenance and upgrade behavior.",
+          "acceptance": "Two versions can coexist where supported; bad version/dependency and tampered package fail; no silent route/authority override.",
+          "limits": "No public executable marketplace by default; optional backend only for real domain need."
+        },
+        {
+          "id": "MP10-06",
+          "title": "Framework usability and reuse evidence",
+          "deliverables": "Measure implementation reuse across two reference Studios, add documentation and development templates, record compatibility and accessibility evidence.",
+          "acceptance": "Actual features work through native SDK/API; measure reuse, integration effort and independent deployment, not invented percentages.",
+          "limits": "70% reuse is an aspiration, not a gate or established result."
+        }
+      ]
+    },
+    {
+      "id": "MASTER-P11",
+      "title": "Specialized Studios and Marketplace",
+      "depends_on": [
+        "MASTER-P04",
+        "MASTER-P05",
+        "MASTER-P06",
+        "MASTER-P08",
+        "MASTER-P10"
+      ],
+      "outcome": "A private catalog of independently developed domain Studios on one native Core, starting with WebOps.",
+      "exit_gate": "Ship a real WebOps vertical slice through installation, domain integration, authorized task, versioned artifact/review and report; demonstrate a second Studio using the shared framework. Other Studios require explicit bounded domain cards and evidence; marketplace trust gates apply.",
+      "authority": "master work packages",
+      "work_packages": [
+        {
+          "id": "MP11-01",
+          "title": "WebOps Studio — first vertical",
+          "deliverables": "Website inventory, WordPress/WooCommerce management, read-only SEO/analytics, content and product Photo Studio, health/report dashboard, approved workflows, team provisioning and exact reviewed publication.",
+          "acceptance": "A disposable site is connected, authorized data read, SEO report produced, approved image/content artifact attached and reviewed; write/publish only through exact scoped effect approval; upgrade/uninstall tested.",
+          "limits": "Use synthetic site/analytics and original product assets in default tests; real external accounts, site changes and paid image generation need explicit consent."
+        },
+        {
+          "id": "MP11-02",
+          "title": "Creative Studio",
+          "deliverables": "Domain-owned asset catalog, brief, studio image/retouch pipeline, output variants, exact source preservation, approval and export; reuse WebOps creative components.",
+          "acceptance": "Preserve originals, rights/provenance, exact revision and review; show failed/partial generation honestly; no fake image quality claim.",
+          "limits": "Rendering provider is optional; no model bypass of rights/approval policy."
+        },
+        {
+          "id": "MP11-03",
+          "title": "Android Engineering Studio",
+          "deliverables": "Project/repository management, isolated Android build/test profiles, issues, Agent-assisted edits, artifacts and QA/release review.",
+          "acceptance": "Disposable sample app, exact commit and build/test receipts; permission or toolchain failure blocks release; no accidental signing/publishing.",
+          "limits": "Use supported toolchain and sandbox; real signing keys and store publication separate."
+        },
+        {
+          "id": "MP11-04",
+          "title": "CloudOps Studio",
+          "deliverables": "Inventory, Kubernetes/cloud readiness, diagnostics, incident and change proposals, reports and controlled remediation through scoped adapters.",
+          "acceptance": "Read-only lab inventory, incident analysis and reviewed change plan; write action limited to explicitly approved disposable scope with actual receipts.",
+          "limits": "No arbitrary production cluster access, broad kubeconfig disclosure or automatic destructive changes."
+        },
+        {
+          "id": "MP11-05",
+          "title": "DataOps Studio",
+          "deliverables": "Governed data source/catalog, quality checks, pipelines, analytics/report dashboards and scoped Agent/SQL actions.",
+          "acceptance": "Read-only synthetic source, verified result lineage, approved transformations and failure/retry handling.",
+          "limits": "No unrestricted SQL, raw private data exposure or unreviewed production mutation."
+        },
+        {
+          "id": "MP11-06",
+          "title": "Commerce Studio",
+          "deliverables": "Product/catalog, content/media, inventory analytics, workflow/marketing proposals and reviewed updates over existing approved commerce adapters.",
+          "acceptance": "Disposable catalog import, bounded report, approved scoped update and correct receipt/recovery; shared assets and policies remain intact.",
+          "limits": "No unapproved purchases, payments, pricing changes or customer contact."
+        },
+        {
+          "id": "MP11-07",
+          "title": "Studio catalog and private distribution",
+          "deliverables": "Private discover/install/upgrade, publisher identity, compatibility, package trust, dependency resolution, scoped approvals, export and security review.",
+          "acceptance": "Two real Studios installed with separate data/ownership in one Core; cross-installation isolation and uninstall retention pass; corrupted/unsigned executable artifacts denied.",
+          "limits": "Public publishing, billing, SaaS multi-tenancy and unrestricted third-party code remain separate product/security decisions."
+        }
+      ]
+    }
+  ]
+}
