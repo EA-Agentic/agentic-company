@@ -1,0 +1,70 @@
+# Ecosystem integration record
+
+2026-12-14, initial snapshot: [bc8696271cee72afe88219d89fbaac3df9ffc14d](https://github.com/ehsanasadi72/agentic-company/commit/bc8696271cee72afe88219d89fbaac3df9ffc14d), main `ac719914a37e647af734660aeca2ff419c0f407a`. Original PRs [#205](https://github.com/ehsanasadi72/agentic-company/pull/205), [#206](https://github.com/ehsanasadi72/agentic-company/pull/206), [#207](https://github.com/ehsanasadi72/agentic-company/pull/207), [#208](https://github.com/ehsanasadi72/agentic-company/pull/208), [#209](https://github.com/ehsanasadi72/agentic-company/pull/209) confirmed merged. Organization installation all repositories, six empty repos observed; .github missing from accessible inventory.
+
+This entry records pre-publication state; append verified publication receipts after canonical merge. No runtime tests, build, deployment, source migration, release, branch deletion or acceptance change. Previously generated offline drafts are superseded for publication by these reviewed canonical templates. Current source and original history take precedence.
+
+| Destination | Planned paths | Canonical source revision | Destination commit / PR | Status |
+|---|---|---|---|---|
+| platform | README.md and assets/ | Pending canonical merge | Pending | Pending publication |
+| company | README.md and assets/ | Pending canonical merge | Pending | Pending publication |
+| security-fabric | README.md and assets/ | Pending canonical merge | Pending | Pending publication |
+| gateway | README.md and assets/ | Pending canonical merge | Pending | Pending publication |
+| context-engine | README.md and assets/ | Pending canonical merge | Pending | Pending publication |
+| model-engine | README.md and assets/ | Pending canonical merge | Pending | Pending publication |
+| .github | profile/README.md and assets | Pending canonical merge | Pending | Repository creation blocked |
+
+Record new exact SHAs and verification in a subsequent canonical PR. No claims beyond observed results.
+
+## Publication receipts — 2026-12-14
+
+Canonical [PR #210](https://github.com/ehsanasadi72/agentic-company/pull/210) merged into develop at [6a6db900e01502752e44572762f61c670ce2c71f](https://github.com/ehsanasadi72/agentic-company/commit/6a6db900e01502752e44572762f61c670ce2c71f), source commit `171608bc130289a0d0f550aa608730624d948f49`, tree `55f6e8af8ec563d77fc861cf4a67fdbd13b636d7`. Exact compare: 43 documentation/diagram paths (38 added, 5 modified), no other changes. Canonical source was merged before any Organization write. Original main remains `ac719914a37e647af734660aeca2ff419c0f407a`.
+
+All six destinations were empty at inspection. The first README commit initialized main and used canonical revision-pinned image URLs; PR #1 then replaced those references with local SVG assets and retained a canonical source link. Each PR changed only README.md, assets/hero.svg and assets/architecture.svg. The exact head SHA and mergeability were checked before merging. Verified after merge: all six main refs match the merge SHAs below, all three paths exist, and all 12 SVG blob SHAs match canonical source. No source code was copied into the Company namespace.
+
+| Repository | Bootstrap commit | PR head commit | PR | Merge SHA (verified main) |
+|---|---|---|---|---|
+| [platform](https://github.com/EA-Agentic/platform) | [`b2116b3e2efb777ce46bffcdf7a1bdbe75a4cbf7`](https://github.com/EA-Agentic/platform/commit/b2116b3e2efb777ce46bffcdf7a1bdbe75a4cbf7) | [`254683ef699e6af2f1c7897e2d574dacf7f2d83c`](https://github.com/EA-Agentic/platform/commit/254683ef699e6af2f1c7897e2d574dacf7f2d83c) | [#1](https://github.com/EA-Agentic/platform/pull/1) merged | [`b9e1eb466803da2f6b658062c616bc78a8273169`](https://github.com/EA-Agentic/platform/commit/b9e1eb466803da2f6b658062c616bc78a8273169) |
+| [company](https://github.com/EA-Agentic/company) | [`b677a4c651520cc88cd8a6e7f5618e962c09a11a`](https://github.com/EA-Agentic/company/commit/b677a4c651520cc88cd8a6e7f5618e962c09a11a) | [`f449633545c3331002fa1ac3124ac6d430546d02`](https://github.com/EA-Agentic/company/commit/f449633545c3331002fa1ac3124ac6d430546d02) | [#1](https://github.com/EA-Agentic/company/pull/1) merged | [`7c6f99987c00528ee22af8a1bc0e756b22e8f9e1`](https://github.com/EA-Agentic/company/commit/7c6f99987c00528ee22af8a1bc0e756b22e8f9e1) |
+| [security-fabric](https://github.com/EA-Agentic/security-fabric) | [`a4a0ca813d4c5c379cc1d87102418cf69107a69d`](https://github.com/EA-Agentic/security-fabric/commit/a4a0ca813d4c5c379cc1d87102418cf69107a69d) | [`f08cfa5d2c6476ae980bd83a22f33d2122e08c21`](https://github.com/EA-Agentic/security-fabric/commit/f08cfa5d2c6476ae980bd83a22f33d2122e08c21) | [#1](https://github.com/EA-Agentic/security-fabric/pull/1) merged | [`83c9b231b702c545acaab5b682e76b1bb9d5da98`](https://github.com/EA-Agentic/security-fabric/commit/83c9b231b702c545acaab5b682e76b1bb9d5da98) |
+| [gateway](https://github.com/EA-Agentic/gateway) | [`1a765a38b79629c0b5b0cfb86dd9340d2924a9f8`](https://github.com/EA-Agentic/gateway/commit/1a765a38b79629c0b5b0cfb86dd9340d2924a9f8) | [`e6d39df070a77ff9b911688acb107fc1efb99f51`](https://github.com/EA-Agentic/gateway/commit/e6d39df070a77ff9b911688acb107fc1efb99f51) | [#1](https://github.com/EA-Agentic/gateway/pull/1) merged | [`05d0bceebab262a8c67311f23b86e617e9782af1`](https://github.com/EA-Agentic/gateway/commit/05d0bceebab262a8c67311f23b86e617e9782af1) |
+| [context-engine](https://github.com/EA-Agentic/context-engine) | [`1f6bb27854b9768abc03d8a216db5bdb46c41365`](https://github.com/EA-Agentic/context-engine/commit/1f6bb27854b9768abc03d8a216db5bdb46c41365) | [`cfd766f89a84a1c1bd7880e15ea392e9f5d213b9`](https://github.com/EA-Agentic/context-engine/commit/cfd766f89a84a1c1bd7880e15ea392e9f5d213b9) | [#1](https://github.com/EA-Agentic/context-engine/pull/1) merged | [`69c325aed6b9908ce7041eba07b4ea4597f2189f`](https://github.com/EA-Agentic/context-engine/commit/69c325aed6b9908ce7041eba07b4ea4597f2189f) |
+| [model-engine](https://github.com/EA-Agentic/model-engine) | [`67f944ec8556194926cd002f59ce9d1569c8cd02`](https://github.com/EA-Agentic/model-engine/commit/67f944ec8556194926cd002f59ce9d1569c8cd02) | [`c792f0b64404c7c161dc1cc609abd0a826ed5851`](https://github.com/EA-Agentic/model-engine/commit/c792f0b64404c7c161dc1cc609abd0a826ed5851) | [#1](https://github.com/EA-Agentic/model-engine/pull/1) merged | [`8e1d9bdaa6344e5574cb9fc25e91dfc247f3e316`](https://github.com/EA-Agentic/model-engine/commit/8e1d9bdaa6344e5574cb9fc25e91dfc247f3e316) |
+
+### Open gates and limitations
+
+- Organization profile: .github was not listed in the installation inventory. No repository-creation operation is exposed by this GitHub connector, so the profile remains pending. The [canonical profile template](readmes/organization/README.md) and its local SVG assets are ready for a separately created public .github repository; publish under profile/.
+- Branch hygiene: connector has no delete-ref operation. Retain the merged documentation branches; owner/Codex may delete only after confirming each branch has no unique unmerged work, and must not touch the eight unrelated open PRs or historical refs automatically.
+- Review: core documentation, relevant planning files, tree and ledgers inspected; exhaustive independent acceptance-evidence audit was not performed. Bulk link scan exceeded tool-call limit. Git source/path review and asset identity are not rendered QA or test results. Codex must check strict docs build, links/anchors, XML/contrast/narrow widths, and exact README equivalence/provenance; record results separately. No tests, builds, deployment, release, transfer, new runtime or acceptance changes performed.
+- Branding: interim assets are proposed, owner approval and visual QA open. New product source licenses, exact engine comparisons and trademark clearance remain open. No claims of operational security or interoperability.
+- ECO-00 documentation publication is integrated for existing six repositories; full stage acceptance remains open pending profile and review gates. Original P00 and all original programs continue independently.
+
+## Organization profile publication receipt — 2026-12-14
+
+The owner created a public [EA-Agentic/.github](https://github.com/EA-Agentic/.github) repository. GitHub MCP confirmed the empty repository, default branch main, and pull/push access. The canonical template was already merged; publication used exact develop revision [55b26015a6d327bbb2cfc3410a950a5e39c2b614](https://github.com/ehsanasadi72/agentic-company/commit/55b26015a6d327bbb2cfc3410a950a5e39c2b614). The earlier missing-repository blocker is now resolved.
+
+| Receipt | Verified value |
+|---|---|
+| Bootstrap commit | [`50f454fa6a47f2ff69416572161414553f264728`](https://github.com/EA-Agentic/.github/commit/50f454fa6a47f2ff69416572161414553f264728) |
+| Profile PR | [#1](https://github.com/EA-Agentic/.github/pull/1) — merged |
+| PR head commit | [`644f1518c5b8b824dc8bcd04905f95a5b160822a`](https://github.com/EA-Agentic/.github/commit/644f1518c5b8b824dc8bcd04905f95a5b160822a) |
+| Merge commit and verified main | [`2aecb3611ac1b3abef8fd9f8461d226d13ad6e91`](https://github.com/EA-Agentic/.github/commit/2aecb3611ac1b3abef8fd9f8461d226d13ad6e91) |
+| Profile paths | profile/README.md, profile/assets/hero.svg, profile/assets/architecture.svg |
+| Hero SVG blob | `741aca9accee8b458fa02bdbbd70c4c784daf08e` — matches canonical |
+| Architecture SVG blob | `32d9ecd43f98e7c0b297bed70be34b3b2f55daea` — matches canonical |
+
+The bootstrap README used canonical revision-pinned image URLs. PR #1 changed only the three profile paths and switched to repository-local assets. The merged README exactly matches the canonical template plus a provenance link. Postmerge main and both SVG blob identities were checked. Organization publication now covers all seven intended repositories (six product/platform repositories plus the profile repository). This is Git/source verification only: public profile rendering and visual acceptance have not been independently checked. No application, test, build, deployment, release, transfer, or acceptance ledger changes. Original main remains `ac719914a37e647af734660aeca2ff419c0f407a`. Branch deletion remains unavailable through the connector. All existing ECO-00 review, licensing, branding and P00 gates remain open where previously unaccepted.
+
+## Organization transfer preflight
+
+The 2026-12-15 [preflight](TRANSFER_PREFLIGHT_20261215.md) records the verified source and bootstrap IDs, tested backup, public inventory, settings gaps and cutover sequence. No repository mutation occurred.
+
+The bootstrap rename is now verified at [EA-Agentic/company-bootstrap](https://github.com/EA-Agentic/company-bootstrap) with its original repository ID and branch heads. The [rename receipt](TRANSFER_PREFLIGHT_20261215.md#bootstrap-rename-receipt) records the remaining native ownership transfer blocker.
+
+Native ownership transfer of source repository ID `1476040642` to [EA-Agentic/agentic-company](https://github.com/EA-Agentic/agentic-company) is verified. See the [transfer receipt](TRANSFER_PREFLIGHT_20261215.md#ownership-transfer-receipt). The final repository name `company` is pending.
+
+## Canonical namespace verification
+
+On 2026-12-15 GitHub resolved [EA-Agentic/company](https://github.com/EA-Agentic/company) as the original application repository with ID `1476040642`. Both intermediate and personal URLs resolved to it. [EA-Agentic/company-bootstrap](https://github.com/EA-Agentic/company-bootstrap) retained ID `1496696732` and both original branch heads. The final-name comparison confirmed all 49 original source heads and the 212 original Issue and PR records. Releases and tags remained absent. All four public workflow identities and states matched. The first deliberate advancement of develop in this migration was the reviewed evidence PR [#213](https://github.com/EA-Agentic/company/pull/213), merged at `8cebfed520b633c119703d9b2159caa17dcb79c8`. Its complete CI and documentation workflows passed before merge.
+
+The connector reported the owner's repository role as admin and returned HTTP 403 for branch-protection details. Private settings, organization actions policy, Pages visibility, package linkage and other administrator-only settings cannot be inferred from public metadata. The MkDocs canonical repository and default site URL use the new namespace. The site default is configuration for future publishing. Existing installation and registry pins were preserved. The image workflow computes a registry path from the current namespace; verify package retention, package write access and pinned consumers before any future publication. No image, release or production deployment occurred in this migration.

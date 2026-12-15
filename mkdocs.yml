@@ -1,7 +1,7 @@
 site_name: Agentic Company
 site_description: Self-hosted workspaces for running a company with AI agents
-site_url: !ENV [AGENTIC_COMPANY_DOCS_URL, https://ehsanasadi72.github.io/agentic-company/]
-repo_url: https://github.com/ehsanasadi72/agentic-company
+site_url: !ENV [AGENTIC_COMPANY_DOCS_URL, https://ea-agentic.github.io/company/]
+repo_url: https://github.com/EA-Agentic/company
 repo_name: Agentic Company on GitHub
 site_dir: dist/site
 strict: true
@@ -37,6 +37,12 @@ nav:
   - Native platform plan:
       - Start here: plan/README.md
       - Unified program roadmap: plan/PROGRAM_ROADMAP.md
+      - Master development program:
+          - Authority and overview: plan/master/README.md
+          - Master phase roadmap: plan/master/ROADMAP.md
+          - App and Studio architecture: plan/master/ARCHITECTURE.md
+          - Codex execution: plan/master/CODEX_HANDOFF.md
+          - Work packet: plan/master/WORK_PACKET.md
       - Branch integration: plan/INTEGRATION.md
       - Execution assurance: plan/EXECUTION_ASSURANCE.md
       - Visual target checkpoint: plan/VISUAL_TARGET.md
