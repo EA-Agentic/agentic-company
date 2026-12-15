@@ -1,5 +1,7 @@
 # Migration and rollback plan (proposed)
 
+> The owner-authorized GitHub repository transfer is now verified in [Integration Record](INTEGRATION_RECORD.md). This does not activate separation of any runtime or data store.
+
 Do not migrate source, records, credentials or runtime in ECO-00. No rewrite of native memory. A later extraction must prove benefit, stable contracts, an independent consumer and reviewed data ownership.
 
 ## Sequence
