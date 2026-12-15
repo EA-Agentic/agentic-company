@@ -1,0 +1,30 @@
+{
+  "source": "8f123503361d486bb15a4c8886c7e3aa2cf29d0e",
+  "tree": "4d68ef16cada1b0dfd14a9d6fd2d8a6ca7497a31",
+  "baseline": "d0b4ae762ea574c090a5a1e2eab9636fd3971329",
+  "baseline_failures": [
+    "same-owner original Task title blank after 401",
+    "post-commit uncertain draft blank after 401"
+  ],
+  "browser": {
+    "tests": "6",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "82.211"
+  },
+  "case_names": [
+    "test_original_session_selector",
+    "test_real_session_recovery_retains_uncertain_request",
+    "test_confirmed_scope_change_discards_private_form[revoked]",
+    "test_confirmed_scope_change_discards_private_form[downgraded]",
+    "test_confirmed_scope_change_discards_private_form[different_identity]",
+    "test_access_refresh_while_save_is_in_flight"
+  ],
+  "web": {
+    "passed": 141,
+    "failed": 0,
+    "skipped": 0,
+    "production_build": "PASS"
+  }
+}
