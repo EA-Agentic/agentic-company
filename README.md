@@ -48,6 +48,8 @@ Our guiding principle: **a fluent completion report is not proof of completion.*
 
 See the [capability inventory](docs/FEATURES.md), [public readiness](docs/PUBLIC_READINESS.md) and [active development evidence](https://github.com/EA-Agentic/company/tree/develop/docs/acceptance) before relying on any capability.
 
+Mission completion binds [criterion-linked evidence](docs/acceptance/assets/criterion-evidence-boundary/README.md) to the approved Task, artifact and test revision.
+
 ## Architecture
 
 <img src="docs/assets/program-architecture.svg" alt="Native-first target architecture from mission contract to verified delivery" width="100%">

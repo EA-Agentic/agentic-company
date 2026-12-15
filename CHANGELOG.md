@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — Mission criterion evidence
+
+- Bind model reports to their originating Task, match functional checks to the reviewed test revision and recheck source access when displaying effective completion. [Verification results](docs/acceptance/assets/criterion-evidence-boundary/README.md).
+
 ## 2026-12-14 — Native execution and first-work verification
 
 - Verified exact Task continuation, scoped document review and first-work recovery on the integration branch. The current [171-card review](docs/plan/FINAL_DEVELOPMENT_COMPLETION_REPORT.md) records the source revisions and open gates.

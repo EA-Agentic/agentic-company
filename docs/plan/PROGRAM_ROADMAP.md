@@ -33,6 +33,8 @@ The [Native Memory program](memory/README.md), requested on 2026-12-07, adds a d
 
 Milestones describe product outcomes and reporting groups, not a serial scheduling dependency. Run a card only when its explicit dependencies are done and a coordinator has assigned its paths/locks and acceptance checks. For example, Keycloak acceptance and isolated evaluation environments require some M8 service work early; the M4 exit needs the M7 skill-evaluation slice. Do not move those dependencies merely to make a chart look sequential. Keep the early native research-to-reviewed-document scenario ahead of broad ecosystem integrations.
 
+M2 Mission completion uses the current approved requirement, criterion, Task and signed or independently reviewed evidence. [A-08 checks](../acceptance/assets/criterion-evidence-boundary/README.md).
+
 ## Historical source checkpoint — 2026-12-02
 
 For current counts, use the execution snapshot in this document.

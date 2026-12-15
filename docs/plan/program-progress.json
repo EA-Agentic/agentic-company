@@ -4233,13 +4233,539 @@
       "notes": "Implemented append-only contract change revisions with exact parent-approved revision and source-plan digest. Mission Task materialization and advisory dispatch now persist the approved contract revision/digest; task start, assignment, consultation, review, dependency mutation and dispatch revalidate the pin. Pending undispatched Tasks can be rebound only before any attempt/work evidence; started or dispatched work requires a new approved plan. Codex stale/concurrency/API/PostgreSQL evidence remains pending. PRs #169 and #177 add live source checks and document-origin proofs at native Task quote, dispatch, continuation and publication. See docs/acceptance/assets/contract-drift and docs/acceptance/assets/native-document-inputs for exact SQLite and restricted PostgreSQL runs, including competing amendments and revoked sources. General document provenance classes and the full contract change acceptance gates remain open. PR #185 binds an optional per-native-Task reservation cap to each revised contract and enforces the existing tool-free policy. See native-reservation-policy/integrated.json for both currency lifecycles, restricted roles, scoped review and actual browser checks. These gates concern the native Task profile. Other Mission execution profiles and more complex document sources are outside this result."
     },
     "A-08": {
-      "status": "in_progress",
-      "branch": "feat/m2-evidence-integrity",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/55",
-      "commit": "bc8f537e3ec460c2f04a47e67e0785cfeda6719b",
+      "status": "done",
+      "branch": "codex/criterion-evidence-boundary",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/197",
+      "commit": "479b056867f512ff177632bd6beee49d867d38e1",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Partial: criterion evidence requires approved check identity, mapped Task coverage and current contract generation; current trusted functional QA and viewer access are rechecked, and replay/revision bindings tightened. Full lifecycle and revocation evidence pending."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "a08-criterion-api-unit-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "479b056867f512ff177632bd6beee49d867d38e1",
+          "source_tree": "297d3e07db1f97dee363d83b65971dbb7905e0c4",
+          "tested_commit": "479b056867f512ff177632bd6beee49d867d38e1",
+          "tested_tree": "297d3e07db1f97dee363d83b65971dbb7905e0c4",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/479b056867f512ff177632bd6beee49d867d38e1"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "criterion-evidence-sql",
+            "roles": [
+              "local_operator",
+              "editor",
+              "reviewer",
+              "viewer",
+              "platform_admin"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_optional_checks_cannot_implicitly_verify_mandatory_work",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[False-declared-input]",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[True-declared-input]",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_workspace_view_does_not_disclose_another_actors_private_evidence",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_completed_run_report_belongs_to_one_task[native-wave]",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_mandatory_functional_check_requires_the_reviewed_contract_test_revision",
+            "apps/api/tests/test_functional_dependency_acceptance.py::test_dependency_requires_accepted_receipt_for_current_revision",
+            "apps/api/tests/test_task_qa_gate.py::test_verified_pass_is_review_ready_never_done_or_released",
+            "apps/api/tests/test_task_qa_gate.py::test_valid_failing_tests_remain_failed_not_done",
+            "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[task_id-task-foreign]",
+            "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[plan_sha256-2222222222222222222222222222222222222222222222222222222222222222]",
+            "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[source_sha256-3333333333333333333333333333333333333333333333333333333333333333]",
+            "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[execution_id-different-execution]",
+            "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[recipe_sha256-4444444444444444444444444444444444444444444444444444444444444444]",
+            "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[test_revision_sha256-5555555555555555555555555555555555555555555555555555555555555555]",
+            "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[sandbox_image_id-sha256:6666666666666666666666666666666666666666666666666666666666666666]",
+            "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[static_qa_evidence_sha256-7777777777777777777777777777777777777777777777777777777777777777]",
+            "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[owner_profile_version-5]",
+            "apps/api/tests/test_task_qa_gate.py::test_unsigned_mutation_fails_signature_validation",
+            "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes0-QA_FALSE_TEST_PASS]",
+            "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes1-QA_FALSE_TEST_PASS]",
+            "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes2-QA_FALSE_TEST_PASS]",
+            "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes3-QA_FALSE_TEST_PASS]",
+            "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes4-QA_SANDBOX_POLICY_INVALID]",
+            "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes5-QA_SANDBOX_POLICY_INVALID]",
+            "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes6-QA_SANDBOX_POLICY_INVALID]",
+            "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes7-QA_SANDBOX_POLICY_INVALID]",
+            "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes8-QA_TEST_COUNTERS_INVALID]",
+            "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes9-QA_HASH_INVALID]",
+            "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes10-QA_RESULT_UNSUPPORTED]",
+            "apps/api/tests/test_task_qa_gate.py::test_no_unknown_properties_or_missing_fields",
+            "apps/api/tests/test_task_qa_gate.py::test_untrusted_or_missing_signing_key",
+            "apps/api/tests/test_task_qa_gate.py::test_zero_collected_test_harness_error_is_blocked_not_failed",
+            "apps/api/tests/test_task_qa_gate.py::test_failed_assertions_with_zero_exit_code_is_contradictory",
+            "apps/api/tests/test_task_qa_gate.py::test_unsafe_runner_id_is_rejected_even_when_signed"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_optional_checks_cannot_implicitly_verify_mandatory_work",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[False-declared-input]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[True-declared-input]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_workspace_view_does_not_disclose_another_actors_private_evidence",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_completed_run_report_belongs_to_one_task[native-wave]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_mandatory_functional_check_requires_the_reviewed_contract_test_revision",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_functional_dependency_acceptance.py::test_dependency_requires_accepted_receipt_for_current_revision",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_functional_dependency_acceptance.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_verified_pass_is_review_ready_never_done_or_released",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_valid_failing_tests_remain_failed_not_done",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[task_id-task-foreign]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[plan_sha256-2222222222222222222222222222222222222222222222222222222222222222]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[source_sha256-3333333333333333333333333333333333333333333333333333333333333333]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[execution_id-different-execution]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[recipe_sha256-4444444444444444444444444444444444444444444444444444444444444444]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[test_revision_sha256-5555555555555555555555555555555555555555555555555555555555555555]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[sandbox_image_id-sha256:6666666666666666666666666666666666666666666666666666666666666666]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[static_qa_evidence_sha256-7777777777777777777777777777777777777777777777777777777777777777]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_signed_receipt_for_other_identity_is_rejected[owner_profile_version-5]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_unsigned_mutation_fails_signature_validation",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes0-QA_FALSE_TEST_PASS]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes1-QA_FALSE_TEST_PASS]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes2-QA_FALSE_TEST_PASS]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes3-QA_FALSE_TEST_PASS]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes4-QA_SANDBOX_POLICY_INVALID]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes5-QA_SANDBOX_POLICY_INVALID]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes6-QA_SANDBOX_POLICY_INVALID]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes7-QA_SANDBOX_POLICY_INVALID]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes8-QA_TEST_COUNTERS_INVALID]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes9-QA_HASH_INVALID]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_fail_closed_claims[changes10-QA_RESULT_UNSUPPORTED]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_no_unknown_properties_or_missing_fields",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_untrusted_or_missing_signing_key",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_zero_collected_test_harness_error_is_blocked_not_failed",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_failed_assertions_with_zero_exit_code_is_contradictory",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_task_qa_gate.py::test_unsafe_runner_id_is_rejected_even_when_signed",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_task_qa_gate.py"
+              ]
+            }
+          ],
+          "executed": 35,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/criterion-evidence-boundary/results.json",
+          "reason": "Missing, unverified, falsely classified or stale evidence cannot establish verified completion; exact independent evidence can."
+        },
+        {
+          "schema_version": 1,
+          "id": "a08-criterion-api-scope-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "479b056867f512ff177632bd6beee49d867d38e1",
+          "source_tree": "297d3e07db1f97dee363d83b65971dbb7905e0c4",
+          "tested_commit": "479b056867f512ff177632bd6beee49d867d38e1",
+          "tested_tree": "297d3e07db1f97dee363d83b65971dbb7905e0c4",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/479b056867f512ff177632bd6beee49d867d38e1"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "criterion-evidence-sql",
+            "roles": [
+              "local_operator",
+              "editor",
+              "reviewer",
+              "viewer",
+              "platform_admin"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[False-declared-input]",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[True-declared-input]",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_workspace_view_does_not_disclose_another_actors_private_evidence",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_completed_run_report_belongs_to_one_task[native-wave]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[False-declared-input]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[True-declared-input]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_workspace_view_does_not_disclose_another_actors_private_evidence",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_completed_run_report_belongs_to_one_task[native-wave]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            }
+          ],
+          "executed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/criterion-evidence-boundary/results.json",
+          "reason": "Rechecked independent identities and revoked access, withheld private proof identifiers and rejected cross-Task run attribution."
+        },
+        {
+          "schema_version": 1,
+          "id": "a08-criterion-postgres-20261214",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "479b056867f512ff177632bd6beee49d867d38e1",
+          "source_tree": "297d3e07db1f97dee363d83b65971dbb7905e0c4",
+          "tested_commit": "479b056867f512ff177632bd6beee49d867d38e1",
+          "tested_tree": "297d3e07db1f97dee363d83b65971dbb7905e0c4",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/479b056867f512ff177632bd6beee49d867d38e1"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "criterion-evidence-pg",
+            "roles": [
+              "agentic_company_api",
+              "agentic_company_model_worker",
+              "editor",
+              "reviewer",
+              "viewer",
+              "platform_admin"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_optional_checks_cannot_implicitly_verify_mandatory_work",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[False-declared-input]",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[True-declared-input]",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_workspace_view_does_not_disclose_another_actors_private_evidence",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_completed_run_report_belongs_to_one_task[native-wave]",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_mandatory_functional_check_requires_the_reviewed_contract_test_revision"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_optional_checks_cannot_implicitly_verify_mandatory_work",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[False-declared-input]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[True-declared-input]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_workspace_view_does_not_disclose_another_actors_private_evidence",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_completed_run_report_belongs_to_one_task[native-wave]",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_mandatory_functional_check_requires_the_reviewed_contract_test_revision",
+              "executed": true,
+              "status": "PASS",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ]
+            }
+          ],
+          "executed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "artifact": "docs/acceptance/assets/criterion-evidence-boundary/results.json",
+          "reason": "Migrated PostgreSQL with restricted API and model roles: Task scope, independent signed proof, exact checker revision and current permission.",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "disposable-criterion-postgres17",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0146_native_document_proofs",
+            "configuration_sha256": "436adbd0efb84739266d3f6d38e0fb775cbddbe6624da518604ba8f0e80a4afe"
+          }
+        }
+      ],
+      "notes": "Partial: criterion evidence requires approved check identity, mapped Task coverage and current contract generation; current trusted functional QA and viewer access are rechecked, and replay/revision bindings tightened. Full lifecycle and revocation evidence pending. PR #197 establishes current requirement-to-criterion-to-Task traceability. Independent reviewed output and an exact operator-pinned functional test revision can establish a pass. An unavailable or withdrawn receipt, report, static check or local self-review cannot establish verified completion."
     },
     "A-10": {
       "status": "in_progress",

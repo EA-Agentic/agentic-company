@@ -12,12 +12,12 @@ from agentic_company.task_qa_registry import TaskQARecipeRow
 from test_task_delivery import setup_task, new_active_task, develop_body
 
 
-def setup_static_ready(tmp_path, *, plan=None, participant_post=None):
-    client, engine, factory, root, base, mid, tree_id, location, tasks, agent = setup_task(tmp_path)
+def setup_static_ready(tmp_path, *, plan=None, participant_post=None, before_start=None, database_url=None):
+    client, engine, factory, root, base, mid, tree_id, location, tasks, agent = setup_task(tmp_path, database_url=database_url)
     if plan is not None:
         with factory.begin() as session:
             session.get(MissionRow, mid).proposal_json = plan.model_dump_json()
-    task = new_active_task(client, base, mid, tasks, agent)
+    task = new_active_task(client, base, mid, tasks, agent, before_start=before_start)
     endpoint = tasks + "/" + task["id"]
     participant_post = participant_post or client.post
     queued = participant_post(endpoint + "/develop", json=develop_body(task, tree_id))
