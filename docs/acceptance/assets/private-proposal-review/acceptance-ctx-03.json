@@ -1,0 +1,23 @@
+{
+  "source": "bd864b372f175657880f9b8f2dbe441634c2a350",
+  "tree": "4796c9045c299a26814d406adb800837b1164b4c",
+  "passed": 13,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 126.945,
+  "cases": [
+    "tests.test_memory_proposal_review::test_proposal_review_and_forget_do_not_reinsert_text[accepted]",
+    "tests.test_memory_proposal_review::test_proposal_review_and_forget_do_not_reinsert_text[edited]",
+    "tests.test_memory_proposal_review::test_proposal_review_and_forget_do_not_reinsert_text[rejected]",
+    "tests.test_memory_proposal_review::test_revoking_grounded_source_blocks_pending_proposal_without_overwriting_existing_note",
+    "tests.test_memory_proposal_review::test_stale_summary_confirmation_cannot_reinsert_forgotten_memory",
+    "tests.test_memory_records::test_create_correct_expire_and_forget_purges_revisions",
+    "tests.test_memory_records::test_workspace_visibility_and_owner_controls",
+    "tests.test_memory_records::test_reply_sourced_memory_stays_marked_as_model_suggestion",
+    "tests.test_memory_records::test_memory_migration_refuses_downgrade_with_data",
+    "tests.test_context_preview::test_preview_pins_exact_selected_sources_and_rechecks_changes",
+    "tests.test_context_preview::test_preview_rejects_oversized_selection",
+    "tests.test_context_preview::test_preview_expiry_and_corrupt_memory_fail_closed",
+    "tests.test_context_preview::test_preview_is_scoped_to_current_reader"
+  ]
+}

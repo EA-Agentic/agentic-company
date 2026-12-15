@@ -36592,13 +36592,201 @@
       "notes": "Partial source: explicit per-turn owner-reviewed extractive compaction, exact source cutoff/hash and current constraints, immutable native selection (0133), unchanged recent/canonical history, rebuilt at native admission/dispatch and manifest, worker SELECT only and conversation UI. Model-generated summarizer, broader Project support and acceptance remain open."
     },
     "CTX-03": {
-      "status": "in_progress",
-      "branch": "fix/program-restore-and-runtime-guards",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/108",
-      "commit": "2093859d2c158c7a8aa22f9d884059df05d7d4e6",
+      "status": "done",
+      "branch": "codex/private-proposal-context-verification",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/201",
+      "commit": "bd864b372f175657880f9b8f2dbe441634c2a350",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Partial source: bounded extractive private reply proposal, owner decision with exact source and explicit sharing, atomic native note, replay/forgotten fence, source revalidation, and review UI. Model-authored proposal extraction and acceptance evidence remain open.\nPR #108: Source replies require exact agent and settled matching reservation, no withheld response, and currently authorized image bytes when attachments were supplied. OIDC memberships cannot authorize nonlocal identity in Local mode. Broader memory evaluation remains open. Source changes only; new acceptance remains pending."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "ctx-03-api-unit-suite-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "bd864b372f175657880f9b8f2dbe441634c2a350",
+          "source_tree": "4796c9045c299a26814d406adb800837b1164b4c",
+          "tested_commit": "bd864b372f175657880f9b8f2dbe441634c2a350",
+          "tested_tree": "4796c9045c299a26814d406adb800837b1164b4c",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/bd864b372f175657880f9b8f2dbe441634c2a350"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-unit-suite",
+            "roles": [
+              "local_operator",
+              "viewer",
+              "editor"
+            ]
+          },
+          "selected_checks": [
+            "test_proposal_review_and_forget_do_not_reinsert_text[accepted]",
+            "test_proposal_review_and_forget_do_not_reinsert_text[edited]",
+            "test_proposal_review_and_forget_do_not_reinsert_text[rejected]",
+            "test_stale_summary_confirmation_cannot_reinsert_forgotten_memory",
+            "test_create_correct_expire_and_forget_purges_revisions",
+            "test_reply_sourced_memory_stays_marked_as_model_suggestion",
+            "test_memory_migration_refuses_downgrade_with_data",
+            "test_preview_pins_exact_selected_sources_and_rechecks_changes",
+            "test_preview_rejects_oversized_selection",
+            "test_preview_expiry_and_corrupt_memory_fail_closed"
+          ],
+          "checks": [
+            {
+              "id": "test_proposal_review_and_forget_do_not_reinsert_text[accepted]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_memory_proposal_review.py"
+              ]
+            },
+            {
+              "id": "test_proposal_review_and_forget_do_not_reinsert_text[edited]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_memory_proposal_review.py"
+              ]
+            },
+            {
+              "id": "test_proposal_review_and_forget_do_not_reinsert_text[rejected]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_memory_proposal_review.py"
+              ]
+            },
+            {
+              "id": "test_stale_summary_confirmation_cannot_reinsert_forgotten_memory",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_memory_proposal_review.py"
+              ]
+            },
+            {
+              "id": "test_create_correct_expire_and_forget_purges_revisions",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_memory_records.py"
+              ]
+            },
+            {
+              "id": "test_reply_sourced_memory_stays_marked_as_model_suggestion",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_memory_records.py"
+              ]
+            },
+            {
+              "id": "test_memory_migration_refuses_downgrade_with_data",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_memory_records.py"
+              ]
+            },
+            {
+              "id": "test_preview_pins_exact_selected_sources_and_rechecks_changes",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_context_preview.py"
+              ]
+            },
+            {
+              "id": "test_preview_rejects_oversized_selection",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_context_preview.py"
+              ]
+            },
+            {
+              "id": "test_preview_expiry_and_corrupt_memory_fail_closed",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_context_preview.py"
+              ]
+            }
+          ],
+          "executed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q apps/api/tests/test_context_preview.py apps/api/tests/test_memory_proposal_review.py apps/api/tests/test_memory_records.py",
+          "artifact": "docs/acceptance/assets/private-proposal-review/acceptance-ctx-03.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "ctx-03-api-scope-suite-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "bd864b372f175657880f9b8f2dbe441634c2a350",
+          "source_tree": "4796c9045c299a26814d406adb800837b1164b4c",
+          "tested_commit": "bd864b372f175657880f9b8f2dbe441634c2a350",
+          "tested_tree": "4796c9045c299a26814d406adb800837b1164b4c",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/bd864b372f175657880f9b8f2dbe441634c2a350"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-scope-suite",
+            "roles": [
+              "local_operator",
+              "viewer",
+              "editor"
+            ]
+          },
+          "selected_checks": [
+            "test_revoking_grounded_source_blocks_pending_proposal_without_overwriting_existing_note",
+            "test_workspace_visibility_and_owner_controls",
+            "test_preview_is_scoped_to_current_reader"
+          ],
+          "checks": [
+            {
+              "id": "test_revoking_grounded_source_blocks_pending_proposal_without_overwriting_existing_note",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_memory_proposal_review.py"
+              ]
+            },
+            {
+              "id": "test_workspace_visibility_and_owner_controls",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_memory_records.py"
+              ]
+            },
+            {
+              "id": "test_preview_is_scoped_to_current_reader",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_context_preview.py"
+              ]
+            }
+          ],
+          "executed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q apps/api/tests/test_context_preview.py apps/api/tests/test_memory_proposal_review.py apps/api/tests/test_memory_records.py",
+          "artifact": "docs/acceptance/assets/private-proposal-review/acceptance-ctx-03.json"
+        }
+      ],
+      "notes": "Partial source: bounded extractive private reply proposal, owner decision with exact source and explicit sharing, atomic native note, replay/forgotten fence, source revalidation, and review UI. Model-authored proposal extraction and acceptance evidence remain open.\nPR #108: Source replies require exact agent and settled matching reservation, no withheld response, and currently authorized image bytes when attachments were supplied. OIDC memberships cannot authorize nonlocal identity in Local mode. Broader memory evaluation remains open. Source changes only; new acceptance remains pending. Verified reviewed and edited model suggestions in explicit context preview, source withdrawal, duplicate decisions, retained confidence, rejected notes, owner scope and stale summary rejection after forgetting. Only the original bounded proposal flow was exercised."
     },
     "CTX-04": {
       "status": "in_progress",
