@@ -32,9 +32,26 @@ See [GitHub transfer documentation](https://docs.github.com/en/repositories/crea
 
 - Original workflow source contains CI, Documentation and manually dispatched release-image publication. GitHub additionally lists Checkpoint evidence. The image workflow derives the GHCR path from `github.repository`, so a later publication would target `ghcr.io/ea-agentic/company-{api,web}`. Inventory existing package identity, access and consumers before any re-link. Keep deployment image pins and existing registry references until independently verified. Do not copy, rename or publish images during transfer.
 - MkDocs defaults to the old Pages address, with an environment override. GitHub does not redirect Pages sites as it redirects a repository. Verify the destination Pages/deployment settings and update the default and canonical URLs only after the new address is established. No Pages deployment was triggered.
-- Scoped static QA verified 7 published README files against the matching templates with their provenance footers, 14 byte-matching and parseable SVGs, all locally parsed README anchors and 42 unique external links (Git path lookup or HTTP 200). The organization profile rendered on GitHub in the default desktop appearance. Mobile and alternate GitHub theme rendering remain unverified. Strict MkDocs built successfully from the inspected develop revision. Repository source inspection found no submodule entries, `CODEOWNERS` or Dependabot configuration in that revision.
+- Scoped static QA verified 7 published README files against the matching templates with their provenance footers, 14 byte-matching and parseable SVGs, all locally parsed README anchors and 42 unique external links (Git path lookup or HTTP 200). The public organization profile rendered in GitHub dark appearance at 1280 pixels on desktop and a 390 by 844 pixel mobile viewport. Both images loaded, the README article had no horizontal overflow at either width, and Architecture and Roadmap anchors were present. Logged-out GitHub offered a contrast preference but no light-theme selector in this browser session. Light appearance and individual repository mobile rendering remain unverified. Strict MkDocs built successfully from the inspected develop revision. Repository source inspection found no submodule entries, `CODEOWNERS` or Dependabot configuration in that revision.
 - Public descriptions and topics were empty on all seven destination repositories at inspection. All seven report public visibility and `main` as default. These settings are inventoried for admin review.
 - Checked source lifecycle through [the unified roadmap](../PROGRAM_ROADMAP.md), [Master Program](../master/README.md), [Native Memory](../memory/README.md), [Product Design](../../design/next/README.md) and [ecosystem ADRs](ARCHITECTURE_DECISIONS.md). The ledger contains 58 accepted of 171 and 156 started or accepted. Source starts are 154 of 154 source-bearing cards. Plan and threshold validators passed. No feature or acceptance state was changed.
+
+## Phase progress at this checkpoint
+
+Percentages are completed checks over the short checklist shown here. They measure migration work only. A partial or inaccessible check is not counted as complete.
+
+| Phase | Progress | Checked and remaining |
+| --- | ---: | --- |
+| 1. Audit | 2/3 (67%) | Source plans and public Git inventory verified. Privileged settings remain blocked. |
+| 2. Transfer | 2/5 (40%) | Identities and backup restoration verified. Bootstrap rename, ownership transfer and post-transfer comparison remain blocked. |
+| 3. Organization | 2/3 (67%) | Seven public namespaces and documentation presence verified. Company source placement and final settings remain blocked. |
+| 4. Synchronization | 1/3 (33%) | Dependency and active-link inventory recorded. Company and companion synchronization await cutover. |
+| 5. Access | 1/3 (33%) | Connector access for both installations verified. Privileged administration and post-transfer access remain blocked. |
+| 6. Branding QA | 3/5 (60%) | Static provenance/XML, links/MkDocs and dark responsive profile verified. Light rendering and individual repository mobile views remain open. |
+| 7. Architecture | 2/2 (100%) | Product boundaries and evidence-based sequence reviewed and recorded. |
+| 8. Git hygiene | 1/2 (50%) | Open work preserved and focused evidence branch prepared. Merge and verified branch cleanup remain pending. |
+| 9. Validation | 2/4 (50%) | Baseline Git integrity and documentation checks passed. Post-transfer comparison and affected integration checks await transfer. |
+| 10. Reporting | 1/2 (50%) | Preflight and resume steps recorded. Final before/after report awaits verification. |
 
 ## Implementation sequence
 

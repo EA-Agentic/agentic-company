@@ -129,6 +129,32 @@
   },
   "date": "2026-12-15",
   "documentation_qa": {
+    "browser": {
+      "anchors": [
+        "architecture",
+        "roadmap"
+      ],
+      "desktop": {
+        "article_scroll_width": 835,
+        "article_width": 835,
+        "images_loaded": 2,
+        "viewport_width": 1280
+      },
+      "mobile": {
+        "article_scroll_width": 277,
+        "article_width": 277,
+        "images_loaded": 2,
+        "viewport_height": 844,
+        "viewport_width": 390
+      },
+      "not_run": [
+        "light appearance",
+        "mobile views of individual repositories"
+      ],
+      "status": "PARTIAL",
+      "theme": "dark",
+      "url": "https://github.com/EA-Agentic"
+    },
     "local_findings": [],
     "readme_links": {
       "company": 18,
