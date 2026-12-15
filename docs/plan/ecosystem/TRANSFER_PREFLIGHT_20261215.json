@@ -1,0 +1,1564 @@
+{
+  "actions_workflows": [
+    {
+      "id": 443048114,
+      "name": "Checkpoint evidence",
+      "path": ".github/workflows/checkpoint-evidence.yml",
+      "state": "active"
+    },
+    {
+      "id": 434134992,
+      "name": "CI",
+      "path": ".github/workflows/ci.yml",
+      "state": "active"
+    },
+    {
+      "id": 434135367,
+      "name": "Documentation",
+      "path": ".github/workflows/docs.yml",
+      "state": "active"
+    },
+    {
+      "id": 434578353,
+      "name": "Publish release images",
+      "path": ".github/workflows/images.yml",
+      "state": "active"
+    }
+  ],
+  "api_status": {
+    "actions-permissions": [
+      401
+    ],
+    "actions-workflows": [
+      200
+    ],
+    "bootstrap": [
+      200
+    ],
+    "branch-protection-develop": [
+      401
+    ],
+    "branch-protection-main": [
+      401
+    ],
+    "collaborators": [
+      401
+    ],
+    "effective-develop-rules": [
+      200
+    ],
+    "effective-main-rules": [
+      200
+    ],
+    "environments": [
+      200
+    ],
+    "free-name": [
+      404
+    ],
+    "github-pages": [
+      404
+    ],
+    "issues-and-pulls": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "org-actions-policy": [
+      401
+    ],
+    "org-members": [
+      200
+    ],
+    "organization": [
+      200
+    ],
+    "organization-containers": [
+      401
+    ],
+    "original": [
+      200
+    ],
+    "public-repositories": [
+      200
+    ],
+    "pull-requests": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "releases": [
+      200
+    ],
+    "rulesets": [
+      200
+    ],
+    "source-containers": [
+      401
+    ],
+    "token-permissions": [
+      401
+    ],
+    "webhooks": [
+      401
+    ]
+  },
+  "bootstrap": {
+    "default_branch": "main",
+    "id": 1496696732,
+    "name": "EA-Agentic/company",
+    "refs": {
+      "refs/heads/docs/ecosystem-visual-assets-20261214": "f449633545c3331002fa1ac3124ac6d430546d02",
+      "refs/heads/main": "7c6f99987c00528ee22af8a1bc0e756b22e8f9e1"
+    }
+  },
+  "bundle_sha256": {
+    "bootstrap.bundle": "76fdecd22cdf378817d37ebdda6ac339220c2775962ca0079ddeeceb5f0cc132",
+    "original.bundle": "d860abbec639aa81f6c5f729d9cf03136c09007dc7ada0fce95e7010d7deec61"
+  },
+  "canonical_namespace_verification": {
+    "bootstrap": {
+      "archived": false,
+      "default_branch": "main",
+      "description": null,
+      "full_name": "EA-Agentic/company-bootstrap",
+      "has_pages": false,
+      "html_url": "https://github.com/EA-Agentic/company-bootstrap",
+      "id": 1496696732,
+      "open_issues_count": 0,
+      "topics": [],
+      "url": "https://api.github.com/repos/EA-Agentic/company-bootstrap",
+      "visibility": "public"
+    },
+    "branch_protection_connector_status": 403,
+    "date": "2026-12-15",
+    "exact_original_refs_preserved_at_rename": 49,
+    "legacy_urls_resolve_to_company": [
+      "https://github.com/ehsanasadi72/agentic-company",
+      "https://github.com/EA-Agentic/agentic-company"
+    ],
+    "original_issue_records_preserved": 13,
+    "original_pr_records_preserved": 199,
+    "original_release_count": 0,
+    "owner_collaborator_permission": "admin",
+    "preflight_merge": "8cebfed520b633c119703d9b2159caa17dcb79c8",
+    "preflight_pr": 213,
+    "privileged_settings_comparison": "NOT_RUN",
+    "qualification": "PUBLIC_METADATA_AND_GIT",
+    "refs_at_rename": {
+      "refs/heads/codex/composer-draft-detour": "5221ccdba7d25f776c78333548056bf55899cb48",
+      "refs/heads/codex/criterion-evidence-boundary": "97e457b3030936eb829f43bd6147a43ecbc67f44",
+      "refs/heads/codex/document-parent-consumption": "4c2c2365eb5c3be6b447f88034abf35e52595281",
+      "refs/heads/codex/ecosystem-transfer-preflight": "eed9450785d8724ad929e0ae7ee660e555364d72",
+      "refs/heads/codex/m2-checkpoint-validation-20261206": "ecc7d517fae08892eb20c6d812348a8fea236da0",
+      "refs/heads/codex/mission-patch-authority": "b21b7212a70000d15e9062a38b4e8ab1580df51d",
+      "refs/heads/codex/native-dependent-wave": "d5c915585b44eb7e6ca121c5897b9a44f2afd799",
+      "refs/heads/codex/native-read-tool-acceptance": "07d9b28938050df4472253c6c3c0bce621c136b1",
+      "refs/heads/codex/private-proposal-context-verification": "0520d2a6973d5183e86d1aa4b8c4eef513bd353b",
+      "refs/heads/codex/scoped-readiness-browser": "b05d34ed5dc20549febf841c2a7c13ebd5c4b424",
+      "refs/heads/codex/test-tree-112-119-20261206": "73bb845240e1d27a56d43eeb8ca80b8da251d8f2",
+      "refs/heads/design/workspace-experience-v2": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/develop": "bfcc404f3d2c275937e115cb541b7ad50d3608ec",
+      "refs/heads/docs/ea-agentic-ecosystem-20261214": "753420f796bdfa996df573aef76c0745b84acf84",
+      "refs/heads/docs/ecosystem-organization-bootstrap-20261214": "171608bc130289a0d0f550aa608730624d948f49",
+      "refs/heads/docs/ecosystem-organization-profile-receipt": "d7af0c801e51c95c3f60fffd0696848ce19a396c",
+      "refs/heads/docs/ecosystem-publication-receipts-20261214": "1f4e642d20b15dcb06b0125231fa2c0ed0f7e8c9",
+      "refs/heads/docs/fnd05-provisional-owner-approval": "da54bb26d0a6988af0015e565d7a274d659cb2d9",
+      "refs/heads/docs/m2-remaining-checkpoint-scope-20261207": "483e7e3690c51de278729946fd82a63a72f5721f",
+      "refs/heads/docs/master-roadmap-studio-platform-20261214": "774c0a6efabdb7f67a6ee6991dfd3833dfbc30b0",
+      "refs/heads/docs/oss-readme-develop-20261214": "da37737b3ef426acfc6f3c60d18e96af15ca8b4c",
+      "refs/heads/docs/oss-readme-main-20261214": "fc4d65a9f512af02727d78507c6f3cc10436745d",
+      "refs/heads/docs/product-design-program-20261207": "35311e89a0262c2d1cc6e4a9ff2c3806c9215e1a",
+      "refs/heads/docs/ui-ux-guidance": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/docs/workrooms-brand-develop-20261214": "2af8eb14d9f79684cbcd08d34814e952f4e8e294",
+      "refs/heads/docs/workrooms-brand-main-20261214": "d1389fc1cc380de02f2e66fe04cf86ed30f97aad",
+      "refs/heads/feat/complete-m0-m1": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m0-m1-code-completion": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-bounded-ready-wave": "6c874adbc219a4f032901506b5f11c20ff8f9841",
+      "refs/heads/feat/m2-call-context-provenance": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-consultation-context": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-ctx-01-manifest": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-del-01-work-outputs": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-del04-reviewed-dispatch-wave-20261206": "546e027d16603ecbca82745f58e7d167594a3bf8",
+      "refs/heads/feat/m2-native-read-runtime": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-reviewed-successor-dispatch": "57c1652579cca76031ba4f74f51feed2ad071fdf",
+      "refs/heads/feat/m2-tool-01-capabilities": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m3-workspace-invitations": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/native-platform-foundation": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/task-inline-text-delivery-20261213": "4ebc78b75fe8a50ad9d34c7c623a0bdf70fcb5cc",
+      "refs/heads/feat/task-reviewed-release-binding-20261213": "879cde3c73e0882bd6e071721aa68c64d0300d44",
+      "refs/heads/feat/workspace-design-recovery": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/workspace-first-work": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/fix/m2-sqlite-budget-settlement": "4690726c2523bf8b9edce3107128c523649e74ef",
+      "refs/heads/fix/native-delivery-contract-20261213": "7059619f22dac61dbb621d14d34c9f1a6aa31906",
+      "refs/heads/fix/ux-home-320-prompt-overlap": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/fix/ux-home-320-prompt-overlap-final": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/fix/ux-home-320-prompt-overlap-reviewed": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/fix/ux-home-320-prompt-overlap-verified": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/main": "ac719914a37e647af734660aeca2ff419c0f407a"
+    },
+    "source": {
+      "archived": false,
+      "default_branch": "main",
+      "description": "Self-hosted workspace for building and running a company with AI agents.",
+      "full_name": "EA-Agentic/company",
+      "has_pages": false,
+      "html_url": "https://github.com/EA-Agentic/company",
+      "id": 1476040642,
+      "open_issues_count": 10,
+      "topics": [],
+      "url": "https://api.github.com/repos/EA-Agentic/company",
+      "visibility": "public"
+    },
+    "tag_count": 0,
+    "workflow_identities_and_states_preserved": 4
+  },
+  "date": "2026-12-15",
+  "documentation_qa": {
+    "browser": {
+      "anchors": [
+        "architecture",
+        "roadmap"
+      ],
+      "desktop": {
+        "article_scroll_width": 835,
+        "article_width": 835,
+        "images_loaded": 2,
+        "viewport_width": 1280
+      },
+      "mobile": {
+        "article_scroll_width": 277,
+        "article_width": 277,
+        "images_loaded": 2,
+        "viewport_height": 844,
+        "viewport_width": 390
+      },
+      "not_run": [
+        "light appearance",
+        "mobile views of individual repositories"
+      ],
+      "status": "PARTIAL",
+      "theme": "dark",
+      "url": "https://github.com/EA-Agentic"
+    },
+    "local_findings": [],
+    "readme_links": {
+      "company": 18,
+      "context-engine": 16,
+      "gateway": 18,
+      "model-engine": 24,
+      "organization": 15,
+      "platform": 15,
+      "security-fabric": 25
+    },
+    "remote_urls": {
+      "https://agentgateway.dev/": 200,
+      "https://github.com/BerriAI/litellm": 200,
+      "https://github.com/EA-Agentic/company": 200,
+      "https://github.com/EA-Agentic/context-engine": 200,
+      "https://github.com/EA-Agentic/gateway": 200,
+      "https://github.com/EA-Agentic/model-engine": 200,
+      "https://github.com/EA-Agentic/platform": 200,
+      "https://github.com/EA-Agentic/security-fabric": 200,
+      "https://github.com/IBM/mcp-context-forge": 200,
+      "https://github.com/NVIDIA-NeMo/Guardrails": 200,
+      "https://github.com/axolotl-ai-cloud/axolotl": 200,
+      "https://github.com/ehsanasadi72/agentic-company": 200,
+      "https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/ARCHITECTURE.md": "git",
+      "https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/FEATURES.md": "git",
+      "https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md": "git",
+      "https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/ecosystem/README.md": "git",
+      "https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md": "git",
+      "https://github.com/ehsanasadi72/agentic-company/blob/develop/docs/plan/memory/README.md": "git",
+      "https://github.com/ehsanasadi72/agentic-company/tree/55b26015a6d327bbb2cfc3410a950a5e39c2b614/docs/plan/ecosystem/readmes/organization": "git",
+      "https://github.com/ehsanasadi72/agentic-company/tree/6a6db900e01502752e44572762f61c670ce2c71f/docs/plan/ecosystem/readmes/company": "git",
+      "https://github.com/ehsanasadi72/agentic-company/tree/6a6db900e01502752e44572762f61c670ce2c71f/docs/plan/ecosystem/readmes/context-engine": "git",
+      "https://github.com/ehsanasadi72/agentic-company/tree/6a6db900e01502752e44572762f61c670ce2c71f/docs/plan/ecosystem/readmes/gateway": "git",
+      "https://github.com/ehsanasadi72/agentic-company/tree/6a6db900e01502752e44572762f61c670ce2c71f/docs/plan/ecosystem/readmes/model-engine": "git",
+      "https://github.com/ehsanasadi72/agentic-company/tree/6a6db900e01502752e44572762f61c670ce2c71f/docs/plan/ecosystem/readmes/platform": "git",
+      "https://github.com/ehsanasadi72/agentic-company/tree/6a6db900e01502752e44572762f61c670ce2c71f/docs/plan/ecosystem/readmes/security-fabric": "git",
+      "https://github.com/guardrails-ai/guardrails": 200,
+      "https://github.com/hiyouga/LLaMA-Factory": 200,
+      "https://github.com/ollama/ollama": 200,
+      "https://github.com/sgl-project/sglang": 200,
+      "https://github.com/stacklok/toolhive": 200,
+      "https://github.com/unslothai/unsloth": 200,
+      "https://github.com/vllm-project/vllm": 200,
+      "https://huggingface.co/docs": 200,
+      "https://kserve.github.io/website/": 200,
+      "https://mlflow.org/docs/latest/": 200,
+      "https://openfga.dev/": 200,
+      "https://openid.net/wg/authzen/": 200,
+      "https://www.cedarpolicy.com/": 200,
+      "https://www.cerbos.dev/": 200,
+      "https://www.envoyproxy.io/": 200,
+      "https://www.keycloak.org/": 200,
+      "https://www.openpolicyagent.org/": 200
+    },
+    "svgs": 14
+  },
+  "git_integrity": {
+    "all_advertised_ref_comparisons": "PASS",
+    "bundle_verify": "PASS",
+    "remote_branch_and_tag_comparison": "PASS",
+    "restore_from_bundles": "PASS",
+    "restore_fsck": "PASS"
+  },
+  "issues": [
+    {
+      "assigned": false,
+      "number": 154,
+      "state": "closed"
+    },
+    {
+      "assigned": false,
+      "number": 153,
+      "state": "closed"
+    },
+    {
+      "assigned": false,
+      "number": 150,
+      "state": "closed"
+    },
+    {
+      "assigned": false,
+      "number": 147,
+      "state": "closed"
+    },
+    {
+      "assigned": false,
+      "number": 146,
+      "state": "closed"
+    },
+    {
+      "assigned": false,
+      "number": 145,
+      "state": "open"
+    },
+    {
+      "assigned": false,
+      "number": 137,
+      "state": "closed"
+    },
+    {
+      "assigned": false,
+      "number": 131,
+      "state": "closed"
+    },
+    {
+      "assigned": false,
+      "number": 127,
+      "state": "closed"
+    },
+    {
+      "assigned": false,
+      "number": 124,
+      "state": "closed"
+    },
+    {
+      "assigned": false,
+      "number": 121,
+      "state": "closed"
+    },
+    {
+      "assigned": false,
+      "number": 120,
+      "state": "closed"
+    },
+    {
+      "assigned": false,
+      "number": 114,
+      "state": "open"
+    }
+  ],
+  "ownership_transfer_verification": {
+    "additional_pull_requests": [
+      213
+    ],
+    "date": "2026-12-15",
+    "issues_preserved": 13,
+    "observed_namespace": "EA-Agentic/agentic-company",
+    "old_url_http": 301,
+    "old_url_redirect": "https://github.com/EA-Agentic/agentic-company",
+    "original_heads_preserved": 49,
+    "original_pull_requests_preserved": 199,
+    "pages_enabled_public_flag_before_and_after": false,
+    "privileged_settings_comparison": "NOT_RUN",
+    "releases": 0,
+    "repository_id": 1476040642,
+    "tags": 0,
+    "target_slug_state": "REDIRECTS_TO_BOOTSTRAP",
+    "tested_pr_sha": "31c403832ccd1952a2b9e97cf37591d99462a3d5",
+    "visible_workflow_results": {
+      "ci_jobs_passed": 6,
+      "documentation": "PASS"
+    },
+    "workflow_identities_and_states_preserved": 4
+  },
+  "phase": "before_transfer",
+  "public_organization_repositories": [
+    {
+      "default_branch": "main",
+      "description": null,
+      "full_name": "EA-Agentic/platform",
+      "html_url": "https://github.com/EA-Agentic/platform",
+      "id": 1496694664,
+      "name": "platform",
+      "topics": [],
+      "visibility": "public"
+    },
+    {
+      "default_branch": "main",
+      "description": null,
+      "full_name": "EA-Agentic/gateway",
+      "html_url": "https://github.com/EA-Agentic/gateway",
+      "id": 1496696004,
+      "name": "gateway",
+      "topics": [],
+      "visibility": "public"
+    },
+    {
+      "default_branch": "main",
+      "description": null,
+      "full_name": "EA-Agentic/company",
+      "html_url": "https://github.com/EA-Agentic/company",
+      "id": 1496696732,
+      "name": "company",
+      "topics": [],
+      "visibility": "public"
+    },
+    {
+      "default_branch": "main",
+      "description": null,
+      "full_name": "EA-Agentic/context-engine",
+      "html_url": "https://github.com/EA-Agentic/context-engine",
+      "id": 1496697875,
+      "name": "context-engine",
+      "topics": [],
+      "visibility": "public"
+    },
+    {
+      "default_branch": "main",
+      "description": null,
+      "full_name": "EA-Agentic/security-fabric",
+      "html_url": "https://github.com/EA-Agentic/security-fabric",
+      "id": 1496698047,
+      "name": "security-fabric",
+      "topics": [],
+      "visibility": "public"
+    },
+    {
+      "default_branch": "main",
+      "description": null,
+      "full_name": "EA-Agentic/model-engine",
+      "html_url": "https://github.com/EA-Agentic/model-engine",
+      "id": 1496699800,
+      "name": "model-engine",
+      "topics": [],
+      "visibility": "public"
+    },
+    {
+      "default_branch": "main",
+      "description": null,
+      "full_name": "EA-Agentic/.github",
+      "html_url": "https://github.com/EA-Agentic/.github",
+      "id": 1496855295,
+      "name": ".github",
+      "topics": [],
+      "visibility": "public"
+    }
+  ],
+  "public_rulesets": [],
+  "pull_requests": [
+    {
+      "merged_at": "2026-12-14T20:14:22Z",
+      "number": 212,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T20:07:21Z",
+      "number": 211,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T20:03:22Z",
+      "number": 210,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T17:39:09Z",
+      "number": 209,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T17:09:03Z",
+      "number": 208,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T17:08:58Z",
+      "number": 207,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T16:47:26Z",
+      "number": 206,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T16:47:21Z",
+      "number": 205,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 204,
+      "state": "open"
+    },
+    {
+      "merged_at": null,
+      "number": 203,
+      "state": "open"
+    },
+    {
+      "merged_at": "2026-12-14T07:35:32Z",
+      "number": 202,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 201,
+      "state": "open"
+    },
+    {
+      "merged_at": null,
+      "number": 200,
+      "state": "open"
+    },
+    {
+      "merged_at": "2026-12-14T07:36:07Z",
+      "number": 199,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:33:21Z",
+      "number": 198,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 197,
+      "state": "open"
+    },
+    {
+      "merged_at": null,
+      "number": 196,
+      "state": "open"
+    },
+    {
+      "merged_at": "2026-12-14T07:28:39Z",
+      "number": 195,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:21:44Z",
+      "number": 194,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:28:37Z",
+      "number": 193,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:17:01Z",
+      "number": 192,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:16:57Z",
+      "number": 191,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:21:41Z",
+      "number": 190,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:13:36Z",
+      "number": 189,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 188,
+      "state": "open"
+    },
+    {
+      "merged_at": "2026-12-14T07:02:58Z",
+      "number": 187,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:04:57Z",
+      "number": 186,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:21:01Z",
+      "number": 185,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:59:30Z",
+      "number": 184,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:03:54Z",
+      "number": 183,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:13:33Z",
+      "number": 182,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:49:16Z",
+      "number": 181,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:07:53Z",
+      "number": 180,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:12:56Z",
+      "number": 179,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:41:47Z",
+      "number": 178,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:05:01Z",
+      "number": 177,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:52:11Z",
+      "number": 176,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T07:04:11Z",
+      "number": 175,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:31:54Z",
+      "number": 174,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:37:44Z",
+      "number": 173,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:31:51Z",
+      "number": 172,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:41:55Z",
+      "number": 171,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:18:54Z",
+      "number": 170,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:42:44Z",
+      "number": 169,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:05:45Z",
+      "number": 168,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:01:12Z",
+      "number": 167,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T05:56:54Z",
+      "number": 166,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:23:41Z",
+      "number": 165,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T05:56:51Z",
+      "number": 164,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:12:22Z",
+      "number": 163,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:04:03Z",
+      "number": 162,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T06:11:55Z",
+      "number": 161,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T05:45:15Z",
+      "number": 160,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T05:40:33Z",
+      "number": 159,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-14T05:40:30Z",
+      "number": 158,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-13T07:25:31Z",
+      "number": 157,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-13T07:18:27Z",
+      "number": 156,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-13T05:55:07Z",
+      "number": 155,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-12T22:25:10Z",
+      "number": 152,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-13T05:38:42Z",
+      "number": 151,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T10:53:29Z",
+      "number": 149,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T10:50:45Z",
+      "number": 148,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T08:59:48Z",
+      "number": 144,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T08:23:38Z",
+      "number": 143,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T07:47:58Z",
+      "number": 142,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T08:15:56Z",
+      "number": 141,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T06:57:42Z",
+      "number": 140,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T06:53:28Z",
+      "number": 139,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T06:50:42Z",
+      "number": 138,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T06:43:27Z",
+      "number": 136,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T05:18:38Z",
+      "number": 135,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T04:24:19Z",
+      "number": 134,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-07T04:14:51Z",
+      "number": 133,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T21:19:06Z",
+      "number": 132,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T18:48:39Z",
+      "number": 130,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T17:40:37Z",
+      "number": 129,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T17:30:13Z",
+      "number": 128,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T17:06:42Z",
+      "number": 126,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T17:03:38Z",
+      "number": 125,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T18:11:57Z",
+      "number": 123,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T14:43:30Z",
+      "number": 122,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T13:47:19Z",
+      "number": 119,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T13:43:59Z",
+      "number": 118,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 117,
+      "state": "open"
+    },
+    {
+      "merged_at": "2026-12-06T13:57:30Z",
+      "number": 116,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T13:28:02Z",
+      "number": 115,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T13:26:35Z",
+      "number": 113,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T16:55:55Z",
+      "number": 112,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T10:22:32Z",
+      "number": 111,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T10:55:03Z",
+      "number": 110,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T09:39:43Z",
+      "number": 109,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T08:57:27Z",
+      "number": 108,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T08:28:33Z",
+      "number": 107,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T02:04:24Z",
+      "number": 106,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T01:52:31Z",
+      "number": 105,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T01:37:25Z",
+      "number": 104,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T01:24:11Z",
+      "number": 103,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T00:58:27Z",
+      "number": 102,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T00:14:12Z",
+      "number": 101,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-06T00:23:12Z",
+      "number": 100,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T23:54:34Z",
+      "number": 99,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T23:33:40Z",
+      "number": 98,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T23:21:29Z",
+      "number": 97,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T22:41:11Z",
+      "number": 96,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T13:50:54Z",
+      "number": 95,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T13:32:33Z",
+      "number": 94,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T11:09:49Z",
+      "number": 93,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T11:01:33Z",
+      "number": 92,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T10:55:06Z",
+      "number": 91,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T10:34:48Z",
+      "number": 90,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T10:32:22Z",
+      "number": 89,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T10:21:43Z",
+      "number": 88,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T10:14:39Z",
+      "number": 87,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T10:10:18Z",
+      "number": 86,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T10:01:34Z",
+      "number": 85,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T09:55:56Z",
+      "number": 84,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T09:45:07Z",
+      "number": 83,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T09:34:48Z",
+      "number": 82,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T09:14:32Z",
+      "number": 81,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T09:04:38Z",
+      "number": 80,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T08:59:45Z",
+      "number": 79,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T08:33:07Z",
+      "number": 78,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T08:30:20Z",
+      "number": 77,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T08:25:45Z",
+      "number": 76,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T08:21:03Z",
+      "number": 75,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T08:15:38Z",
+      "number": 74,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T08:13:06Z",
+      "number": 73,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T08:08:34Z",
+      "number": 72,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T08:04:06Z",
+      "number": 71,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-05T07:49:40Z",
+      "number": 70,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-04T09:52:06Z",
+      "number": 69,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T21:22:59Z",
+      "number": 68,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T21:14:12Z",
+      "number": 67,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T21:10:58Z",
+      "number": 66,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T20:14:43Z",
+      "number": 65,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T19:58:50Z",
+      "number": 64,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T19:49:08Z",
+      "number": 63,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T18:54:27Z",
+      "number": 62,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T18:46:55Z",
+      "number": 61,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T18:33:59Z",
+      "number": 60,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T17:44:19Z",
+      "number": 59,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T17:38:21Z",
+      "number": 58,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T17:30:20Z",
+      "number": 57,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T17:01:22Z",
+      "number": 56,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T16:31:58Z",
+      "number": 55,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-03T14:44:53Z",
+      "number": 54,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T15:42:28Z",
+      "number": 53,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T14:25:35Z",
+      "number": 52,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T14:20:56Z",
+      "number": 51,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T14:17:05Z",
+      "number": 50,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T14:11:50Z",
+      "number": 49,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T14:11:09Z",
+      "number": 48,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T14:05:24Z",
+      "number": 47,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T14:04:22Z",
+      "number": 46,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T13:53:49Z",
+      "number": 45,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T13:51:01Z",
+      "number": 44,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T13:48:52Z",
+      "number": 43,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T13:46:22Z",
+      "number": 42,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T12:18:08Z",
+      "number": 41,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T12:10:56Z",
+      "number": 40,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T12:06:40Z",
+      "number": 39,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T11:57:18Z",
+      "number": 38,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T08:21:49Z",
+      "number": 37,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T07:42:34Z",
+      "number": 36,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-02T07:38:33Z",
+      "number": 35,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-01T22:08:08Z",
+      "number": 34,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-01T19:28:49Z",
+      "number": 33,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 32,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 31,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 30,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 29,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-01T06:09:08Z",
+      "number": 28,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 27,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 26,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 25,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-12-01T05:44:22Z",
+      "number": 24,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-11-29T11:56:45Z",
+      "number": 23,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-11-29T11:48:37Z",
+      "number": 22,
+      "state": "closed"
+    },
+    {
+      "merged_at": "2026-11-29T11:40:17Z",
+      "number": 21,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 20,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 19,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 18,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 17,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 16,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 15,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 14,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 13,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 12,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 11,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 10,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 9,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 8,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 7,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 6,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 5,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 4,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 3,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 2,
+      "state": "closed"
+    },
+    {
+      "merged_at": null,
+      "number": 1,
+      "state": "closed"
+    }
+  ],
+  "releases": [],
+  "rename_verification": {
+    "added_source_head": "refs/heads/codex/ecosystem-transfer-preflight",
+    "bootstrap_heads_equivalent": true,
+    "bootstrap_new_name": "EA-Agentic/company-bootstrap",
+    "bootstrap_repository_id": 1496696732,
+    "connector_branch_protection_http": {
+      "develop": 403,
+      "main": 403
+    },
+    "ownership_transfer": "BLOCKED",
+    "previous_org_path_http": 301,
+    "previous_org_path_redirect": "https://github.com/EA-Agentic/company-bootstrap",
+    "source_heads_unchanged": 49,
+    "source_name": "ehsanasadi72/agentic-company",
+    "source_repository_id": 1476040642,
+    "timestamp": "2026-12-15T12:05:00+03:30"
+  },
+  "source": {
+    "advertised_pull_refs": 207,
+    "default_branch": "main",
+    "develop_tree": "a7d79a83aea4be60355fc8b54d825c054a5021b4",
+    "id": 1476040642,
+    "name": "ehsanasadi72/agentic-company",
+    "refs": {
+      "refs/heads/codex/composer-draft-detour": "5221ccdba7d25f776c78333548056bf55899cb48",
+      "refs/heads/codex/criterion-evidence-boundary": "97e457b3030936eb829f43bd6147a43ecbc67f44",
+      "refs/heads/codex/document-parent-consumption": "4c2c2365eb5c3be6b447f88034abf35e52595281",
+      "refs/heads/codex/m2-checkpoint-validation-20261206": "ecc7d517fae08892eb20c6d812348a8fea236da0",
+      "refs/heads/codex/mission-patch-authority": "b21b7212a70000d15e9062a38b4e8ab1580df51d",
+      "refs/heads/codex/native-dependent-wave": "d5c915585b44eb7e6ca121c5897b9a44f2afd799",
+      "refs/heads/codex/native-read-tool-acceptance": "07d9b28938050df4472253c6c3c0bce621c136b1",
+      "refs/heads/codex/private-proposal-context-verification": "0520d2a6973d5183e86d1aa4b8c4eef513bd353b",
+      "refs/heads/codex/scoped-readiness-browser": "b05d34ed5dc20549febf841c2a7c13ebd5c4b424",
+      "refs/heads/codex/test-tree-112-119-20261206": "73bb845240e1d27a56d43eeb8ca80b8da251d8f2",
+      "refs/heads/design/workspace-experience-v2": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/develop": "bfcc404f3d2c275937e115cb541b7ad50d3608ec",
+      "refs/heads/docs/ea-agentic-ecosystem-20261214": "753420f796bdfa996df573aef76c0745b84acf84",
+      "refs/heads/docs/ecosystem-organization-bootstrap-20261214": "171608bc130289a0d0f550aa608730624d948f49",
+      "refs/heads/docs/ecosystem-organization-profile-receipt": "d7af0c801e51c95c3f60fffd0696848ce19a396c",
+      "refs/heads/docs/ecosystem-publication-receipts-20261214": "1f4e642d20b15dcb06b0125231fa2c0ed0f7e8c9",
+      "refs/heads/docs/fnd05-provisional-owner-approval": "da54bb26d0a6988af0015e565d7a274d659cb2d9",
+      "refs/heads/docs/m2-remaining-checkpoint-scope-20261207": "483e7e3690c51de278729946fd82a63a72f5721f",
+      "refs/heads/docs/master-roadmap-studio-platform-20261214": "774c0a6efabdb7f67a6ee6991dfd3833dfbc30b0",
+      "refs/heads/docs/oss-readme-develop-20261214": "da37737b3ef426acfc6f3c60d18e96af15ca8b4c",
+      "refs/heads/docs/oss-readme-main-20261214": "fc4d65a9f512af02727d78507c6f3cc10436745d",
+      "refs/heads/docs/product-design-program-20261207": "35311e89a0262c2d1cc6e4a9ff2c3806c9215e1a",
+      "refs/heads/docs/ui-ux-guidance": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/docs/workrooms-brand-develop-20261214": "2af8eb14d9f79684cbcd08d34814e952f4e8e294",
+      "refs/heads/docs/workrooms-brand-main-20261214": "d1389fc1cc380de02f2e66fe04cf86ed30f97aad",
+      "refs/heads/feat/complete-m0-m1": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m0-m1-code-completion": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-bounded-ready-wave": "6c874adbc219a4f032901506b5f11c20ff8f9841",
+      "refs/heads/feat/m2-call-context-provenance": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-consultation-context": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-ctx-01-manifest": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-del-01-work-outputs": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-del04-reviewed-dispatch-wave-20261206": "546e027d16603ecbca82745f58e7d167594a3bf8",
+      "refs/heads/feat/m2-native-read-runtime": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m2-reviewed-successor-dispatch": "57c1652579cca76031ba4f74f51feed2ad071fdf",
+      "refs/heads/feat/m2-tool-01-capabilities": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/m3-workspace-invitations": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/native-platform-foundation": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/task-inline-text-delivery-20261213": "4ebc78b75fe8a50ad9d34c7c623a0bdf70fcb5cc",
+      "refs/heads/feat/task-reviewed-release-binding-20261213": "879cde3c73e0882bd6e071721aa68c64d0300d44",
+      "refs/heads/feat/workspace-design-recovery": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/feat/workspace-first-work": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/fix/m2-sqlite-budget-settlement": "4690726c2523bf8b9edce3107128c523649e74ef",
+      "refs/heads/fix/native-delivery-contract-20261213": "7059619f22dac61dbb621d14d34c9f1a6aa31906",
+      "refs/heads/fix/ux-home-320-prompt-overlap": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/fix/ux-home-320-prompt-overlap-final": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/fix/ux-home-320-prompt-overlap-reviewed": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/fix/ux-home-320-prompt-overlap-verified": "051bfa081dce721cb7f9153455ca7df59f99cbde",
+      "refs/heads/main": "ac719914a37e647af734660aeca2ff419c0f407a"
+    }
+  },
+  "source_ledger": {
+    "accepted": 58,
+    "canonical": 171,
+    "source_start": 154,
+    "started_or_accepted": 156
+  },
+  "time_zone": "Asia/Tehran",
+  "visible_environments": 0
+}

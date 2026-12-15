@@ -4,7 +4,7 @@ Agentic Company gives your team a shared place to assign work, track what is blo
 
 <div class="product-start">
   <a class="product-primary" href="DEPLOYMENT/">Start with the demo</a>
-  <a href="https://github.com/ehsanasadi72/agentic-company">View source on GitHub</a>
+  <a href="https://github.com/EA-Agentic/company">View source on GitHub</a>
 </div>
 
 ## Try a workshop project
