@@ -17,3 +17,7 @@ Review BRAND-01 matrix against exact releases/licensing, BRAND-02 positioning, B
 ## Execution result and next owner/Codex actions
 
 Canonical [PR #210](https://github.com/ehsanasadi72/agentic-company/pull/210) merged at `6a6db900e01502752e44572762f61c670ce2c71f`. Six Organization README and SVG PRs merged and their main refs and SVG identities were verified. See [Integration Record](INTEGRATION_RECORD.md). The owner subsequently created public EA-Agentic/.github; [profile PR #1](https://github.com/EA-Agentic/.github/pull/1) merged at `2aecb3611ac1b3abef8fd9f8461d226d13ad6e91`. All seven destinations are published; exact profile receipts are recorded in Integration Record. The connector cannot delete branch refs. Codex should validate the exact merged docs and destination sources (link/anchor, SVG/XML, public language, strict docs build and GitHub rendering), record actual evidence and resolve any defects; no new runtime, production or release scope. Do not mark ECO-00 or BRAND acceptance complete until their outstanding gates are reviewed.
+
+## Resume native transfer
+
+Use the [2026-12-15 preflight](TRANSFER_PREFLIGHT_20261215.md). Begin with the authenticated administration inventory, refresh refs at cutover, then verify preservation before synchronizing active links.

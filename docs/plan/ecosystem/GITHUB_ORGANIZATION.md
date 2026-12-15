@@ -24,3 +24,7 @@ Existing Apache-2.0 license remains Company policy. New products are documentati
 ## Verified publication update
 
 The six existing public repositories now have README.md and two local SVGs on their main branches, with the six documentation-only PRs merged. See [exact integration receipts](INTEGRATION_RECORD.md). The Company namespace is not a source mirror. The owner has since created the public .github repository. Its profile and local assets are merged in PR #1; all seven destinations now have their planned documentation. The connector cannot create repositories or delete branch refs. No original repository transfer or main change occurred.
+
+## Owner-authorized transfer preflight
+
+See the [2026-12-15 preflight](TRANSFER_PREFLIGHT_20261215.md) for the current identity and privilege checks. The Company namespace still contains the original documentation bootstrap. Repository administration must be authenticated before the cutover.

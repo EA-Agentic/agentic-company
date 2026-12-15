@@ -29,3 +29,7 @@ No tests, builds, deployment, benchmark, visual acceptance or new runtime eviden
 ## Publication update
 
 The six Organization repositories now contain documentation only. Their verified main commits are in [Integration Record](INTEGRATION_RECORD.md); the initial empty-state observation above remains historical. This changes documentation publication status only, not runtime availability, independent acceptance, feature completion or release readiness. The owner created .github and the Organization profile is published at [2aecb361](https://github.com/EA-Agentic/.github/commit/2aecb3611ac1b3abef8fd9f8461d226d13ad6e91). All seven documentation destinations are now populated; public rendering and other acceptance gates remain unverified.
+
+## Transfer readiness
+
+The [2026-12-15 preflight](TRANSFER_PREFLIGHT_20261215.md) verified the Git backups and namespace identities. Product runtime and acceptance status are unchanged.
