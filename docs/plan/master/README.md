@@ -1,5 +1,7 @@
 # Agentic Company — master development program
 
+> **Canonical repository:** [EA-Agentic/company](https://github.com/EA-Agentic/company). The earlier organization bootstrap is historical.
+
 > **Product direction update — 2026-12-14:** Read [Workrooms and capability composition](WORKROOMS.md) before interpreting P09–P11. Workrooms are composed experiences; reusable domain modules own capabilities. The original App/Studio package descriptions and machine catalog below remain the baseline until scoped contract reconciliation; do not activate conflicting packets. No gate, dependency, runtime or acceptance is changed by this documentation update.
 
 Owner direction recorded 2026-12-14. This is the coordination plan above the existing M0–M9 program, Native Memory and Product Design. It records the new architecture direction discussed with the owner and authorizes Codex to carry the complete development program forward using the staged scope below. It is not a claim that any new feature has been implemented, tested or released.

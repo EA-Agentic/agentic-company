@@ -1,5 +1,7 @@
 # Product and evidence status
 
+> The active alpha source now lives at [EA-Agentic/company](https://github.com/EA-Agentic/company). The companion products remain at the concept stage. The ownership and namespace change supplies no new runtime acceptance.
+
 Verified via GitHub MCP at initial develop [bc8696271cee72afe88219d89fbaac3df9ffc14d](https://github.com/ehsanasadi72/agentic-company/commit/bc8696271cee72afe88219d89fbaac3df9ffc14d) on 2026-12-14. Main: [ac719914](https://github.com/ehsanasadi72/agentic-company/commit/ac719914a37e647af734660aeca2ff419c0f407a). PRs #205–209 merged. Six Organization repos were empty; .github absent from accessible installation inventory. No transfer or migration performed.
 
 | Metric | Recorded at inspected source |
