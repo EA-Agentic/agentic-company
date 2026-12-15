@@ -1,0 +1,183 @@
+{
+  "commit": "b9634e5222a940f14d24503c536504df99389c22",
+  "tree": "2795f640c550d2f4dfde9a66b840a2cd09d3ec9b",
+  "engine": "SQLite",
+  "passed": 34,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 7,
+  "duration_seconds": 278.066,
+  "checks": [
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_delegation_creates_bounded_child_without_parent_completion",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_nested_delegation_stops_at_three_hops_and_keeps_parent_owner",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_worker_rejects_tampered_delegation_hop_before_child_creation",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_handoff_updates_task_only_after_accepted_recipient_response",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_escalation_and_report_require_relation_and_do_not_grant_authority",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_parent_advisory_review_cannot_bypass_accepted_child",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_delegation_returns_real_child_advisory_proof_before_parent_review",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[none-sqlite]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[none-postgres]",
+      "status": "SKIP",
+      "detail": "Disposable API and advisory PostgreSQL URLs are required"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[claim-sqlite]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[claim-postgres]",
+      "status": "SKIP",
+      "detail": "Disposable API and advisory PostgreSQL URLs are required"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[finish-sqlite]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_parent_consultation_uses_only_a_verified_child_return[finish-postgres]",
+      "status": "SKIP",
+      "detail": "Disposable API and advisory PostgreSQL URLs are required"
+    },
+    {
+      "id": "apps/api/tests/test_task_interactions.py::test_parent_cannot_accept_while_delegation_awaits_recipient",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_advisory_model_bridge.py::test_priced_advisory_has_one_scoped_dispatch_and_receipt[sqlite-complete]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_advisory_model_bridge.py::test_priced_advisory_has_one_scoped_dispatch_and_receipt[sqlite-unknown]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_advisory_model_bridge.py::test_priced_advisory_has_one_scoped_dispatch_and_receipt[sqlite-stopped]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_advisory_model_bridge.py::test_priced_advisory_has_one_scoped_dispatch_and_receipt[sqlite-restart]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_advisory_model_bridge.py::test_priced_advisory_has_one_scoped_dispatch_and_receipt[postgres-complete]",
+      "status": "SKIP",
+      "detail": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "id": "apps/api/tests/test_advisory_model_bridge.py::test_priced_advisory_has_one_scoped_dispatch_and_receipt[postgres-unknown]",
+      "status": "SKIP",
+      "detail": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "id": "apps/api/tests/test_advisory_model_bridge.py::test_priced_advisory_has_one_scoped_dispatch_and_receipt[postgres-stopped]",
+      "status": "SKIP",
+      "detail": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "id": "apps/api/tests/test_advisory_model_bridge.py::test_priced_advisory_has_one_scoped_dispatch_and_receipt[postgres-restart]",
+      "status": "SKIP",
+      "detail": "Disposable PostgreSQL URL file not supplied"
+    },
+    {
+      "id": "apps/api/tests/test_advisory_model_bridge.py::test_task_consultation_context_binds_the_exact_transport_payload",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[none]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-claim]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_consultation_uses_exact_reviewed_document[before-publication]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[project]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[recipient]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_withholds_previously_accepted_document_when_scope_changes[child-version]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[none]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[before-reservation]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_model_bridge_rechecks_parent_document[after-send]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_consultations.py::test_parent_uses_document_from_an_admitted_delegated_leaf[True]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_migration.py::test_parent_document_migration_preserves_existing_workspace",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_parent_document_migration.py::test_migration_with_a_retained_parent_receipt_refuses_downgrade",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_current_settled_response_attaches_and_returns_exact_reviewed_bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes0-422]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes1-409]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes2-409]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_attachment_rejects_missing_consent_and_mismatched_response[changes3-422]",
+      "status": "PASS"
+    },
+    {
+      "id": "apps/api/tests/test_task_document_returns.py::test_signed_browser_review_and_return_recheck_independent_membership",
+      "status": "PASS"
+    }
+  ]
+}

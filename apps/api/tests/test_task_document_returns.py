@@ -274,3 +274,38 @@ def test_signed_browser_review_and_return_recheck_independent_membership(oidc_wo
                 created.json()["receipt_sha256"], returned.json()["receipt_sha256"],
             }
             assert len(events) == 2
+
+        # The signed selector can use only the replacement review's current receipt.
+        consult = parent + "/consult"
+        selection = {
+            "expected_version": author.get(parent).json()["version"],
+            "request_key": str(uuid4()), "to_agent_id": child["owner_agent_id"],
+            "purpose": "Read the independently reviewed child answer",
+            "expected_result": "Provide a bounded parent recommendation",
+            "delegation_return_id": flow["collaboration"],
+            "expected_document_receipt_sha256": returned.json()["receipt_sha256"],
+        }
+        assert outside.post(consult, json=selection).status_code in {403, 404}
+        assert reviewer.post(consult, json=selection).status_code == 403
+        assert author.post(consult, json={**selection,
+            "expected_document_receipt_sha256": created.json()["receipt_sha256"]}).status_code == 409
+        selected = author.post(consult, json=selection)
+        assert selected.status_code == 202, selected.text
+        assert author.post(consult, json=selection).json()["collaboration_id"] == selected.json()["collaboration_id"]
+        grant(context.admin, context.token, context.wid, "document-author", "viewer")
+        assert author.post(consult, json=selection).status_code == 403
+        from agentic_company.collaboration_worker import process_one as run_consultation
+        advisory_engine, advisory = make_session_factory(
+            os.environ["AGENTIC_COMPANY_TEST_DB_ADVISORY_URL"] if api_url else url,
+            expected_role="agentic_company_advisory_worker" if api_url else None,
+        )
+        try:
+            def withheld(*args, **kwargs):
+                pytest.fail("A revoked document selector cannot dispatch an advisory call")
+            assert not run_consultation(advisory, url, adviser=withheld)
+            from agentic_company.db import CollaborationRequestRow
+            with flow["factory"]() as session:
+                blocked = session.get(CollaborationRequestRow, selected.json()["collaboration_id"])
+                assert blocked.state == "invalid" and blocked.response is None
+        finally:
+            advisory_engine.dispose()
