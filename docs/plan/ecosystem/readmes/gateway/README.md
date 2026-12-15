@@ -1,43 +1,38 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="AI Gateway — Governed connectivity for models, tools and agents." width="100%" />
+<img src="assets/hero.svg" alt="AI Gateway — Connect models, tools and agents." width="100%" />
 
-[EA Agentic Platform](https://github.com/EA-Agentic/platform) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing-and-collaboration)
+[EA Agentic](https://github.com/EA-Agentic) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
 </div>
 
 # AI Gateway
 
-**Governed connectivity for models, tools and agents.**
+**Connect models, tools and agents.** Versioned connectivity and observable routing. Part of the EA Agentic ecosystem.
 
-Part of **EA Agentic Platform** — a self-hosted, provider-independent, open-source ecosystem vision.
+> **Status: architecture concept.** This repository documents the intended product. It has no installable runtime, published release or verified integration. Current Company capabilities belong to the canonical native application.
 
-> **Current status:** Architecture and documentation only; no deployed gateway or verified interoperability. This describes target capabilities, not available software, verified interoperability or production readiness.
+## Problem and direction
 
-## Vision and mission
-
-Connect and route AI and agentic systems through scoped, independently usable infrastructure. Provider and endpoint configurations, route revisions, protocol catalog, key references, gateway quotas, request/transport receipts and observed usage.
-
-## Problem statement
-
-Fragmented systems can obscure ownership, provenance, lifecycle and authority. Route selection is not permission. Owns only the gateway's transport state, never native Agent execution, task status, budget reservation or IdP. The goal is to reuse proven components and make boundaries explicit rather than create a distributed monolith.
+Applications need a consistent transport boundary for model and tool endpoints without moving their execution authority into a proxy.
 
 ## Architecture
 
-<img src="assets/architecture.svg" alt="AI Gateway conceptual architecture" width="100%" />
+<img src="assets/architecture.svg" alt="AI Gateway proposed conceptual architecture; Route selection is not authorization." width="100%" />
 
-Route selection is not permission. Owns only the gateway's transport state, never native Agent execution, task status, budget reservation or IdP. Verify audience, endpoint allowlist, actual tool invocation and network/egress policy; credential store references only; enforce quota before dispatch.
+| Target capability | Intended scope |
+| --- | --- |
+| Model connections | Provider endpoints, routing, streaming, quotas and usage |
+| Protocol connectivity | LLM, MCP and A2A target adapters; tool catalog and capability negotiation |
+| Transport evidence | Request/receipt correlation, timeout and unknown-outcome handling |
 
-## Feature architecture (target)
+**Owns:** Endpoints, route and profile revisions, capability catalogs, key references and transport receipts.
 
-- LLM, MCP and A2A gateway; protocol interoperability and capability/version negotiation
-- Provider management, model routing, load balancing, virtual keys, quotas and rate limits
-- Tool and MCP registry, Virtual MCP, connectivity management and endpoint credential references
-- Usage accounting, streaming/cancellation, correlation and gateway observability; Security Fabric adapters
+**Does not own:** Application grants, business task state, identity provider, budget reservations or final effect authority.
 
-## Product boundaries and native integrations
+Route selection is not authorization. Versioned API/event contracts, scoped service identities, tested failure behavior and independent deployment are prerequisites. No shared writable database.
 
-Provider and endpoint configurations, route revisions, protocol catalog, key references, gateway quotas, request/transport receipts and observed usage. One or more qualified model/tool endpoints; standalone clients; optional Security Fabric; no mandatory Company, Memory or Model Engine. Company has configured model profiles, native registry/scoped grants and bounded MCP/interoperability development; existing native work stays under its own cards. Reference candidates: [LiteLLM](https://github.com/BerriAI/litellm), [ContextForge](https://github.com/IBM/mcp-context-forge), [agentgateway](https://agentgateway.dev/). All external integrations are proposed and require qualification.
+**Reference candidates (not integrations):** [LiteLLM](https://github.com/BerriAI/litellm), [ContextForge](https://github.com/IBM/mcp-context-forge), [agentgateway](https://agentgateway.dev/). Evaluate exact versions, licenses, fit and failure behavior before reuse.
 
 ## Roadmap
 
@@ -45,20 +40,22 @@ Provider and endpoint configurations, route revisions, protocol catalog, key ref
 2. Qualify one model endpoint and one scoped MCP read with observable receipts.
 3. Add A2A, routing/accounting and optional Security Fabric after conformance.
 
-Separation gate: Independent client + Company integration; version-pinned provider and MCP read; A2A only after conformance; timeout/unknown/retry, quota and isolation receipts. Rollback: Restore compatible route revision and drain in-flight work; preserve receipts; ambiguous sends remain unknown, no automatic replay of effects.
+**Separation gate:** Independent client + Company integration; version-pinned provider and MCP read; A2A only after conformance; timeout/unknown/retry, quota and isolation receipts. **Rollback:** Restore compatible route revision and drain in-flight work; preserve receipts; ambiguous sends remain unknown, no automatic replay of effects.
 
-## Ecosystem relationship
+## Ecosystem
 
-| Product | Mission | Current status |
-|---|---|---|
-| [Agentic Company](https://github.com/EA-Agentic/company) | Build and run | Canonical application repository; alpha |
-| [Security Fabric](https://github.com/EA-Agentic/security-fabric) | Secure and govern | Concept only |
-| [AI Gateway](https://github.com/EA-Agentic/gateway) | Connect and route | Concept only |
-| [Context Engine](https://github.com/EA-Agentic/context-engine) | Remember and reason | Concept only |
-| [Model Engine](https://github.com/EA-Agentic/model-engine) | Train and evolve | Concept only |
+| Product | Responsibility | Status |
+| --- | --- | --- |
+| [Agentic Company](https://github.com/EA-Agentic/company) | Native work, identities, Agents, reviews and evidence | Alpha; see exact candidate |
+| [AI Gateway](https://github.com/EA-Agentic/gateway) | Model, tool and protocol connectivity | Architecture concept |
+| [Security Fabric](https://github.com/EA-Agentic/security-fabric) | Policy, access and security evidence | Architecture concept |
+| [Context Engine](https://github.com/EA-Agentic/context-engine) | Governed context and memory lifecycle | Future concept |
+| [Model Engine](https://github.com/EA-Agentic/model-engine) | Dataset, training, evaluation and serving lifecycle | Future concept |
 
-Each product is intended to be useful independently. Native integrations use versioned APIs/events, scoped identities, telemetry and explicit compatible profiles. No shared writable database or mandatory dependency on every product.
+## Contributing
 
-## Contributing and collaboration
+Start with the [canonical ecosystem program](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/README.md), [proposed contracts](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and [Company contribution guide](https://github.com/EA-Agentic/company/blob/develop/CONTRIBUTING.md). Use the [canonical issue tracker](https://github.com/EA-Agentic/company/issues) for a scoped proposal with source, ownership, failure cases and verification requirements. Do not expose credentials or private deployment information; use the [canonical security policy](https://github.com/EA-Agentic/company/blob/develop/SECURITY.md) for sensitive reports.
 
-Review the [canonical ecosystem plan](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/README.md), [integration contracts](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and [separation roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md). Propose focused changes with a source-backed design, ownership, failure/security and migration considerations. This namespace does not create a new development backlog. No partnership, funding, release or validated integration is claimed. New source licensing must be recorded before implementation publication.
+No sponsor, funding, partnership or production readiness is asserted. This repository publishes design documentation; a separate source license and implementation release require review.
+
+[Brand and public presentation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/README.md) · [Public project readiness](https://github.com/EA-Agentic/company/blob/develop/docs/plan/funding/READINESS.md)

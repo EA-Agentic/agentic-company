@@ -1,6 +1,6 @@
 # Canonical publication templates
 
-Copy exact reviewed README and assets into destination after merging canonical documentation; record canonical revision and exact destination commits in [Integration Record](../INTEGRATION_RECORD.md). The canonical Company repository has its own application README. The earlier Company template documents the original namespace bootstrap. All companion diagrams describe target architecture.
+Copy exact reviewed README and assets into destination after merging canonical documentation; record canonical revision and exact destination commits in [Integration Record](../INTEGRATION_RECORD.md). The canonical Company repository has its own application README. The Company template is an archival introduction to the original namespace bootstrap and points to the transferred application. Company active README is at the repository root; public main is eligible for a separately reviewed README-only mirror. All companion diagrams describe target architecture.
 
 | Template | Destination |
 |---|---|
@@ -13,3 +13,5 @@ Copy exact reviewed README and assets into destination after merging canonical d
 | [organization](organization/README.md) | [.github/profile/README.md](https://github.com/EA-Agentic/.github/blob/main/profile/README.md) and profile/assets (published; see Integration Record) |
 
 Use original canonical source, preserve existing unique content, no unverified claims. Codex validates rendering, links, XML and docs build.
+
+The 2026-12-15 provider-neutral presentation packet updates source templates and family assets for all seven destinations. After canonical integration, record the exact revision in a provenance footer on each published destination; keep existing historical refs. Concept licenses remain unset by explicit owner decision. Main publication must not transfer develop application code or trigger release/deployment.

@@ -76,6 +76,12 @@ nav:
       - Validation: plan/VALIDATION.md
       - Release: plan/RELEASE.md
       - Ecosystem extension: plan/ECOSYSTEM_EXTENSION.md
+      - Ecosystem public presentation:
+          - Branding: plan/ecosystem/branding/README.md
+          - Positioning: plan/ecosystem/branding/POSITIONING.md
+          - Visual identity: plan/ecosystem/branding/IDENTITY.md
+          - Architecture atlas: plan/ecosystem/branding/ATLAS.md
+          - Research: plan/ecosystem/research/COMPETITIVE_RESEARCH.md
       - M0 extension briefs:
           - Resource inventory: plan/extension-briefs/E-FND-01.md
           - Version contract: plan/extension-briefs/E-FND-02.md
