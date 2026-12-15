@@ -54,3 +54,11 @@ The owner created a public [EA-Agentic/.github](https://github.com/EA-Agentic/.g
 | Architecture SVG blob | `32d9ecd43f98e7c0b297bed70be34b3b2f55daea` — matches canonical |
 
 The bootstrap README used canonical revision-pinned image URLs. PR #1 changed only the three profile paths and switched to repository-local assets. The merged README exactly matches the canonical template plus a provenance link. Postmerge main and both SVG blob identities were checked. Organization publication now covers all seven intended repositories (six product/platform repositories plus the profile repository). This is Git/source verification only: public profile rendering and visual acceptance have not been independently checked. No application, test, build, deployment, release, transfer, or acceptance ledger changes. Original main remains `ac719914a37e647af734660aeca2ff419c0f407a`. Branch deletion remains unavailable through the connector. All existing ECO-00 review, licensing, branding and P00 gates remain open where previously unaccepted.
+
+## Organization transfer preflight
+
+The 2026-12-15 [preflight](TRANSFER_PREFLIGHT_20261215.md) records the verified source and bootstrap IDs, tested backup, public inventory, settings gaps and cutover sequence. No repository mutation occurred.
+
+The bootstrap rename is now verified at [EA-Agentic/company-bootstrap](https://github.com/EA-Agentic/company-bootstrap) with its original repository ID and branch heads. The [rename receipt](TRANSFER_PREFLIGHT_20261215.md#bootstrap-rename-receipt) records the remaining native ownership transfer blocker.
+
+Native ownership transfer of source repository ID `1476040642` to [EA-Agentic/agentic-company](https://github.com/EA-Agentic/agentic-company) is verified. See the [transfer receipt](TRANSFER_PREFLIGHT_20261215.md#ownership-transfer-receipt). The final repository name `company` is pending.
