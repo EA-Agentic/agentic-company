@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import (CheckConstraint, DateTime, ForeignKeyConstraint, Index,
+from sqlalchemy import (CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index,
                         Integer, String, Text, UniqueConstraint)
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -205,3 +205,13 @@ class TaskDocumentReturnRow(Base):
     receipt_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False,
                                                  default=lambda: datetime.now(timezone.utc))
+
+
+class ParentDocumentConsultationRow(Base):
+    """Immutable actor, source and review pins for one parent consultation."""
+
+    __tablename__ = "parent_document_consultations"
+    collaboration_id: Mapped[str] = mapped_column(ForeignKey("mission_task_consultations.collaboration_id"), primary_key=True)
+    return_id: Mapped[str] = mapped_column(ForeignKey("mission_task_document_returns.id"), nullable=False, unique=True)
+    actor: Mapped[str] = mapped_column(String(255), nullable=False)
+    authority_sha256: Mapped[str] = mapped_column(String(64), nullable=False)

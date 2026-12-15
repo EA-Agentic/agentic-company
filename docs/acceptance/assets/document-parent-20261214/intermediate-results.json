@@ -1,0 +1,35 @@
+[
+  {
+    "commit": "dcc53c3d23a06c8585f1387e00e01f772f2c9ad2",
+    "database": "PostgreSQL",
+    "passed": 19,
+    "failed": 1,
+    "skipped": 0,
+    "case": "test_parent_uses_document_from_an_admitted_delegated_leaf[True]",
+    "actual": "HTTP 409: Document does not meet the parent consultation profile",
+    "expected": "HTTP 202",
+    "resolution": "Post-return proof checks the settled delegated admission."
+  },
+  {
+    "commit": "c150cb827988666d8d952d172c85c913eda7bfb7",
+    "database": "SQLite",
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0,
+    "case": "test_signed_browser_review_and_return_recheck_independent_membership",
+    "actual": "After withdrawal the claim returned False; no provider call occurred.",
+    "resolution": "Assert the durable invalid state and absence of a response."
+  },
+  {
+    "commit": "c150cb827988666d8d952d172c85c913eda7bfb7",
+    "database": "PostgreSQL",
+    "passed": 0,
+    "failed": 2,
+    "skipped": 0,
+    "cases": [
+      "test_signed_browser_review_and_return_recheck_independent_membership",
+      "test_migration_with_a_retained_parent_receipt_refuses_downgrade"
+    ],
+    "resolution": "The migration-only fixture uses the owner connection to seed a legitimate receipt; exact replay uses the ordinary restricted API in its dedicated tests."
+  }
+]

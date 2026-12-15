@@ -271,8 +271,9 @@ def _scope(session, wid, mid, tid, actor, *, expected_version, active_only=False
         require_task_capabilities(agent, task)
     except (ValueError, TypeError, AttributeError):
         raise HTTPException(409, "Task capability metadata is invalid") from None
-    if (prerequisite_ids(session, tid) or declared_kinds(session, task) != {} or
-            latest_consultation(session, tid) or session.get(TaskDispatchRow, tid) is not None or
+    from agentic_company.native_dependency_inputs import dependency_inputs
+    inputs, _ = dependency_inputs(session, task, actor, prerequisite_ids(session, tid), declared_kinds(session, task))
+    if (latest_consultation(session, tid) or session.get(TaskDispatchRow, tid) is not None or
             session.get(TaskDeliveryRow, tid) is not None or
             session.scalar(select(TaskInteractionRow.collaboration_id).where(
                 TaskInteractionRow.workspace_id == wid, TaskInteractionRow.mission_id == mid,
@@ -304,6 +305,7 @@ def _scope(session, wid, mid, tid, actor, *, expected_version, active_only=False
         "plan_sha256": plan_sha, "contract_revision": pin.revision, "contract_sha256": pin.contract_sha256,
         "coverage_sha256": _hash(contract.coverage_json), "objective_sha256": _hash(mission.objective),
         "task_content_sha256": _task_content(task),
+        **({"dependency_inputs_json": inputs} if inputs is not None else {}),
         **_parent_scope(session, task, actor),
     }
 
@@ -329,12 +331,12 @@ def _task_prompt(task, mission, contract_row, scope, session, *, input_resolutio
     for criterion in contract.criteria:
         if criterion.id in criteria:
             requirements.add(criterion.requirement_id)
+    sources = json.loads(scope.get("dependency_inputs_json") or "[]")
     packet = {
         "schema_version": 2, "task_id": task.id, "task_key": task.task_key,
-        # Native leaf admission has already rejected declared or materialized
-        # prerequisite edges. Parent delegation is pinned separately.
-        "dependency_task_ids": [],
-        "restart_boundary": "same_attempt_verified_unsent",
+        "dependency_task_ids": [source["producer_task_id"] for source in sources],
+        **({"reviewed_document_inputs": sources} if sources else {}),
+        "restart_boundary": "review_current_sources" if sources else "same_attempt_verified_unsent",
         "source_inventory_sha256": hashlib.sha256(canonical_json(
             [ref.model_dump(mode="json") for ref in contract.source_refs]
         )).hexdigest(),
@@ -839,6 +841,9 @@ def task_native_attachment_pin(session, task, turn, run, actor):
             (task.plan_sha256, task.contract_revision, task.contract_sha256) or
             not _bound_run_matches(session, row, run)):
         raise HTTPException(409, "Native Task admission does not match the output attempt")
+    if row.dependency_inputs_json:
+        from agentic_company.native_dependency_inputs import require_pinned_dependencies
+        require_pinned_dependencies(session, row)
     message = session.get(ConversationMessageRow, turn.message_id, populate_existing=True)
     if (not message or message.workspace_id != row.workspace_id or message.conversation_id != row.conversation_id or
             message.author_principal_id != actor or _hash(message.content) != row.prompt_sha256):
@@ -930,6 +935,8 @@ def _resume_quote(session, request, wid, mid, tid, actor, payload, *, lock_turn=
     current_contract = _contract(contract)
     origin_pins = require_native_task_sources(session, wid, mission, current_contract, actor,
                              allow_private=not request.app.state.security.enabled)
+    if scope.get("dependency_inputs_json"):
+        raise HTTPException(409, "Synthesis requires a fresh reviewed admission")
     root = session.get(TaskNativeAdmissionRow, payload.resume_from_run_id, populate_existing=True)
     if (not root or _origin_pin_record(origin_pins) != root.origin_proof_sha256 or
             any(getattr(root, key) != value for key, value in scope.items()) or
