@@ -58,3 +58,5 @@ The bootstrap README used canonical revision-pinned image URLs. PR #1 changed on
 ## Organization transfer preflight
 
 The 2026-12-15 [preflight](TRANSFER_PREFLIGHT_20261215.md) records the verified source and bootstrap IDs, tested backup, public inventory, settings gaps and cutover sequence. No repository mutation occurred.
+
+The bootstrap rename is now verified at [EA-Agentic/company-bootstrap](https://github.com/EA-Agentic/company-bootstrap) with its original repository ID and branch heads. The [rename receipt](TRANSFER_PREFLIGHT_20261215.md#bootstrap-rename-receipt) records the remaining native ownership transfer blocker.

@@ -1,6 +1,12 @@
 # Organization transfer preflight
 
-Recorded in Asia/Tehran on 2026-12-15. **State: Blocked before repository mutations.** The source application is still the canonical repository. The destination currently holds the documentation bootstrap. The available GitHub connector reports repository administration access but exposes neither repository rename nor transfer. The browser session showed the signed-out Settings response. An authenticated organization owner must use GitHub Settings or an appropriately authorized GitHub CLI session.
+Recorded in Asia/Tehran on 2026-12-15. **Initial state: Blocked before repository mutations.** The source application is still the canonical repository. At initial inspection the destination held the documentation bootstrap. The available GitHub connector reports repository administration access but exposes neither repository rename nor transfer. The browser session showed the signed-out Settings response. An authenticated organization owner must use GitHub Settings or an appropriately authorized GitHub CLI session.
+
+## Bootstrap rename receipt
+
+Verified on 2026-12-15 at 12:05 Asia/Tehran. The owner-side rename now resolves numeric repository ID `1496696732` at [EA-Agentic/company-bootstrap](https://github.com/EA-Agentic/company-bootstrap). Both bootstrap branch SHAs match the preflight bundle. The old organization path `EA-Agentic/company` returns HTTP 301 to the preserved bootstrap. The source repository still resolves as `ehsanasadi72/agentic-company` with ID `1476040642`. All 49 original source heads remain unchanged. The only additional source branch in the observed comparison was PR #213's preflight topic. The transfer request and after-transfer comparison remain blocked.
+
+The installed connector returned HTTP 403 for production branch-protection records on both `main` and `develop`. It read the CI workflow and ruleset collection. The browser tab remained on GitHub sign-in. Privileged settings therefore remain unverified. Resume with an authenticated owner session for the settings export and native transfer. Complete post-transfer reconciliation before changing public canonical links or the default Pages and registry addresses.
 
 ## Observed inventory and verification
 
@@ -43,7 +49,7 @@ Percentages are completed checks over the short checklist shown here. They measu
 | Phase | Progress | Checked and remaining |
 | --- | ---: | --- |
 | 1. Audit | 2/3 (67%) | Source plans and public Git inventory verified. Privileged settings remain blocked. |
-| 2. Transfer | 2/5 (40%) | Identities and backup restoration verified. Bootstrap rename, ownership transfer and post-transfer comparison remain blocked. |
+| 2. Transfer | 3/5 (60%) | Identities, backup restoration and bootstrap rename verified. Ownership transfer and post-transfer comparison remain blocked. |
 | 3. Organization | 2/3 (67%) | Seven public namespaces and documentation presence verified. Company source placement and final settings remain blocked. |
 | 4. Synchronization | 1/3 (33%) | Dependency and active-link inventory recorded. Company and companion synchronization await cutover. |
 | 5. Access | 1/3 (33%) | Connector access for both installations verified. Privileged administration and post-transfer access remain blocked. |

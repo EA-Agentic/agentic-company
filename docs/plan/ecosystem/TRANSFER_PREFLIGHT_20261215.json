@@ -1357,6 +1357,23 @@
     }
   ],
   "releases": [],
+  "rename_verification": {
+    "added_source_head": "refs/heads/codex/ecosystem-transfer-preflight",
+    "bootstrap_heads_equivalent": true,
+    "bootstrap_new_name": "EA-Agentic/company-bootstrap",
+    "bootstrap_repository_id": 1496696732,
+    "connector_branch_protection_http": {
+      "develop": 403,
+      "main": 403
+    },
+    "ownership_transfer": "BLOCKED",
+    "previous_org_path_http": 301,
+    "previous_org_path_redirect": "https://github.com/EA-Agentic/company-bootstrap",
+    "source_heads_unchanged": 49,
+    "source_name": "ehsanasadi72/agentic-company",
+    "source_repository_id": 1476040642,
+    "timestamp": "2026-12-15T12:05:00+03:30"
+  },
   "source": {
     "advertised_pull_refs": 207,
     "default_branch": "main",

@@ -28,3 +28,5 @@ The six existing public repositories now have README.md and two local SVGs on th
 ## Owner-authorized transfer preflight
 
 See the [2026-12-15 preflight](TRANSFER_PREFLIGHT_20261215.md) for the current identity and privilege checks. The Company namespace still contains the original documentation bootstrap. Repository administration must be authenticated before the cutover.
+
+The bootstrap rename is now verified at [EA-Agentic/company-bootstrap](https://github.com/EA-Agentic/company-bootstrap) with its original repository ID and branch heads. The [rename receipt](TRANSFER_PREFLIGHT_20261215.md#bootstrap-rename-receipt) records the remaining native ownership transfer blocker.
