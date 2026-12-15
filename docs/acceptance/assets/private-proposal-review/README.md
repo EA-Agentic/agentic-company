@@ -17,3 +17,7 @@ AGENTIC_COMPANY_DB_BOOTSTRAP=true PYTHONPATH=apps/api:scripts:apps/api/tests pyt
 ```
 
 This covers the original CTX-03 proposal contract. It introduces no schema change and does not activate the supplemental memory program.
+
+## Revalidation after the repository transfer
+
+Source `2c7e11ec9cb86f5a001f17e2ff20b537dce81838`, tree `38de5c7d0e8556ca86a296e24e128a79821beb9d`, integrated develop `8cebfed520b633c119703d9b2159caa17dcb79c8`. The three documented SQLite API suites passed 13 cases with zero skips in 30.48 seconds.
