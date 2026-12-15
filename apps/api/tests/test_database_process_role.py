@@ -8,6 +8,8 @@ from agentic_company.db_role_policy import (
 )
 
 NATIVE_TASK_SCOPE_FUNCTION = "public.agentic_company_task_native_current(text,text)"
+SYNTHESIS_INTERNAL_FUNCTION = "public.agentic_company_synthesis_inputs(text,text,boolean)"
+SYNTHESIS_MATERIAL_FUNCTION = "public.agentic_company_synthesis_material(text,text)"
 
 
 def test_role_guard_rejects_invalid_role_name():
@@ -213,6 +215,7 @@ class PrivilegeCursor:
                 signature, = self.params
                 grant = (signature, "EXECUTE")
                 roles = {
+                    SYNTHESIS_MATERIAL_FUNCTION: {"agentic_company_api", "agentic_company_model_worker"},
                     "public.agentic_company_native_origin_pin(text,text)": {"agentic_company_api"},
                     "public.agentic_company_parent_doc_proof(text,text,text,text)": {"agentic_company_api"},
                     "public.agentic_company_parent_doc_context(text,text)": {
@@ -416,4 +419,18 @@ def test_parent_document_functions_require_exact_process_privileges(role, option
 def test_parent_document_bindings_are_api_owned_and_immutable(role, option, permission):
     cursor = PrivilegeCursor(role, **{option: {("parent_document_consultations", permission)}})
     with pytest.raises(RuntimeError, match="process policy"):
+        check_process_role_privileges(cursor, role)
+
+
+@pytest.mark.parametrize(("role", "option", "signature"), [
+    ("agentic_company_api", "denied", SYNTHESIS_MATERIAL_FUNCTION),
+    ("agentic_company_model_worker", "denied", SYNTHESIS_MATERIAL_FUNCTION),
+    ("agentic_company_advisory_worker", "extra", SYNTHESIS_MATERIAL_FUNCTION),
+    ("agentic_company_api", "extra", SYNTHESIS_INTERNAL_FUNCTION),
+    ("agentic_company_model_worker", "extra", SYNTHESIS_INTERNAL_FUNCTION),
+    ("agentic_company_dispatcher", "extra", SYNTHESIS_INTERNAL_FUNCTION),
+])
+def test_synthesis_functions_require_exact_process_privileges(role, option, signature):
+    cursor = PrivilegeCursor(role, **{option: {(signature, "EXECUTE")}})
+    with pytest.raises(RuntimeError, match="native synthesis policy"):
         check_process_role_privileges(cursor, role)

@@ -59,7 +59,9 @@ def test_migration_with_a_retained_parent_receipt_refuses_downgrade(migration_da
 
     cfg, engine = migration_database
     current = "0147_parent_document_consult"
-    command.upgrade(cfg, current)
+    # The API fixture uses the current ORM. Preserve the 0147 receipt on a
+    # supported downgrade before running the targeted older guard.
+    command.upgrade(cfg, "head")
     url = engine.url.render_as_string(hide_password=False)
     api, app_engine, factory, wid, _, tasks, org = setup(tmp_path, database_url=url)
     try:
@@ -68,6 +70,10 @@ def test_migration_with_a_retained_parent_receipt_refuses_downgrade(migration_da
             _, cid, _ = admit_consultation(flow, check_replay=False)
     finally:
         close(api, app_engine)
+    command.downgrade(cfg, current)
+    assert "dependency_inputs_json" not in {
+        column["name"] for column in inspect(engine).get_columns("mission_task_native_admissions")
+    }
     with pytest.raises(RuntimeError, match="consultation receipts exist"):
         command.downgrade(cfg, "0146_native_document_proofs")
     with engine.connect() as conn:
