@@ -26,6 +26,7 @@ The platform repository coordinates compatibility, documentation and optional di
 - [Separation roadmap](SEPARATION_ROADMAP.md), [integration contracts](INTEGRATION_CONTRACTS.md) and [migration](MIGRATION_PLAN.md)
 - [Product status](PRODUCT_STATUS.md), [decisions](ARCHITECTURE_DECISIONS.md) and [GitHub organization](GITHUB_ORGANIZATION.md)
 - [Branding](branding/README.md), [competitive research](research/COMPETITIVE_RESEARCH.md), [reference engines](research/REFERENCE_ENGINES.md) and [OSS support research](research/OSS_SUPPORT.md)
+- [AI funding and OSS support program](../funding/README.md)
 - [Publication templates](readmes/README.md), [integration record](INTEGRATION_RECORD.md) and [session handoff](SESSION_HANDOFF.md)
 
 Authoritative implementation programs remain [M0–M9](../PROGRAM_ROADMAP.md), [Master Program](../master/README.md), [Native Memory](../memory/README.md), [Product Design](../../design/next/README.md), [Execution Assurance](../EXECUTION_ASSURANCE.md), [Interoperability](../INTEROPERABILITY.md), [Workrooms](../master/WORKROOMS.md) and [Governance](../master/GOVERNANCE.md). No downstream source activation, no new acceptance or release claim.

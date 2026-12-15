@@ -1,0 +1,413 @@
+{
+  "program": "FUND",
+  "schema_version": 1,
+  "as_of": "2026-12-15",
+  "source_sha": "361ddc9aab22e5f0013cbd2f3c8d31823e978ede",
+  "submission_count": 0,
+  "award_count": 0,
+  "active_allocations": 0,
+  "progress_definition": "Completed FUND deliverables divided by three tasks per phase, rounded to the nearest percent. Separate from Company development, acceptance and provider approval.",
+  "phases": [
+    {
+      "id": "FUND-01",
+      "objective": "Research and prioritize opportunities",
+      "completed": 3,
+      "total": 3,
+      "percent": 100,
+      "tasks": [
+        {
+          "id": "FUND-01-01",
+          "priority": "P0",
+          "depends_on": [],
+          "deliverable": "Inventory official AI and maintainer routes",
+          "acceptance": "OpenAI, Anthropic, Kimi, Qwen, Qoder, DeepSeek and OpenRouter have dated, sourced rows.",
+          "status": "complete",
+          "evidence": "OPPORTUNITIES.md#ai-development-and-inference",
+          "blockers": [],
+          "next_step": "Recheck active terms monthly."
+        },
+        {
+          "id": "FUND-01-02",
+          "priority": "P0",
+          "depends_on": [],
+          "deliverable": "Inventory cloud, foundation, sponsorship and GPU routes",
+          "acceptance": "Google, Microsoft, AWS, NVIDIA, GitHub, Hugging Face, Cloudflare and relevant OSS foundations have sourced status, including negative findings.",
+          "status": "complete",
+          "evidence": "OPPORTUNITIES.md#cloud-gpu-and-open-source-support",
+          "blockers": [],
+          "next_step": "Recheck offer terms and deadlines."
+        },
+        {
+          "id": "FUND-01-03",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-01-01",
+            "FUND-01-02"
+          ],
+          "deliverable": "Rank the first screening queue",
+          "acceptance": "Ranking reflects entry hurdles, workload fit and usable benefit. Unverified channels are excluded from forecasts.",
+          "status": "complete",
+          "evidence": "OPPORTUNITIES.md#ranked-shortlist",
+          "blockers": [],
+          "next_step": "Rerank with actual applicant and workload."
+        }
+      ]
+    },
+    {
+      "id": "FUND-02",
+      "objective": "Verify eligibility and allowed use",
+      "completed": 2,
+      "total": 3,
+      "percent": 67,
+      "tasks": [
+        {
+          "id": "FUND-02-01",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-01-01",
+            "FUND-01-02"
+          ],
+          "deliverable": "Document entry, geography, product and usage rules",
+          "acceptance": "Official prerequisites and separate product/jurisdiction rules are linked; ambiguities are labeled.",
+          "status": "complete",
+          "evidence": "ELIGIBILITY.md#provider-location-and-spending-constraints",
+          "blockers": [],
+          "next_step": "Refresh rules shortly before any approval."
+        },
+        {
+          "id": "FUND-02-02",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-02-01"
+          ],
+          "deliverable": "Create a privacy-preserving screening process",
+          "acceptance": "Checklist covers applicant, beneficiary, account, evidence, billing and award scope without collecting personal data in Git.",
+          "status": "complete",
+          "evidence": "ELIGIBILITY.md#decision-checklist",
+          "blockers": [],
+          "next_step": "Use the checklist on one shortlisted route."
+        },
+        {
+          "id": "FUND-02-03",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-02-02"
+          ],
+          "deliverable": "Verify real applicant and workload per shortlisted route",
+          "acceptance": "The actual applicant privately corroborates all required route fields and records a redacted verdict.",
+          "status": "blocked",
+          "evidence": "ELIGIBILITY.md#decision-checklist",
+          "blockers": [
+            "Applicant, destination, account facts and workload are unverified."
+          ],
+          "next_step": "Owner screens Qoder and OpenAI first; verify OpenRouter referral if relevant."
+        }
+      ]
+    },
+    {
+      "id": "FUND-03",
+      "objective": "Improve public repository and brand credibility",
+      "completed": 2,
+      "total": 3,
+      "percent": 67,
+      "tasks": [
+        {
+          "id": "FUND-03-01",
+          "priority": "P0",
+          "depends_on": [],
+          "deliverable": "Audit source provenance and public credibility",
+          "acceptance": "Record public repository, source SHA, license, truthful alpha status and existing evidence.",
+          "status": "complete",
+          "evidence": "EVIDENCE.md#verified-public-baseline",
+          "blockers": [],
+          "next_step": "Refresh the public evidence at the application candidate."
+        },
+        {
+          "id": "FUND-03-02",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-03-01"
+          ],
+          "deliverable": "Connect FUND while preserving branding scope",
+          "acceptance": "Preserve exact BRAND priority and pause decisions, development and acceptance metrics, and link FUND to the unified plan.",
+          "status": "complete",
+          "evidence": "README.md#program-boundaries",
+          "blockers": [],
+          "next_step": "Use BRAND-01–04 and BRAND-08 outputs as they become verified."
+        },
+        {
+          "id": "FUND-03-03",
+          "priority": "P1",
+          "depends_on": [
+            "FUND-03-01",
+            "FUND-03-02"
+          ],
+          "deliverable": "Assemble the current shareable brand baseline",
+          "acceptance": "Use current public docs, support policy, license and existing genuine project assets; verify source and content before attaching.",
+          "status": "pending",
+          "evidence": "EVIDENCE.md#verified-public-baseline",
+          "blockers": [
+            "Remaining BRAND output or a revision-specific asset review may be needed for individual forms."
+          ],
+          "next_step": "Brand owner reviews each required asset and approves factual substitutions."
+        }
+      ]
+    },
+    {
+      "id": "FUND-04",
+      "objective": "Contribute meaningful upstream work",
+      "completed": 2,
+      "total": 3,
+      "percent": 67,
+      "tasks": [
+        {
+          "id": "FUND-04-01",
+          "priority": "P0",
+          "depends_on": [],
+          "deliverable": "Review ContextForge contribution rules and select candidates",
+          "acceptance": "Link the pinned guide and current open issues; distinguish unassigned, triage and reserved work.",
+          "status": "complete",
+          "evidence": "OSS_CONTRIBUTIONS.md#upstream-shortlist",
+          "blockers": [],
+          "next_step": "Check issue activity and linked PRs immediately before selection."
+        },
+        {
+          "id": "FUND-04-02",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-04-01"
+          ],
+          "deliverable": "Define focused deliverables and upstream evidence gates",
+          "acceptance": "Capture scope, synthetic tests, upstream review and DCO expectations without taking work from any contributor.",
+          "status": "complete",
+          "evidence": "OSS_CONTRIBUTIONS.md#contribution-sequence",
+          "blockers": [],
+          "next_step": "Use the first available docs issue for a bounded contribution."
+        },
+        {
+          "id": "FUND-04-03",
+          "priority": "P1",
+          "depends_on": [
+            "FUND-04-02"
+          ],
+          "deliverable": "Complete one reviewable upstream contribution",
+          "acceptance": "Fresh assignment check, actual scoped patch, tests, authorized submission, upstream review and genuine merged receipt.",
+          "status": "blocked",
+          "evidence": "OSS_CONTRIBUTIONS.md#contribution-sequence",
+          "blockers": [
+            "Upstream scope/availability, authorized external action and merge are pending."
+          ],
+          "next_step": "Recheck priority issue and obtain the appropriate contributor and approval."
+        }
+      ]
+    },
+    {
+      "id": "FUND-05",
+      "objective": "Collect verifiable project and contributor evidence",
+      "completed": 2,
+      "total": 3,
+      "percent": 67,
+      "tasks": [
+        {
+          "id": "FUND-05-01",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-03-01"
+          ],
+          "deliverable": "Record current public implementation evidence",
+          "acceptance": "An exact source SHA and public PR evidence support the stated implementation scope without invented metrics.",
+          "status": "complete",
+          "evidence": "EVIDENCE.md#verified-public-baseline",
+          "blockers": [],
+          "next_step": "Capture fresh evidence at the next owner-approved package review."
+        },
+        {
+          "id": "FUND-05-02",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-05-01"
+          ],
+          "deliverable": "Define evidence receipt and disclosure rules",
+          "acceptance": "Separate public evidence from personal/account records and document counting windows and proof requirements.",
+          "status": "complete",
+          "evidence": "EVIDENCE.md#verified-public-baseline",
+          "blockers": [],
+          "next_step": "Apply the schema to new contribution and test receipts."
+        },
+        {
+          "id": "FUND-05-03",
+          "priority": "P1",
+          "depends_on": [
+            "FUND-05-02"
+          ],
+          "deliverable": "Capture live requirement-specific proof",
+          "acceptance": "Actual maintainer relationship, adoption, activity or use estimates meet relevant program definitions; every claim is attributable.",
+          "status": "pending",
+          "evidence": "ELIGIBILITY.md#decision-checklist",
+          "blockers": [
+            "Provider-specific metrics, private applicant role and workload measurements are not yet verified."
+          ],
+          "next_step": "Collect only the genuine evidence needed by the first chosen track."
+        }
+      ]
+    },
+    {
+      "id": "FUND-06",
+      "objective": "Prepare program-specific application packages",
+      "completed": 2,
+      "total": 3,
+      "percent": 67,
+      "tasks": [
+        {
+          "id": "FUND-06-01",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-01-03",
+            "FUND-02-02",
+            "FUND-05-01"
+          ],
+          "deliverable": "Draft program-specific briefs and identify blockers",
+          "acceptance": "Eight briefs capture intended workloads and distinct route prerequisites, with no confidential identities or external submissions.",
+          "status": "complete",
+          "evidence": "APPLICATIONS.md#prepared-briefs",
+          "blockers": [],
+          "next_step": "Amend the first brief using the owner's verified route and current rules."
+        },
+        {
+          "id": "FUND-06-02",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-06-01"
+          ],
+          "deliverable": "Define approval, budget and package checklist",
+          "acceptance": "Proposed claims, usage forecast, exact revision and separate owner authorization are required.",
+          "status": "complete",
+          "evidence": "APPLICATIONS.md#package-checklist",
+          "blockers": [],
+          "next_step": "Apply the checklist to the first real package when proof exists."
+        },
+        {
+          "id": "FUND-06-03",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-02-03",
+            "FUND-05-03",
+            "FUND-06-02"
+          ],
+          "deliverable": "Prepare first owner-reviewable actual submission",
+          "acceptance": "Verified route and private facts, current terms and cost estimate, matched answers and owner decision tied to exact revision.",
+          "status": "blocked",
+          "evidence": "APPLICATIONS.md#package-checklist",
+          "blockers": [
+            "No applicant is verified and no application package is owner-approved."
+          ],
+          "next_step": "Fill a private draft once prerequisites are evidenced."
+        }
+      ]
+    },
+    {
+      "id": "FUND-07",
+      "objective": "Track applications, renewals and follow-ups",
+      "completed": 1,
+      "total": 3,
+      "percent": 33,
+      "tasks": [
+        {
+          "id": "FUND-07-01",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-06-01"
+          ],
+          "deliverable": "Create register schema, public initial state and follow-up policy",
+          "acceptance": "Initial zero submissions and awards recorded, with explicit lifecycle and date for public-criteria refresh.",
+          "status": "complete",
+          "evidence": "APPLICATIONS.md#application-register",
+          "blockers": [],
+          "next_step": "Refresh current shortlist by 2027-01-14 or earlier for a decision."
+        },
+        {
+          "id": "FUND-07-02",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-06-03",
+            "FUND-07-01"
+          ],
+          "deliverable": "Record a genuinely approved application",
+          "acceptance": "Owner-authorized application has a verified submission reference, date and next follow-up in the private register.",
+          "status": "blocked",
+          "evidence": "APPLICATIONS.md#application-register",
+          "blockers": [
+            "No owner-approved application or external submission authorized."
+          ],
+          "next_step": "Wait for route-specific owner authorization and receipt."
+        },
+        {
+          "id": "FUND-07-03",
+          "priority": "P1",
+          "depends_on": [
+            "FUND-07-02"
+          ],
+          "deliverable": "Record a response, follow-up, renewal or explicit closure",
+          "acceptance": "Real response and date or follow-up/renewal/closure decision recorded with a private receipt.",
+          "status": "blocked",
+          "evidence": "APPLICATIONS.md#application-register",
+          "blockers": [
+            "No application has been submitted."
+          ],
+          "next_step": "Follow the actual provider schedule after submission."
+        }
+      ]
+    },
+    {
+      "id": "FUND-08",
+      "objective": "Govern credit allocation, use and expiry",
+      "completed": 2,
+      "total": 3,
+      "percent": 67,
+      "tasks": [
+        {
+          "id": "FUND-08-01",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-02-02"
+          ],
+          "deliverable": "Define credit, spend and expiration controls",
+          "acceptance": "Policy covers account scope, credit and meter units, allowed usage, overage, invoice reconciliation, expiry and renewal.",
+          "status": "complete",
+          "evidence": "EVIDENCE.md#allocation-expiration-and-usage-policy",
+          "blockers": [],
+          "next_step": "Confirm controls are supported for an actual proposed award."
+        },
+        {
+          "id": "FUND-08-02",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-08-01"
+          ],
+          "deliverable": "Check the accounting and rollover rules with a synthetic example",
+          "acceptance": "Consumption, reservations, release and expiry reconcile in a synthetic example with zero real activation.",
+          "status": "complete",
+          "evidence": "EVIDENCE.md#synthetic-accounting-example",
+          "blockers": [],
+          "next_step": "Adapt the check to the grant's actual units and expiry rules."
+        },
+        {
+          "id": "FUND-08-03",
+          "priority": "P0",
+          "depends_on": [
+            "FUND-07-03",
+            "FUND-08-02"
+          ],
+          "deliverable": "Enroll the first approved grant or credit award",
+          "acceptance": "Private issued evidence and owner-authorized allowed consumption, quotas, expiry and cutoff recorded and checked.",
+          "status": "blocked",
+          "evidence": "EVIDENCE.md#allocation-expiration-and-usage-policy",
+          "blockers": [
+            "No issued or approved award."
+          ],
+          "next_step": "Appoint custodian and verify overage controls before any activation."
+        }
+      ]
+    }
+  ]
+}
