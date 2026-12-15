@@ -78,10 +78,12 @@ export default function ActionReadiness({workspaceId, action, scope = EMPTY_SCOP
   workspaceId: string; action: ActionReadinessAction; scope?: ActionReadinessScope; title?: string;
 }) {
   const {data, error, loading, stale, refresh} = useActionReadiness(workspaceId, action, scope);
+  const refreshButton = <button key="refresh" type="button" aria-disabled={loading}
+    onClick={() => { if (!loading) refresh(); }}>Refresh readiness</button>;
   if (!data) return <section className="action-readiness" aria-live="polite" aria-label={title}>
     <p role={error ? 'alert' : 'status'}>{(error ? 'Readiness could not be checked. Refresh or ask a workspace administrator.' : stale ? 'This readiness snapshot expired. Refresh before relying on it.' :
       loading ? 'Checking current action readiness…' : 'Action readiness is unavailable.')}</p>
-    <button type="button" onClick={refresh} disabled={loading}>Refresh readiness</button>
+    {refreshButton}
   </section>;
   const ready = data.supported && data.authorization === 'allowed' && data.readiness === 'ready';
   const outstanding = data.checks.filter(check => check.status !== 'passed');
@@ -99,6 +101,6 @@ export default function ActionReadiness({workspaceId, action, scope = EMPTY_SCOP
       ? <><a href={remediationPath(workspaceId, outstanding[0])!}>{remediationLinkLabel(outstanding[0])}</a> — {remediationMessage(outstanding[0])}</>
       : remediationMessage(outstanding[0])}</p>}
     <p className="action-readiness-note">This is a short-lived status snapshot, not an execution token. The server rechecks permission and prerequisites when an action starts.</p>
-    <button type="button" onClick={refresh}>Refresh readiness</button>
+    {refreshButton}
   </section>;
 }

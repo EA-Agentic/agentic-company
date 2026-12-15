@@ -16071,13 +16071,973 @@
       "notes": "Implementation correction: the private draft scope now includes the authenticated read-context generation. Session/read-context invalidation clears retained text, attachments and pending request metadata; same-identity permission refreshes preserve drafts because they do not advance that generation. Identity and Workspace isolation remain. Codex web/browser evidence is pending. Verified Home text, Project and attached files across the Assistant and Team detour. The same signed-in editor recovers the unsent draft after session expiry. A confirmed downgrade discards it. Verified partial upload and lost confirmation replay, delayed completion after Workspace switch and actual image clipboard paste."
     },
     "UX-09": {
-      "status": "in_progress",
-      "branch": "feat/m0-m1-code-completion",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/34",
-      "commit": "e1ec9f3e5e0ae927c8b9a33fd521fded6e6ac34b",
+      "status": "done",
+      "branch": "codex/scoped-readiness-browser",
+      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/200",
+      "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Implementation complete: short-lived server-authoritative readiness across Assistant, Agent configuration, setup and manual task creation; remediation links are derived only from server route keys and validated workspace object IDs for conversations, missions and tasks. API-unit/API-scope and ready/blocked/forbidden/stale browser evidence remains Codex-owned."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "ux-09-api-unit-suite-20261214",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c100d51fd5d1a712087e9ab9825299bfd50c9cf4"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-unit-suite",
+            "roles": [
+              "local_operator",
+              "viewer",
+              "editor"
+            ]
+          },
+          "selected_checks": [
+            "test_manual_task_is_ready_without_model_and_archiving_blocks_actual_save",
+            "test_assistant_setup_does_not_create_a_request_and_uses_saved_agent",
+            "test_model_setup_reasons_are_safe_and_distinct[capacity-CAPACITY_NOT_CONFIGURED]",
+            "test_model_setup_reasons_are_safe_and_distinct[price-PRICE_NOT_CONFIGURED]",
+            "test_model_setup_reasons_are_safe_and_distinct[budget-BUDGET_NOT_CONFIGURED]",
+            "test_model_setup_reasons_are_safe_and_distinct[exhausted-BUDGET_EXCEEDED]",
+            "test_saved_turn_unknown_and_unresolved_history_never_looks_ready",
+            "test_readiness_never_authorizes_a_stale_start[model]",
+            "test_readiness_never_authorizes_a_stale_start[price]",
+            "test_readiness_never_authorizes_a_stale_start[grant]",
+            "test_reads_never_write_rows_reserve_or_invoke_execution",
+            "test_mission_selection_eligibility_and_existing_quote_stay_authoritative",
+            "test_mission_project_access_and_unknown_model_outcome_are_not_replanned",
+            "test_task_families_dependencies_and_consultation_unknown_are_truthful",
+            "test_task_families_do_not_inherit_other_families_admission_rules",
+            "test_active_prompt_skill_failures_are_detected_before_chat_and_plan[integrity]",
+            "test_active_prompt_skill_failures_are_detected_before_chat_and_plan[capacity]",
+            "test_document_review_remains_explicitly_unsupported",
+            "test_unrecognized_internal_failure_never_becomes_ready_or_raw_text"
+          ],
+          "checks": [
+            {
+              "id": "test_manual_task_is_ready_without_model_and_archiving_blocks_actual_save",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_assistant_setup_does_not_create_a_request_and_uses_saved_agent",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_model_setup_reasons_are_safe_and_distinct[capacity-CAPACITY_NOT_CONFIGURED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_model_setup_reasons_are_safe_and_distinct[price-PRICE_NOT_CONFIGURED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_model_setup_reasons_are_safe_and_distinct[budget-BUDGET_NOT_CONFIGURED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_model_setup_reasons_are_safe_and_distinct[exhausted-BUDGET_EXCEEDED]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_saved_turn_unknown_and_unresolved_history_never_looks_ready",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_readiness_never_authorizes_a_stale_start[model]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_readiness_never_authorizes_a_stale_start[price]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_readiness_never_authorizes_a_stale_start[grant]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_reads_never_write_rows_reserve_or_invoke_execution",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_mission_selection_eligibility_and_existing_quote_stay_authoritative",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_mission_project_access_and_unknown_model_outcome_are_not_replanned",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_task_families_dependencies_and_consultation_unknown_are_truthful",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_task_families_do_not_inherit_other_families_admission_rules",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_active_prompt_skill_failures_are_detected_before_chat_and_plan[integrity]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_active_prompt_skill_failures_are_detected_before_chat_and_plan[capacity]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_document_review_remains_explicitly_unsupported",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_unrecognized_internal_failure_never_becomes_ready_or_raw_text",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            }
+          ],
+          "executed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q apps/api/tests/test_action_readiness.py",
+          "artifact": "docs/acceptance/assets/action-readiness/acceptance-ux-09.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-09-api-scope-suite-20261214",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c100d51fd5d1a712087e9ab9825299bfd50c9cf4"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-scope-suite",
+            "roles": [
+              "local_operator",
+              "viewer",
+              "editor"
+            ]
+          },
+          "selected_checks": [
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query0]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query1]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query2]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query3]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query4]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query5]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query6]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query7]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query8]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query9]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query10]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query11]",
+            "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query12]",
+            "test_role_denial_is_not_a_configuration_disclosure",
+            "test_private_conversation_and_workspace_boundaries",
+            "test_editor_can_read_own_ready_action_without_administrator_details",
+            "test_foreign_agent_mission_turn_and_grant_are_not_readiness_targets",
+            "test_project_membership_is_rechecked_for_query_scope_and_real_start",
+            "test_assistant_background_project_does_not_become_execution_scope"
+          ],
+          "checks": [
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query0]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query1]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query2]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query3]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query4]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query5]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query6]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query7]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query8]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query9]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query10]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query11]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query12]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_role_denial_is_not_a_configuration_disclosure",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_private_conversation_and_workspace_boundaries",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_editor_can_read_own_ready_action_without_administrator_details",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_foreign_agent_mission_turn_and_grant_are_not_readiness_targets",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_project_membership_is_rechecked_for_query_scope_and_real_start",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            },
+            {
+              "id": "test_assistant_background_project_does_not_become_execution_scope",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/api/tests/test_action_readiness.py"
+              ]
+            }
+          ],
+          "executed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q apps/api/tests/test_action_readiness.py",
+          "artifact": "docs/acceptance/assets/action-readiness/acceptance-ux-09.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-09-frontend-20261214",
+          "gate": "web",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c100d51fd5d1a712087e9ab9825299bfd50c9cf4"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "frontend",
+            "roles": [
+              "not_applicable"
+            ]
+          },
+          "selected_checks": [
+            "Frontend tests and production build"
+          ],
+          "checks": [
+            {
+              "id": "Frontend tests and production build",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "apps/web/src/ui/ActionReadiness.tsx",
+                "apps/web/src/useActionReadiness.ts"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "cd apps/web && npm test && npm run build",
+          "artifact": "docs/acceptance/assets/action-readiness/acceptance-ux-09.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-09-denied-1366-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c100d51fd5d1a712087e9ab9825299bfd50c9cf4"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "denied-1366-dark",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[1366-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[1366-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/action-readiness/test_browser.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/action-readiness/test_browser.py",
+          "artifact": "docs/acceptance/assets/action-readiness/acceptance-ux-09.json",
+          "browser": {
+            "route": "/workspaces/12f1d069-5103-4eaf-b304-2d40233eed2f/team/agents/546c39a4-ec74-4f33-8e16-dfa5a1456ca5/configuration",
+            "role": "viewer",
+            "theme": "dark",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "mode": "seeded",
+            "fixture_id": "denied-1366-dark",
+            "entry_route": "/workspaces/12f1d069-5103-4eaf-b304-2d40233eed2f/team/agents/546c39a4-ec74-4f33-8e16-dfa5a1456ca5/configuration"
+          },
+          "artifacts": [
+            {
+              "id": "denied-1366-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/action-readiness/captures/denied-1366-dark.png",
+              "sha256": "9b2f1ab3b2f7d19a3da46d06b8f239830ffc8154e29cf331df2c729044c19ced",
+              "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "source_binding_sha256": "8354ec2143b02a8d902fabe6247e134ba997fbf3a43d1b1776901122de28a812",
+              "check_ids": [
+                "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[1366-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/12f1d069-5103-4eaf-b304-2d40233eed2f/team/agents/546c39a4-ec74-4f33-8e16-dfa5a1456ca5/configuration",
+                "role": "viewer",
+                "theme": "dark",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "mode": "seeded",
+                "fixture_id": "denied-1366-dark",
+                "entry_route": "/workspaces/12f1d069-5103-4eaf-b304-2d40233eed2f/team/agents/546c39a4-ec74-4f33-8e16-dfa5a1456ca5/configuration"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-09-denied-1366-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c100d51fd5d1a712087e9ab9825299bfd50c9cf4"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "denied-1366-light",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[1366-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[1366-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/action-readiness/test_browser.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/action-readiness/test_browser.py",
+          "artifact": "docs/acceptance/assets/action-readiness/acceptance-ux-09.json",
+          "browser": {
+            "route": "/workspaces/fc52038b-a2be-49a7-8ecc-48ae91a0b4a5/team/agents/e6635013-2093-4f8b-8d1a-7e25262c711d/configuration",
+            "role": "viewer",
+            "theme": "light",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "mode": "seeded",
+            "fixture_id": "denied-1366-light",
+            "entry_route": "/workspaces/fc52038b-a2be-49a7-8ecc-48ae91a0b4a5/team/agents/e6635013-2093-4f8b-8d1a-7e25262c711d/configuration"
+          },
+          "artifacts": [
+            {
+              "id": "denied-1366-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/action-readiness/captures/denied-1366-light.png",
+              "sha256": "1910224165d7611642ab7d8ae7b47e0101aa40307aca39ee633ef9b75ada0f32",
+              "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "source_binding_sha256": "8354ec2143b02a8d902fabe6247e134ba997fbf3a43d1b1776901122de28a812",
+              "check_ids": [
+                "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[1366-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/fc52038b-a2be-49a7-8ecc-48ae91a0b4a5/team/agents/e6635013-2093-4f8b-8d1a-7e25262c711d/configuration",
+                "role": "viewer",
+                "theme": "light",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "mode": "seeded",
+                "fixture_id": "denied-1366-light",
+                "entry_route": "/workspaces/fc52038b-a2be-49a7-8ecc-48ae91a0b4a5/team/agents/e6635013-2093-4f8b-8d1a-7e25262c711d/configuration"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-09-denied-320-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c100d51fd5d1a712087e9ab9825299bfd50c9cf4"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "denied-320-dark",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[320-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[320-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/action-readiness/test_browser.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/action-readiness/test_browser.py",
+          "artifact": "docs/acceptance/assets/action-readiness/acceptance-ux-09.json",
+          "browser": {
+            "route": "/workspaces/d520db32-8616-4011-925e-9a012641e565/team/agents/bc455185-7be2-4668-9527-3aa3a505770a/configuration",
+            "role": "viewer",
+            "theme": "dark",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "mode": "seeded",
+            "fixture_id": "denied-320-dark",
+            "entry_route": "/workspaces/d520db32-8616-4011-925e-9a012641e565/team/agents/bc455185-7be2-4668-9527-3aa3a505770a/configuration"
+          },
+          "artifacts": [
+            {
+              "id": "denied-320-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/action-readiness/captures/denied-320-dark.png",
+              "sha256": "131f8e8b7727e334ea59f9414373b06e78c6a4dbe39068ec62f509606102b13b",
+              "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "source_binding_sha256": "8354ec2143b02a8d902fabe6247e134ba997fbf3a43d1b1776901122de28a812",
+              "check_ids": [
+                "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[320-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/d520db32-8616-4011-925e-9a012641e565/team/agents/bc455185-7be2-4668-9527-3aa3a505770a/configuration",
+                "role": "viewer",
+                "theme": "dark",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "mode": "seeded",
+                "fixture_id": "denied-320-dark",
+                "entry_route": "/workspaces/d520db32-8616-4011-925e-9a012641e565/team/agents/bc455185-7be2-4668-9527-3aa3a505770a/configuration"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-09-denied-320-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c100d51fd5d1a712087e9ab9825299bfd50c9cf4"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "denied-320-light",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[320-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[320-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/action-readiness/test_browser.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/action-readiness/test_browser.py",
+          "artifact": "docs/acceptance/assets/action-readiness/acceptance-ux-09.json",
+          "browser": {
+            "route": "/workspaces/015d08e6-526d-4d97-a514-25243e87caf6/team/agents/1f433192-f23f-4892-928c-81263a2f3fef/configuration",
+            "role": "viewer",
+            "theme": "light",
+            "viewport": {
+              "width": 320,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "mode": "seeded",
+            "fixture_id": "denied-320-light",
+            "entry_route": "/workspaces/015d08e6-526d-4d97-a514-25243e87caf6/team/agents/1f433192-f23f-4892-928c-81263a2f3fef/configuration"
+          },
+          "artifacts": [
+            {
+              "id": "denied-320-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/action-readiness/captures/denied-320-light.png",
+              "sha256": "3c4357599ab92f67ea4db545177831c1f94d1cc304638ead534d2b77e81120c9",
+              "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "source_binding_sha256": "8354ec2143b02a8d902fabe6247e134ba997fbf3a43d1b1776901122de28a812",
+              "check_ids": [
+                "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[320-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/015d08e6-526d-4d97-a514-25243e87caf6/team/agents/1f433192-f23f-4892-928c-81263a2f3fef/configuration",
+                "role": "viewer",
+                "theme": "light",
+                "viewport": {
+                  "width": 320,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "mode": "seeded",
+                "fixture_id": "denied-320-light",
+                "entry_route": "/workspaces/015d08e6-526d-4d97-a514-25243e87caf6/team/agents/1f433192-f23f-4892-928c-81263a2f3fef/configuration"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-09-denied-390-dark-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c100d51fd5d1a712087e9ab9825299bfd50c9cf4"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "denied-390-dark",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[390-dark]"
+          ],
+          "checks": [
+            {
+              "id": "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[390-dark]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/action-readiness/test_browser.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/action-readiness/test_browser.py",
+          "artifact": "docs/acceptance/assets/action-readiness/acceptance-ux-09.json",
+          "browser": {
+            "route": "/workspaces/7c48f16d-8b80-4cc1-9687-7432f210562f/team/agents/1dc9c5e0-9bcf-412f-baf8-c2d311e54afb/configuration",
+            "role": "viewer",
+            "theme": "dark",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "mode": "seeded",
+            "fixture_id": "denied-390-dark",
+            "entry_route": "/workspaces/7c48f16d-8b80-4cc1-9687-7432f210562f/team/agents/1dc9c5e0-9bcf-412f-baf8-c2d311e54afb/configuration"
+          },
+          "artifacts": [
+            {
+              "id": "denied-390-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/action-readiness/captures/denied-390-dark.png",
+              "sha256": "4441d553937b7d0fa4578cbc338c627bee506bf9e3b09b41f3020fb91b888b73",
+              "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "source_binding_sha256": "8354ec2143b02a8d902fabe6247e134ba997fbf3a43d1b1776901122de28a812",
+              "check_ids": [
+                "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[390-dark]"
+              ],
+              "browser": {
+                "route": "/workspaces/7c48f16d-8b80-4cc1-9687-7432f210562f/team/agents/1dc9c5e0-9bcf-412f-baf8-c2d311e54afb/configuration",
+                "role": "viewer",
+                "theme": "dark",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "mode": "seeded",
+                "fixture_id": "denied-390-dark",
+                "entry_route": "/workspaces/7c48f16d-8b80-4cc1-9687-7432f210562f/team/agents/1dc9c5e0-9bcf-412f-baf8-c2d311e54afb/configuration"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "ux-09-denied-390-light-20261214",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+          "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/ehsanasadi72/agentic-company/commit/c100d51fd5d1a712087e9ab9825299bfd50c9cf4"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "denied-390-light",
+            "roles": [
+              "viewer"
+            ]
+          },
+          "selected_checks": [
+            "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[390-light]"
+          ],
+          "checks": [
+            {
+              "id": "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[390-light]",
+              "status": "PASS",
+              "executed": true,
+              "source_paths": [
+                "docs/acceptance/assets/action-readiness/test_browser.py"
+              ]
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python -m pytest -q docs/acceptance/assets/action-readiness/test_browser.py",
+          "artifact": "docs/acceptance/assets/action-readiness/acceptance-ux-09.json",
+          "browser": {
+            "route": "/workspaces/705f0ab7-9077-4e54-8e32-fb10aa0fb822/team/agents/e6bdcda2-a7c8-41c7-8b70-188bcfb5ac29/configuration",
+            "role": "viewer",
+            "theme": "light",
+            "viewport": {
+              "width": 390,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "mode": "seeded",
+            "fixture_id": "denied-390-light",
+            "entry_route": "/workspaces/705f0ab7-9077-4e54-8e32-fb10aa0fb822/team/agents/e6bdcda2-a7c8-41c7-8b70-188bcfb5ac29/configuration"
+          },
+          "artifacts": [
+            {
+              "id": "denied-390-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/action-readiness/captures/denied-390-light.png",
+              "sha256": "4c48f8629f1d02e96c07c3387075413af293f6944d72a5afd5f70b1470f2d0bf",
+              "commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "source_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "tested_commit": "c100d51fd5d1a712087e9ab9825299bfd50c9cf4",
+              "tested_tree": "b01c78d036806de34ad45f1017ce908aa1cd140f",
+              "source_binding_sha256": "8354ec2143b02a8d902fabe6247e134ba997fbf3a43d1b1776901122de28a812",
+              "check_ids": [
+                "test_refresh_keeps_keyboard_focus_and_redacts_role_denial[390-light]"
+              ],
+              "browser": {
+                "route": "/workspaces/705f0ab7-9077-4e54-8e32-fb10aa0fb822/team/agents/e6bdcda2-a7c8-41c7-8b70-188bcfb5ac29/configuration",
+                "role": "viewer",
+                "theme": "light",
+                "viewport": {
+                  "width": 390,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "mode": "seeded",
+                "fixture_id": "denied-390-light",
+                "entry_route": "/workspaces/705f0ab7-9077-4e54-8e32-fb10aa0fb822/team/agents/e6bdcda2-a7c8-41c7-8b70-188bcfb5ac29/configuration"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Implementation complete: short-lived server-authoritative readiness across Assistant, Agent configuration, setup and manual task creation; remediation links are derived only from server route keys and validated workspace object IDs for conversations, missions and tasks. API-unit/API-scope and ready/blocked/forbidden/stale browser evidence remains Codex-owned. Verified signed administrator and viewer UI at three widths and two themes, redacted denial, keyboard refresh, stable expiry and exact API preflight authority."
     },
     "UX-04": {
       "status": "done",
