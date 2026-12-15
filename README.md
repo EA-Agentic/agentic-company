@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-357a70)](LICENSE) [![Status](https://img.shields.io/badge/status-alpha-d9a441)](docs/PUBLIC_READINESS.md) [![Deployment](https://img.shields.io/badge/deployment-self--hosted-357a70)](docs/DEPLOYMENT.md)
 
-[Quickstart](#quickstart) · [Architecture](#architecture) · [Workrooms](#composable-workrooms) · [Roadmap](#roadmap) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
+[Quickstart](#quickstart) · [Architecture](#architecture) · [Atlas](docs/plan/ecosystem/branding/ATLAS.md) · [Workrooms](#composable-workrooms) · [Roadmap](#roadmap) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -130,13 +130,13 @@ The proposed Policy Control Plane is a candidate separately deployable companion
 
 ## EA Agentic Platform — ecosystem direction
 
-Agentic Company is the active alpha within a planned modular ecosystem. Security Fabric and AI Gateway are independent product concepts; Context Engine and Model Engine are future candidates. The original repository remains the source of truth; the EA-Agentic Company namespace is a documentation pointer, not a source transfer. The goal is shared versioned integration contracts, not mandatory deployment of the whole suite. Existing native Memory, Governance and work authority remain intact. See the [ecosystem and separation roadmap](docs/plan/ecosystem/README.md).
+Agentic Company is the active alpha within a planned modular ecosystem. Security Fabric and AI Gateway are independent product concepts; Context Engine and Model Engine are future candidates. The original application repository was transferred into [EA-Agentic/company](https://github.com/EA-Agentic/company), retaining its original repository ID and history. The [historical bootstrap](https://github.com/EA-Agentic/company-bootstrap) is not a second application. The goal is shared versioned integration contracts, not mandatory deployment of the whole suite. Existing native Memory, Governance and work authority remain intact. See the [ecosystem and separation roadmap](docs/plan/ecosystem/README.md).
 
 ## Model providers and interoperability
 
 The platform is designed to avoid dependence on a single model vendor. Optional model connections use operator-controlled endpoints and credentials, declared limits/pricing and reviewed spending. The keyless sample needs no model account.
 
-We welcome collaboration on provider integrations (including Kimi), reproducible agent benchmarks, token efficiency, context management, and standards-based interoperability. A provider-specific integration or performance claim requires actual validation; no vendor sponsorship or partnership is asserted.
+We welcome collaboration on provider integrations, reproducible agent benchmarks, token efficiency, context management, and standards-based interoperability. A provider-specific integration or performance claim requires actual validation; no vendor sponsorship or partnership is asserted.
 
 - [Configure a model](docs/MODEL_CONNECTIONS.md)
 - [MCP catalog](docs/MCP_CATALOG.md)
@@ -198,7 +198,7 @@ P09–P11 labels reflect the [Workrooms direction](https://github.com/EA-Agentic
 
 [EA Agentic Platform](https://github.com/EA-Agentic/platform) coordinates the companion products and their integration contracts. The [organization overview](https://github.com/EA-Agentic) shows which products are concepts and where the Company source lives. The [repository transfer record](docs/plan/ecosystem/INTEGRATION_RECORD.md) records the verified source migration and the preserved bootstrap.
 
-See the [EA Agentic funding and OSS support program](docs/plan/funding/README.md) for official opportunity research, contribution plans and application readiness.
+See the [provider-neutral readiness dossier](docs/plan/funding/READINESS.md) for project preparation, public evidence and contribution plans. No provider is selected for submission.
 
 ## Documentation
 
@@ -209,7 +209,7 @@ See the [EA Agentic funding and OSS support program](docs/plan/funding/README.md
 | Architecture | [Architecture](docs/ARCHITECTURE.md), [Workrooms direction](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/WORKROOMS.md), [prior master architecture](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/ARCHITECTURE.md) |
 | Operations and security | [Operations](docs/OPERATIONS.md), [Security](SECURITY.md), [Public readiness](docs/PUBLIC_READINESS.md) |
 | Development | [Repository guide](AGENTS.md), [Roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/PROGRAM_ROADMAP.md), [Changelog](CHANGELOG.md), [Releasing](docs/RELEASING.md) |
-| Public presentation | [Brand & OSS program](https://github.com/EA-Agentic/company/blob/develop/docs/branding/README.md) |
+| Public presentation | [Brand & OSS program](https://github.com/EA-Agentic/company/blob/develop/docs/branding/README.md), [architecture atlas](docs/plan/ecosystem/branding/ATLAS.md), [public positioning](docs/plan/ecosystem/branding/POSITIONING.md) |
 | Historical status | [README archive](docs/plan/README_HISTORY_DEVELOP_20261214.md) |
 
 ## Contributing & collaboration
@@ -222,7 +222,7 @@ We are interested in collaborations with model providers, open-source infrastruc
 
 ## Project presentation and evidence
 
-The public presentation evolves alongside the product. See the [brand and OSS presentation program](https://github.com/EA-Agentic/company/blob/develop/docs/branding/README.md) for the architecture atlas, visual identity, exact-candidate screenshots, demos and partnership materials. The current screenshot is historical; all new Workroom graphics are explicitly target concepts. No partnership, release or production readiness is claimed.
+The public presentation evolves alongside the product. See the [brand and OSS presentation program](https://github.com/EA-Agentic/company/blob/develop/docs/branding/README.md) for source-linked research, the [architecture atlas](docs/plan/ecosystem/branding/ATLAS.md), [proposed visual family](docs/plan/ecosystem/branding/IDENTITY.md) and separately gated media review. The current screenshot is historical; all new Workroom graphics are explicitly target concepts. No partnership, release or production readiness is claimed.
 
 ## License
 

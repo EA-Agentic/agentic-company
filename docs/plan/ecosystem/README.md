@@ -25,7 +25,7 @@ The platform repository coordinates compatibility, documentation and optional di
 - [Architecture](ARCHITECTURE.md) and [Product boundaries](PRODUCT_BOUNDARIES.md)
 - [Separation roadmap](SEPARATION_ROADMAP.md), [integration contracts](INTEGRATION_CONTRACTS.md) and [migration](MIGRATION_PLAN.md)
 - [Product status](PRODUCT_STATUS.md), [decisions](ARCHITECTURE_DECISIONS.md) and [GitHub organization](GITHUB_ORGANIZATION.md)
-- [Branding](branding/README.md), [competitive research](research/COMPETITIVE_RESEARCH.md), [reference engines](research/REFERENCE_ENGINES.md) and [OSS support research](research/OSS_SUPPORT.md)
+- [Branding](branding/README.md), [architecture atlas](branding/ATLAS.md), [positioning](branding/POSITIONING.md), [competitive research](research/COMPETITIVE_RESEARCH.md), [reference engines](research/REFERENCE_ENGINES.md) and [OSS support research](research/OSS_SUPPORT.md)
 - [AI funding and OSS support program](../funding/README.md)
 - [Publication templates](readmes/README.md), [integration record](INTEGRATION_RECORD.md) and [session handoff](SESSION_HANDOFF.md)
 
