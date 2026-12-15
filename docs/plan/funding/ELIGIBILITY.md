@@ -36,3 +36,20 @@ The examples reflect product rules rather than a determination of anyone's resid
 ## Permitted workload boundary
 
 Initial planning covers public OSS maintenance, local protocol fixtures, synthetic tests, disposable CI and, after measurement, a public demo or isolated model experiment. Production, customer information, credentials, private repositories and unrelated deployments require their own provider permission and owner authorization. Personal coding subscriptions remain with the named individual. Expired, ineligible or unverified allocations have a usable balance of zero in planning.
+
+## Applied preflight
+
+Qoder is an example of a public screening route because its official discretionary OSS route does not require the numerical thresholds for smaller active MCP/developer-tool projects. The owner clarified that no provider is selected and the current scope is provider-neutral preparation. This is a project-fit hypothesis, not a private eligibility verdict. See [the dated public activity receipt](EVIDENCE.md#requirement-specific-public-activity-receipt) and [first route field map](APPLICATIONS.md#first-route-work-packet).
+
+| Requirement | Evidence state | Decision |
+| --- | --- | --- |
+| Public project and recent activity | Company repository and attributed recent commits/merged PRs checked at exact source; Apache-2.0 license read. | Public evidence available; no personal role or eligibility inferred. |
+| Discretionary route | Official program accepts small active OSS/developer tools including MCP projects. | Reasonable candidate for review. No promised acceptance. |
+| Numeric thresholds | Company has zero stars/forks in the dated baseline; broader eligible portfolio, dependents, package downloads and external counts not verified. | No numeric claim. |
+| GitHub age/good standing/actual applicant role | Must be independently verified by the applicant. | Hold. |
+| Personal account, actual geography, prior award and allowed usage | Must be confirmed privately before any form, including all applicable restrictions. | Hold. |
+| Paid/free status and meter | Actual plan and credit forecast unverified. | Hold; no activation, spend or automatic award risk permitted without prior review. |
+
+OpenAI's [current OSS form](https://openai.com/form/codex-for-oss/) requires a primary/core maintainer and reviews meaningful project usage or ecosystem importance; public development evidence does not establish that impact or applicant relationship. [Kimi's ambassador program](https://www.kimi.ai/lp/kimi-ambassador) rewards real community engagement and feedback; no program-specific community record, commitment, award term or access clearance has been verified here. Keep both on hold pending route-specific checks. No personal data, credentials or application answers are requested in public Git.
+
+The coordinator can supply source references and a private checklist; only the applicant can attest to the applicant facts. A redacted pass/hold/ineligible decision requires private evidence and an explicit route selection. FUND-02-03 remains blocked until then.

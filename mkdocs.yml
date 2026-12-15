@@ -45,6 +45,7 @@ nav:
           - Work packet: plan/master/WORK_PACKET.md
       - AI funding and OSS support:
           - Program overview: plan/funding/README.md
+          - Provider-neutral readiness: plan/funding/READINESS.md
           - Phase roadmap: plan/funding/ROADMAP.md
           - Opportunity register: plan/funding/OPPORTUNITIES.md
           - Eligibility: plan/funding/ELIGIBILITY.md

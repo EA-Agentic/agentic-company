@@ -2,7 +2,7 @@
   "program": "FUND",
   "schema_version": 1,
   "as_of": "2026-12-15",
-  "source_sha": "361ddc9aab22e5f0013cbd2f3c8d31823e978ede",
+  "source_sha": "c66493337612c3b63dafaed9dba0fc2750c72b53",
   "submission_count": 0,
   "award_count": 0,
   "active_allocations": 0,
@@ -96,20 +96,20 @@
           "deliverable": "Verify real applicant and workload per shortlisted route",
           "acceptance": "The actual applicant privately corroborates all required route fields and records a redacted verdict.",
           "status": "blocked",
-          "evidence": "ELIGIBILITY.md#decision-checklist",
+          "evidence": "ELIGIBILITY.md#applied-preflight",
           "blockers": [
-            "Applicant, destination, account facts and workload are unverified."
+            "Actual applicant control, role, GitHub age/good standing, personal account and supported geography, prior award and allowed usage are not privately verified."
           ],
-          "next_step": "Owner screens Qoder and OpenAI first, then Kimi if community commitment fits; verify OpenRouter referral before treating it as actionable."
+          "next_step": "When owner selects a route, privately confirm applicable checklist and record redacted verdict. No provider currently selected."
         }
       ]
     },
     {
       "id": "FUND-03",
       "objective": "Improve public repository and brand credibility",
-      "completed": 2,
+      "completed": 3,
       "total": 3,
-      "percent": 67,
+      "percent": 100,
       "tasks": [
         {
           "id": "FUND-03-01",
@@ -144,12 +144,10 @@
           ],
           "deliverable": "Assemble the current shareable brand baseline",
           "acceptance": "Use current public docs, support policy, license and existing genuine project assets; verify source and content before attaching.",
-          "status": "pending",
-          "evidence": "EVIDENCE.md#verified-public-baseline",
-          "blockers": [
-            "Remaining BRAND output or a revision-specific asset review may be needed for individual forms."
-          ],
-          "next_step": "Brand owner reviews each required asset and approves factual substitutions."
+          "status": "complete",
+          "evidence": "EVIDENCE.md#public-package",
+          "blockers": [],
+          "next_step": "Use the pinned candidate and genuine historical asset only with its caveats. Obtain destination-specific disclosure and brand approval; broader BRAND visual acceptance remains open."
         }
       ]
     },
@@ -193,20 +191,20 @@
           "deliverable": "Complete one reviewable upstream contribution",
           "acceptance": "Fresh assignment check, actual scoped patch, tests, authorized submission, upstream review and genuine merged receipt.",
           "status": "blocked",
-          "evidence": "OSS_CONTRIBUTIONS.md#contribution-sequence",
+          "evidence": "OSS_CONTRIBUTIONS.md#focused-scope-preflight",
           "blockers": [
-            "Upstream scope/availability, authorized external action and merge are pending."
+            "Fresh public issue and source preflight done; maintainer scope, contributor authorization, actual patch/tests, upstream review and merged receipt are still absent."
           ],
-          "next_step": "Recheck #6034 or #7703, including comments and overlapping PRs, and obtain contributor and scope approval."
+          "next_step": "Defer outreach until separately owner-authorized; then recheck overlap and request maintainer scope for the documentation-only slice."
         }
       ]
     },
     {
       "id": "FUND-05",
       "objective": "Collect verifiable project and contributor evidence",
-      "completed": 2,
+      "completed": 3,
       "total": 3,
-      "percent": 67,
+      "percent": 100,
       "tasks": [
         {
           "id": "FUND-05-01",
@@ -242,12 +240,10 @@
           ],
           "deliverable": "Capture live requirement-specific proof",
           "acceptance": "Actual maintainer relationship, adoption, activity or use estimates meet relevant program definitions; every claim is attributable.",
-          "status": "pending",
-          "evidence": "ELIGIBILITY.md#decision-checklist",
-          "blockers": [
-            "Provider-specific metrics, private applicant role and workload measurements are not yet verified."
-          ],
-          "next_step": "Collect only the genuine evidence needed by the first chosen track."
+          "status": "complete",
+          "evidence": "EVIDENCE.md#requirement-specific-public-activity-receipt",
+          "blockers": [],
+          "next_step": "Public evidence of recent account-attributed OSS activity captured for the Qoder discretionary route. Confirm personal role and applicant control under FUND-02-03; additional adoption, external contribution or workload proof is still route-specific."
         }
       ]
     },
@@ -297,11 +293,11 @@
           "deliverable": "Prepare first owner-reviewable actual submission",
           "acceptance": "Verified route and private facts, current terms and cost estimate, matched answers and owner decision tied to exact revision.",
           "status": "blocked",
-          "evidence": "APPLICATIONS.md#package-checklist",
+          "evidence": "READINESS.md#reusable-application-kit",
           "blockers": [
-            "No applicant is verified and no application package is owner-approved."
+            "Public field map and forecast worksheet prepared, but actual route/applicant facts, native meter/cost estimate, exact reviewed answers and owner decision are absent."
           ],
-          "next_step": "Fill a private draft once prerequisites are evidenced."
+          "next_step": "When owner selects a route, use the generic dossier, private screening and authorized measurement to prepare one actual answer bundle."
         }
       ]
     },
@@ -335,11 +331,11 @@
           "deliverable": "Record a genuinely approved application",
           "acceptance": "Owner-authorized application has a verified submission reference, date and next follow-up in the private register.",
           "status": "blocked",
-          "evidence": "APPLICATIONS.md#application-register",
+          "evidence": "APPLICATIONS.md#private-register-operational-template",
           "blockers": [
-            "No owner-approved application or external submission authorized."
+            "No owner-authorized and verified external application; private lifecycle template is prepared, no submission acknowledgement."
           ],
-          "next_step": "Wait for route-specific owner authorization and receipt."
+          "next_step": "After owner approval and actual submission, record receipt, timestamp and provider follow-up schedule."
         },
         {
           "id": "FUND-07-03",
@@ -350,11 +346,11 @@
           "deliverable": "Record a response, follow-up, renewal or explicit closure",
           "acceptance": "Real response and date or follow-up/renewal/closure decision recorded with a private receipt.",
           "status": "blocked",
-          "evidence": "APPLICATIONS.md#application-register",
+          "evidence": "APPLICATIONS.md#private-register-operational-template",
           "blockers": [
-            "No application has been submitted."
+            "No verified submission, response or renewal/closure receipt."
           ],
-          "next_step": "Follow the actual provider schedule after submission."
+          "next_step": "Apply the provider schedule to a real submission. Do not invent dates or status changes."
         }
       ]
     },
@@ -401,13 +397,21 @@
           "deliverable": "Enroll the first approved grant or credit award",
           "acceptance": "Private issued evidence and owner-authorized allowed consumption, quotas, expiry and cutoff recorded and checked.",
           "status": "blocked",
-          "evidence": "EVIDENCE.md#allocation-expiration-and-usage-policy",
+          "evidence": "EVIDENCE.md#first-award-operational-gate",
           "blockers": [
-            "No issued or approved award."
+            "No issued or approved award, native meter, authorized custodian or recorded expiry."
           ],
-          "next_step": "Appoint custodian and verify overage controls before any activation."
+          "next_step": "Verify actual issued terms and owner-approved custody, allowance, billing and expiry cutoff before usage; keep usable balance zero meanwhile."
         }
       ]
     }
-  ]
+  ],
+  "preparation": {
+    "definition": "Internal preparation artifact or operational template exists for each original lifecycle task; not acceptance of private or external outcomes.",
+    "completed": 24,
+    "total": 24,
+    "percent": 100,
+    "owner_scope": "provider-neutral preparation only; no provider selected or external action authorized",
+    "evidence": "READINESS.md#preparation-coverage-of-the-original-24-tasks"
+  }
 }
