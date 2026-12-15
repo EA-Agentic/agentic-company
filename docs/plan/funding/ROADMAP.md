@@ -2,6 +2,8 @@
 
 Planning snapshot: 2026-12-15. `Complete` confirms the specific internal deliverable and its linked evidence. `Pending` is open work. `Blocked` requires a concrete external result or owner action. Percentages are complete tasks divided by three per phase, rounded to whole percentages. Total program deliverables: 18 of 24 complete (75.0%); no applicant, award or allocation has been verified. Funding milestones, Company acceptance and provider decisions have separate records. This follow-up completes the source-pinned shareable baseline and Qoder-relevant public activity evidence; it does not certify private applicant facts, provider approval or wider BRAND acceptance.
 
+Provider-neutral preparation: **24/24 artifacts or operational templates prepared (100% coverage)**; see [readiness dossier](READINESS.md#preparation-coverage-of-the-original-24-tasks). This is separate from original outcome completion, does not certify external acceptance, and reflects the owner's preparation-only scope. No provider is selected. External tasks remain blocked/deferred.
+
 P0 is immediate or an authorization gate. P1 is independent follow-up. Task dependencies are explicit. The coordinator maintains the records in Git; the actual applicant or upstream contributor owns the associated verification. New external action requires owner approval.
 
 | Phase | Objective | Tasks complete | Progress |
@@ -32,7 +34,7 @@ P0 is immediate or an authorization gate. P1 is independent follow-up. Task depe
   Next: Use the checklist on one shortlisted route.
 - **FUND-02-03 · P0 · blocked — Verify real applicant and workload per shortlisted route.** Dependencies: `FUND-02-02`. Acceptance: The actual applicant privately corroborates all required route fields and records a redacted verdict. [Record](ELIGIBILITY.md#applied-preflight).
   Blocker: Actual applicant control, role, GitHub age/good standing, personal account and supported geography, prior award and allowed usage are not privately verified.
-  Next: Owner selects route, privately confirms the applied checklist and records a redacted verdict. Qoder is the provisional first route, not a confirmed eligible applicant.
+  Next: When owner selects a route, privately confirm applicable checklist and record redacted verdict. No provider currently selected.
 
 ## FUND-03 — Improve public repository and brand credibility
 
@@ -51,7 +53,7 @@ P0 is immediate or an authorization gate. P1 is independent follow-up. Task depe
   Next: Recheck #6034 and #7703; confirm scope with maintainers through an owner-authorized contribution action. Do not duplicate reserved issues.
 - **FUND-04-03 · P1 · blocked — Complete one reviewable upstream contribution.** Dependencies: `FUND-04-02`. Acceptance: Fresh assignment check, actual scoped patch, tests, authorized submission, upstream review and genuine merged receipt. [Record](OSS_CONTRIBUTIONS.md#focused-scope-preflight).
   Blocker: Fresh public issue and source preflight done; maintainer scope, contributor authorization, actual patch/tests, upstream review and merged receipt are still absent.
-  Next: After explicit owner authorization, ask maintainers about the proposed documentation-only slice, recheck overlap, and let the actual contributor prepare and sign off the patch.
+  Next: Defer outreach until separately owner-authorized; then recheck overlap and request maintainer scope for the documentation-only slice.
 
 ## FUND-05 — Collect verifiable project and contributor evidence
 
@@ -68,9 +70,9 @@ P0 is immediate or an authorization gate. P1 is independent follow-up. Task depe
   Next: Amend the first brief using the owner's verified route and current rules.
 - **FUND-06-02 · P0 · complete — Define approval, budget and package checklist.** Dependencies: `FUND-06-01`. Acceptance: Proposed claims, usage forecast, exact revision and separate owner authorization are required. [Record](APPLICATIONS.md#package-checklist).
   Next: Apply the checklist to the first real package when proof exists.
-- **FUND-06-03 · P0 · blocked — Prepare first owner-reviewable actual submission.** Dependencies: `FUND-02-03`, `FUND-05-03`, `FUND-06-02`. Acceptance: Verified route and private facts, current terms and cost estimate, matched answers and owner decision tied to exact revision. [Record](APPLICATIONS.md#first-route-work-packet).
+- **FUND-06-03 · P0 · blocked — Prepare first owner-reviewable actual submission.** Dependencies: `FUND-02-03`, `FUND-05-03`, `FUND-06-02`. Acceptance: Verified route and private facts, current terms and cost estimate, matched answers and owner decision tied to exact revision. [Record](READINESS.md#reusable-application-kit).
   Blocker: Public field map and forecast worksheet prepared, but actual route/applicant facts, native meter/cost estimate, exact reviewed answers and owner decision are absent.
-  Next: Complete private screening and measurement as authorized; prepare and approve one actual destination-specific answer bundle.
+  Next: When owner selects a route, use the generic dossier, private screening and authorized measurement to prepare one actual answer bundle.
 
 ## FUND-07 — Track applications, renewals and follow-ups
 

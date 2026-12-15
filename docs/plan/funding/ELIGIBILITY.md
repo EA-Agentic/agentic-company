@@ -39,7 +39,7 @@ Initial planning covers public OSS maintenance, local protocol fixtures, synthet
 
 ## Applied preflight
 
-Qoder is the provisional first internal screening target because its official discretionary OSS route does not require the numerical thresholds for smaller active MCP/developer-tool projects. This is a project-fit hypothesis, not a private eligibility verdict. See [the dated public activity receipt](EVIDENCE.md#requirement-specific-public-activity-receipt) and [first route field map](APPLICATIONS.md#first-route-work-packet).
+Qoder is an example of a public screening route because its official discretionary OSS route does not require the numerical thresholds for smaller active MCP/developer-tool projects. The owner clarified that no provider is selected and the current scope is provider-neutral preparation. This is a project-fit hypothesis, not a private eligibility verdict. See [the dated public activity receipt](EVIDENCE.md#requirement-specific-public-activity-receipt) and [first route field map](APPLICATIONS.md#first-route-work-packet).
 
 | Requirement | Evidence state | Decision |
 | --- | --- | --- |

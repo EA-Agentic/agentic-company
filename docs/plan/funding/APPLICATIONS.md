@@ -37,7 +37,7 @@ Refresh shortlist public criteria on 2027-01-14 or earlier if the owner requests
 
 ## First route work packet
 
-The following is a reusable internal field map for APP-QOD-01; it does not include actual applicant data or confidential form answers. The [official Developer Pass rules](https://docs.qoder.com/events/opensource) were read again on 2026-12-15. If the owner selects a different route, keep this on hold and use the equivalent checklist. No submission is authorized by preparation.
+The following is an illustrative, reusable internal field map for APP-QOD-01; it does not select Qoder or include actual applicant data or confidential form answers. The [provider-neutral dossier](READINESS.md) is the default starting point; tailor this example only after the owner chooses a route. The [official Developer Pass rules](https://docs.qoder.com/events/opensource) were read again on 2026-12-15. If the owner selects a different route, keep this on hold and use the equivalent checklist. No submission is authorized by preparation.
 
 | Official field or gate | Public preparation | Required private confirmation |
 | --- | --- | --- |

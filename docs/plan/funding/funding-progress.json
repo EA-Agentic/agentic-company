@@ -100,7 +100,7 @@
           "blockers": [
             "Actual applicant control, role, GitHub age/good standing, personal account and supported geography, prior award and allowed usage are not privately verified."
           ],
-          "next_step": "Owner selects route, privately confirms the applied checklist and records a redacted verdict. Qoder is the provisional first route, not a confirmed eligible applicant."
+          "next_step": "When owner selects a route, privately confirm applicable checklist and record redacted verdict. No provider currently selected."
         }
       ]
     },
@@ -195,7 +195,7 @@
           "blockers": [
             "Fresh public issue and source preflight done; maintainer scope, contributor authorization, actual patch/tests, upstream review and merged receipt are still absent."
           ],
-          "next_step": "After explicit owner authorization, ask maintainers about the proposed documentation-only slice, recheck overlap, and let the actual contributor prepare and sign off the patch."
+          "next_step": "Defer outreach until separately owner-authorized; then recheck overlap and request maintainer scope for the documentation-only slice."
         }
       ]
     },
@@ -293,11 +293,11 @@
           "deliverable": "Prepare first owner-reviewable actual submission",
           "acceptance": "Verified route and private facts, current terms and cost estimate, matched answers and owner decision tied to exact revision.",
           "status": "blocked",
-          "evidence": "APPLICATIONS.md#first-route-work-packet",
+          "evidence": "READINESS.md#reusable-application-kit",
           "blockers": [
             "Public field map and forecast worksheet prepared, but actual route/applicant facts, native meter/cost estimate, exact reviewed answers and owner decision are absent."
           ],
-          "next_step": "Complete private screening and measurement as authorized; prepare and approve one actual destination-specific answer bundle."
+          "next_step": "When owner selects a route, use the generic dossier, private screening and authorized measurement to prepare one actual answer bundle."
         }
       ]
     },
@@ -405,5 +405,13 @@
         }
       ]
     }
-  ]
+  ],
+  "preparation": {
+    "definition": "Internal preparation artifact or operational template exists for each original lifecycle task; not acceptance of private or external outcomes.",
+    "completed": 24,
+    "total": 24,
+    "percent": 100,
+    "owner_scope": "provider-neutral preparation only; no provider selected or external action authorized",
+    "evidence": "READINESS.md#preparation-coverage-of-the-original-24-tasks"
+  }
 }
