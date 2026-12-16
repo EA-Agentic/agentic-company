@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "program": "BRAND-03",
+  "date": "2026-12-16",
+  "base_commit": "342b0f7ea274e7334a7b85b52994c1cc7eb9741f",
+  "status": "PROPOSED_SOURCE_COMPLETE_OWNER_APPROVAL_PENDING",
+  "render_engine": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+  "notes": [
+    "No public settings, existing hero, license, product maturity or historical acceptance changed.",
+    "PNG export checked at 512x512 avatar and 1280x640 social sizes; source-render QA is not independent GitHub render acceptance."
+  ],
+  "existing_heroes": [
+    {
+      "path": "docs/plan/ecosystem/readmes/organization/assets/hero.svg",
+      "git_blob": "2c421244462a81844fe55d7b5fd80c8e27366f0c"
+    },
+    {
+      "path": "docs/plan/ecosystem/readmes/platform/assets/hero.svg",
+      "git_blob": "c56b211149e8a1dbe5bff39c5e4df84809bad14b"
+    },
+    {
+      "path": "docs/plan/ecosystem/readmes/gateway/assets/hero.svg",
+      "git_blob": "257fde8128d0a2d3161d7c3edab5bca26a3b2f1f"
+    },
+    {
+      "path": "docs/plan/ecosystem/readmes/security-fabric/assets/hero.svg",
+      "git_blob": "406d68ba5c24cec1ab7a4c3c6dd4ec87e74e9a29"
+    },
+    {
+      "path": "docs/plan/ecosystem/readmes/context-engine/assets/hero.svg",
+      "git_blob": "451320f4bb3bc312bb6d4b777db40b0fe1f75c5a"
+    },
+    {
+      "path": "docs/plan/ecosystem/readmes/model-engine/assets/hero.svg",
+      "git_blob": "381b395fea7b6f181761b3e2a434879a23966cf3"
+    },
+    {
+      "path": "docs/plan/ecosystem/readmes/company/assets/hero.svg",
+      "git_blob": "6a86c952335e92506a0f66eedeb99d9a93b8f69a"
+    },
+    {
+      "path": "docs/assets/oss-hero.svg",
+      "git_blob": "df74a4350233d69bac659d0120328df68e57cb61"
+    }
+  ],
+  "svg": [
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/company-avatar.svg",
+      "sha256": "08b3e9f23b6945bcb43d9b959e9e62a52672e06bb9e9a1bebd0e40134cd921f4",
+      "git_blob": "32e91550fa4fa2bf29c5d2c5b7a27b12984860fc",
+      "bytes": 792
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/company-bootstrap-avatar.svg",
+      "sha256": "3c314a599fd2135ad2c4be032f20b449f0ed7fc54bb7c0e7b7a9b96c1312f59f",
+      "git_blob": "5fc6814e8f95fab4921f2d32ab14ac81d3087bf4",
+      "bytes": 698
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/company-bootstrap-social.svg",
+      "sha256": "31d54a684bec0d45f2408bcd4f67088ec1064855f86feed5f4873c53899be37c",
+      "git_blob": "a17159c53806a1580d7188e4a7a44769b5de490e",
+      "bytes": 1615
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/company-social.svg",
+      "sha256": "f886ab8d177816fbda5cfcbd0e0345647751ae88a83d20a50ed6513cb3620685",
+      "git_blob": "ddae2aadf5430d043c7cb8dd828848b7e6ed3b86",
+      "bytes": 1727
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/context-engine-avatar.svg",
+      "sha256": "69f98cbacd9838734de2253abe5b1996386402971c3525a301bf7db27a5c518b",
+      "git_blob": "490942eff7cf531105e5d5ec9b8b4e838b7d2d8a",
+      "bytes": 590
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/context-engine-social.svg",
+      "sha256": "dbc7ad71924042a74f5a36bb20d85761374c3ced168bf3723137046d7ccd4b32",
+      "git_blob": "363e5e99c82d2c70460599fcfb6191f796fcf623",
+      "bytes": 1514
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/family-sheet.svg",
+      "sha256": "5d2a610f85075a3aa546d903fd42e67d1078be3227958c9cde004c34d85c672a",
+      "git_blob": "05066f346d81c8f319fcc18e9810715902923831",
+      "bytes": 7252
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/gateway-avatar.svg",
+      "sha256": "ed8e69f1d39236a433f126e45e0f51f64d8c0dc277d1b08e0f77ebc4b4c65094",
+      "git_blob": "40d11c1257f3cd1a598c13e40b4606bda8db98e8",
+      "bytes": 918
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/gateway-social.svg",
+      "sha256": "7e73c215be404ab44c402793c2777bbadb0bdff74b0744578fe9713f1e5456bd",
+      "git_blob": "335003def26b13f3ef2ea027ec020ae23b218501",
+      "bytes": 1834
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/model-engine-avatar.svg",
+      "sha256": "d419e6d9157b587579f670cc41def88141b3fefd07c85b5f6922a83010c79cd1",
+      "git_blob": "a4e86afe00844d6b91a68af2b177dd36dd8a5603",
+      "bytes": 675
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/model-engine-social.svg",
+      "sha256": "6eac05ac871e2011cd5723f1f9c9e70a923e2d0f6c359805c043eb73757412ec",
+      "git_blob": "81a6ebd42f664c6292ba3524de2c1cf920bde474",
+      "bytes": 1601
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/organization-avatar.svg",
+      "sha256": "2799aef322e9acea1a6c44b252932fab03458a8fc831d885d266a9f55d68ab8c",
+      "git_blob": "9a8300cd901e16b0ce664c5f8c3a820c894fc081",
+      "bytes": 630
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/organization-mark-light.svg",
+      "sha256": "5564aa35f707263580897366cc81e378e0a672b90585e77e5e1a8536ec403a99",
+      "git_blob": "5bb9c81ec8805b094db49e04230ccf698bd42694",
+      "bytes": 600
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/organization-mark-mono.svg",
+      "sha256": "8ae8cf9b806bc4e1c84c7559125a7c8171a32b74cd2d16ca72d0093c204ed2be",
+      "git_blob": "bf96c6032b5e0ad3d055f54f181dd1c6ec043dd9",
+      "bytes": 564
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/organization-social.svg",
+      "sha256": "debad5339fe0b5674fffa382eb3be90b465c0fb0ceb5b84d11e341044794b75a",
+      "git_blob": "3e22a4cdc8011300d3d801be49720f04ad472e8e",
+      "bytes": 1561
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/organization-wordmark-dark.svg",
+      "sha256": "91c338cd88db31ef5fa08c7f4f0d7a2497bd3158cad3a21e8d511f7478c5b5a4",
+      "git_blob": "bbe80e9344201e7c959633d7014299751ab14060",
+      "bytes": 791
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/organization-wordmark-light.svg",
+      "sha256": "9ddfd2572f2bfd1fa0ea5641c81d25be2580ed979692ed94170e646b37206033",
+      "git_blob": "5f78254e114e432fd43870b2cad991e2b4fa6d44",
+      "bytes": 792
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/platform-avatar.svg",
+      "sha256": "54eab1600fad892a0f4174b6d9c9c9bc9c3fe2a9ab5f3f8fcb9f0125e207334a",
+      "git_blob": "a809a87bbab29ea232e3f19174a3fea7422308f0",
+      "bytes": 903
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/platform-social.svg",
+      "sha256": "08649180190e1dafc4dd01afd7d135c83d2c9d5ee7b059595533231a33000119",
+      "git_blob": "34f778497741101e603c82255354f63c9561db74",
+      "bytes": 1848
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/security-fabric-avatar.svg",
+      "sha256": "048a9a5b4b846f3d9a0e835610425f13bc9928cf0f1d5d85ed10b86250ab43b9",
+      "git_blob": "cdf9989d9a5533c47f2b6a53f8f88f742463581a",
+      "bytes": 625
+    },
+    {
+      "filename": "docs/plan/ecosystem/branding/assets/identity/security-fabric-social.svg",
+      "sha256": "56a7ceab244846a221f8cea061bdae7fc384228532ef66485664a6e421952732",
+      "git_blob": "b13e4cc6b3586609d818b0f4f3bad9ec4dffd23a",
+      "bytes": 1548
+    }
+  ],
+  "png": [
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/organization-avatar.png",
+      "git_blob": "ce0e0570a7609188b53cf545eb52be02d26df5e9",
+      "sha256": "2a4a679267873b78c03db54d61e00c2f5bcafe673dc87f1930877c2217b15f51",
+      "bytes": 11299,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/organization-social.png",
+      "git_blob": "962c11835c33c1968dbe206df875df1ca8975da0",
+      "sha256": "92309dc700d8ab98b1eea00b7e1d77f22ea818452825ade5572eeb1434dd0404",
+      "bytes": 60481,
+      "width": 1280,
+      "height": 640
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/platform-avatar.png",
+      "git_blob": "7d8ca2509a4ed467f704b734c595812b41f2d48c",
+      "sha256": "84ec3cf39995585c4863cf6b5da7002a89e1b0c800e2907de5a116b11aaacdf6",
+      "bytes": 12382,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/platform-social.png",
+      "git_blob": "e2c6457997365e5959c88ff217b9c73966b80966",
+      "sha256": "1d2c8ac7e11c7b907c13f772e017d69eb86f9ef9425702722048f47d17e3d64b",
+      "bytes": 68430,
+      "width": 1280,
+      "height": 640
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/company-avatar.png",
+      "git_blob": "4a845b1d13cc1445c8cf2cba46f12de769ce2b08",
+      "sha256": "3017e28d5250b421fa17a9ac76fbc8a7ec6504274a2b32e6b1357b7da504fd91",
+      "bytes": 11898,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/company-social.png",
+      "git_blob": "c4bb3ef7c6834aa214190378bdbb213945892eb1",
+      "sha256": "a9ff022927a35d3ca3adfe39cfe5021785499099f9a6ed6cacbc6c0b8142ed7b",
+      "bytes": 65907,
+      "width": 1280,
+      "height": 640
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/gateway-avatar.png",
+      "git_blob": "525a9e28ff495d5d02fd21a092ad4b60d8341834",
+      "sha256": "f1b9a184e5bc606053b7be91e7e530c120058b2a69325c11755a94a7b8d928e0",
+      "bytes": 13386,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/gateway-social.png",
+      "git_blob": "12f93622181285af9c6068be6362b287992363df",
+      "sha256": "35fd2f94e53e79ffe60faee4c5793faa70c9b7698b5411a8db37098b0bc4ba6f",
+      "bytes": 60944,
+      "width": 1280,
+      "height": 640
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/security-fabric-avatar.png",
+      "git_blob": "0e459b49409b5d20a87b81e317b91966c3554c99",
+      "sha256": "5b15ffd16ec957f57fbb84ab4530eb3f2e646de6478cddf0de7fcf7750b52bd1",
+      "bytes": 16932,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/security-fabric-social.png",
+      "git_blob": "0093e3b9b80ab52cd8d73bc1e3aba52223e3108e",
+      "sha256": "25762230780b5a1f42395f23288daefc7c248a5551ac47bf3a5588a879613bc0",
+      "bytes": 64213,
+      "width": 1280,
+      "height": 640
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/context-engine-avatar.png",
+      "git_blob": "cb8f5b75e1366180537535fe0e5aea672a9fc1cd",
+      "sha256": "e9e1c66f738fbdc03b82cd776dc0956ee451ff89c722f4f4f6c0413bd686d502",
+      "bytes": 18722,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/context-engine-social.png",
+      "git_blob": "f8b680d8243526d40637f4822f6d38a6c1f11a7d",
+      "sha256": "06ca1572fd540bfad3c61d3d6cedf50388deb35d8d997279d911fa68003af083",
+      "bytes": 67705,
+      "width": 1280,
+      "height": 640
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/model-engine-avatar.png",
+      "git_blob": "cf948824fbe57800ffbf6d629e14c803e9a7f824",
+      "sha256": "609ea6824e46fb46958819d31b52daf921bab37bbf7986f57b380fcbad4c8902",
+      "bytes": 17206,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/model-engine-social.png",
+      "git_blob": "729c70d92020ade24ca6ae2dfd5519172a86e84f",
+      "sha256": "2857c7dba062eb84c3a96a4b3fe56d0346905421a79ecfaa4f9004660f2576db",
+      "bytes": 62502,
+      "width": 1280,
+      "height": 640
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/company-bootstrap-avatar.png",
+      "git_blob": "076cb139e6883b75946b8345f4bad790f81334c2",
+      "sha256": "b46661378361ad469111ece79225ee00a34480a0240cee73724dd749a1252305",
+      "bytes": 10698,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/identity/company-bootstrap-social.png",
+      "git_blob": "be1423f40eb8f28073b9c63eecd5c58fd93cacef",
+      "sha256": "6d7292fe3b068359dd0e790c74e3a7b5ee73f56843923523c1c1df752f2ca4ce",
+      "bytes": 65188,
+      "width": 1280,
+      "height": 640
+    }
+  ],
+  "contrast": [
+    {
+      "name": "Primary",
+      "color": "#f4faf6",
+      "canvas": 14.65,
+      "surface": 9.81
+    },
+    {
+      "name": "Secondary",
+      "color": "#c4e0d7",
+      "canvas": 11.06,
+      "surface": 7.41
+    },
+    {
+      "name": "Family",
+      "color": "#78d2b9",
+      "canvas": 8.65,
+      "surface": 5.79
+    },
+    {
+      "name": "Gateway",
+      "color": "#76bce0",
+      "canvas": 7.41,
+      "surface": 4.96
+    },
+    {
+      "name": "Security",
+      "color": "#8fcdb8",
+      "canvas": 8.56,
+      "surface": 5.73
+    },
+    {
+      "name": "Context",
+      "color": "#c1a8e7",
+      "canvas": 7.4,
+      "surface": 4.95
+    },
+    {
+      "name": "Model",
+      "color": "#e5b775",
+      "canvas": 8.39,
+      "surface": 5.61
+    }
+  ]
+}

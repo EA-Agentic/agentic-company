@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+<title id="title">Company Bootstrap proposed social preview</title>
+<desc id="desc">HISTORICAL DOCUMENTATION. Historical organization bootstrap. Current application: EA-Agentic/company. Proposed EA Agentic visual identity.</desc>
+<rect width="1280" height="640" fill="#102827"/>
+<rect x="40" y="40" width="1200" height="560" fill="none" rx="30" stroke="#375951" stroke-width="2"/>
+<path d="M72 465H1208" fill="none" stroke="#375951" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, sans-serif">
+<text x="72" y="107" font-size="24" font-weight="650" fill="#78d2b9">HISTORICAL DOCUMENTATION</text>
+<text x="68" y="238" font-size="66" font-weight="750" fill="#f4faf6">Company Bootstrap</text>
+<text x="72" y="307" font-size="32" font-weight="600" fill="#78d2b9">Historical organization bootstrap.</text>
+<text x="72" y="366" font-size="25" fill="#c4e0d7">Current application: EA-Agentic/company.</text>
+<text x="72" y="520" font-size="23" font-weight="650" fill="#f4faf6">EA Agentic</text>
+<text x="72" y="554" font-size="22" fill="#c4e0d7">github.com/EA-Agentic</text>
+</g>
+<g transform="translate(912 162) scale(1.13)"><g color="#78d2b9" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M128 47 209 128 128 209 47 128Z"/><g transform="translate(128 128) scale(.78) translate(-128 -128)" stroke-width="9"><rect x="91" y="101" width="74" height="66" rx="7"/><path d="M86 89H170v18H86zM116 126h24"/></g></g></g>
+</svg>
