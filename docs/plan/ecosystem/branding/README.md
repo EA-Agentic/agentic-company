@@ -42,3 +42,7 @@ The canonical packet was merged in [Company PR #219](https://github.com/EA-Agent
 ## Source review update — 2026-12-16
 
 PR #220 is merged and historical publication receipts are now integrated. The final main CI result has three failed jobs (API, Web and Browser), not the preceding snapshot's two; see the [corrected receipt](../BRANDING_PUBLICATION_20261215.json). All seven companion source publications remain verified. Public claim wording is reconciled with the actual narrow MCP and invitation capabilities in [public readiness](../../../PUBLIC_READINESS.md). The [P0 readiness checkpoint](../../PRODUCT_READINESS_P0.md) separates source work, owner/independent rendered review, and release gates.
+
+## BRAND-01 desk source completion — 2026-12-16
+
+The [desk-review receipt](../research/BRAND_01_DESK_REVIEW_20261216.md) records 32/32 pinned source files, commercial overview review, current/target gaps and recommended build/adapt/evaluate/reference decisions. Desk deliverables are complete (5/5 in the receipt); independent Codex review remains pending, as does any actual engine adoption/qualification. The earlier publication and CI records are dated snapshots, not current gate claims. No other branding phase is accepted or activated by this review.
