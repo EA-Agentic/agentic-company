@@ -85,3 +85,21 @@ Merged Company revision `4220f0b115e581ede9df18ed4f82e071c3d5074e` supplies the 
 Verified exact merged README bytes with a pinned canonical provenance footer and all 12 unchanged SVG assets. Confirmed 38 unique link targets and local anchors. The public GitHub render checks passed at desktop (1366 by 900) and mobile (390 by 844), in both light and dark modes, for all six destinations. The first browser attempt encountered an image-selector error in the validation harness. The corrected run passed all 24 cases. These repositories contain no Actions workflows. Removed the six focused publication branches after verifying that their commits were ancestors of the published default branches.
 
 Company main remains `ac719914a37e647af734660aeca2ff419c0f407a`. Its historical links resolve through repository redirects. The application publication, Pages deployment and registry release steps remain separate from documentation synchronization. GitHub's privileged repository and organization policy comparison still requires an authenticated administrator session. Available connector metadata establishes the repository identity and operator role; it does not establish private ACL, secret settings, workflow token policy, webhooks or ruleset equivalence.
+
+## Provider-neutral branding publication — 2026-12-15
+
+Canonical Company PR #219 merged to develop at `f153f3da1db71797e6837d118899dcd8e4087f3d`. [CI](https://github.com/EA-Agentic/company/actions/runs/49637568943) and [Documentation](https://github.com/EA-Agentic/company/actions/runs/49637568880) both passed before merge. All seven destination PRs merged, with exact README + provenance footer and both SVG assets verified against the merged canonical revision and the resulting main head. Three diagrams were unchanged; 18 paths changed across the seven PRs, and 21 files were verified after merge. No license, runtime, release or provider action was introduced.
+
+| Destination PR | Prior main | Verified main |
+| --- | --- | --- |
+| [platform #3](https://github.com/EA-Agentic/platform/pull/3) | `e48da80bbe9b1810a630bd291d913585b2475153` | `8141be84dd1718e421d9061ad38f62d9a1c48d6a` |
+| [.github #3](https://github.com/EA-Agentic/.github/pull/3) | `e066a95a396e9f511a72d7fd91854398f99e2109` | `37c0f97229d2c9032255aa96fe329ffb1c0f6d28` |
+| [company-bootstrap #3](https://github.com/EA-Agentic/company-bootstrap/pull/3) | `7a3be280d87c27f230a07d3be7b7cc1be933f170` | `6ff11c90ee06a35711afb9e138bea215e89ff9a6` |
+| [gateway #3](https://github.com/EA-Agentic/gateway/pull/3) | `633f8a44cacba34ea70a6153b981a719ce0c8a71` | `2fc063877ea4fe79883a31437199d2f8d38c54f3` |
+| [security-fabric #3](https://github.com/EA-Agentic/security-fabric/pull/3) | `2dbd21ff841c90c23f7f7f80cf349b5203082b0a` | `afd29437e63ca18881bb3962a62fc3f03683692f` |
+| [context-engine #3](https://github.com/EA-Agentic/context-engine/pull/3) | `842398be8e71ab587a7599385837a92a8427a0b4` | `8eecc7da7d07c3284c8b77159db837263605a774` |
+| [model-engine #3](https://github.com/EA-Agentic/model-engine/pull/3) | `6b426b8443adb3e69146536bcb851d04f6bd95e3` | `ae5d4191a69531f886e85099766270e5054d9488` |
+
+Company public main mirror #218 is still blocked by failed Web and Browser CI, documented in its own handoff. New visual/owner approval is NOT_RUN. Historical evidence remains unchanged.
+
+See the [machine-readable receipt](BRANDING_PUBLICATION_20261215.json). Retain previous publication receipts as history; exact new candidate visual QA belongs to Codex. Branch cleanup is pending where automatic branch deletion was not verified.
