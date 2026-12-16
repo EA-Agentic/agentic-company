@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="552" viewBox="0 0 1200 552" role="img" aria-labelledby="work-review-title work-review-desc">
+<title id="work-review-title">Workspace • work • review</title><desc id="work-review-desc">Workspace • work • review. ALPHA SOURCE / INDIVIDUAL GATES. A work record is not an accepted outcome. Define the work Project, Goal, Task Owner and prerequisites. Inspect the output Native Mission / Run Artifact and receipt. Review the evidence Exact task and artifact Independent decision. Gate: a finished Task or fluent response is not proof of accepted delivery. Current source concepts; review each exact candidate separately.</desc>
+<rect width="1200" height="552" rx="24" fill="#101c29"/>
+<rect x="34" y="34" width="8" height="100" rx="4" fill="#78d2b9"/>
+<text x="58" y="62" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#78d2b9" font-weight="700">ALPHA SOURCE / INDIVIDUAL GATES</text>
+<text x="58" y="107" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#f3f7fa" font-weight="700">Workspace • work • review</text>
+<text x="58" y="144" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#adc0cc" font-weight="400">A work record is not an accepted outcome</text>
+<rect x="34" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="56" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#78d2b9" font-weight="700">01</text>
+<text x="56" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Define the work</text>
+<text x="56" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Project, Goal, Task</text>
+<text x="56" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Owner and prerequisites</text>
+<path d="M 391 276 H 412" stroke="#78d2b9" stroke-width="3" stroke-linecap="round"/>
+<path d="M 406 270 L 413 276 L 406 282" fill="none" stroke="#78d2b9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="419" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="441" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#78d2b9" font-weight="700">02</text>
+<text x="441" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Inspect the output</text>
+<text x="441" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Native Mission / Run</text>
+<text x="441" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Artifact and receipt</text>
+<path d="M 776 276 H 797" stroke="#78d2b9" stroke-width="3" stroke-linecap="round"/>
+<path d="M 791 270 L 798 276 L 791 282" fill="none" stroke="#78d2b9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="804" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="826" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#78d2b9" font-weight="700">03</text>
+<text x="826" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Review the evidence</text>
+<text x="826" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Exact task and artifact</text>
+<text x="826" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Independent decision</text>
+<rect x="34" y="400" width="1132" height="116" rx="16" fill="#162435" stroke="#3b5366" stroke-width="2"/>
+<text x="56" y="443" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#f3f7fa" font-weight="700">Gate: a finished Task or fluent response is not proof of accepted delivery.</text>
+<text x="56" y="480" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#adc0cc" font-weight="400">Current source concepts; review each exact candidate separately.</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="552" viewBox="0 0 1200 552" role="img" aria-labelledby="workroom-builder-title workroom-builder-desc">
+<title id="workroom-builder-title">Workroom composition</title><desc id="workroom-builder-desc">Workroom composition. TARGET CONCEPT / NOT IMPLEMENTED. A reviewed presentation over shared native work. Draft a definition Template or AI proposal Pinned components. Resolve and preview Module dependencies Inert binding validation. Publish on review Authorized revision Shared native identities. Gate: publishing a Workroom grants no permission, schedule or external effect. One native Core; no new execution engine or tenant.</desc>
+<rect width="1200" height="552" rx="24" fill="#101c29"/>
+<rect x="34" y="34" width="8" height="100" rx="4" fill="#a7b6e8"/>
+<text x="58" y="62" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#a7b6e8" font-weight="700">TARGET CONCEPT / NOT IMPLEMENTED</text>
+<text x="58" y="107" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#f3f7fa" font-weight="700">Workroom composition</text>
+<text x="58" y="144" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#adc0cc" font-weight="400">A reviewed presentation over shared native work</text>
+<rect x="34" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="56" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#a7b6e8" font-weight="700">01</text>
+<text x="56" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Draft a definition</text>
+<text x="56" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Template or AI proposal</text>
+<text x="56" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Pinned components</text>
+<path d="M 391 276 H 412" stroke="#a7b6e8" stroke-width="3" stroke-linecap="round"/>
+<path d="M 406 270 L 413 276 L 406 282" fill="none" stroke="#a7b6e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="419" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="441" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#a7b6e8" font-weight="700">02</text>
+<text x="441" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Resolve and preview</text>
+<text x="441" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Module dependencies</text>
+<text x="441" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Inert binding validation</text>
+<path d="M 776 276 H 797" stroke="#a7b6e8" stroke-width="3" stroke-linecap="round"/>
+<path d="M 791 270 L 798 276 L 791 282" fill="none" stroke="#a7b6e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="804" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="826" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#a7b6e8" font-weight="700">03</text>
+<text x="826" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Publish on review</text>
+<text x="826" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Authorized revision</text>
+<text x="826" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Shared native identities</text>
+<rect x="34" y="400" width="1132" height="116" rx="16" fill="#162435" stroke="#3b5366" stroke-width="2"/>
+<text x="56" y="443" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#f3f7fa" font-weight="700">Gate: publishing a Workroom grants no permission, schedule or external effect.</text>
+<text x="56" y="480" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#adc0cc" font-weight="400">One native Core; no new execution engine or tenant.</text>
+</svg>

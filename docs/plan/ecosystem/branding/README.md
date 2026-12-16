@@ -54,3 +54,7 @@ BRAND-01 merged in [PR #222](https://github.com/EA-Agentic/company/pull/222) aft
 ## BRAND-04 atlas source completion — 2026-12-16
 
 The [expanded architecture atlas](ATLAS.md) records 23 illustrations (15 existing, one newly linked Context Engine view and seven focused new SVGs), exact baseline manifest, current/target boundaries, native evidence and optional contract semantics, existing separation gates and local SVG render checks. One legacy Core label receives a text-fit correction only. Six desk deliverables are complete; independent Codex link/build/browser/accessibility review and owner visual approval remain pending. No new runtime or acceptance claim, public destination publication or license change. BRAND-02 PR #223 merged after CI and Documentation; BRAND-03 assets remain a separate PR #224.
+
+## BRAND-04 integration and BRAND-05 source completion — 2026-12-16
+
+[PR #225](https://github.com/EA-Agentic/company/pull/225) merged after normal CI and Documentation, at `9cd71468b1822031494631d174c04746167aa650`; independent exact-candidate browser/accessibility review remains separate. Owner activated BRAND-05 with BRAND-04 and BRAND-08, superseding the earlier deferral. [Feature illustrations and reuse](FEATURE_ILLUSTRATIONS.md) provide ten new SVGs (four bounded current-alpha paths and six target concepts), two preserved reuse diagrams and exact source/asset manifest. Local XML/render and visual source review complete; Codex independent review remains pending. BRAND-06 stays optional, BRAND-07/09/10 paused. No new runtime or acceptance claim.

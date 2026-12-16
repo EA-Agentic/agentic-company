@@ -76,3 +76,7 @@ The [expanded positioning and claim register](../plan/ecosystem/branding/POSITIO
 ## BRAND-04 atlas source completion — 2026-12-16
 
 See the [expanded source atlas](../plan/ecosystem/branding/ATLAS.md): 23 illustrations covering current source and target boundaries, seven new focused SVGs, standalone Context Engine reference, original program and separation stage IDs, source traceability and local XML/render review. Source deliverables complete (6/6 in the receipt); independent Codex/browser/mobile/visual review and owner publication approval remain separate. Existing technical ledgers and acceptance are unchanged.
+
+## BRAND-04 integration and BRAND-05 activation — 2026-12-16
+
+The 23-illustration [architecture atlas](../plan/ecosystem/branding/ATLAS.md) merged in [PR #225](https://github.com/EA-Agentic/company/pull/225) at `9cd71468b1822031494631d174c04746167aa650` after the Documentation and CI workflows succeeded. This is source integration, not independent exact-candidate browser or runtime acceptance. Owner prioritizes BRAND-04, BRAND-05 and BRAND-08; BRAND-05 is no longer deferred. The [feature gallery](../plan/ecosystem/branding/FEATURE_ILLUSTRATIONS.md) contains ten new original diagrams (four current-source paths and six target concepts), two preserved reuse illustrations, source manifest and local render checks. Keep BRAND-06 optional and BRAND-07/09/10 paused. No technical acceptance or licensing changes.
