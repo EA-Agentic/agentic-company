@@ -1,0 +1,285 @@
+{
+  "program": "BRAND-05",
+  "date": "2026-12-16",
+  "base": "9cd71468b1822031494631d174c04746167aa650",
+  "owner_priority": "Activated BRAND-05 together with BRAND-04/08; prior deferral superseded",
+  "assets": [
+    {
+      "slug": "work-review",
+      "title": "Workspace • work • review",
+      "maturity": "ALPHA SOURCE / INDIVIDUAL GATES",
+      "summary": "A work record is not an accepted outcome",
+      "gate": "Gate: a finished Task or fluent response is not proof of accepted delivery.",
+      "note": "Current source concepts; review each exact candidate separately.",
+      "sources": [
+        "FEATURES.md",
+        "PUBLIC_READINESS.md",
+        "plan/EXECUTION_ASSURANCE.md"
+      ],
+      "sha256": "cf7a08c058d27c54b1e63f62d4ecf915ef190d83a0a768b00999836d0623af2f",
+      "git_blob": "19b771607d9ce890a151d4ef59ef5cbd81f017a5",
+      "path": "docs/plan/ecosystem/branding/assets/features/work-review.svg",
+      "source_blobs": [
+        {
+          "path": "docs/FEATURES.md",
+          "sha": "53632c23194cbbb9bd09faf4ab6bea66a30545d5"
+        },
+        {
+          "path": "docs/PUBLIC_READINESS.md",
+          "sha": "4f75bcaaf6fc4fdf5c98cff3e242cdd59f0f6cc1"
+        },
+        {
+          "path": "docs/plan/EXECUTION_ASSURANCE.md",
+          "sha": "3401ad0ee89359796fa039b482281014e226cc0f"
+        }
+      ]
+    },
+    {
+      "slug": "model-tool-scope",
+      "title": "Model calls and tool scope",
+      "maturity": "ALPHA SOURCE / BOUNDED PATH",
+      "summary": "Configure, admit and trace a scoped request",
+      "gate": "Gate: profile configuration or a model response never grants new access.",
+      "note": "Selected native paths only; other invocation paths have separate gates.",
+      "sources": [
+        "FEATURES.md",
+        "MODEL_CONNECTIONS.md",
+        "OPERATIONS.md"
+      ],
+      "sha256": "25246b47cf433d5e87f7d89a49426f741b4ab801d5fa89ce9a11715c9945233e",
+      "git_blob": "a2d98d4dcea595826fce7e52982059aa338fcbef",
+      "path": "docs/plan/ecosystem/branding/assets/features/model-tool-scope.svg",
+      "source_blobs": [
+        {
+          "path": "docs/FEATURES.md",
+          "sha": "53632c23194cbbb9bd09faf4ab6bea66a30545d5"
+        },
+        {
+          "path": "docs/MODEL_CONNECTIONS.md",
+          "sha": "490affdca00a3f2845ea09dfa2fe0e65cbe023a0"
+        },
+        {
+          "path": "docs/OPERATIONS.md",
+          "sha": "f3075e7c8d8beab05a084c58f6fce05097e78a78"
+        }
+      ]
+    },
+    {
+      "slug": "context-provenance",
+      "title": "Knowledge and context provenance",
+      "maturity": "ALPHA SOURCE / BOUNDED PATH",
+      "summary": "Context is a traceable input, not authority",
+      "gate": "Gate: revocation, source scope and project authority remain native constraints.",
+      "note": "Broader native Memory and retrieval lifecycle are planned.",
+      "sources": [
+        "FEATURES.md",
+        "plan/memory/README.md",
+        "plan/EXECUTION_ASSURANCE.md"
+      ],
+      "sha256": "0d8321c8f4375aec7a8c9b27b3bbc1a1e5fc776a6128fce37c367ec79c956184",
+      "git_blob": "d5940ed1a5ddae0747cc75af8d8f75e03605d042",
+      "path": "docs/plan/ecosystem/branding/assets/features/context-provenance.svg",
+      "source_blobs": [
+        {
+          "path": "docs/FEATURES.md",
+          "sha": "53632c23194cbbb9bd09faf4ab6bea66a30545d5"
+        },
+        {
+          "path": "docs/plan/memory/README.md",
+          "sha": "d6c29879a93a8d9c31ded4a95a5b01f4fcb41dfd"
+        },
+        {
+          "path": "docs/plan/EXECUTION_ASSURANCE.md",
+          "sha": "3401ad0ee89359796fa039b482281014e226cc0f"
+        }
+      ]
+    },
+    {
+      "slug": "mcp-bounded-read",
+      "title": "Native MCP read operation",
+      "maturity": "ALPHA SOURCE / NARROW SUBSET",
+      "summary": "A specific approved read; not general MCP compatibility",
+      "gate": "Gate: changed catalog, invalid result or uncertain timeout stops continuation.",
+      "note": "No arbitrary arguments, remote writes or complete OAuth/OIDC claim.",
+      "sources": [
+        "MCP_READ_OPERATION.md",
+        "MCP_CATALOG.md",
+        "acceptance/assets/mcp-sdk/README.md"
+      ],
+      "sha256": "00f4b12241dc2367f9aef52d51159dc7edb2e0f8faddd97b43ea495f509ed3f2",
+      "git_blob": "d7b48811f9a1c313e46e22ebcab91f18524be32a",
+      "path": "docs/plan/ecosystem/branding/assets/features/mcp-bounded-read.svg",
+      "source_blobs": [
+        {
+          "path": "docs/MCP_READ_OPERATION.md",
+          "sha": "7e2730ca23c716aedd3cac5ecfc5ad3bd6611f0c"
+        },
+        {
+          "path": "docs/MCP_CATALOG.md",
+          "sha": "01c85c959d507b103c22c408d79a1dfec76ff9ab"
+        },
+        {
+          "path": "docs/acceptance/assets/mcp-sdk/README.md",
+          "sha": "a93d8eabe24f560f8323eda99cb0f083920d4c9c"
+        }
+      ]
+    },
+    {
+      "slug": "workroom-builder",
+      "title": "Workroom composition",
+      "maturity": "TARGET CONCEPT / NOT IMPLEMENTED",
+      "summary": "A reviewed presentation over shared native work",
+      "gate": "Gate: publishing a Workroom grants no permission, schedule or external effect.",
+      "note": "One native Core; no new execution engine or tenant.",
+      "sources": [
+        "plan/master/WORKROOMS.md",
+        "plan/master/GOVERNANCE.md"
+      ],
+      "sha256": "26a67b57a38a5158cf6c8efeaa07ac4720e30ff71801891e851b924eece659df",
+      "git_blob": "718d65138e4c9f0ea74b5f809f668b82f8b2bce6",
+      "path": "docs/plan/ecosystem/branding/assets/features/workroom-builder.svg",
+      "source_blobs": [
+        {
+          "path": "docs/plan/master/WORKROOMS.md",
+          "sha": "0b770a0efb8ffa7a14274e20b02990ce56704464"
+        },
+        {
+          "path": "docs/plan/master/GOVERNANCE.md",
+          "sha": "2ac2393978b17e3dbdfc8b73c91aa65a5cc0d968"
+        }
+      ]
+    },
+    {
+      "slug": "webops",
+      "title": "WebOps Workroom",
+      "maturity": "TARGET CONCEPT / NOT IMPLEMENTED",
+      "summary": "Synthetic site-management example",
+      "gate": "Gate: no live WordPress connection, publication or external write is implied.",
+      "note": "Synthetic example of the first MASTER-P11 reference Workroom.",
+      "sources": [
+        "plan/master/WORKROOMS.md",
+        "plan/EXECUTION_ASSURANCE.md"
+      ],
+      "sha256": "9f3e2b8f912efa88884641d69f68874648ecda4e03d5af7d148b271de329073d",
+      "git_blob": "473ee724575fa3312fe40dc596dc3025a2a451e1",
+      "path": "docs/plan/ecosystem/branding/assets/features/webops.svg",
+      "source_blobs": [
+        {
+          "path": "docs/plan/master/WORKROOMS.md",
+          "sha": "0b770a0efb8ffa7a14274e20b02990ce56704464"
+        },
+        {
+          "path": "docs/plan/EXECUTION_ASSURANCE.md",
+          "sha": "3401ad0ee89359796fa039b482281014e226cc0f"
+        }
+      ]
+    },
+    {
+      "slug": "creative",
+      "title": "Creative Workroom",
+      "maturity": "TARGET CONCEPT / NOT IMPLEMENTED",
+      "summary": "Synthetic creative workflow example",
+      "gate": "Gate: a produced image or document is not an approved deliverable.",
+      "note": "Shares the intended same media/reporting versions with WebOps.",
+      "sources": [
+        "plan/master/WORKROOMS.md",
+        "plan/EXECUTION_ASSURANCE.md"
+      ],
+      "sha256": "29bd4b2f3bacd77b3eba3f3150f87ba085ea501c1463790983dc23f1a893acee",
+      "git_blob": "9bc90dc58d68305a0fe6ace3478b6d8e8378087c",
+      "path": "docs/plan/ecosystem/branding/assets/features/creative.svg",
+      "source_blobs": [
+        {
+          "path": "docs/plan/master/WORKROOMS.md",
+          "sha": "0b770a0efb8ffa7a14274e20b02990ce56704464"
+        },
+        {
+          "path": "docs/plan/EXECUTION_ASSURANCE.md",
+          "sha": "3401ad0ee89359796fa039b482281014e226cc0f"
+        }
+      ]
+    },
+    {
+      "slug": "cloudops",
+      "title": "CloudOps Workroom",
+      "maturity": "TARGET CONCEPT / NOT IMPLEMENTED",
+      "summary": "Synthetic infrastructure-change review",
+      "gate": "Gate: no live cloud access, cluster deployment or automatic mutation implied.",
+      "note": "Domain proposal only; qualify after reusable boundaries are proven.",
+      "sources": [
+        "plan/master/WORKROOMS.md",
+        "plan/master/GOVERNANCE.md"
+      ],
+      "sha256": "b49b9fe0085d63a02f7e26d5c9e40d0a84fe66e48ae965f9e51332472a0bbec2",
+      "git_blob": "a78904e63c838c0fe7320afe9980b6f9fd2bf638",
+      "path": "docs/plan/ecosystem/branding/assets/features/cloudops.svg",
+      "source_blobs": [
+        {
+          "path": "docs/plan/master/WORKROOMS.md",
+          "sha": "0b770a0efb8ffa7a14274e20b02990ce56704464"
+        },
+        {
+          "path": "docs/plan/master/GOVERNANCE.md",
+          "sha": "2ac2393978b17e3dbdfc8b73c91aa65a5cc0d968"
+        }
+      ]
+    },
+    {
+      "slug": "dataops",
+      "title": "DataOps Workroom",
+      "maturity": "TARGET CONCEPT / NOT IMPLEMENTED",
+      "summary": "Synthetic pipeline investigation",
+      "gate": "Gate: a Workroom does not widen dataset visibility or query permissions.",
+      "note": "Domain proposal only; no live data integration or benchmark implied.",
+      "sources": [
+        "plan/master/WORKROOMS.md",
+        "plan/master/GOVERNANCE.md"
+      ],
+      "sha256": "2ee02cbc2de8e3684de985746cbcaed24f13ec560eb8089eee84a25f22e29580",
+      "git_blob": "556420da0cad9448117e5008492e023af6125df6",
+      "path": "docs/plan/ecosystem/branding/assets/features/dataops.svg",
+      "source_blobs": [
+        {
+          "path": "docs/plan/master/WORKROOMS.md",
+          "sha": "0b770a0efb8ffa7a14274e20b02990ce56704464"
+        },
+        {
+          "path": "docs/plan/master/GOVERNANCE.md",
+          "sha": "2ac2393978b17e3dbdfc8b73c91aa65a5cc0d968"
+        }
+      ]
+    },
+    {
+      "slug": "digital-agency",
+      "title": "Composite Digital Agency",
+      "maturity": "TARGET CONCEPT / NOT IMPLEMENTED",
+      "summary": "One Mission can use two Workroom presentations",
+      "gate": "Gate: no duplicate Agent, budget or artifact; no permission inferred from views.",
+      "note": "Synthetic cross-Workroom reference proof, not an implemented workflow.",
+      "sources": [
+        "plan/master/WORKROOMS.md",
+        "plan/EXECUTION_ASSURANCE.md"
+      ],
+      "sha256": "8fba06c396ab2ca4bee919dd552493cf84e7bdc1a15a017fc6cd93f83d65b048",
+      "git_blob": "212bb651208b023f52b906319279e13f49860025",
+      "path": "docs/plan/ecosystem/branding/assets/features/digital-agency.svg",
+      "source_blobs": [
+        {
+          "path": "docs/plan/master/WORKROOMS.md",
+          "sha": "0b770a0efb8ffa7a14274e20b02990ce56704464"
+        },
+        {
+          "path": "docs/plan/EXECUTION_ASSURANCE.md",
+          "sha": "3401ad0ee89359796fa039b482281014e226cc0f"
+        }
+      ]
+    }
+  ],
+  "render_qa": {
+    "xml_parse": "pass:10/10",
+    "inkscape_png_render": "pass:10/10 at 1200x552",
+    "local_visual_review": "contact sheet and revised Digital Agency convergence diagram inspected",
+    "independent_browser_review": "pending",
+    "runtime_acceptance": "not performed"
+  }
+}

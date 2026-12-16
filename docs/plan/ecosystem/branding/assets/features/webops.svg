@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="552" viewBox="0 0 1200 552" role="img" aria-labelledby="webops-title webops-desc">
+<title id="webops-title">WebOps Workroom</title><desc id="webops-desc">WebOps Workroom. TARGET CONCEPT / NOT IMPLEMENTED. Synthetic site-management example. Plan site work Review change request Reference site scope. Reuse capabilities Media and reporting Versioned site module. Review deliverables Preview and evidence Reviewed change proposal. Gate: no live WordPress connection, publication or external write is implied. Synthetic example of the first MASTER-P11 reference Workroom.</desc>
+<rect width="1200" height="552" rx="24" fill="#101c29"/>
+<rect x="34" y="34" width="8" height="100" rx="4" fill="#a7b6e8"/>
+<text x="58" y="62" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#a7b6e8" font-weight="700">TARGET CONCEPT / NOT IMPLEMENTED</text>
+<text x="58" y="107" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#f3f7fa" font-weight="700">WebOps Workroom</text>
+<text x="58" y="144" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#adc0cc" font-weight="400">Synthetic site-management example</text>
+<rect x="34" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="56" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#a7b6e8" font-weight="700">01</text>
+<text x="56" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Plan site work</text>
+<text x="56" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Review change request</text>
+<text x="56" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Reference site scope</text>
+<path d="M 391 276 H 412" stroke="#a7b6e8" stroke-width="3" stroke-linecap="round"/>
+<path d="M 406 270 L 413 276 L 406 282" fill="none" stroke="#a7b6e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="419" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="441" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#a7b6e8" font-weight="700">02</text>
+<text x="441" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Reuse capabilities</text>
+<text x="441" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Media and reporting</text>
+<text x="441" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Versioned site module</text>
+<path d="M 776 276 H 797" stroke="#a7b6e8" stroke-width="3" stroke-linecap="round"/>
+<path d="M 791 270 L 798 276 L 791 282" fill="none" stroke="#a7b6e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="804" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="826" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#a7b6e8" font-weight="700">03</text>
+<text x="826" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Review deliverables</text>
+<text x="826" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Preview and evidence</text>
+<text x="826" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Reviewed change proposal</text>
+<rect x="34" y="400" width="1132" height="116" rx="16" fill="#162435" stroke="#3b5366" stroke-width="2"/>
+<text x="56" y="443" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#f3f7fa" font-weight="700">Gate: no live WordPress connection, publication or external write is implied.</text>
+<text x="56" y="480" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#adc0cc" font-weight="400">Synthetic example of the first MASTER-P11 reference Workroom.</text>
+</svg>

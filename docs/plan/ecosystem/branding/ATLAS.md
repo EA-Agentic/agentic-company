@@ -144,3 +144,7 @@ All seven new diagrams use self-contained dark backgrounds, existing family pale
 | Owner visual/representative approval and publication integration (BRAND-08) | Pending |
 
 Six desk deliverables complete (not a new roadmap denominator or overall acceptance). No new runtime tests, feature claims, benchmarks, releases, deployments, licensing changes, public settings changes or funding application performed. Historical acceptance and architectural decisions remain authoritative.
+
+## Integration and feature companion
+
+BRAND-04 atlas merged through [PR #225](https://github.com/EA-Agentic/company/pull/225) after successful CI and Documentation. Source merge: `9cd71468b1822031494631d174c04746167aa650`. Independent browser/mobile/theme and accessibility review remains separate. See [BRAND-05 feature illustrations](FEATURE_ILLUSTRATIONS.md) for role-specific bounded current alpha examples and clearly labeled proposed Workroom/governance examples; they supplement rather than replace the 23-diagram atlas.

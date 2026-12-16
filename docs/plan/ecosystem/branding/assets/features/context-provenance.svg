@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="552" viewBox="0 0 1200 552" role="img" aria-labelledby="context-provenance-title context-provenance-desc">
+<title id="context-provenance-title">Knowledge and context provenance</title><desc id="context-provenance-desc">Knowledge and context provenance. ALPHA SOURCE / BOUNDED PATH. Context is a traceable input, not authority. Choose sources Versioned knowledge Scoped Skills. Prepare context Pinned metadata Authorized source read. Trace a call Exact payload receipt Recheck current scope. Gate: revocation, source scope and project authority remain native constraints. Broader native Memory and retrieval lifecycle are planned.</desc>
+<rect width="1200" height="552" rx="24" fill="#101c29"/>
+<rect x="34" y="34" width="8" height="100" rx="4" fill="#78d2b9"/>
+<text x="58" y="62" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#78d2b9" font-weight="700">ALPHA SOURCE / BOUNDED PATH</text>
+<text x="58" y="107" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#f3f7fa" font-weight="700">Knowledge and context provenance</text>
+<text x="58" y="144" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#adc0cc" font-weight="400">Context is a traceable input, not authority</text>
+<rect x="34" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="56" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#78d2b9" font-weight="700">01</text>
+<text x="56" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Choose sources</text>
+<text x="56" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Versioned knowledge</text>
+<text x="56" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Scoped Skills</text>
+<path d="M 391 276 H 412" stroke="#78d2b9" stroke-width="3" stroke-linecap="round"/>
+<path d="M 406 270 L 413 276 L 406 282" fill="none" stroke="#78d2b9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="419" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="441" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#78d2b9" font-weight="700">02</text>
+<text x="441" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Prepare context</text>
+<text x="441" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Pinned metadata</text>
+<text x="441" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Authorized source read</text>
+<path d="M 776 276 H 797" stroke="#78d2b9" stroke-width="3" stroke-linecap="round"/>
+<path d="M 791 270 L 798 276 L 791 282" fill="none" stroke="#78d2b9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="804" y="182" width="352" height="188" rx="17" fill="#1c2d3e" stroke="#394e60" stroke-width="2"/>
+<text x="826" y="221" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#78d2b9" font-weight="700">03</text>
+<text x="826" y="263" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7fa" font-weight="700">Trace a call</text>
+<text x="826" y="310" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Exact payload receipt</text>
+<text x="826" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#dbe8ed" font-weight="400">Recheck current scope</text>
+<rect x="34" y="400" width="1132" height="116" rx="16" fill="#162435" stroke="#3b5366" stroke-width="2"/>
+<text x="56" y="443" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#f3f7fa" font-weight="700">Gate: revocation, source scope and project authority remain native constraints.</text>
+<text x="56" y="480" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#adc0cc" font-weight="400">Broader native Memory and retrieval lifecycle are planned.</text>
+</svg>
