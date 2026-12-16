@@ -64,3 +64,7 @@ The [FUND program](../plan/funding/README.md) owns funding research and applicat
 ## Preparation packet — 2026-12-15
 
 See the [provider-neutral ecosystem branding packet](../plan/ecosystem/branding/README.md), [positioning](../plan/ecosystem/branding/POSITIONING.md), [identity](../plan/ecosystem/branding/IDENTITY.md), [architecture atlas](../plan/ecosystem/branding/ATLAS.md), and [release-pinned research](../plan/ecosystem/research/COMPETITIVE_RESEARCH.md). The prioritized five phases have source deliverables; acceptance gates remain in the packet, with previous historical facts preserved. The owner expressly declined new concept-repository licenses; no source license or affiliated organization claim is introduced. No paused scope is activated.
+
+## BRAND-01 desk source completion — 2026-12-16
+
+See the [dated desk-review receipt](../plan/ecosystem/research/BRAND_01_DESK_REVIEW_20261216.md) for all 32 pinned upstream file identities, commercial documentation scope, positioning gaps, recommended disposition and separate qualification gates. The desk deliverable is complete; independent Codex documentation/source review is pending. This supersedes the initial research status for source delivery only, not phase acceptance or runtime qualification.

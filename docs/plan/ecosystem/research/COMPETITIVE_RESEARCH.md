@@ -47,3 +47,7 @@ Read the GitHub release-pinned README and root license header for each of the 16
 | [Prisma AIRS official overview](https://docs.paloaltonetworks.com/prisma-airs/getting-started/prisma-airs-overview) (commercial docs, exact edition not verified) | Commercial licensing and deployment profiles; no code reuse | AI inventory, supply-chain and runtime security topics | Reference only; no procurement or integration | Verify actual edition, capability and licensed deployment; not an OSS alternative |
 
 All decisions are adapt presentation / evaluate reuse / retain native boundary at source level, not a decision to implement or connect. Evaluate exact versions, self-host deployment options, identity/tenant enforcement, API/protocol compatibility, failure modes, ownership, upgrades and operational footprint in a separate dependency-ready packet. No new core cards, competitor ranking, performance result or external action. BRAND-01 source matrix is authored; independent review and any actual engine qualification remain open.
+
+## Desk-review receipt — 2026-12-16
+
+The [new desk-review receipt](BRAND_01_DESK_REVIEW_20261216.md) independently re-reads all 16 pinned README/root-license pairs, records exact blob identities, rechecks the commercial documentation, and reconciles ten positioning gaps against the actual product boundaries. Desk source deliverables are complete; independent Codex review and actual engine qualification remain open. No historical matrix or runtime acceptance is changed.
