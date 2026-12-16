@@ -1,5 +1,7 @@
 # EA Agentic family identity — proposed source kit
 
+> For current artwork and usage, see the [Circuit identity kit](assets/circuit-kit/README.md). The original proposals below are historical.
+
 The existing Agentic Company hero and identity remain in place. Companion banners refine the previously published family concept, not a registered mark or final owner-approved logo. The Company name is used for the active alpha; platform and organization identify coordination/portfolio, and companion names identify concepts. The historical bootstrap is explicitly archival.
 
 ## Visual system
