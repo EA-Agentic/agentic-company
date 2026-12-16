@@ -2,7 +2,7 @@
 
 <img src="assets/hero.svg" alt="EA Agentic Platform — Independent products. Unified platform." width="100%" />
 
-[EA Agentic](https://github.com/EA-Agentic) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
+[EA Agentic](https://github.com/EA-Agentic) · [Start here](#start-here) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
 </div>
 
@@ -11,6 +11,12 @@
 **Independent products. Unified platform.** EA Agentic is a provider-independent, self-hosted infrastructure vision for building, connecting, securing and operating AI-powered systems.
 
 > **Portfolio status:** Agentic Company is the canonical Apache-2.0 alpha application. The remaining four product repositories describe proposed architectures. The platform and this organization coordinate documentation and compatibility; neither is a deployed runtime.
+
+## Start here
+
+- **Review contracts and ownership:** [architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md) and [product boundaries](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md).
+- **Exercise the current alpha, not this coordination repository:** [workspace walkthrough](https://github.com/EA-Agentic/company/blob/develop/docs/WORKSPACE.md) and [public readiness](https://github.com/EA-Agentic/company/blob/develop/docs/PUBLIC_READINESS.md).
+- **Propose a compatibility change:** [integration contracts](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and the canonical issue tracker in Contributing.
 
 ## Products
 

@@ -2,7 +2,7 @@
 
 <img src="assets/hero.svg" alt="AI Gateway — Connect models, tools and agents." width="100%" />
 
-[EA Agentic](https://github.com/EA-Agentic) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
+[EA Agentic](https://github.com/EA-Agentic) · [Start here](#start-here) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
 </div>
 
@@ -11,6 +11,10 @@
 **Connect models, tools and agents.** Versioned connectivity and observable routing. Part of the EA Agentic ecosystem.
 
 > **Status: architecture concept.** This repository documents the intended product. It has no installable runtime, published release or verified integration. Current Company capabilities belong to the canonical native application.
+
+## Start here
+
+Start with [Company's bounded MCP read operation](https://github.com/EA-Agentic/company/blob/develop/docs/MCP_READ_OPERATION.md), [reference engine evaluation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/research/REFERENCE_ENGINES.md) and the [architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md). These describe native evidence or evaluation plans, not an installed Gateway. Use the contribution path below for a scoped adapter proposal.
 
 ## Problem and direction
 
