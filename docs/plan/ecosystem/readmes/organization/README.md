@@ -1,4 +1,4 @@
-<img src="assets/cover.jpg" alt="EA Agentic · project index" width="100%" />
+<img src="assets/cover.png" alt="EA Agentic · project index" width="100%" />
 
 # Self-hosted AI for team projects
 
