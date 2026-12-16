@@ -23,13 +23,13 @@ These four projects are proposals. You can run Company without installing any of
 - [**Context Engine**](https://github.com/EA-Agentic/context-engine) — Which source informed the answer, and can the reader still access it?
 - [**Model Engine**](https://github.com/EA-Agentic/model-engine) — Which dataset and evaluation produced the model in service?
 
-<img src="assets/map.svg" alt="Agentic Company · Local alpha · AI Gateway · Transport · Security Fabric · Policy · Context Engine · Memory · Model Engine · Models" width="100%" />
-
 [Platform](https://github.com/EA-Agentic/platform) describes how the projects could connect while Company keeps control of tasks, permissions and review. [Company Bootstrap](https://github.com/EA-Agentic/company-bootstrap) preserves the transfer history.
 
 ## How the pieces fit together
 
-Company owns tasks, permissions and review. A service could supply a model response, a policy decision or a cited excerpt. The caller still decides whether the result meets the task’s requirements.
+<img src="assets/map.svg" alt="Company handles assignment, agent execution and human review. Optional proposals would return policy decisions, cited excerpts, model replies with receipts or model training history." width="100%" />
+
+For example, an agent checking a preview could ask Security Fabric whether it may call a tool. Company would still check its own permissions before acting. The reviewer would use the recorded response to decide whether to accept the work.
 
 [Architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md) · [Illustrated workflows](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/FEATURE_ILLUSTRATIONS.md) · [Ownership rules](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md)
 
