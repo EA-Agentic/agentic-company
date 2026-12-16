@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "program": "BRAND-04",
+  "date": "2026-12-16",
+  "base_commit": "632fd0412d1ea40c28a4f09a10d03369f7adebc8",
+  "status": "SOURCE_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+  "atlas_illustrations": 23,
+  "baseline_paths": [
+    {
+      "path": "docs/plan/ecosystem/readmes/platform/assets/architecture.svg",
+      "git_blob": "32d9ecd43f98e7c0b297bed70be34b3b2f55daea",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/assets/program-architecture.svg",
+      "git_blob": "a76d48c7bc642b867c262bd8af3191032e0272cd",
+      "disposition": "text-size-only correction"
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/organization-work.svg",
+      "git_blob": "05101504746aff062b63eb02f9e1f5ff28f42711",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/assets/oss-workroom-architecture.svg",
+      "git_blob": "a7ef99421bff6f93fcc32c26c66c5769e88421c6",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/assets/oss-capability-reuse.svg",
+      "git_blob": "99aa02e828a9d92547a2e6ea70ef6d9f39247f7e",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/assets/oss-cross-workroom-mission.svg",
+      "git_blob": "d96943118e294c0f18332d3c53fd716542b994fb",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/native-harness.svg",
+      "git_blob": "21c2e79720f27061d83f9fd1a6c8caa57ed34024",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/memory-lifecycle.svg",
+      "git_blob": "e2a441f807b20b3abe5d16326f475c643c35c9be",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/plan/ecosystem/readmes/gateway/assets/architecture.svg",
+      "git_blob": "d9bcdb0dc7d938cbea920e7a71f65d40f2a21581",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/assets/oss-policy-control-plane.svg",
+      "git_blob": "7caf02550b41aa6f3d4e7d2c00cd106254871452",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/plan/ecosystem/readmes/security-fabric/assets/architecture.svg",
+      "git_blob": "c9ad7473eeb6a31b8e08cdc0a1f590ddb98ccd99",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/plan/ecosystem/readmes/model-engine/assets/architecture.svg",
+      "git_blob": "48de6278ad8727041940092d5e8521b4ca384d76",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/agentops-model.svg",
+      "git_blob": "7c79ae74262a587f3a191a3aee97e3cb9e744430",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/deployment.svg",
+      "git_blob": "1f5b8c6565412b96c50718d8d1e4f61d4de3c727",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/assets/program-roadmap.svg",
+      "git_blob": "49e301a51ba20badba31050691db6c11b914a71d",
+      "disposition": "retained"
+    },
+    {
+      "path": "docs/plan/ecosystem/readmes/context-engine/assets/architecture.svg",
+      "git_blob": "2cb4932290f9f8e251822ade696634ea8f9c8a53",
+      "disposition": "newly linked existing diagram"
+    },
+    {
+      "path": "docs/plan/ecosystem/assets/ecosystem.svg",
+      "git_blob": "32d9ecd43f98e7c0b297bed70be34b3b2f55daea",
+      "disposition": "related duplicate source retained"
+    }
+  ],
+  "new_and_corrected": [
+    {
+      "path": "docs/plan/ecosystem/branding/assets/alpha-runtime.svg",
+      "sha256": "6ab203effac2392d2e2705dc3650b02824d1536c6ba77babaa67996ec7f990c6",
+      "git_blob": "2a72d7d9fbc023e36d7ec78caec2739ed2f099b7",
+      "bytes": 3666,
+      "viewbox": "0 0 880 790",
+      "maturity": "current source alpha"
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/authority-gate.svg",
+      "sha256": "e8d150c88004aa34eb94b8652b760313581b3173e6bf977fe7ceb66c7320a262",
+      "git_blob": "bacc1ef50bf43a4ba92da8a0dfcc3b8be287885e",
+      "bytes": 5064,
+      "viewbox": "0 0 880 834",
+      "maturity": "target / proposed"
+    },
+    {
+      "path": "docs/assets/program-architecture.svg",
+      "sha256": "890bc2775bfa6d61f5ab94cb8995f69c886f6583e5b828c8d5e3c866e37cc260",
+      "git_blob": "1744187cae945253151db5adfde128713e62de6a",
+      "bytes": 6639,
+      "viewbox": "0 0 1400 780",
+      "maturity": "existing target, text-fit correction only"
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/effect-evidence.svg",
+      "sha256": "5a0b77cec7dafbf665afcd766219d3a422a622e45a06ec23d6c33f750dbc5d69",
+      "git_blob": "391cb60865da78e93cc53c016ce20b0d734a88d2",
+      "bytes": 4784,
+      "viewbox": "0 0 880 850",
+      "maturity": "target / proposed"
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/mcp-scope.svg",
+      "sha256": "1078820adb33f028033d950ecca8c2700e809ab45be8f2ba9e5c2ce0e4fc082d",
+      "git_blob": "51d9b4f02c8dd812279aed9deef33b176182a566",
+      "bytes": 3713,
+      "viewbox": "0 0 880 824",
+      "maturity": "current source alpha"
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/ownership-contracts.svg",
+      "sha256": "4711b0064ce7ae09743e74365215e9a1b01128f00a7c5b974cdf79f6b9285fa2",
+      "git_blob": "9ee240d96b10bf781f16b7c8318a68a07ea72849",
+      "bytes": 5141,
+      "viewbox": "0 0 880 812",
+      "maturity": "target / proposed"
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/portfolio-status.svg",
+      "sha256": "dc447f80f1911c4952099fa57e3d718656524f956198c8fa25cd49f5c55f89ae",
+      "git_blob": "23b6c3723dc4a0884624d0bdd24eba421db869ab",
+      "bytes": 4349,
+      "viewbox": "0 0 880 792",
+      "maturity": "current versus target"
+    },
+    {
+      "path": "docs/plan/ecosystem/branding/assets/separation-gates.svg",
+      "sha256": "0a65fac637fb23b8b69797a86fc318e52ae529d47d524081d917657a190c72db",
+      "git_blob": "d56981a7f7caec12adb8a3091063919357bd0514",
+      "bytes": 4434,
+      "viewbox": "0 0 880 876",
+      "maturity": "target / proposed"
+    }
+  ],
+  "render": {
+    "engine": "Inkscape 1.4",
+    "baseline_paths": 17,
+    "changed_svgs": 8,
+    "result": "XML parse and local export; local contact sheet and spacing review; no independent browser QA"
+  }
+}
