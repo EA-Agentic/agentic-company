@@ -16,7 +16,7 @@ The proposed service would check access before returning an excerpt and attach a
 
 ## Architecture
 
-<img src="assets/map.svg" alt="Context query · Within scope · Source · Revision + rights · Index · Find candidates · Access check · Still permitted? · Manifest · Cited excerpts" width="100%" />
+<img src="assets/map.svg" alt="The proposed engine finds candidates, checks access and returns cited text. The application rechecks access before display." width="100%" />
 
 ### What makes an excerpt usable?
 

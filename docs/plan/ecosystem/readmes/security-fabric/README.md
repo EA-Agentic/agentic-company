@@ -16,7 +16,7 @@ A policy decision can narrow access. It cannot restore a revoked native grant. I
 
 ## Architecture
 
-<img src="assets/map.svg" alt="Access check · In application · Identity · Who is calling? · Native grant · Allowed here? · Policy decision · Which revision? · Audit record · What happened?" width="100%" />
+<img src="assets/map.svg" alt="The proposed service returns a policy verdict. The app also checks the current grant and enforces both checks before calling a tool." width="100%" />
 
 ### Where is access enforced?
 

@@ -16,7 +16,7 @@ If the gateway cannot confirm delivery, it should record the outcome as unknown.
 
 ## Architecture
 
-<img src="assets/map.svg" alt="AI Gateway · Route revision · Application · Grants scope · Model endpoint · Inference · MCP endpoint · Scoped read · Receipt · Route + outcome" width="100%" />
+<img src="assets/map.svg" alt="A proposed gateway routes a scoped call to a model or MCP tool. The app checks uncertain outcomes before retrying." width="100%" />
 
 ### Which requests can be routed?
 

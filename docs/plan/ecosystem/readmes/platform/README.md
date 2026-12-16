@@ -16,7 +16,7 @@ Consider a request that times out after it leaves the application. Here is how t
 2. **The service** handles the request within that scope and returns a receipt identifying the operation and its outcome.
 3. **The caller** keeps an ambiguous outcome open for reconciliation. A timeout alone cannot justify repeating an action.
 
-<img src="assets/map.svg" alt="Versioned API · Proposed contract · Consumer · Sends a request · Provider · Owns its data · Evidence · Records outcome · Recovery · Reverts revision" width="100%" />
+<img src="assets/map.svg" alt="Company can request policy decisions, cited text, model or tool responses and model history from four independent proposed services." width="100%" />
 
 Each service would own its data. A consumer would use a versioned interface instead of writing to another product’s database.
 
