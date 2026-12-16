@@ -72,3 +72,7 @@ See the [dated desk-review receipt](../plan/ecosystem/research/BRAND_01_DESK_REV
 ## BRAND-02 positioning source completion — 2026-12-16
 
 The [expanded positioning and claim register](../plan/ecosystem/branding/POSITIONING.md) delivers the product hierarchy, audience messaging, reusable copy, evidence vocabulary, exact public source audit and metadata proposals. Six desk deliverables are complete; owner wording approval and independent review remain separate. The active Company README now uses the narrowed source-backed MCP wording. No other branding phase is accepted by this update.
+
+## BRAND-04 atlas source completion — 2026-12-16
+
+See the [expanded source atlas](../plan/ecosystem/branding/ATLAS.md): 23 illustrations covering current source and target boundaries, seven new focused SVGs, standalone Context Engine reference, original program and separation stage IDs, source traceability and local XML/render review. Source deliverables complete (6/6 in the receipt); independent Codex/browser/mobile/visual review and owner publication approval remain separate. Existing technical ledgers and acceptance are unchanged.
