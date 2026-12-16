@@ -16,6 +16,10 @@ The owner identifies UI/UX clarity and professional brand presentation as a top 
 
 The [FUND program](funding/README.md) tracks credits, grants, sponsorship, upstream contribution and application readiness for EA Agentic. Its [eight-phase roadmap](funding/ROADMAP.md) and [progress ledger](funding/funding-progress.json) have a separate denominator and evidence contract. The 171 canonical cards, historical snapshots and acceptance decisions remain intact. External applications, provider contact, billing activation and claims require owner approval.
 
+## Current P0 readiness
+
+The [2026-12-16 P0 publication and product readiness checkpoint](PRODUCT_READINESS_P0.md) records the current canonical-ledger counts, dependency-ready work, repository health and brand acceptance boundaries. This view does not change existing task states or phase denominators.
+
 ## Milestones
 
 ### Planned Native Memory expansion

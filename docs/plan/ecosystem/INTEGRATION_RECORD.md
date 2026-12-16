@@ -103,3 +103,9 @@ Canonical Company PR #219 merged to develop at `f153f3da1db71797e6837d118899dcd8
 Company public main mirror #218 is still blocked by failed Web and Browser CI, documented in its own handoff. New visual/owner approval is NOT_RUN. Historical evidence remains unchanged.
 
 See the [machine-readable receipt](BRANDING_PUBLICATION_20261215.json). Retain previous publication receipts as history; exact new candidate visual QA belongs to Codex. Branch cleanup is pending where automatic branch deletion was not verified.
+
+## Final CI and branch inventory — 2026-12-16
+
+[PR #220](https://github.com/EA-Agentic/company/pull/220) merged at `b207419195811dc0871a9f05f49e8ba86ac37a39` with CI and Documentation successful. The earlier main CI entry named Web and Browser before the API job completed. Final [CI](https://github.com/EA-Agentic/company/actions/runs/49637554710) had three failing jobs; hosted runners were assigned and completed. API reported 85 failures, 970 passes and 177 skips; the failing groups include legacy migration fixtures, packaged schema mismatch and process-role policy assertions. Web failed the extensionless pendingReads import and Browser reported 30 swatches where the fixture expected 13. See the [diagnosis](https://github.com/EA-Agentic/company/pull/218#issuecomment-7749166861) and corrected machine-readable receipt. Main remains blocked; no release promotion or bypass.
+
+Ten fully integrated short-lived branch heads were confirmed ancestors of their target; deletion is pending an authenticated owner/CLI session, as this connector does not expose ref deletion and the available browser was signed out. The [P0 readiness record](../PRODUCT_READINESS_P0.md) names the safe cleanup set and preserves the divergent historical draft #117.

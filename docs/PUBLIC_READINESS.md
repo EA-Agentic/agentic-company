@@ -1,33 +1,23 @@
 # Public readiness
 
-The initial alpha evaluates installing the software, setting up a fresh workspace, and keeping human and agent work visible. Wider network use requires separate acceptance on the selected installation. The benchmark below informs the development backlog.
+> **Alpha development candidate; not a qualified release.** For the active candidate use the [develop branch](https://github.com/EA-Agentic/company/tree/develop) with matching setup instructions. Source inspection at [b20741919581](https://github.com/EA-Agentic/company/commit/b207419195811dc0871a9f05f49e8ba86ac37a39) on 2026-12-16. Historical acceptance is recorded separately in the [canonical task ledgers](plan/PROGRAM_ROADMAP.md). No new runtime tests or release acceptance are claimed by this document.
 
-## Identity and workspace administration
+## Supported development scope
 
-**Current:** OIDC sessions, self-service inventory and revocation for browser sessions, workspace roles, UI to list, grant, change and revoke roles by subject, and paginated security audit events in Settings. The role API and the browser use the same authorization registry.
+| Area | Available in the active alpha source | Qualification still required |
+| --- | --- | --- |
+| Local workspace | Self-hosted Local Compose profile for one trusted operator; synthetic first-workspace example can be used without a model key. | Exact local candidate and complete user journeys; not a multi-tenant production deployment. |
+| Identity | OIDC sessions, self-service revocation, Workspace roles, admin grants and audit history. Subject-bound one-time invitations have finite expiry, current membership authority and hashed secret storage; no outbound invitation delivery or email matching. See [architecture](ARCHITECTURE.md). | Real IdP and tenant scope, invitation lifecycle and directory policies; review the [scoped identity evidence](acceptance/IDENTITY.md). |
+| Native work and evidence | Workspaces, Projects, Agents, Tasks, Mission contracts and bounded native execution, with separately tracked model state and business state. Review artifacts against exact revisions. | Complete delivery and recovery journeys; no blanket claim of autonomous work or arbitrary external execution. |
+| Model calls | Reviewed model profiles, capacity, price and finite reservations; native model-call receipt and operations diagnostics. | Actual provider/model compatibility and all enabled paths, including retained direct planner/patch paths; no paid or live calls without authorization. |
+| MCP | Operator-approved discovery, a deliberately bounded argument-free remote read subset, and grant-scoped inbound native service/virtual gateway JSON paths. | Broader protocol and OAuth/OIDC interoperability, credentials, streaming, arbitrary tool arguments and mutation are not established. See [MCP catalog](MCP_CATALOG.md), [scoped read](MCP_READ_OPERATION.md), and [MCP SDK evidence](acceptance/assets/mcp-sdk/README.md). |
+| Observability | Scoped Run trace, budget/queue diagnostics, security audit and optional redacted HTTP route-template/status/latency/request-ID logs. | Generalized OpenTelemetry/Prometheus integration, alerting, retention/capacity and all durable protocol/release receipt correlation are not established. See [operations](OPERATIONS.md). |
+| Private deployment | Experimental OIDC server Compose profile, backup/restore, process roles and exact-revision upgrade tooling. | Exact integrated install/upgrade/rollback, role isolation, key/credential rotation, real-provider behavior and recovery evidence. See [upgrade packet](UPGRADE_RELEASE_PACKET.md). |
 
-**Next:** invite lifecycle, identity directory, a policy for administrator-led session revocation, and an explicit decision on local accounts alongside OIDC. Verify viewer, editor, reviewer, administrator, revoked user and cross-workspace denial in the UI with two isolated workspaces. n8n's project and role boundaries are a useful benchmark for how to present membership and scoped access. [n8n role and access docs](https://docs.n8n.io/user-management/rbac/)
+## Evidence and operator boundary
 
-## MCP and extension management
+The [native MCP read receipt](acceptance/assets/mcp-sdk/native-read.md) documents a 32-case disposable SQLite revalidation (zero skips) at its own pinned revision; the [SDK receipt](acceptance/assets/mcp-sdk/README.md) covers the official Python SDK with a synthetic issuer on loopback. Neither is a blanket compatibility result. The [release candidate record](acceptance/release-candidate.md) defines the typed exact-source evidence needed for release; historical evidence does not automatically transfer to another source tree.
 
-**Current:** the built-in tool registry has typed schemas, versioned grants, scoped execution and receipts. Workspace admins can register operator-approved MCP endpoints, enable or disable discovery, and save a versioned tool catalog from a compatible stateless JSON server. The catalog has a content hash. Tool invocation is planned. [MCP catalog guide](MCP_CATALOG.md)
+Before using private or live data, verify credential revocation/rotation, tenant isolation, egress denial, backup/restore, dependency and image provenance, quotas, actual support matrix and operational alerts. For a first local review, create or open a synthetic workspace, find a work item, inspect its evidence and return to Work using keyboard and narrow screen. In isolated OIDC mode confirm viewer denial and administrator scope using distinct test accounts. Keep secrets, private backups, actual provider keys and private reports outside Git.
 
-**Next:** add write-only credentials, session support and compatibility tests with an independent MCP server. Pin a reviewed schema version to an Agent or Project grant with timeout, call count and revocation. First support operator-approved HTTPS Streamable HTTP discovery and one read tool in an isolated server. Pin the destination across DNS resolution, validate and bound requests and results, handle auth and expiry, and record invocation evidence without secrets. Add explicit review and reconciliation before supporting write effects. Dify's remote MCP server and tool refresh flow set the usability baseline. [Dify tool management](https://github.com/langgenius/dify-docs/blob/main/en/self-host/use-dify/workspace/tools.mdx) · [MCP transport contract](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
-
-## Metrics, logs and audit
-
-**Current:** workspace admins can see active model queue counts, age of the oldest item, recent state counts and diagnostic reasons. Model runs have cost and state records. In OIDC mode, workspace admins can filter and page through recorded security events by action, and download matching records in audited pages of up to 500.
-
-**Next:** emit structured correlated logs and OpenTelemetry spans across API, queue, model and tool, with prompt and result bodies opt-in. Expose internal Prometheus metrics for request rate, error rate, latency, queue age, stalled leases and resource use. Keep tenant and Run IDs out of metric labels. Use explicit health objectives and test an alert and recovery. Define audit retention and a separate protected sink. Use n8n's internal scrape pattern for service metrics and Langfuse's per-call trace and cost evidence for agent runs. [n8n Prometheus setup](https://github.com/n8n-io/n8n-docs/blob/main/docs/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-prometheus-metrics.md) · [Langfuse usage and cost tracking](https://langfuse.com/docs/observability/features/token-and-cost-tracking)
-
-## Security and lifecycle
-
-Verify credential rotation, real OIDC session revocation, tenant isolation, egress denial, backup and restore, dependency and image scanning, artifact provenance, quotas, and operational alerts on the supported deployment. Define access and lifecycle policies before handling real tenants. Publish a tested release and rollback guide for each supported schema and image version.
-
-## Model compatibility
-
-Workspace admins can configure image support and a provider-reported model ID on each model profile. These settings are versioned and revalidated before dispatch. Verify a candidate provider with synthetic images and responses before enabling compatibility on a real workspace.
-
-## UX acceptance
-
-Start a clean Local instance without an API key. Create a workspace or open the sample, find one work item, open its evidence, and return to the queue. Use the same flow on a narrow screen and with a keyboard. In OIDC mode, open administration with an admin and check that a viewer cannot read or change protected records.
+See the [capability inventory](FEATURES.md), [deployment guide](DEPLOYMENT.md), [candidate user journeys](USER_JOURNEYS.md), [operations](OPERATIONS.md) and [P0 readiness assessment](plan/PRODUCT_READINESS_P0.md). Product acceptance and release are independent of public documentation and assistance-program preparation.

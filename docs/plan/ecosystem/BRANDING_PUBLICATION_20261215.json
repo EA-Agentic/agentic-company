@@ -161,12 +161,31 @@
     "ci_run": 49637554710,
     "documentation_run": 49637554825,
     "ci_failed_jobs": [
+      152875257986,
       152875258654,
       152875258908
     ],
     "changed_paths": [
       "README.md"
-    ]
+    ],
+    "final_ci_snapshot": {
+      "runner": "GitHub Actions",
+      "label": "ubuntu-24.04",
+      "api": {
+        "failed": 85,
+        "passed": 970,
+        "skipped": 177
+      },
+      "web": "ERR_MODULE_NOT_FOUND ./pendingReads",
+      "browser": {
+        "selector": ".ux-sheet-swatches > div",
+        "expected": 13,
+        "actual": 30
+      },
+      "documentation": "success",
+      "local_installation": "success"
+    },
+    "correction_reference": "https://github.com/EA-Agentic/company/pull/218#issuecomment-7749166861"
   },
   "owner_decisions": {
     "concept_license": "no_new_license",
