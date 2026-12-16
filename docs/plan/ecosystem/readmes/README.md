@@ -26,6 +26,10 @@ After canonical review and merge, publish each template with its own `assets/cov
 
 The owner requested fresh art direction and copy across all eight surfaces. All eight covers pair the [supplied cloud and infinity mark](../../../assets/ea-agentic-mark.webp) with AI-generated parametric line and particle illustrations. Keep the original blue and turquoise mark on white. The adjacent diagrams of agent coordination, routing, retrieval and other product themes are illustrative. The diagrams encode design relationships, not live service connections. The workshop screenshot is an existing sample. The plan dates identify the snapshot, not delivery commitments.
 
+### Visual identity
+
+Use the supplied mark on white across covers, architecture maps and roadmaps. Each diagram embeds a small copy so it renders independently. Keep the product color consistent across headings, paths and nodes. Curves group related components and connect plan entries. Particle density carries no quantitative meaning. Preserve text alternatives and distinguish proposed integrations from the active alpha.
+
 ### Codex verification
 
 Check the docs build and existing workflows, internal links, portable paths and the rendered GitHub READMEs at narrow and desktop widths in both themes. Confirm that the public branch keeps its own quickstart, that the profile assets resolve from profile/assets, and that no proposal appears installable. Record exact published revisions in the integration record only after destination review and merge. No runtime, license, milestone or acceptance changes.
