@@ -44,7 +44,7 @@ Our guiding principle: **a fluent completion report is not proof of completion.*
 | Knowledge &amp; Skills | Versioned sources and skills, scoped retrieval and provenance; comprehensive native memory is planned |
 | Model &amp; AgentOps | Configurable model profiles, declared limits, usage and budgets; advanced routing and Arena are planned |
 | Security &amp; identity | Workspace roles, experimental OIDC deployment, audit and session management; centralized policy/access management and external PDP adapters are planned |
-| Ecosystem &amp; GitOps | Approved MCP discovery, bounded classified read and grant-scoped native MCP JSON paths in development; broader MCP/A2A/ACP, general interoperability, registries and release workflows remain staged |
+| Ecosystem &amp; GitOps | Operator-approved MCP discovery, bounded argument-free remote reads and grant-scoped inbound native MCP JSON paths in development; broader MCP/A2A/ACP, general interoperability, registries and release workflows remain staged |
 
 See the [capability inventory](docs/FEATURES.md), [public readiness](docs/PUBLIC_READINESS.md) and [active development evidence](https://github.com/EA-Agentic/company/tree/develop/docs/acceptance) before relying on any capability.
 
@@ -222,7 +222,7 @@ We are interested in collaborations with model providers, open-source infrastruc
 
 ## Project presentation and evidence
 
-The public presentation evolves alongside the product. See the [brand and OSS presentation program](https://github.com/EA-Agentic/company/blob/develop/docs/branding/README.md) for source-linked research, the [architecture atlas](docs/plan/ecosystem/branding/ATLAS.md), [proposed visual family](docs/plan/ecosystem/branding/IDENTITY.md) and separately gated media review. The current screenshot is historical; all new Workroom graphics are explicitly target concepts. No partnership, release or production readiness is claimed.
+The public presentation evolves alongside the product. See the [brand and OSS presentation program](https://github.com/EA-Agentic/company/blob/develop/docs/branding/README.md) for source-linked research, the [product positioning and claims register](docs/plan/ecosystem/branding/POSITIONING.md), the [architecture atlas](docs/plan/ecosystem/branding/ATLAS.md), [proposed visual family](docs/plan/ecosystem/branding/IDENTITY.md) and separately gated media review. The current screenshot is historical; all new Workroom graphics are explicitly target concepts. No partnership, release or production readiness is claimed.
 
 ## License
 

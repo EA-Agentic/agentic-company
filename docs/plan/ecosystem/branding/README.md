@@ -46,3 +46,7 @@ PR #220 is merged and historical publication receipts are now integrated. The fi
 ## BRAND-01 desk source completion — 2026-12-16
 
 The [desk-review receipt](../research/BRAND_01_DESK_REVIEW_20261216.md) records 32/32 pinned source files, commercial overview review, current/target gaps and recommended build/adapt/evaluate/reference decisions. Desk deliverables are complete (5/5 in the receipt); independent Codex review remains pending, as does any actual engine adoption/qualification. The earlier publication and CI records are dated snapshots, not current gate claims. No other branding phase is accepted or activated by this review.
+
+## BRAND-02 positioning source completion — 2026-12-16
+
+BRAND-01 merged in [PR #222](https://github.com/EA-Agentic/company/pull/222) after successful CI and Documentation, at `342b0f7ea274e7334a7b85b52994c1cc7eb9741f`. The [positioning and reusable copy packet](POSITIONING.md) completes 6/6 desk deliverables: portfolio and product message hierarchy, audience-specific copy, claim/evidence and vocabulary register, eight pinned public source/metadata receipts, and a narrow active README clarification. Owner approval of copy and metadata and independent Codex review remain pending. Existing public README maturity qualifiers already align; no new companion republication, main promotion, visual identity approval, license, external submission, or acceptance change is made.
