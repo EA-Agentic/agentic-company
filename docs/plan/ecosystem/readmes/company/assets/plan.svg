@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="346" viewBox="0 0 720 346"><title>Company Bootstrap · DECEMBER 2026   /   HISTORY</title><rect width="720" height="346" fill="#0B1628" rx="16"/>
-<text x="32" y="50" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700">DECEMBER 2026   /   HISTORY</text>
-<path d="M32 71H688" stroke="#304462"/><circle cx="47" cy="107" r="8" fill="#FF803E"/>
-<text x="74" y="117" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">14 DEC</text>
-<text x="216" y="117" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Organization record</text>
-<path d="M32 149H688" stroke="#304462"/><circle cx="47" cy="185" r="8" fill="#FF803E"/>
-<path d="M47 116v60" stroke="#FF803E" stroke-width="3"/>
-<text x="74" y="195" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">15 DEC</text>
-<text x="216" y="195" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Transfer verified</text>
-<path d="M32 227H688" stroke="#304462"/><circle cx="47" cy="263" r="8" fill="#FF803E"/>
-<path d="M47 194v60" stroke="#FF803E" stroke-width="3"/>
-<text x="74" y="273" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">16 DEC</text>
-<text x="216" y="273" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Canonical name confirmed</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="346" viewBox="0 0 720 346"><title>Company Bootstrap · DECEMBER 2026   /   HISTORY</title><rect width="720" height="346" fill="#F2F6FB" rx="16"/>
+<text x="32" y="50" text-anchor="start" fill="#9C492B" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600">DECEMBER 2026   /   HISTORY</text>
+<path d="M32 71H688" stroke="#D7E1EC"/><circle cx="47" cy="107" r="8" fill="#9C492B"/>
+<text x="74" y="117" text-anchor="start" fill="#9C492B" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="600">14 DEC</text>
+<text x="216" y="117" text-anchor="start" fill="#17263E" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="600">Organization record</text>
+<path d="M32 149H688" stroke="#D7E1EC"/><circle cx="47" cy="185" r="8" fill="#9C492B"/>
+<path d="M47 116v60" stroke="#9C492B" stroke-width="3"/>
+<text x="74" y="195" text-anchor="start" fill="#9C492B" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="600">15 DEC</text>
+<text x="216" y="195" text-anchor="start" fill="#17263E" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="600">Transfer verified</text>
+<path d="M32 227H688" stroke="#D7E1EC"/><circle cx="47" cy="263" r="8" fill="#9C492B"/>
+<path d="M47 194v60" stroke="#9C492B" stroke-width="3"/>
+<text x="74" y="273" text-anchor="start" fill="#9C492B" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="600">16 DEC</text>
+<text x="216" y="273" text-anchor="start" fill="#17263E" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="600">Canonical name confirmed</text>
 </svg>

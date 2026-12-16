@@ -24,7 +24,7 @@ Use the templates above and the root Company README for review. The previous [v3
 
 After canonical review and merge, publish each template with its own `assets/cover.jpg`, `assets/map.svg` and `assets/plan.svg`. The archive only needs the cover and timeline. Preserve existing legacy assets and provenance. Use `company-public-v4.json` for the separate Company main documentation PR. Check the baseline and existing paths before applying. Never copy develop runtime changes to main for this purpose.
 
-The owner requested fresh art direction and copy across all eight surfaces. The covers use AI-generated industrial illustrations with typeset titles. The diagrams encode design relationships, not live service connections. The workshop screenshot is an existing sample. The plan dates identify the snapshot, not delivery commitments.
+The owner requested fresh art direction and copy across all eight surfaces. The covers use AI-generated minimal geometric forms in soft colors with typeset titles. The diagrams encode design relationships, not live service connections. The workshop screenshot is an existing sample. The plan dates identify the snapshot, not delivery commitments.
 
 ### Codex verification
 

@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="465" viewBox="0 0 720 465"><title>AI Gateway · ROUTING</title><rect width="720" height="465" fill="#EFF4FC" rx="16"/>
-<text x="32" y="50" text-anchor="start" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700">ROUTING</text>
-<text x="685" y="50" text-anchor="end" fill="#154FF1" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700">PROPOSED</text>
-<g fill="none" stroke="#7595D2" stroke-width="3" stroke-dasharray="7 6"><path d="M180 145L540 392M540 145L180 392"/></g>
-<rect x="205" y="211" width="310" height="104" rx="18" fill="#154FF1" stroke="#154FF1" stroke-width="2"/>
-<text x="360" y="258" text-anchor="middle" fill="#fff" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700">AI Gateway</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="465" viewBox="0 0 720 465"><title>AI Gateway · ROUTING</title><rect width="720" height="465" fill="#F2F6FB" rx="16"/>
+<text x="32" y="50" text-anchor="start" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600">ROUTING</text>
+<text x="685" y="50" text-anchor="end" fill="#AC4A0B" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="600">PROPOSED</text>
+<g fill="none" stroke="#AC4A0B" stroke-width="3" opacity="0.5"><path d="M180 145L540 392M540 145L180 392"/></g>
+<rect x="205" y="211" width="310" height="104" rx="18" fill="#AC4A0B" stroke="#AC4A0B" stroke-width="2"/>
+<text x="360" y="258" text-anchor="middle" fill="#fff" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="600">AI Gateway</text>
 <text x="360" y="293" text-anchor="middle" fill="#fff" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Route revision</text>
 <rect x="25" y="76" width="310" height="104" rx="18" fill="#fff" stroke="#C0D1EF" stroke-width="2"/>
-<text x="180" y="123" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700">Application</text>
+<text x="180" y="123" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="600">Application</text>
 <text x="180" y="158" text-anchor="middle" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Grants scope</text>
 <rect x="385" y="76" width="310" height="104" rx="18" fill="#fff" stroke="#C0D1EF" stroke-width="2"/>
-<text x="540" y="123" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700">Model endpoint</text>
+<text x="540" y="123" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="600">Model endpoint</text>
 <text x="540" y="158" text-anchor="middle" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Inference</text>
 <rect x="25" y="346" width="310" height="104" rx="18" fill="#fff" stroke="#C0D1EF" stroke-width="2"/>
-<text x="180" y="393" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700">MCP endpoint</text>
+<text x="180" y="393" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="600">MCP endpoint</text>
 <text x="180" y="428" text-anchor="middle" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Scoped read</text>
 <rect x="385" y="346" width="310" height="104" rx="18" fill="#fff" stroke="#C0D1EF" stroke-width="2"/>
-<text x="540" y="393" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700">Receipt</text>
+<text x="540" y="393" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="600">Receipt</text>
 <text x="540" y="428" text-anchor="middle" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Route + outcome</text>
 </svg>

@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="465" viewBox="0 0 720 465"><title>EA Agentic Platform · CONTRACT DESIGN</title><rect width="720" height="465" fill="#EFF4FC" rx="16"/>
-<text x="32" y="50" text-anchor="start" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700">CONTRACT DESIGN</text>
-<text x="685" y="50" text-anchor="end" fill="#154FF1" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700">PROPOSED</text>
-<g fill="none" stroke="#7595D2" stroke-width="3" stroke-dasharray="7 6"><path d="M180 145L540 392M540 145L180 392"/></g>
-<rect x="205" y="211" width="310" height="104" rx="18" fill="#154FF1" stroke="#154FF1" stroke-width="2"/>
-<text x="360" y="258" text-anchor="middle" fill="#fff" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700">Versioned API</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="465" viewBox="0 0 720 465"><title>EA Agentic Platform · CONTRACT DESIGN</title><rect width="720" height="465" fill="#F2F6FB" rx="16"/>
+<text x="32" y="50" text-anchor="start" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600">CONTRACT DESIGN</text>
+<text x="685" y="50" text-anchor="end" fill="#1C7475" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="600">PROPOSED</text>
+<g fill="none" stroke="#1C7475" stroke-width="3" opacity="0.5"><path d="M180 145L540 392M540 145L180 392"/></g>
+<rect x="205" y="211" width="310" height="104" rx="18" fill="#1C7475" stroke="#1C7475" stroke-width="2"/>
+<text x="360" y="258" text-anchor="middle" fill="#fff" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="600">Versioned API</text>
 <text x="360" y="293" text-anchor="middle" fill="#fff" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Proposed contract</text>
 <rect x="25" y="76" width="310" height="104" rx="18" fill="#fff" stroke="#C0D1EF" stroke-width="2"/>
-<text x="180" y="123" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700">Consumer</text>
+<text x="180" y="123" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="600">Consumer</text>
 <text x="180" y="158" text-anchor="middle" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Sends a request</text>
 <rect x="385" y="76" width="310" height="104" rx="18" fill="#fff" stroke="#C0D1EF" stroke-width="2"/>
-<text x="540" y="123" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700">Provider</text>
+<text x="540" y="123" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="600">Provider</text>
 <text x="540" y="158" text-anchor="middle" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Owns its data</text>
 <rect x="25" y="346" width="310" height="104" rx="18" fill="#fff" stroke="#C0D1EF" stroke-width="2"/>
-<text x="180" y="393" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700">Evidence</text>
+<text x="180" y="393" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="600">Evidence</text>
 <text x="180" y="428" text-anchor="middle" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Records outcome</text>
 <rect x="385" y="346" width="310" height="104" rx="18" fill="#fff" stroke="#C0D1EF" stroke-width="2"/>
-<text x="540" y="393" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700">Recovery</text>
+<text x="540" y="393" text-anchor="middle" fill="#10213C" font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="600">Recovery</text>
 <text x="540" y="428" text-anchor="middle" fill="#344E72" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="400">Reverts revision</text>
 </svg>

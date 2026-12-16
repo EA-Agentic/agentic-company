@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="580" viewBox="0 0 720 580"><title>Agentic Company · 16 DEC 2026   /   PLAN</title><rect width="720" height="580" fill="#0B1628" rx="16"/>
-<text x="32" y="50" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700">16 DEC 2026   /   PLAN</text>
-<path d="M32 71H688" stroke="#304462"/><circle cx="47" cy="107" r="8" fill="#FF803E"/>
-<text x="74" y="117" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">P00</text>
-<text x="216" y="117" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Verify the native core</text>
-<path d="M32 149H688" stroke="#304462"/><circle cx="47" cy="185" r="8" fill="#FF803E"/>
-<path d="M47 116v60" stroke="#FF803E" stroke-width="3"/>
-<text x="74" y="195" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">P01–03</text>
-<text x="216" y="195" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Memory and orchestration</text>
-<path d="M32 227H688" stroke="#304462"/><circle cx="47" cy="263" r="8" fill="#FF803E"/>
-<path d="M47 194v60" stroke="#FF803E" stroke-width="3"/>
-<text x="74" y="273" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">P04–06</text>
-<text x="216" y="273" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Tools, workflows and routing</text>
-<path d="M32 305H688" stroke="#304462"/><circle cx="47" cy="341" r="8" fill="#FF803E"/>
-<path d="M47 272v60" stroke="#FF803E" stroke-width="3"/>
-<text x="74" y="351" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">P07–08</text>
-<text x="216" y="351" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Interface and messaging</text>
-<path d="M32 383H688" stroke="#304462"/><circle cx="47" cy="419" r="8" fill="#FF803E"/>
-<path d="M47 350v60" stroke="#FF803E" stroke-width="3"/>
-<text x="74" y="429" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">P09</text>
-<text x="216" y="429" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Module contracts and SDK</text>
-<path d="M32 461H688" stroke="#304462"/><circle cx="47" cy="497" r="8" fill="#FF803E"/>
-<path d="M47 428v60" stroke="#FF803E" stroke-width="3"/>
-<text x="74" y="507" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">P10–11</text>
-<text x="216" y="507" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Builder and Workrooms</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="580" viewBox="0 0 720 580"><title>Agentic Company · 16 DEC 2026   /   PLAN</title><rect width="720" height="580" fill="#F2F6FB" rx="16"/>
+<text x="32" y="50" text-anchor="start" fill="#315CC0" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="600">16 DEC 2026   /   PLAN</text>
+<path d="M32 71H688" stroke="#D7E1EC"/><circle cx="47" cy="107" r="8" fill="#315CC0"/>
+<text x="74" y="117" text-anchor="start" fill="#315CC0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="600">P00</text>
+<text x="216" y="117" text-anchor="start" fill="#17263E" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="600">Verify the native core</text>
+<path d="M32 149H688" stroke="#D7E1EC"/><circle cx="47" cy="185" r="8" fill="#315CC0"/>
+<path d="M47 116v60" stroke="#315CC0" stroke-width="3"/>
+<text x="74" y="195" text-anchor="start" fill="#315CC0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="600">P01–03</text>
+<text x="216" y="195" text-anchor="start" fill="#17263E" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="600">Memory and orchestration</text>
+<path d="M32 227H688" stroke="#D7E1EC"/><circle cx="47" cy="263" r="8" fill="#315CC0"/>
+<path d="M47 194v60" stroke="#315CC0" stroke-width="3"/>
+<text x="74" y="273" text-anchor="start" fill="#315CC0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="600">P04–06</text>
+<text x="216" y="273" text-anchor="start" fill="#17263E" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="600">Tools, workflows and routing</text>
+<path d="M32 305H688" stroke="#D7E1EC"/><circle cx="47" cy="341" r="8" fill="#315CC0"/>
+<path d="M47 272v60" stroke="#315CC0" stroke-width="3"/>
+<text x="74" y="351" text-anchor="start" fill="#315CC0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="600">P07–08</text>
+<text x="216" y="351" text-anchor="start" fill="#17263E" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="600">Interface and messaging</text>
+<path d="M32 383H688" stroke="#D7E1EC"/><circle cx="47" cy="419" r="8" fill="#315CC0"/>
+<path d="M47 350v60" stroke="#315CC0" stroke-width="3"/>
+<text x="74" y="429" text-anchor="start" fill="#315CC0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="600">P09</text>
+<text x="216" y="429" text-anchor="start" fill="#17263E" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="600">Module contracts and SDK</text>
+<path d="M32 461H688" stroke="#D7E1EC"/><circle cx="47" cy="497" r="8" fill="#315CC0"/>
+<path d="M47 428v60" stroke="#315CC0" stroke-width="3"/>
+<text x="74" y="507" text-anchor="start" fill="#315CC0" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="600">P10–11</text>
+<text x="216" y="507" text-anchor="start" fill="#17263E" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="600">Builder and Workrooms</text>
 </svg>
