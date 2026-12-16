@@ -126,3 +126,20 @@ The seven companion and profile destinations use the reviewed templates with a s
 | [security-fabric #5](https://github.com/EA-Agentic/security-fabric/pull/5) | `3a02834f97fca2f2a429f4f641019b3d0bff6fd2` | `8e87d3e9ae9a282decbe0381b942cc68e0d92b81` |
 | [context-engine #5](https://github.com/EA-Agentic/context-engine/pull/5) | `7ace3f60501482bf485461d3dde38e5a56fa9c2b` | `2a0eb991c9641c3e08865ba99afb8452c957b358` |
 | [model-engine #5](https://github.com/EA-Agentic/model-engine/pull/5) | `dee62c620ff9b5a308e03df9a69c5904bb49cae5` | `cbeb7e5acf98dcd78f952a3a32a458a8499efdc1` |
+
+## 2026-12-16 · HD cover publication
+
+[Company #234](https://github.com/EA-Agentic/company/pull/234) integrated the selected open C, three agent nodes and shared hub on develop at `975a5465d1cc74fdd99eee95b747533a70a1c11a`. [Company #233](https://github.com/EA-Agentic/company/pull/233) published the main guide. Both PRs passed Documentation and CI. The organization kept the cloud and infinity mark in [profile #6](https://github.com/EA-Agentic/.github/pull/6), followed by [source link correction #7](https://github.com/EA-Agentic/.github/pull/7). No profile Actions runs were reported for #6.
+
+All 32 files in the eight published sets were read back on main. README bodies match the canonical templates after separating the destination footer. Artwork matches by blob ID. The six other destinations retained their existing source revision. These checks cover files, not GitHub account settings.
+
+| Repository | Main at verification | Files |
+| --- | --- | ---: |
+| [company](https://github.com/EA-Agentic/company/commit/7f29e9ad33d32f3e17ac869bb07a30a37a10146b) | `7f29e9ad33d32f3e17ac869bb07a30a37a10146b` | 5 |
+| [.github](https://github.com/EA-Agentic/.github/commit/4ff58a6458ba9a9073682006e1bc21fb3b78dac6) | `4ff58a6458ba9a9073682006e1bc21fb3b78dac6` | 4 |
+| [platform](https://github.com/EA-Agentic/platform/commit/3ad2f81745c7ef9fae1fa7f88b4624aeead7e46e) | `3ad2f81745c7ef9fae1fa7f88b4624aeead7e46e` | 4 |
+| [company-bootstrap](https://github.com/EA-Agentic/company-bootstrap/commit/2eff35423750e35de569c1547e52f9cf939213bb) | `2eff35423750e35de569c1547e52f9cf939213bb` | 3 |
+| [gateway](https://github.com/EA-Agentic/gateway/commit/b57abf799d262d9aafad338ef55cf61767941665) | `b57abf799d262d9aafad338ef55cf61767941665` | 4 |
+| [security-fabric](https://github.com/EA-Agentic/security-fabric/commit/8e87d3e9ae9a282decbe0381b942cc68e0d92b81) | `8e87d3e9ae9a282decbe0381b942cc68e0d92b81` | 4 |
+| [context-engine](https://github.com/EA-Agentic/context-engine/commit/2a0eb991c9641c3e08865ba99afb8452c957b358) | `2a0eb991c9641c3e08865ba99afb8452c957b358` | 4 |
+| [model-engine](https://github.com/EA-Agentic/model-engine/commit/cbeb7e5acf98dcd78f952a3a32a458a8499efdc1) | `cbeb7e5acf98dcd78f952a3a32a458a8499efdc1` | 4 |

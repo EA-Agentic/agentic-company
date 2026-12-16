@@ -1,5 +1,22 @@
 # EA Agentic visual and positioning track
 
+## Publication and identity work · 2026-12-16
+
+This checkpoint supersedes earlier publication status. The historical design packets below are retained for provenance.
+
+- [x] 01 Merge Company #233, #234 and organization profile #6.
+- [x] 02 Check all eight published guides and artwork. Correct the profile source via #7.
+- [x] 03 Record [publication evidence](../INTEGRATION_RECORD.md) and task status.
+- [ ] 04 Set and verify the organization avatar.
+- [ ] 05 Produce eight social preview images.
+- [ ] 06 Configure the eight repository previews and verify the saved images.
+- [ ] 07 Supply scalable marks and transparent PNGs.
+- [ ] 08 Publish current identity guidelines.
+- [ ] 09 Review light and dark presentation at desktop and mobile widths.
+- [ ] 10 Align the application mark and favicon.
+
+Real product screenshots, a new demo and production publication remain outside this work.
+
 Retain existing Company hero and identity. Family concept: deep teal/near-black base, warm white type, restrained individual product accents; system sans, simple geometric mark, high contrast, readable narrow layouts. Interim SVG source is a proposed identity, not approved logo or trademark. Do not claim open-source license for new code until reviewed. Target architecture is labelled; no fake screenshots.
 
 | Phase | Priority | Source status |
