@@ -39,3 +39,7 @@ The [2026-12-15 preflight](TRANSFER_PREFLIGHT_20261215.md) verified the Git back
 Native ownership transfer of source repository ID `1476040642` to [EA-Agentic/agentic-company](https://github.com/EA-Agentic/agentic-company) is verified. See the [transfer receipt](TRANSFER_PREFLIGHT_20261215.md#ownership-transfer-receipt). The final repository name `company` is pending.
 
 The canonical application and the six public documentation destinations are synchronized. See [publication verification](INTEGRATION_RECORD.md#canonical-readme-publication-receipts). Product readiness and acceptance are reported by their existing ledgers.
+
+## Current canonical identity and status — 2026-12-16
+
+The transfer is complete: [EA-Agentic/company](https://github.com/EA-Agentic/company) is the original repository ID 1476040642. The preceding namespace/pending-name statements are historical observations, not current blockers. [Company Bootstrap](https://github.com/EA-Agentic/company-bootstrap) is archival; four companion products remain concepts and the platform/profile are coordination documentation. All seven companion destinations have published the updated source-pinned packet ([receipts](BRANDING_PUBLICATION_20261215.json)); the unresolved Company public-main README is a separate mirror. Live product source and acceptance are on develop; see the [dated P0 readiness snapshot](../PRODUCT_READINESS_P0.md). No new license or adoption claim is made.

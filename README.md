@@ -44,7 +44,7 @@ Our guiding principle: **a fluent completion report is not proof of completion.*
 | Knowledge &amp; Skills | Versioned sources and skills, scoped retrieval and provenance; comprehensive native memory is planned |
 | Model &amp; AgentOps | Configurable model profiles, declared limits, usage and budgets; advanced routing and Arena are planned |
 | Security &amp; identity | Workspace roles, experimental OIDC deployment, audit and session management; centralized policy/access management and external PDP adapters are planned |
-| Ecosystem &amp; GitOps | Approved MCP catalog discovery and evolving native versioning; broader MCP/A2A/ACP, registries and reviewed release workflows remain staged |
+| Ecosystem &amp; GitOps | Approved MCP discovery, bounded classified read and grant-scoped native MCP JSON paths in development; broader MCP/A2A/ACP, general interoperability, registries and release workflows remain staged |
 
 See the [capability inventory](docs/FEATURES.md), [public readiness](docs/PUBLIC_READINESS.md) and [active development evidence](https://github.com/EA-Agentic/company/tree/develop/docs/acceptance) before relying on any capability.
 
@@ -205,7 +205,7 @@ See the [provider-neutral readiness dossier](docs/plan/funding/READINESS.md) for
 | Topic | Guide |
 | --- | --- |
 | Getting started | [Deployment](docs/DEPLOYMENT.md), [Workspace](docs/WORKSPACE.md) |
-| Models and tools | [Model connections](docs/MODEL_CONNECTIONS.md), [MCP catalog](docs/MCP_CATALOG.md) |
+| Models and tools | [Model connections](docs/MODEL_CONNECTIONS.md), [MCP catalog](docs/MCP_CATALOG.md), [scoped MCP read](docs/MCP_READ_OPERATION.md) |
 | Architecture | [Architecture](docs/ARCHITECTURE.md), [Workrooms direction](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/WORKROOMS.md), [prior master architecture](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/ARCHITECTURE.md) |
 | Operations and security | [Operations](docs/OPERATIONS.md), [Security](SECURITY.md), [Public readiness](docs/PUBLIC_READINESS.md) |
 | Development | [Repository guide](AGENTS.md), [Roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/PROGRAM_ROADMAP.md), [Changelog](CHANGELOG.md), [Releasing](docs/RELEASING.md) |

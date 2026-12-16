@@ -24,7 +24,7 @@ nav:
   - Operations: OPERATIONS.md
   - MCP:
       - Catalog management: MCP_CATALOG.md
-      - Scoped read design: MCP_READ_OPERATION.md
+      - Scoped native read: MCP_READ_OPERATION.md
   - Architecture: ARCHITECTURE.md
   - Blueprint extensions: BLUEPRINT_EXTENSIONS.md
   - Workspace design:
@@ -37,6 +37,7 @@ nav:
   - Native platform plan:
       - Start here: plan/README.md
       - Unified program roadmap: plan/PROGRAM_ROADMAP.md
+      - P0 readiness checkpoint: plan/PRODUCT_READINESS_P0.md
       - Master development program:
           - Authority and overview: plan/master/README.md
           - Master phase roadmap: plan/master/ROADMAP.md

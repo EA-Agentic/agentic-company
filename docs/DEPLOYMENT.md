@@ -40,7 +40,7 @@ After sign-in, open **Settings → Access, audit and operations**. Grant workspa
 
 ## Discover MCP tools
 
-Set `AGENTIC_COMPANY_APPROVED_MCP_URLS` in the instance environment to a JSON array of exact HTTPS endpoint URLs. The Docker profile passes it to the API. Use **Settings → MCP servers** to register an approved endpoint, explicitly discover its tool list, inspect the schema and hash, or disable it. This alpha supports stateless JSON discovery for MCP 2025-11-25. Endpoint credentials, server-sent events, and model tool invocation are tracked in [public readiness](PUBLIC_READINESS.md).
+Set `AGENTIC_COMPANY_APPROVED_MCP_URLS` in the instance environment to a JSON array of exact HTTPS endpoint URLs. The Docker profile passes it to the API. Use **Settings → MCP servers** to register an approved endpoint, explicitly discover its tool list, inspect the schema and hash, or disable it. The active alpha supports bounded JSON discovery for MCP 2025-11-25, including explicitly approved one-use sessions. Discovering tools does not authorize execution; the separately classified [scoped read operation](MCP_READ_OPERATION.md) accepts an empty argument object only. Endpoint credentials, SSE and general interoperability remain outside this path; see [public readiness](PUBLIC_READINESS.md).
 
 ## Data and upgrades
 
