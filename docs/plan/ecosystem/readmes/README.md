@@ -15,3 +15,5 @@ Copy exact reviewed README and assets into destination after merging canonical d
 Use original canonical source, preserve existing unique content, no unverified claims. Codex validates rendering, links, XML and docs build.
 
 The 2026-12-15 provider-neutral presentation packet updates source templates and family assets for all seven destinations. After canonical integration, record the exact revision in a provenance footer on each published destination; keep existing historical refs. Concept licenses remain unset by explicit owner decision. Main publication must not transfer develop application code or trigger release/deployment.
+
+See the [BRAND-08 public publication audit and handoff](../branding/BRAND_08_PUBLICATION_20261216.md) for the approved metadata, exact existing public source hashes, publication and independent verification gates.

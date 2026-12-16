@@ -2,7 +2,7 @@
 
 <img src="assets/hero.svg" alt="EA Agentic — Independent products. Unified platform." width="100%" />
 
-[EA Agentic](https://github.com/EA-Agentic) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
+[EA Agentic](https://github.com/EA-Agentic) · [Start here](#start-here) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
 </div>
 
@@ -11,6 +11,12 @@
 **Independent products. Unified platform.** EA Agentic is a provider-independent, self-hosted infrastructure vision for building, connecting, securing and operating AI-powered systems.
 
 > **Portfolio status:** Agentic Company is the canonical Apache-2.0 alpha application. The remaining four product repositories describe proposed architectures. The platform and this organization coordinate documentation and compatibility; neither is a deployed runtime.
+
+## Start here
+
+- **Try the alpha:** [public readiness](https://github.com/EA-Agentic/company/blob/develop/docs/PUBLIC_READINESS.md) and [synthetic workspace walkthrough](https://github.com/EA-Agentic/company/blob/develop/docs/WORKSPACE.md); use the exact candidate evidence before relying on any capability.
+- **Understand the portfolio:** [architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md) and [product boundaries](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md).
+- **Review or contribute:** [public project readiness](https://github.com/EA-Agentic/company/blob/develop/docs/plan/funding/READINESS.md) and the contribution path below.
 
 ## Products
 

@@ -1,0 +1,419 @@
+{
+  "program": "BRAND-08",
+  "date": "2026-12-16",
+  "base": "c8ad91be565c346e624a155f367652337c64cbb2",
+  "owner_approval": {
+    "date": "2026-12-16",
+    "scope": "Publish final BRAND-02 positioning and BRAND-03 identity; configure approved public presentation settings; no new license or capability claims"
+  },
+  "observation": {
+    "readmes": 8,
+    "local_links": 40,
+    "nav_anchors": 23,
+    "companion_assets": 14,
+    "exact_companion_bodies_with_provenance": 7,
+    "organization_profile_rendered_dom": true,
+    "desktop_mobile_light_dark_visual_acceptance": false
+  },
+  "sources": [
+    {
+      "repository": "EA-Agentic/company",
+      "path": "README.md",
+      "default_branch": "main",
+      "observed_commit": "1223f9945447f400d7468dd747f2eecc5796ac9a",
+      "readme_blob": "886d402c06e2fab61321ace512cdc8ba90c072a1",
+      "relative_links": [
+        "LICENSE",
+        "docs/PUBLIC_READINESS.md",
+        "docs/DEPLOYMENT.md",
+        "CONTRIBUTING.md",
+        "docs/WORKSPACE.md",
+        "docs/assets/workshop-mobile.webp",
+        "docs/assets/workshop-demo.mp4",
+        "docs/FEATURES.md",
+        "docs/ARCHITECTURE.md",
+        "docs/MODEL_CONNECTIONS.md",
+        "docs/MCP_CATALOG.md",
+        "docs/OPERATIONS.md",
+        "SECURITY.md",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "docs/RELEASING.md",
+        "docs/plan/README_HISTORY_MAIN_20261214.md",
+        "NOTICE",
+        "docs/assets/oss-hero.svg",
+        "docs/assets/workshop-board.webp",
+        "docs/assets/program-architecture.svg",
+        "docs/assets/oss-workroom-architecture.svg",
+        "docs/assets/oss-capability-reuse.svg",
+        "docs/assets/oss-cross-workroom-mission.svg",
+        "docs/assets/oss-policy-control-plane.svg",
+        "docs/assets/program-roadmap.svg"
+      ],
+      "nav_anchors": [
+        "quickstart",
+        "architecture",
+        "composable-workrooms",
+        "roadmap",
+        "documentation"
+      ],
+      "metadata": {
+        "description": "Self-hosted workspace for building and running a company with AI agents.",
+        "topics": [],
+        "homepage": null,
+        "archived": false,
+        "private": false,
+        "license": "Apache-2.0"
+      },
+      "canonical_body_and_footer_match": null,
+      "approved_description": "Self-hosted alpha workspace for scoped AI agent work, human review and evidence.",
+      "approved_topics": [
+        "agentic-ai",
+        "agentops",
+        "self-hosted"
+      ],
+      "publication_status": "existing_public_surface_verified; revised_source_pending_canonical_merge"
+    },
+    {
+      "repository": "EA-Agentic/platform",
+      "path": "README.md",
+      "default_branch": "main",
+      "observed_commit": "8141be84dd1718e421d9061ad38f62d9a1c48d6a",
+      "readme_blob": "47606c4e5738f14d54c30b8d5253eb7d702b59ba",
+      "relative_links": [
+        "assets/hero.svg",
+        "assets/architecture.svg"
+      ],
+      "nav_anchors": [
+        "architecture",
+        "roadmap",
+        "contributing"
+      ],
+      "metadata": {
+        "description": null,
+        "topics": [],
+        "homepage": null,
+        "archived": false,
+        "private": false,
+        "license": null
+      },
+      "canonical_body_and_footer_match": true,
+      "approved_description": "Coordination documentation for independent EA Agentic products and shared compatibility goals.",
+      "approved_topics": [
+        "architecture",
+        "agentic-ai"
+      ],
+      "publication_status": "existing_public_surface_verified; revised_source_pending_canonical_merge"
+    },
+    {
+      "repository": "EA-Agentic/gateway",
+      "path": "README.md",
+      "default_branch": "main",
+      "observed_commit": "2fc063877ea4fe79883a31437199d2f8d38c54f3",
+      "readme_blob": "5b956d4e44406b668ba41c242e1bc3a63ade8b14",
+      "relative_links": [
+        "assets/hero.svg",
+        "assets/architecture.svg"
+      ],
+      "nav_anchors": [
+        "architecture",
+        "roadmap",
+        "contributing"
+      ],
+      "metadata": {
+        "description": null,
+        "topics": [],
+        "homepage": null,
+        "archived": false,
+        "private": false,
+        "license": null
+      },
+      "canonical_body_and_footer_match": true,
+      "approved_description": "Concept for versioned model, tool and protocol connectivity with observable routing.",
+      "approved_topics": [
+        "architecture",
+        "ai-gateway",
+        "mcp"
+      ],
+      "publication_status": "existing_public_surface_verified; revised_source_pending_canonical_merge"
+    },
+    {
+      "repository": "EA-Agentic/security-fabric",
+      "path": "README.md",
+      "default_branch": "main",
+      "observed_commit": "afd29437e63ca18881bb3962a62fc3f03683692f",
+      "readme_blob": "98e8b1891730e4bd3d154d2a991fb4448d03acbc",
+      "relative_links": [
+        "assets/hero.svg",
+        "assets/architecture.svg"
+      ],
+      "nav_anchors": [
+        "architecture",
+        "roadmap",
+        "contributing"
+      ],
+      "metadata": {
+        "description": null,
+        "topics": [],
+        "homepage": null,
+        "archived": false,
+        "private": false,
+        "license": null
+      },
+      "canonical_body_and_footer_match": true,
+      "approved_description": "Concept for policy decisions, scoped access and security evidence across AI systems.",
+      "approved_topics": [
+        "architecture",
+        "ai-security",
+        "policy"
+      ],
+      "publication_status": "existing_public_surface_verified; revised_source_pending_canonical_merge"
+    },
+    {
+      "repository": "EA-Agentic/context-engine",
+      "path": "README.md",
+      "default_branch": "main",
+      "observed_commit": "8eecc7da7d07c3284c8b77159db837263605a774",
+      "readme_blob": "050ef0b5cbaa1ca884936adfefbb235749fb5d9e",
+      "relative_links": [
+        "assets/hero.svg",
+        "assets/architecture.svg"
+      ],
+      "nav_anchors": [
+        "architecture",
+        "roadmap",
+        "contributing"
+      ],
+      "metadata": {
+        "description": null,
+        "topics": [],
+        "homepage": null,
+        "archived": false,
+        "private": false,
+        "license": null
+      },
+      "canonical_body_and_footer_match": true,
+      "approved_description": "Concept for scoped memory, retrieval and provenance across AI workflows.",
+      "approved_topics": [
+        "architecture",
+        "context-management"
+      ],
+      "publication_status": "existing_public_surface_verified; revised_source_pending_canonical_merge"
+    },
+    {
+      "repository": "EA-Agentic/model-engine",
+      "path": "README.md",
+      "default_branch": "main",
+      "observed_commit": "ae5d4191a69531f886e85099766270e5054d9488",
+      "readme_blob": "6fc171a9deb92080e1c32fc2fe968b8335f04d5b",
+      "relative_links": [
+        "assets/hero.svg",
+        "assets/architecture.svg"
+      ],
+      "nav_anchors": [
+        "architecture",
+        "roadmap",
+        "contributing"
+      ],
+      "metadata": {
+        "description": null,
+        "topics": [],
+        "homepage": null,
+        "archived": false,
+        "private": false,
+        "license": null
+      },
+      "canonical_body_and_footer_match": true,
+      "approved_description": "Concept for reproducible datasets, model evaluation and training/serving lifecycle.",
+      "approved_topics": [
+        "architecture",
+        "model-lifecycle"
+      ],
+      "publication_status": "existing_public_surface_verified; revised_source_pending_canonical_merge"
+    },
+    {
+      "repository": "EA-Agentic/company-bootstrap",
+      "path": "README.md",
+      "default_branch": "main",
+      "observed_commit": "6ff11c90ee06a35711afb9e138bea215e89ff9a6",
+      "readme_blob": "8efc4d64540a47d72ae155919cfd5577a832335e",
+      "relative_links": [
+        "assets/hero.svg",
+        "assets/architecture.svg"
+      ],
+      "nav_anchors": [],
+      "metadata": {
+        "description": null,
+        "topics": [],
+        "homepage": null,
+        "archived": false,
+        "private": false,
+        "license": null
+      },
+      "canonical_body_and_footer_match": true,
+      "approved_description": "Historical EA Agentic bootstrap; current development lives in EA-Agentic/company.",
+      "approved_topics": [],
+      "publication_status": "existing_public_surface_verified; revised_source_pending_canonical_merge"
+    },
+    {
+      "repository": "EA-Agentic/.github",
+      "path": "profile/README.md",
+      "default_branch": "main",
+      "observed_commit": "37c0f97229d2c9032255aa96fe329ffb1c0f6d28",
+      "readme_blob": "b6b21f15ef3ea8d2119345a7b6288a128f9e6909",
+      "relative_links": [
+        "profile/assets/hero.svg",
+        "profile/assets/architecture.svg"
+      ],
+      "nav_anchors": [
+        "architecture",
+        "roadmap",
+        "contributing"
+      ],
+      "metadata": {
+        "description": null,
+        "topics": [],
+        "homepage": null,
+        "archived": false,
+        "private": false,
+        "license": null
+      },
+      "canonical_body_and_footer_match": true,
+      "approved_description": "GitHub organization for the Company alpha and proposed companion infrastructure.",
+      "approved_topics": [],
+      "publication_status": "existing_public_surface_verified; revised_source_pending_canonical_merge"
+    }
+  ],
+  "assets": [
+    {
+      "repo": "EA-Agentic/platform",
+      "canonicalPath": "docs/plan/ecosystem/readmes/platform/assets/hero.svg",
+      "destPath": "assets/hero.svg",
+      "sourceBlob": "c56b211149e8a1dbe5bff39c5e4df84809bad14b",
+      "publicBlob": "c56b211149e8a1dbe5bff39c5e4df84809bad14b",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/platform",
+      "canonicalPath": "docs/plan/ecosystem/readmes/platform/assets/architecture.svg",
+      "destPath": "assets/architecture.svg",
+      "sourceBlob": "32d9ecd43f98e7c0b297bed70be34b3b2f55daea",
+      "publicBlob": "32d9ecd43f98e7c0b297bed70be34b3b2f55daea",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/gateway",
+      "canonicalPath": "docs/plan/ecosystem/readmes/gateway/assets/hero.svg",
+      "destPath": "assets/hero.svg",
+      "sourceBlob": "257fde8128d0a2d3161d7c3edab5bca26a3b2f1f",
+      "publicBlob": "257fde8128d0a2d3161d7c3edab5bca26a3b2f1f",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/gateway",
+      "canonicalPath": "docs/plan/ecosystem/readmes/gateway/assets/architecture.svg",
+      "destPath": "assets/architecture.svg",
+      "sourceBlob": "d9bcdb0dc7d938cbea920e7a71f65d40f2a21581",
+      "publicBlob": "d9bcdb0dc7d938cbea920e7a71f65d40f2a21581",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/security-fabric",
+      "canonicalPath": "docs/plan/ecosystem/readmes/security-fabric/assets/hero.svg",
+      "destPath": "assets/hero.svg",
+      "sourceBlob": "406d68ba5c24cec1ab7a4c3c6dd4ec87e74e9a29",
+      "publicBlob": "406d68ba5c24cec1ab7a4c3c6dd4ec87e74e9a29",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/security-fabric",
+      "canonicalPath": "docs/plan/ecosystem/readmes/security-fabric/assets/architecture.svg",
+      "destPath": "assets/architecture.svg",
+      "sourceBlob": "c9ad7473eeb6a31b8e08cdc0a1f590ddb98ccd99",
+      "publicBlob": "c9ad7473eeb6a31b8e08cdc0a1f590ddb98ccd99",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/context-engine",
+      "canonicalPath": "docs/plan/ecosystem/readmes/context-engine/assets/hero.svg",
+      "destPath": "assets/hero.svg",
+      "sourceBlob": "451320f4bb3bc312bb6d4b777db40b0fe1f75c5a",
+      "publicBlob": "451320f4bb3bc312bb6d4b777db40b0fe1f75c5a",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/context-engine",
+      "canonicalPath": "docs/plan/ecosystem/readmes/context-engine/assets/architecture.svg",
+      "destPath": "assets/architecture.svg",
+      "sourceBlob": "2cb4932290f9f8e251822ade696634ea8f9c8a53",
+      "publicBlob": "2cb4932290f9f8e251822ade696634ea8f9c8a53",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/model-engine",
+      "canonicalPath": "docs/plan/ecosystem/readmes/model-engine/assets/hero.svg",
+      "destPath": "assets/hero.svg",
+      "sourceBlob": "381b395fea7b6f181761b3e2a434879a23966cf3",
+      "publicBlob": "381b395fea7b6f181761b3e2a434879a23966cf3",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/model-engine",
+      "canonicalPath": "docs/plan/ecosystem/readmes/model-engine/assets/architecture.svg",
+      "destPath": "assets/architecture.svg",
+      "sourceBlob": "48de6278ad8727041940092d5e8521b4ca384d76",
+      "publicBlob": "48de6278ad8727041940092d5e8521b4ca384d76",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/company-bootstrap",
+      "canonicalPath": "docs/plan/ecosystem/readmes/company/assets/hero.svg",
+      "destPath": "assets/hero.svg",
+      "sourceBlob": "6a86c952335e92506a0f66eedeb99d9a93b8f69a",
+      "publicBlob": "6a86c952335e92506a0f66eedeb99d9a93b8f69a",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/company-bootstrap",
+      "canonicalPath": "docs/plan/ecosystem/readmes/company/assets/architecture.svg",
+      "destPath": "assets/architecture.svg",
+      "sourceBlob": "8adc183a588da9e5ec0013118b3fa3148bb62e14",
+      "publicBlob": "8adc183a588da9e5ec0013118b3fa3148bb62e14",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/.github",
+      "canonicalPath": "docs/plan/ecosystem/readmes/organization/assets/hero.svg",
+      "destPath": "profile/assets/hero.svg",
+      "sourceBlob": "2c421244462a81844fe55d7b5fd80c8e27366f0c",
+      "publicBlob": "2c421244462a81844fe55d7b5fd80c8e27366f0c",
+      "match": true
+    },
+    {
+      "repo": "EA-Agentic/.github",
+      "canonicalPath": "docs/plan/ecosystem/readmes/organization/assets/architecture.svg",
+      "destPath": "profile/assets/architecture.svg",
+      "sourceBlob": "32d9ecd43f98e7c0b297bed70be34b3b2f55daea",
+      "publicBlob": "32d9ecd43f98e7c0b297bed70be34b3b2f55daea",
+      "match": true
+    }
+  ],
+  "changes": {
+    "canonical_templates": 7,
+    "active_company_readme": true,
+    "main_company_readme": "separate conservative docs-only PR after canonical merge",
+    "metadata": "approved_not_applied: connector has no administration mutation; browser unsigned-in",
+    "identity": "approved_not_uploaded: authenticated owner/Codex settings action required",
+    "historical_acceptance_changed": false
+  },
+  "verification": {
+    "status": "source_packet",
+    "next": [
+      "Merge exact source PR after required CI",
+      "Publish seven exact canonical templates on separate destination PRs with provenance and no asset rewrite where hashes equal",
+      "Apply conservative docs-only Company main navigation patch if target verified",
+      "Set approved descriptions/topics and supported organization avatar/social previews through authenticated owner or Codex",
+      "Read back settings and destination commits; perform independent browser visual acceptance"
+    ]
+  }
+}

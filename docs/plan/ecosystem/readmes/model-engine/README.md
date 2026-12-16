@@ -2,7 +2,7 @@
 
 <img src="assets/hero.svg" alt="Model Engine — Build, evaluate and serve models." width="100%" />
 
-[EA Agentic](https://github.com/EA-Agentic) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
+[EA Agentic](https://github.com/EA-Agentic) · [Start here](#start-here) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
 </div>
 
@@ -11,6 +11,10 @@
 **Build, evaluate and serve models.** Reproducible datasets, jobs and artifact lineage. Part of the EA Agentic ecosystem.
 
 > **Status: future product concept.** This repository documents the intended product. It has no installable runtime, published release or verified integration. Current Company capabilities belong to the canonical native application.
+
+## Start here
+
+Start with [reference engine evaluation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/research/REFERENCE_ENGINES.md) and [architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md). Propose a pinned synthetic dataset-to-serving fixture with rights, lineage and rollback evidence; no standalone runtime is available.
 
 ## Problem and direction
 

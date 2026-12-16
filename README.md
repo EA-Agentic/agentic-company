@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-357a70)](LICENSE) [![Status](https://img.shields.io/badge/status-alpha-d9a441)](docs/PUBLIC_READINESS.md) [![Deployment](https://img.shields.io/badge/deployment-self--hosted-357a70)](docs/DEPLOYMENT.md)
 
-[Quickstart](#quickstart) · [Architecture](#architecture) · [Atlas](docs/plan/ecosystem/branding/ATLAS.md) · [Workrooms](#composable-workrooms) · [Roadmap](#roadmap) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
+[Quickstart](#quickstart) · [Readiness](docs/PUBLIC_READINESS.md) · [Architecture](#architecture) · [Atlas](docs/plan/ecosystem/branding/ATLAS.md) · [Workrooms](#composable-workrooms) · [Roadmap](#roadmap) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
