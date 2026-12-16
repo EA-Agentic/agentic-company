@@ -1,4 +1,4 @@
-<img src="docs/assets/cover.jpg" alt="Agentic Company · local alpha" width="100%" />
+<img src="docs/assets/cover.png" alt="Agentic Company · local alpha" width="100%" />
 
 # Delegate a task. Review the evidence.
 
