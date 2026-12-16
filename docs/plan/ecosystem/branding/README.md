@@ -8,14 +8,24 @@ This checkpoint supersedes earlier publication status. The historical design pac
 - [x] 02 Check all eight published guides and artwork. Correct the profile source via #7.
 - [x] 03 Record [publication evidence](../INTEGRATION_RECORD.md) and task status.
 - [ ] 04 Set and verify the organization avatar.
-- [ ] 05 Produce eight social preview images.
+- [x] 05 Produce eight social preview images.
 - [ ] 06 Configure the eight repository previews and verify the saved images.
-- [ ] 07 Supply scalable marks and transparent PNGs.
-- [ ] 08 Publish current identity guidelines.
-- [ ] 09 Review light and dark presentation at desktop and mobile widths.
-- [ ] 10 Align the application mark and favicon.
+- [x] 07 Supply scalable marks and transparent PNGs.
+- [x] 08 Publish current identity guidelines.
+- [x] 09 Review light and dark presentation at desktop and mobile widths.
+- [x] 10 Align the application mark and favicon.
 
 Real product screenshots, a new demo and production publication remain outside this work.
+
+## Phase 2 assets and checks
+
+[Circuit identity kit](assets/circuit-kit/README.md) contains the mark sources, exports, upload mapping and usage rules. The two settings tasks above require independent verification on GitHub.
+
+- Local review covered eight main-branch guides at 360 and 920 px in light and dark palettes (32 layouts, Pandoc and MuPDF approximation of GitHub).
+- Verified 24 PNG dimensions, transparency of all eight standalone marks, 48 asset checksums and the Company silhouette at 16 and 32 px.
+- The web public SVG matches the documentation mark. The shell and browser tab both reference it. Deployment is separate.
+
+## Historical design packets
 
 Retain existing Company hero and identity. Family concept: deep teal/near-black base, warm white type, restrained individual product accents; system sans, simple geometric mark, high contrast, readable narrow layouts. Interim SVG source is a proposed identity, not approved logo or trademark. Do not claim open-source license for new code until reviewed. Target architecture is labelled; no fake screenshots.
 

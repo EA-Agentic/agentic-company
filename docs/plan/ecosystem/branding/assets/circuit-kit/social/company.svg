@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640"><rect width="1280" height="640" fill="white"/><text x="76" y="110" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="25" fill="#006583" letter-spacing="-0.625">EA AGENTIC   /   LOCAL ALPHA</text><text x="72" y="282" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="67" fill="#10243F" letter-spacing="-1.675">Agentic Company</text><text x="76" y="365" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="39" fill="#254660" letter-spacing="-0.9750000000000001">Delegate work to agents.</text><text x="76" y="417" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="39" fill="#254660" letter-spacing="-0.9750000000000001">Review the evidence.</text><g transform="translate(787 104) scale(.66)">
+<title id="name">Agentic Company</title>
+<desc id="description">Three agents linked to a coordinating hub inside an open hexagonal C.</desc>
+<defs>
+<linearGradient id="frame" x1="0.44" y1="0" x2="0.38" y2="1">
+<stop stop-color="#02e4df"/><stop offset=".27" stop-color="#009bbe"/><stop offset=".54" stop-color="#0053a1"/><stop offset="1" stop-color="#003670"/>
+</linearGradient>
+<linearGradient id="signal" x2="0" y2="1"><stop stop-color="#8ffefe"/><stop offset="1" stop-color="#3cf3fc"/></linearGradient>
+<linearGradient id="node" x1=".3" y1="0" x2=".6" y2="1"><stop stop-color="#00bffc"/><stop offset="1" stop-color="#0087fb"/></linearGradient>
+<linearGradient id="lead" x2="0" y2="1"><stop stop-color="#00f1f5"/><stop offset="1" stop-color="#00b6f7"/></linearGradient>
+<linearGradient id="hub" x2="0" y2="1"><stop stop-color="#004e94"/><stop offset="1" stop-color="#002f69"/></linearGradient>
+</defs>
+<path fill="url(#frame)" d="M285 49Q328 23 370 47L519 131C586 168 544 268 480 233L345 154Q329 144 313 154L199 221Q183 230 183 247V394Q183 411 199 420L313 486Q328 495 345 486L479 408C546 369 584 471 520 509L368 595Q329 619 286 594L128 502Q82 476 82 425V217Q82 165 130 139Z"/>
+<path fill="none" stroke="url(#signal)" stroke-width="12" stroke-linecap="round" d="M487 184L354 105Q329 90 303 105L163 188Q133 205 133 240V401Q133 436 163 453L303 536Q329 551 354 536L487 457"/>
+<circle cx="487" cy="184" r="20" fill="#87ffff"/><circle cx="487" cy="457" r="20" fill="#49f6ff"/>
+<path fill="none" stroke="#0063be" stroke-width="21" d="M329 231V329L243 378M329 329L415 378"/>
+<circle cx="329" cy="230" r="49" fill="url(#lead)"/><circle cx="243" cy="378" r="49" fill="url(#node)"/><circle cx="415" cy="378" r="49" fill="url(#node)"/>
+<path d="M317 304Q329 294 341 304L359 319Q371 329 359 339L341 354Q329 364 317 354L299 339Q287 329 299 319Z" fill="url(#hub)"/>
+</g><text x="76" y="561" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="26" fill="#005878" letter-spacing="-0.65">github.com/EA-Agentic/company</text><path d="M800 557H962Q993 557 1006 538T1053 519H1188" stroke="#005983" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M800 557H962Q993 557 1006 538T1053 519H1188" stroke="#6AF2F4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="800" cy="557" r="5" fill="#59F5F6"/><circle cx="1188" cy="519" r="5" fill="#59F5F6"/></svg>
