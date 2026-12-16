@@ -68,3 +68,7 @@ See the [provider-neutral ecosystem branding packet](../plan/ecosystem/branding/
 ## BRAND-01 desk source completion — 2026-12-16
 
 See the [dated desk-review receipt](../plan/ecosystem/research/BRAND_01_DESK_REVIEW_20261216.md) for all 32 pinned upstream file identities, commercial documentation scope, positioning gaps, recommended disposition and separate qualification gates. The desk deliverable is complete; independent Codex documentation/source review is pending. This supersedes the initial research status for source delivery only, not phase acceptance or runtime qualification.
+
+## BRAND-02 positioning source completion — 2026-12-16
+
+The [expanded positioning and claim register](../plan/ecosystem/branding/POSITIONING.md) delivers the product hierarchy, audience messaging, reusable copy, evidence vocabulary, exact public source audit and metadata proposals. Six desk deliverables are complete; owner wording approval and independent review remain separate. The active Company README now uses the narrowed source-backed MCP wording. No other branding phase is accepted by this update.
