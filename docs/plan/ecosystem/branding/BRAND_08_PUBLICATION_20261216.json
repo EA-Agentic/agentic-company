@@ -415,5 +415,83 @@
       "Set approved descriptions/topics and supported organization avatar/social previews through authenticated owner or Codex",
       "Read back settings and destination commits; perform independent browser visual acceptance"
     ]
+  },
+  "execution": {
+    "canonical_merge_sha": "451bb4567b1882a1f7cbc7028f487287c6e0c92b",
+    "canonical_pr": "https://github.com/EA-Agentic/company/pull/226",
+    "companion_publication": [
+      {
+        "repo": "EA-Agentic/platform",
+        "pr": 4,
+        "url": "https://github.com/EA-Agentic/platform/pull/4",
+        "source_sha": "bc9d0d6eee29fb7542330c2f53c95e27a1cacda8",
+        "merge_sha": "c45448841cd8503dbe619fef3d532b9ab798c570",
+        "readme_blob": "96add2c0c90ec570fc995d868d1af18aad7fdb79",
+        "verified": true
+      },
+      {
+        "repo": "EA-Agentic/gateway",
+        "pr": 4,
+        "url": "https://github.com/EA-Agentic/gateway/pull/4",
+        "source_sha": "dfa087201095413826cd4aa2ea5faea5e891dea3",
+        "merge_sha": "36f987974d65e0a08f3a7b9b4f87134d48b6a28d",
+        "readme_blob": "bb8810886d9874df6dfe9b872ce7406608a8d0dd",
+        "verified": true
+      },
+      {
+        "repo": "EA-Agentic/security-fabric",
+        "pr": 4,
+        "url": "https://github.com/EA-Agentic/security-fabric/pull/4",
+        "source_sha": "805dee0f2a0b502b1aee0ddaf8cffbad2fd109a9",
+        "merge_sha": "3a02834f97fca2f2a429f4f641019b3d0bff6fd2",
+        "readme_blob": "4d1cf6d921e17eb64e9848812570e5f20c8f5373",
+        "verified": true
+      },
+      {
+        "repo": "EA-Agentic/context-engine",
+        "pr": 4,
+        "url": "https://github.com/EA-Agentic/context-engine/pull/4",
+        "source_sha": "d21e5a17c19f5d4002e719b698a7c2c945c81340",
+        "merge_sha": "7ace3f60501482bf485461d3dde38e5a56fa9c2b",
+        "readme_blob": "f54e4ae53f8f74aea6fc95d07fb63d3774c3c8cd",
+        "verified": true
+      },
+      {
+        "repo": "EA-Agentic/model-engine",
+        "pr": 4,
+        "url": "https://github.com/EA-Agentic/model-engine/pull/4",
+        "source_sha": "bec57e26b4786d93196099b8adccb10cc3280c26",
+        "merge_sha": "dee62c620ff9b5a308e03df9a69c5904bb49cae5",
+        "readme_blob": "0b33fb58273d0f4e0086212531959676979e2f22",
+        "verified": true
+      },
+      {
+        "repo": "EA-Agentic/company-bootstrap",
+        "pr": 4,
+        "url": "https://github.com/EA-Agentic/company-bootstrap/pull/4",
+        "source_sha": "34dee7f4fd02c46d94a7efc6c649760cd8571cfb",
+        "merge_sha": "da40fe072297a3070a601e91f6eaf37bd9444eac",
+        "readme_blob": "96cc79f23fe9c23f04d53c68e7fdb07b30f9bdf3",
+        "verified": true
+      },
+      {
+        "repo": "EA-Agentic/.github",
+        "pr": 4,
+        "url": "https://github.com/EA-Agentic/.github/pull/4",
+        "source_sha": "62322e3c4189d715b7a0f7537f32d33f31ddf570",
+        "merge_sha": "0c809c0fe4dbfba124744c611679451d0158098f",
+        "readme_blob": "4e11edc1d18f7ff41946e25a6d012b2d40f2ad79",
+        "verified": true
+      }
+    ],
+    "company_main": {
+      "pr": "https://github.com/EA-Agentic/company/pull/228",
+      "head": "50e3155b5152955fca76f0e927e8584cec89f226",
+      "blob": "e29d7d799d4c5696c2a2734244b7abea90f93fa6",
+      "status": "documentation success; CI pending at receipt"
+    },
+    "settings_status": "approved but not applied; authenticated settings required",
+    "public_review": "readme contents read back; browser/theme/mobile/accessibility QA pending",
+    "github_receipt": "https://github.com/EA-Agentic/company/pull/226#issuecomment-7762091666"
   }
 }

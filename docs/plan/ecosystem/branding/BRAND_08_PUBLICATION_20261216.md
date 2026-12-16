@@ -55,3 +55,19 @@ The current connector supports Git operations but does not expose administrative
 | Independent visual/link QA | Pending Codex: each real destination, desktop/mobile light/dark, image crops/alt, nav and links; record screenshots only if genuine, no secret or private data |
 
 Codex: check exact integrated commit, verify Markdown links and XML, run required docs check, inspect focused diffs. Publish seven templates as above, verify main patch separately; apply approved public metadata and supported preview assets, and read back actual state. Capture exact source and destination commits, PR links, observed settings and rendering results. If CI or administration is blocked, record the specific blocker; do not imply completion based solely on a source file. Do not submit applications, contact providers, deploy, purchase, or change historical acceptance.
+
+## Publication execution receipt — 2026-12-16
+
+Canonical [PR #226](https://github.com/EA-Agentic/company/pull/226) merged after successful normal CI and Documentation, at `451bb4567b1882a1f7cbc7028f487287c6e0c92b`. Seven companion destination README-only PRs merged after GitHub reported clean; no registered PR workflows/status contexts, one-file diff and exact post-merge readback. The original hero/architecture assets remain unchanged. Exact per-destination receipt:
+
+| Repository | PR | Merge SHA | Verified README blob |
+| --- | --- | --- | --- |
+| EA-Agentic/platform | [#4](https://github.com/EA-Agentic/platform/pull/4) | [`c45448841cd8`](https://github.com/EA-Agentic/platform/commit/c45448841cd8503dbe619fef3d532b9ab798c570) | `96add2c0c90ec570fc995d868d1af18aad7fdb79` |
+| EA-Agentic/gateway | [#4](https://github.com/EA-Agentic/gateway/pull/4) | [`36f987974d65`](https://github.com/EA-Agentic/gateway/commit/36f987974d65e0a08f3a7b9b4f87134d48b6a28d) | `bb8810886d9874df6dfe9b872ce7406608a8d0dd` |
+| EA-Agentic/security-fabric | [#4](https://github.com/EA-Agentic/security-fabric/pull/4) | [`3a02834f97fc`](https://github.com/EA-Agentic/security-fabric/commit/3a02834f97fca2f2a429f4f641019b3d0bff6fd2) | `4d1cf6d921e17eb64e9848812570e5f20c8f5373` |
+| EA-Agentic/context-engine | [#4](https://github.com/EA-Agentic/context-engine/pull/4) | [`7ace3f605014`](https://github.com/EA-Agentic/context-engine/commit/7ace3f60501482bf485461d3dde38e5a56fa9c2b) | `f54e4ae53f8f74aea6fc95d07fb63d3774c3c8cd` |
+| EA-Agentic/model-engine | [#4](https://github.com/EA-Agentic/model-engine/pull/4) | [`dee62c620ff9`](https://github.com/EA-Agentic/model-engine/commit/dee62c620ff9b5a308e03df9a69c5904bb49cae5) | `0b33fb58273d0f4e0086212531959676979e2f22` |
+| EA-Agentic/company-bootstrap | [#4](https://github.com/EA-Agentic/company-bootstrap/pull/4) | [`da40fe072297`](https://github.com/EA-Agentic/company-bootstrap/commit/da40fe072297a3070a601e91f6eaf37bd9444eac) | `96cc79f23fe9c23f04d53c68e7fdb07b30f9bdf3` |
+| EA-Agentic/.github | [#4](https://github.com/EA-Agentic/.github/pull/4) | [`0c809c0fe4db`](https://github.com/EA-Agentic/.github/commit/0c809c0fe4dbfba124744c611679451d0158098f) | `4e11edc1d18f7ff41946e25a6d012b2d40f2ad79` |
+
+Company public main readiness-only mirror [PR #228](https://github.com/EA-Agentic/company/pull/228), candidate `50e3155b5152955fca76f0e927e8584cec89f226`, documentation successful; full CI pending at receipt. No new capability claims or develop code copied. [GitHub execution receipt](https://github.com/EA-Agentic/company/pull/226#issuecomment-7762091666). Public administration and independent actual viewport/theme/accessibility remain pending; apply the already approved metadata and matching visual exports through authorized settings, record observed state. No new licenses or scope changes.
