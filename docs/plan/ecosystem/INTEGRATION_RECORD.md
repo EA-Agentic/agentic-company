@@ -109,3 +109,20 @@ See the [machine-readable receipt](BRANDING_PUBLICATION_20261215.json). Retain p
 [PR #220](https://github.com/EA-Agentic/company/pull/220) merged at `b207419195811dc0871a9f05f49e8ba86ac37a39` with CI and Documentation successful. The earlier main CI entry named Web and Browser before the API job completed. Final [CI](https://github.com/EA-Agentic/company/actions/runs/49637554710) had three failing jobs; hosted runners were assigned and completed. API reported 85 failures, 970 passes and 177 skips; the failing groups include legacy migration fixtures, packaged schema mismatch and process-role policy assertions. Web failed the extensionless pendingReads import and Browser reported 30 swatches where the fixture expected 13. See the [diagnosis](https://github.com/EA-Agentic/company/pull/218#issuecomment-7749166861) and corrected machine-readable receipt. Main remains blocked; no release promotion or bypass.
 
 Ten fully integrated short-lived branch heads were confirmed ancestors of their target; deletion is pending an authenticated owner/CLI session, as this connector does not expose ref deletion and the available browser was signed out. The [P0 readiness record](../PRODUCT_READINESS_P0.md) names the safe cleanup set and preserves the divergent historical draft #117.
+
+## 2026-12-16 · Circuit identity publication
+
+[Company #230](https://github.com/EA-Agentic/company/pull/230) merged into develop at `f4119af12fe024ec48886a6790f63cad65635052` after [CI](https://github.com/EA-Agentic/company/actions/runs/49753625237) and [Documentation](https://github.com/EA-Agentic/company/actions/runs/49753621301) passed. The owner selected the supplied blue and turquoise mark and authorized publication. The atlas and feature gallery retain the earlier diagrams alongside the new versions.
+
+The seven companion and profile destinations use the reviewed templates with a source footer. Company main uses the branch-specific quickstart and product scope in [company-public-v4.json](readmes/company-public-v4.json). Both [main PR CI](https://github.com/EA-Agentic/company/actions/runs/49754943677) and [main PR Documentation](https://github.com/EA-Agentic/company/actions/runs/49754943673) passed. All 31 destination files matched on main after merge by text comparison or Git blob identity. This publication changes documentation and illustrations only. It does not promote application code or change release or acceptance status.
+
+| Destination PR | Prior main | Verified main |
+| --- | --- | --- |
+| [company #231](https://github.com/EA-Agentic/company/pull/231) | `81c05c7cb8495810ad7a51e007de6a2cd158c50b` | `cb94d4e30554513d997aa466ab1c996eb9842ffb` |
+| [.github #5](https://github.com/EA-Agentic/.github/pull/5) | `0c809c0fe4dbfba124744c611679451d0158098f` | `d12b5f7f32d6defb5f4059145a01f1e39cc4a753` |
+| [platform #5](https://github.com/EA-Agentic/platform/pull/5) | `c45448841cd8503dbe619fef3d532b9ab798c570` | `3ad2f81745c7ef9fae1fa7f88b4624aeead7e46e` |
+| [company-bootstrap #5](https://github.com/EA-Agentic/company-bootstrap/pull/5) | `da40fe072297a3070a601e91f6eaf37bd9444eac` | `2eff35423750e35de569c1547e52f9cf939213bb` |
+| [gateway #5](https://github.com/EA-Agentic/gateway/pull/5) | `36f987974d65e0a08f3a7b9b4f87134d48b6a28d` | `b57abf799d262d9aafad338ef55cf61767941665` |
+| [security-fabric #5](https://github.com/EA-Agentic/security-fabric/pull/5) | `3a02834f97fca2f2a429f4f641019b3d0bff6fd2` | `8e87d3e9ae9a282decbe0381b942cc68e0d92b81` |
+| [context-engine #5](https://github.com/EA-Agentic/context-engine/pull/5) | `7ace3f60501482bf485461d3dde38e5a56fa9c2b` | `2a0eb991c9641c3e08865ba99afb8452c957b358` |
+| [model-engine #5](https://github.com/EA-Agentic/model-engine/pull/5) | `dee62c620ff9b5a308e03df9a69c5904bb49cae5` | `cbeb7e5acf98dcd78f952a3a32a458a8499efdc1` |
