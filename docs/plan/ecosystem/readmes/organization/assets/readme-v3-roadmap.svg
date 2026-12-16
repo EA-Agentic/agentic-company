@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="892" viewBox="0 0 680 892" role="img" aria-labelledby="t d">
+<title id="t">ECO portfolio sequence</title><desc id="d">ECO portfolio sequence. ECO-00 — Public foundations — Docs and identity review. ECO-01 — Company readiness — Exact candidate first. ECO-02 — Gateway + Security — Reference contracts. ECO-03 — Context Engine — Native Memory gate. ECO-04 — Model Engine — Local lifecycle proof. ECO-05 — Optional distribution — Independent qualification. Plan snapshot 16 December 2026; no committed release dates. Gate-dependent sequence.</desc>
+<rect width="680" height="892" rx="24" fill="#101e2b"/>
+<text x="32" y="55" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#78d2b9" font-weight="700">PLAN • 16 DEC 2026</text>
+<path d="M 46 112 V 233" stroke="#78d2b9" stroke-opacity=".5" stroke-width="4"/>
+<circle cx="46" cy="112" r="11" fill="#78d2b9"/>
+<rect x="70" y="82" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="109" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#78d2b9" font-weight="700">ECO-00</text>
+<text x="90" y="148" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Public foundations</text>
+<text x="90" y="180" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">Docs and identity review</text>
+<path d="M 46 234 V 355" stroke="#78d2b9" stroke-opacity=".5" stroke-width="4"/>
+<circle cx="46" cy="234" r="11" fill="#78d2b9"/>
+<rect x="70" y="204" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="231" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#78d2b9" font-weight="700">ECO-01</text>
+<text x="90" y="270" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Company readiness</text>
+<text x="90" y="302" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">Exact candidate first</text>
+<path d="M 46 356 V 477" stroke="#78d2b9" stroke-opacity=".5" stroke-width="4"/>
+<circle cx="46" cy="356" r="11" fill="#78d2b9"/>
+<rect x="70" y="326" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="353" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#78d2b9" font-weight="700">ECO-02</text>
+<text x="90" y="392" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Gateway + Security</text>
+<text x="90" y="424" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">Reference contracts</text>
+<path d="M 46 478 V 599" stroke="#78d2b9" stroke-opacity=".5" stroke-width="4"/>
+<circle cx="46" cy="478" r="11" fill="#78d2b9"/>
+<rect x="70" y="448" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="475" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#78d2b9" font-weight="700">ECO-03</text>
+<text x="90" y="514" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Context Engine</text>
+<text x="90" y="546" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">Native Memory gate</text>
+<path d="M 46 600 V 721" stroke="#78d2b9" stroke-opacity=".5" stroke-width="4"/>
+<circle cx="46" cy="600" r="11" fill="#78d2b9"/>
+<rect x="70" y="570" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="597" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#78d2b9" font-weight="700">ECO-04</text>
+<text x="90" y="636" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Model Engine</text>
+<text x="90" y="668" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">Local lifecycle proof</text>
+<circle cx="46" cy="722" r="11" fill="#78d2b9"/>
+<rect x="70" y="692" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="719" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#78d2b9" font-weight="700">ECO-05</text>
+<text x="90" y="758" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Optional distribution</text>
+<text x="90" y="790" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">Independent qualification</text>
+<text x="340" y="866" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#adc3ce" font-weight="400">Gate-dependent • release dates TBD</text>
+</svg>

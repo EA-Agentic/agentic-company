@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-labelledby="t d">
+<title id="t">Model Engine</title><desc id="d">Model Engine: Build. Evaluate. Serve. Future concept.</desc>
+<rect width="900" height="330" rx="26" fill="#101e2b"/>
+<path d="M 632 0 L 900 0 L 900 330 L 564 330 Z" fill="#192d3a"/>
+<path d="M 640 0 L 573 330" stroke="#e5b775" stroke-opacity=".32" stroke-width="2"/>
+<rect x="38" y="46" width="10" height="238" rx="5" fill="#e5b775"/>
+<path d="M 749 49 L 865 165 L 749 281 L 633 165 Z" fill="none" stroke="#e5b775" stroke-opacity="0.12" stroke-width="3"/>
+<path d="M 749 71 L 843 165 L 749 259 L 655 165 Z" fill="none" stroke="#e5b775" stroke-opacity="0.26" stroke-width="3"/>
+<path d="M 749 96 L 818 165 L 749 234 L 680 165 Z" fill="none" stroke="#e5b775" stroke-opacity="0.85" stroke-width="3"/>
+<path d="M 749 128 L 786 165 L 749 202 L 712 165 Z" fill="none" stroke="#e5b775" stroke-opacity="0.95" stroke-width="3"/>
+<circle cx="749" cy="165" r="13" fill="#e5b775"/>
+<path d="M 749 49 V 31 M 865 165 H 883 M 749 281 V 299 M 633 165 H 615" stroke="#e5b775" stroke-opacity=".43" stroke-width="3" stroke-linecap="round"/>
+<text x="69" y="159" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="69" fill="#edf5f5" font-weight="700">Model Engine</text>
+<text x="71" y="256" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#e5b775" font-weight="400">Build. Evaluate. Serve.</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="680" viewBox="0 0 680 680" role="img" aria-labelledby="t d">
+<title id="t">Agentic Company overview</title><desc id="d">ALPHA SOURCE • BOUNDED PATHS. Organize work: Workspace, Project, Task; Scope execution: Native grants and budget; Review evidence: Artifacts, receipts, decisions. Completion requires evidence.</desc>
+<rect width="680" height="680" rx="24" fill="#101e2b"/>
+<text x="33" y="60" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="28" fill="#78d2b9" font-weight="700">ALPHA SOURCE • BOUNDED PATHS</text>
+<rect x="30" y="83" width="620" height="133" rx="18" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".65" stroke-width="2"/>
+<rect x="30" y="83" width="8" height="133" rx="4" fill="#78d2b9"/>
+<text x="58" y="136" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="41" fill="#edf5f5" font-weight="700">Organize work</text>
+<text x="58" y="182" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#b9ccd4" font-weight="400">Workspace, Project, Task</text>
+<path d="M 340 221 V 243 M 332 235 L 340 244 L 348 235" fill="none" stroke="#78d2b9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="250" width="620" height="133" rx="18" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".65" stroke-width="2"/>
+<rect x="30" y="250" width="8" height="133" rx="4" fill="#78d2b9"/>
+<text x="58" y="303" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="41" fill="#edf5f5" font-weight="700">Scope execution</text>
+<text x="58" y="349" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#b9ccd4" font-weight="400">Native grants and budget</text>
+<path d="M 340 388 V 410 M 332 402 L 340 411 L 348 402" fill="none" stroke="#78d2b9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="417" width="620" height="133" rx="18" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".65" stroke-width="2"/>
+<rect x="30" y="417" width="8" height="133" rx="4" fill="#78d2b9"/>
+<text x="58" y="470" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="41" fill="#edf5f5" font-weight="700">Review evidence</text>
+<text x="58" y="516" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#b9ccd4" font-weight="400">Artifacts, receipts, decisions</text>
+<rect x="30" y="577" width="620" height="75" rx="14" fill="#20363e"/>
+<text x="340" y="625" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="31" fill="#78d2b9" font-weight="700">Completion requires evidence.</text>
+</svg>

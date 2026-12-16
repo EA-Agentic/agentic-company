@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="788" viewBox="0 0 680 788" role="img" aria-labelledby="t d">
+<title id="t">Portfolio maturity</title><desc id="d">Agentic Company is the alpha application. AI Gateway and Security Fabric are architecture concepts; Context Engine and Model Engine are future concepts. Platform is coordination, not a runtime.</desc>
+<rect width="680" height="788" rx="24" fill="#101e2b"/>
+<text x="32" y="59" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#78d2b9" font-weight="700">ACTIVE ALPHA SOURCE</text>
+<rect x="30" y="80" width="620" height="107" rx="18" fill="#203d3e" stroke="#78d2b9" stroke-width="2"/>
+<text x="58" y="126" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="42" fill="#edf5f5" font-weight="700">Agentic Company</text>
+<text x="58" y="164" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#c1d9d4" font-weight="400">Alpha • self-hosted application</text>
+<text x="32" y="238" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="28" fill="#b2c4ce" font-weight="700">PROPOSED INDEPENDENT PRODUCTS</text>
+<rect x="30" y="258" width="620" height="100" rx="14" fill="#1c2e3b" stroke="#76bce0" stroke-opacity=".65" stroke-width="2"/>
+<rect x="30" y="258" width="8" height="100" rx="4" fill="#76bce0"/>
+<text x="58" y="301" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">AI Gateway</text>
+<text x="58" y="337" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#76bce0" font-weight="400">Architecture concept</text>
+<rect x="30" y="374" width="620" height="100" rx="14" fill="#1c2e3b" stroke="#8fcdb8" stroke-opacity=".65" stroke-width="2"/>
+<rect x="30" y="374" width="8" height="100" rx="4" fill="#8fcdb8"/>
+<text x="58" y="417" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Security Fabric</text>
+<text x="58" y="453" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#8fcdb8" font-weight="400">Architecture concept</text>
+<rect x="30" y="490" width="620" height="100" rx="14" fill="#1c2e3b" stroke="#c1a8e7" stroke-opacity=".65" stroke-width="2"/>
+<rect x="30" y="490" width="8" height="100" rx="4" fill="#c1a8e7"/>
+<text x="58" y="533" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Context Engine</text>
+<text x="58" y="569" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#c1a8e7" font-weight="400">Future concept</text>
+<rect x="30" y="606" width="620" height="100" rx="14" fill="#1c2e3b" stroke="#e5b775" stroke-opacity=".65" stroke-width="2"/>
+<rect x="30" y="606" width="8" height="100" rx="4" fill="#e5b775"/>
+<text x="58" y="649" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Model Engine</text>
+<text x="58" y="685" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#e5b775" font-weight="400">Future concept</text>
+<text x="340" y="755" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#adc3ce" font-weight="400">Optional contracts • no live integrations</text>
+</svg>

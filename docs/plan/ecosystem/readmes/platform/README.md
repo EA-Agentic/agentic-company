@@ -1,60 +1,52 @@
-<div align="center">
+<img src="assets/cover.jpg" alt="EA Agentic Platform · system design" width="100%" />
 
-<img src="assets/hero.svg" alt="EA Agentic Platform — Independent products. Unified platform." width="100%" />
+# How the projects fit together
 
-[EA Agentic](https://github.com/EA-Agentic) · [Start here](#start-here) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
+What would it take to replace a model router without changing who can approve a task?
 
-</div>
+This repository documents how EA Agentic projects could work together. Start with the [architecture](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/ARCHITECTURE.md), [ownership rules](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md) or [versioned interfaces](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md). To run software locally, use [Agentic Company](https://github.com/EA-Agentic/company/tree/develop).
 
-# EA Agentic Platform
-
-**Independent products. Unified platform.** EA Agentic is a provider-independent, self-hosted infrastructure vision for building, connecting, securing and operating AI-powered systems.
-
-> **Portfolio status:** Agentic Company is the canonical Apache-2.0 alpha application. The remaining four product repositories describe proposed architectures. The platform and this organization coordinate documentation and compatibility; neither is a deployed runtime.
-
-## Start here
-
-- **Review contracts and ownership:** [architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md) and [product boundaries](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md).
-- **Exercise the current alpha, not this coordination repository:** [workspace walkthrough](https://github.com/EA-Agentic/company/blob/develop/docs/WORKSPACE.md) and [public readiness](https://github.com/EA-Agentic/company/blob/develop/docs/PUBLIC_READINESS.md).
-- **Propose a compatibility change:** [integration contracts](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and the canonical issue tracker in Contributing.
-
-## Products
-
-| Product | Responsibility | Status |
-| --- | --- | --- |
-| [Agentic Company](https://github.com/EA-Agentic/company) | Native work, identities, Agents, reviews and evidence | Alpha; see exact candidate |
-| [AI Gateway](https://github.com/EA-Agentic/gateway) | Model, tool and protocol connectivity | Architecture concept |
-| [Security Fabric](https://github.com/EA-Agentic/security-fabric) | Policy, access and security evidence | Architecture concept |
-| [Context Engine](https://github.com/EA-Agentic/context-engine) | Governed context and memory lifecycle | Future concept |
-| [Model Engine](https://github.com/EA-Agentic/model-engine) | Dataset, training, evaluation and serving lifecycle | Future concept |
-
-The historical [Company bootstrap](https://github.com/EA-Agentic/company-bootstrap) is retained for provenance, not a second application. [Company development](https://github.com/EA-Agentic/company/tree/develop) is the authoritative implementation and evidence source.
+[Example request](#architecture) · [Services](#proposed-services) · [Roadmap](#roadmap)
 
 ## Architecture
 
-<img src="assets/architecture.svg" alt="Target ecosystem with optional contracts between Company and the four proposed companion products" width="100%" />
+Consider a request that times out after it leaves the application. Here is how the proposed contract divides responsibility.
 
-The native Company owns work, identities, execution and review. Companions may be independently deployed after qualification. All connections shown are target contracts, not live integrations. Platform coordinates documentation and optional distribution; it does not duplicate execution, identity, policy, context, model lifecycle or domain state. DevOps, CloudOps, DataOps, SecOps and AgentOps remain Workrooms, modules and integrations.
+1. **Company** checks permission and records what the caller asked to do.
+2. **The service** handles the request within that scope and returns a receipt identifying the operation and its outcome.
+3. **The caller** keeps an ambiguous outcome open for reconciliation. A timeout alone cannot justify repeating an action.
 
-See the [architecture](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/ARCHITECTURE.md) and [product ownership boundaries](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md).
+<img src="assets/map.svg" alt="Versioned API · Proposed contract · Consumer · Sends a request · Provider · Owns its data · Evidence · Records outcome · Recovery · Reverts revision" width="100%" />
+
+Each service would own its data. A consumer would use a versioned interface instead of writing to another product’s database.
+
+### What should a receipt tell you?
+
+A reviewer should be able to match the request to its caller, operation, interface version and observed outcome. When a service cannot confirm completion, the caller needs a way to check the destination without replaying the request.
+
+## Proposed services
+
+- [**AI Gateway**](https://github.com/EA-Agentic/gateway) — Which endpoint handled a request, and what came back?
+- [**Security Fabric**](https://github.com/EA-Agentic/security-fabric) — Was the caller still allowed to act when the tool ran?
+- [**Context Engine**](https://github.com/EA-Agentic/context-engine) — Which source informed the answer, and can the reader still access it?
+- [**Model Engine**](https://github.com/EA-Agentic/model-engine) — Which dataset and evaluation produced the model in service?
+
+## When can a service stand alone?
+
+A second client must be able to use it independently. Reviewers should be able to reproduce failures, upgrade one side and restore a compatible version without losing evidence.
 
 ## Roadmap
 
-| Stage | Planned outcome |
-| --- | --- |
-| ECO-00 | Source of truth, public documentation and review |
-| ECO-01 | Stabilize native Company and qualified integration seams |
-| ECO-02 | Security Fabric and Gateway reference contracts |
-| ECO-03 | Context Engine only after native Memory qualification |
-| ECO-04 | Reproducible local Model Engine candidate |
-| ECO-05 | Optional distribution after independent product qualification |
+<img src="assets/plan.svg" alt="ECO-00 — Define product ownership, ECO-01 — Check standalone operation, ECO-02 — Test first service contracts, ECO-03 — Verify context portability, ECO-04 — Verify model provenance, ECO-05 — Test upgrades and rollback" width="100%" />
 
-No stage or feature is accepted by README publication. Follow the [canonical roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) and [Company program ledger](https://github.com/EA-Agentic/company/blob/develop/docs/plan/PROGRAM_ROADMAP.md).
+[Full plan and acceptance criteria](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · Stages depend on verification. Release dates are open.
 
 ## Contributing
 
-Start with the [canonical ecosystem program](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/README.md), [proposed contracts](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and [Company contribution guide](https://github.com/EA-Agentic/company/blob/develop/CONTRIBUTING.md). Use the [canonical issue tracker](https://github.com/EA-Agentic/company/issues) for a scoped proposal with source, ownership, failure cases and verification requirements. Do not expose credentials or private deployment information; use the [canonical security policy](https://github.com/EA-Agentic/company/blob/develop/SECURITY.md) for sensitive reports.
+Propose a compatibility test with an expected result and a rollback path.
 
-No sponsor, funding, partnership or production readiness is asserted. This repository publishes design documentation; a separate source license and implementation release require review.
+[Open an issue](https://github.com/EA-Agentic/company/issues) · [Contributor guide](https://github.com/EA-Agentic/company/blob/develop/CONTRIBUTING.md) · [Private security reports](https://github.com/EA-Agentic/company/blob/develop/SECURITY.md)
 
-[Brand and public presentation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/README.md) · [Public project readiness](https://github.com/EA-Agentic/company/blob/develop/docs/plan/funding/READINESS.md)
+---
+
+[EA Agentic](https://github.com/EA-Agentic) · [Integration contracts](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) · [Earlier overview](https://github.com/EA-Agentic/company/blob/451bb4567b1882a1f7cbc7028f487287c6e0c92b/docs/plan/ecosystem/readmes/platform/README.md)

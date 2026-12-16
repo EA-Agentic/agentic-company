@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="526" viewBox="0 0 680 526" role="img" aria-labelledby="t d">
+<title id="t">Repository provenance</title><desc id="d">Repository provenance. 14 Dec 2026 — Organization bootstrap — Initial namespace record. 15 Dec 2026 — Transfer and preflight — Verified original repository ID. 16 Dec 2026 — Canonical company — Final name confirmed. Historical dates.</desc>
+<rect width="680" height="526" rx="24" fill="#101e2b"/>
+<text x="32" y="55" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#78d2b9" font-weight="700">HISTORICAL RECORD</text>
+<path d="M 46 112 V 233" stroke="#78d2b9" stroke-opacity=".5" stroke-width="4"/>
+<circle cx="46" cy="112" r="11" fill="#78d2b9"/>
+<rect x="70" y="82" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="109" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#78d2b9" font-weight="700">14 Dec 2026</text>
+<text x="90" y="148" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Organization bootstrap</text>
+<text x="90" y="180" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">Initial namespace record</text>
+<path d="M 46 234 V 355" stroke="#78d2b9" stroke-opacity=".5" stroke-width="4"/>
+<circle cx="46" cy="234" r="11" fill="#78d2b9"/>
+<rect x="70" y="204" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="231" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#78d2b9" font-weight="700">15 Dec 2026</text>
+<text x="90" y="270" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Transfer and preflight</text>
+<text x="90" y="302" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">Verified original repository ID</text>
+<circle cx="46" cy="356" r="11" fill="#78d2b9"/>
+<rect x="70" y="326" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#78d2b9" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="353" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#78d2b9" font-weight="700">16 Dec 2026</text>
+<text x="90" y="392" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Canonical company</text>
+<text x="90" y="424" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">Final name confirmed</text>
+<text x="340" y="500" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#adc3ce" font-weight="400">Historical dates only</text>
+</svg>

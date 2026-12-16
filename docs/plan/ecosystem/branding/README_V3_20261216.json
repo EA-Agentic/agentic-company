@@ -1,0 +1,680 @@
+{
+  "date": "2026-12-16",
+  "program": "BRAND-08 README v3",
+  "baseline": "0b5b5775a8d99c8b029c4cde6a0beedbba2ef4c1",
+  "prior_revision": "451bb4567b1882a1f7cbc7028f487287c6e0c92b",
+  "requested": "Redesign all eight public README surfaces, improve graphics and architecture, add visual roadmaps. Use actual phase IDs and dated plan snapshot; no unapproved release dates.",
+  "assets": [
+    {
+      "slug": "organization",
+      "kind": "hero",
+      "sha256": "d4f6464dbd57dda832806ec15087e873650ff79893bf85cdfaa7b1cfe3377ea4",
+      "git_blob": "b9ba26e79be4b8887df81cb0b1bfb6cecc32811b",
+      "path": "docs/plan/ecosystem/readmes/organization/assets/readme-v3-hero.svg"
+    },
+    {
+      "slug": "organization",
+      "kind": "architecture",
+      "sha256": "b80ea3b5448639b01a4a1d43adf69483b502253987735b8aa49612e8c5af92ce",
+      "git_blob": "e00b87457b994b7cef4b7136834d6db757dc8135",
+      "path": "docs/plan/ecosystem/readmes/organization/assets/readme-v3-architecture.svg"
+    },
+    {
+      "slug": "platform",
+      "kind": "hero",
+      "sha256": "9441c5d9ecd97e555226da81c9afa5a5067728095b0ba1d247a275dffe08a6f9",
+      "git_blob": "6a6e7f47e73ab492b09be381443787705dc43586",
+      "path": "docs/plan/ecosystem/readmes/platform/assets/readme-v3-hero.svg"
+    },
+    {
+      "slug": "platform",
+      "kind": "architecture",
+      "sha256": "b80ea3b5448639b01a4a1d43adf69483b502253987735b8aa49612e8c5af92ce",
+      "git_blob": "e00b87457b994b7cef4b7136834d6db757dc8135",
+      "path": "docs/plan/ecosystem/readmes/platform/assets/readme-v3-architecture.svg"
+    },
+    {
+      "slug": "active-company",
+      "kind": "hero",
+      "sha256": "a1b1b945d08a65f8521e3aaabe7fad236fc44aefc978dbbe0f46de11de86be92",
+      "git_blob": "f301f2638b7388ae0742a422b6887a5f342ffd9b",
+      "path": "docs/assets/readme-v3-hero.svg"
+    },
+    {
+      "slug": "active-company",
+      "kind": "architecture",
+      "sha256": "a19d9ea6f58160e234f55587722a2bc36c40040014614f42ed05c23f26d95807",
+      "git_blob": "fe739bb0f7f399af2d493e42dd2d1fecb34f1dd6",
+      "path": "docs/assets/readme-v3-architecture.svg"
+    },
+    {
+      "slug": "gateway",
+      "kind": "hero",
+      "sha256": "9aaee0a8c791fee182ec5badd7756bb7a17bdc3f5b299734c8e0fd19161d8148",
+      "git_blob": "2701e6b20695325d409e85dc2d5d9f80dd45348b",
+      "path": "docs/plan/ecosystem/readmes/gateway/assets/readme-v3-hero.svg"
+    },
+    {
+      "slug": "gateway",
+      "kind": "architecture",
+      "sha256": "9729795275dfe68e259cb4c189cd559c84f7d11c7fe617158da20b2baf017ddb",
+      "git_blob": "17f9cfdf9df4de5e1e4542854247514303418cfe",
+      "path": "docs/plan/ecosystem/readmes/gateway/assets/readme-v3-architecture.svg"
+    },
+    {
+      "slug": "security-fabric",
+      "kind": "hero",
+      "sha256": "8990a26f6510d9282439539e6e6c98b8660f66ebbddb9ec426493e3277fd1828",
+      "git_blob": "a440cc67a287f5a4101cd1468f8c7f9dca9552f1",
+      "path": "docs/plan/ecosystem/readmes/security-fabric/assets/readme-v3-hero.svg"
+    },
+    {
+      "slug": "security-fabric",
+      "kind": "architecture",
+      "sha256": "a551ebf2392babb607bd59e9f1e0fc52de3bfa195838ee5a97ab14816ba503fe",
+      "git_blob": "5601f59f4adab2bab4bd4e07cb9d292ef5947a65",
+      "path": "docs/plan/ecosystem/readmes/security-fabric/assets/readme-v3-architecture.svg"
+    },
+    {
+      "slug": "context-engine",
+      "kind": "hero",
+      "sha256": "66b26275c8e2f5b778035d8865b01c3b402a7ea8260ce5584de0422acd50c9a5",
+      "git_blob": "4a07f54fcd5661b973350146626ecc21378a90c8",
+      "path": "docs/plan/ecosystem/readmes/context-engine/assets/readme-v3-hero.svg"
+    },
+    {
+      "slug": "context-engine",
+      "kind": "architecture",
+      "sha256": "a002b19e750279691eb779a298bffa5ec0dfacc8565fbcb74ecc7ae7131170c3",
+      "git_blob": "fb8b8f7729228f7e591c6bf40c1dec3e91bf96fe",
+      "path": "docs/plan/ecosystem/readmes/context-engine/assets/readme-v3-architecture.svg"
+    },
+    {
+      "slug": "model-engine",
+      "kind": "hero",
+      "sha256": "9009720e4c22abbca96c0ff86e11b6d2189cefc501faf4c2d7b9c87cf0f533fb",
+      "git_blob": "248699510c6860938022936b40f1916a41814a40",
+      "path": "docs/plan/ecosystem/readmes/model-engine/assets/readme-v3-hero.svg"
+    },
+    {
+      "slug": "model-engine",
+      "kind": "architecture",
+      "sha256": "dfb9c03f928abc15c5da4fd9a799371561ba2ff2e0c308fb45a46cf06dd82873",
+      "git_blob": "1bdc87bdc6fa49aad9a2a1f21f261d5945b60494",
+      "path": "docs/plan/ecosystem/readmes/model-engine/assets/readme-v3-architecture.svg"
+    },
+    {
+      "slug": "company",
+      "kind": "hero",
+      "sha256": "295d00c488cdb1b2f39a04ad5bc9cccf3be85e88875ea7484e6087bd6e69b5d4",
+      "git_blob": "922eb39fa831e920c393ab5aead57daef2163440",
+      "path": "docs/plan/ecosystem/readmes/company/assets/readme-v3-hero.svg"
+    },
+    {
+      "slug": "company",
+      "kind": "architecture",
+      "sha256": "21cca628c39cc0cd30c0018add653f4678ba7de9063b260069deb66574029c16",
+      "git_blob": "0c8caced5c5d38a0d917490cb07efc2cf2225290",
+      "path": "docs/plan/ecosystem/readmes/company/assets/readme-v3-architecture.svg"
+    },
+    {
+      "slug": "organization",
+      "kind": "roadmap",
+      "sha256": "691d0f3194540786b45acaa75f1e281ab7ba77875668967fe4c8cfd145f8abc1",
+      "git_blob": "1ce4ac4d7d4e6a57173c105466b94e7290b69f74",
+      "path": "docs/plan/ecosystem/readmes/organization/assets/readme-v3-roadmap.svg"
+    },
+    {
+      "slug": "platform",
+      "kind": "roadmap",
+      "sha256": "8ab8e6b804a9c67ef67da6a3640f0d66a069164bf94a599de618037a54a22602",
+      "git_blob": "37ea9648b8170d1a402506bed3f0755bfd85c173",
+      "path": "docs/plan/ecosystem/readmes/platform/assets/readme-v3-roadmap.svg"
+    },
+    {
+      "slug": "active-company",
+      "kind": "roadmap",
+      "sha256": "5d0c3f2ac01c371a66ccefcee75d15a23583e44a82950a9863ee7b84923e7210",
+      "git_blob": "164c94a73505b8c56832bcf1cbc835becb5180ee",
+      "path": "docs/assets/readme-v3-roadmap.svg"
+    },
+    {
+      "slug": "gateway",
+      "kind": "roadmap",
+      "sha256": "014eb3f87185a0456e2935d8aed2bc4511ae033d175559110aa9557ce8deecf2",
+      "git_blob": "40cc4f18362e38578eeb9d8200d9f45bfb97d6ff",
+      "path": "docs/plan/ecosystem/readmes/gateway/assets/readme-v3-roadmap.svg"
+    },
+    {
+      "slug": "security-fabric",
+      "kind": "roadmap",
+      "sha256": "1ca98aca530e282ab44557017667afc086b767615b886822811a9ef0039ed464",
+      "git_blob": "4807b953e38882fe474019ada95f0ea1ec637161",
+      "path": "docs/plan/ecosystem/readmes/security-fabric/assets/readme-v3-roadmap.svg"
+    },
+    {
+      "slug": "context-engine",
+      "kind": "roadmap",
+      "sha256": "ccfbfc972047d7910eb81509d6f241f793bcc96d9cfabffaad488fa3e4cbf01f",
+      "git_blob": "60ab2166c77e22c8457815db9c77de0640f78630",
+      "path": "docs/plan/ecosystem/readmes/context-engine/assets/readme-v3-roadmap.svg"
+    },
+    {
+      "slug": "model-engine",
+      "kind": "roadmap",
+      "sha256": "4d316b1ed99d0b6ee2e8477da2648ec39036eb6850fc88b21b8b6f2219999c80",
+      "git_blob": "706cc3fcf0e924a76ed048b06d30bd7fa613471b",
+      "path": "docs/plan/ecosystem/readmes/model-engine/assets/readme-v3-roadmap.svg"
+    },
+    {
+      "slug": "company",
+      "kind": "roadmap",
+      "sha256": "3c6a48403a9f8060c52e9387d95ad70ffd38a667c67f906c7dee1916d07b9894",
+      "git_blob": "de200397c833bd3a794e8ee7e63cd4d2a45c20da",
+      "path": "docs/plan/ecosystem/readmes/company/assets/readme-v3-roadmap.svg"
+    },
+    {
+      "slug": "organization",
+      "kind": "contracts",
+      "sha256": "1aea2a86b68014a509b0650f83b426c648656cd98e41d494d82652eb3482dedc",
+      "git_blob": "3da512791ad356f418fae9adab7674d6ed528574",
+      "path": "docs/plan/ecosystem/readmes/organization/assets/readme-v3-contracts.svg"
+    },
+    {
+      "slug": "platform",
+      "kind": "contracts",
+      "sha256": "1aea2a86b68014a509b0650f83b426c648656cd98e41d494d82652eb3482dedc",
+      "git_blob": "3da512791ad356f418fae9adab7674d6ed528574",
+      "path": "docs/plan/ecosystem/readmes/platform/assets/readme-v3-contracts.svg"
+    },
+    {
+      "slug": "active-company",
+      "kind": "runtime",
+      "sha256": "d56931c68aa2c3fe900ef73d80d0b195fdb4a877b1846dbeb5152d2e0fae37c1",
+      "git_blob": "c94516c745e2565a89e8adea87a627eac858ce3a",
+      "path": "docs/assets/readme-v3-runtime.svg"
+    },
+    {
+      "slug": "active-company",
+      "kind": "workrooms",
+      "sha256": "e03a5488f2e7d5b2aee42c6164710c2089f9627af529801037c4edec39b5089a",
+      "git_blob": "3f1b3fb6ff233bd67f4a46d0ba43f6a77dc00c40",
+      "path": "docs/assets/readme-v3-workrooms.svg"
+    }
+  ],
+  "local_file_links": [
+    {
+      "surface": "Company develop",
+      "path": "LICENSE",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/PUBLIC_READINESS.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/DEPLOYMENT.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/WORKSPACE.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/assets/workshop-mobile.webp",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/assets/workshop-demo.mp4",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/MODEL_CONNECTIONS.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/FEATURES.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/ARCHITECTURE.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/MCP_CATALOG.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/MCP_READ_OPERATION.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/OPERATIONS.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "SECURITY.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "AGENTS.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "CHANGELOG.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/RELEASING.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "CONTRIBUTING.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "NOTICE",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/assets/readme-v3-hero.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/assets/workshop-board.webp",
+      "status": "existing"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/assets/readme-v3-runtime.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/assets/readme-v3-architecture.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/assets/readme-v3-workrooms.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "Company develop",
+      "path": "docs/assets/readme-v3-roadmap.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "Company main",
+      "path": "LICENSE",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/PUBLIC_READINESS.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/DEPLOYMENT.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/WORKSPACE.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/assets/workshop-mobile.webp",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/assets/workshop-demo.mp4",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/MODEL_CONNECTIONS.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/FEATURES.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/ARCHITECTURE.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/MCP_CATALOG.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/OPERATIONS.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "SECURITY.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "AGENTS.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "CHANGELOG.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/RELEASING.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "CONTRIBUTING.md",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "NOTICE",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/assets/readme-v3-hero.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/assets/workshop-board.webp",
+      "status": "existing"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/assets/readme-v3-runtime.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/assets/readme-v3-architecture.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/assets/readme-v3-workrooms.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "Company main",
+      "path": "docs/assets/readme-v3-roadmap.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "organization",
+      "path": "assets/readme-v3-hero.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "organization",
+      "path": "assets/readme-v3-architecture.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "organization",
+      "path": "assets/readme-v3-contracts.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "organization",
+      "path": "assets/readme-v3-roadmap.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "platform",
+      "path": "assets/readme-v3-hero.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "platform",
+      "path": "assets/readme-v3-contracts.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "platform",
+      "path": "assets/readme-v3-architecture.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "platform",
+      "path": "assets/readme-v3-roadmap.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "gateway",
+      "path": "assets/readme-v3-hero.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "gateway",
+      "path": "assets/readme-v3-architecture.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "gateway",
+      "path": "assets/readme-v3-roadmap.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "security-fabric",
+      "path": "assets/readme-v3-hero.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "security-fabric",
+      "path": "assets/readme-v3-architecture.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "security-fabric",
+      "path": "assets/readme-v3-roadmap.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "context-engine",
+      "path": "assets/readme-v3-hero.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "context-engine",
+      "path": "assets/readme-v3-architecture.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "context-engine",
+      "path": "assets/readme-v3-roadmap.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "model-engine",
+      "path": "assets/readme-v3-hero.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "model-engine",
+      "path": "assets/readme-v3-architecture.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "model-engine",
+      "path": "assets/readme-v3-roadmap.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "company",
+      "path": "assets/architecture.svg",
+      "status": "existing"
+    },
+    {
+      "surface": "company",
+      "path": "assets/readme-v3-hero.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "company",
+      "path": "assets/readme-v3-architecture.svg",
+      "status": "new source"
+    },
+    {
+      "surface": "company",
+      "path": "assets/readme-v3-roadmap.svg",
+      "status": "new source"
+    }
+  ],
+  "canonical_links": [
+    "docs/WORKSPACE.md",
+    "docs/PUBLIC_READINESS.md",
+    "docs/plan/ecosystem/branding/ATLAS.md",
+    "docs/plan/ecosystem/branding/FEATURE_ILLUSTRATIONS.md",
+    "docs/plan/ecosystem/PRODUCT_BOUNDARIES.md",
+    "docs/plan/funding/READINESS.md",
+    "docs/plan/ecosystem/SEPARATION_ROADMAP.md",
+    "CONTRIBUTING.md",
+    "docs/plan/ecosystem/INTEGRATION_CONTRACTS.md",
+    "SECURITY.md",
+    "docs/plan/ecosystem/ARCHITECTURE.md",
+    "docs/MCP_READ_OPERATION.md",
+    "docs/plan/ecosystem/research/REFERENCE_ENGINES.md",
+    "docs/plan/master/GOVERNANCE.md",
+    "docs/plan/memory/README.md",
+    "docs/plan/ecosystem/INTEGRATION_RECORD.md",
+    "docs/FEATURES.md",
+    "docs/ARCHITECTURE.md",
+    "docs/plan/ecosystem/README.md",
+    "docs/plan/EXECUTION_ASSURANCE.md",
+    "docs/plan/master/WORKROOMS.md",
+    "docs/plan/PROGRAM_ROADMAP.md",
+    "docs/plan/master/ROADMAP.md",
+    "docs/plan/ecosystem/branding/POSITIONING.md"
+  ],
+  "local_nav_anchors": [
+    {
+      "surface": "Company develop",
+      "anchors": [
+        "quickstart",
+        "capabilities",
+        "architecture",
+        "roadmap"
+      ]
+    },
+    {
+      "surface": "Company main",
+      "anchors": [
+        "quickstart",
+        "capabilities",
+        "architecture",
+        "roadmap"
+      ]
+    },
+    {
+      "surface": "organization",
+      "anchors": [
+        "start-here",
+        "architecture",
+        "roadmap",
+        "contributing"
+      ]
+    },
+    {
+      "surface": "platform",
+      "anchors": [
+        "start-here",
+        "architecture",
+        "roadmap",
+        "contributing"
+      ]
+    },
+    {
+      "surface": "gateway",
+      "anchors": [
+        "start-here",
+        "architecture",
+        "roadmap",
+        "contributing"
+      ]
+    },
+    {
+      "surface": "security-fabric",
+      "anchors": [
+        "start-here",
+        "architecture",
+        "roadmap",
+        "contributing"
+      ]
+    },
+    {
+      "surface": "context-engine",
+      "anchors": [
+        "start-here",
+        "architecture",
+        "roadmap",
+        "contributing"
+      ]
+    },
+    {
+      "surface": "model-engine",
+      "anchors": [
+        "start-here",
+        "architecture",
+        "roadmap",
+        "contributing"
+      ]
+    },
+    {
+      "surface": "company",
+      "anchors": [
+        "timeline",
+        "current-references"
+      ]
+    }
+  ],
+  "main_source": "docs/plan/ecosystem/readmes/company-public-v3.json",
+  "validation": {
+    "xml": "28/28",
+    "render_900px": "28/28",
+    "render_320px": "28/28",
+    "mobile_contact_sheets": "inspected",
+    "markdown_tables": "0",
+    "browser_exact_destination": "pending publication",
+    "desktop_mobile_light_dark_independent_review": "pending",
+    "release_dates": "TBD; historical transfer dates only"
+  }
+}

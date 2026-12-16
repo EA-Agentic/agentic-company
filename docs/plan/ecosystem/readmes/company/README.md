@@ -1,33 +1,27 @@
-<div align="center">
+<img src="assets/cover.jpg" alt="Company Bootstrap · archive" width="100%" />
 
-<img src="assets/hero.svg" alt="Agentic Company historical bootstrap — canonical source at EA-Agentic/company" width="100%" />
+# Where development moved
 
-[Canonical application](https://github.com/EA-Agentic/company) · [Active development](https://github.com/EA-Agentic/company/tree/develop) · [Transfer record](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_RECORD.md)
+**Looking for the app?** [Open Agentic Company](https://github.com/EA-Agentic/company) or [start on develop](https://github.com/EA-Agentic/company/tree/develop).
 
-</div>
+This repository preserves the original organization setup. The application moved with its Git history and retained repository ID `1476040642`. Use the canonical repository for new branches and issues.
 
-# Agentic Company — historical bootstrap
+## Check your checkout
 
-> **Archive of the original organization bootstrap.** The original GitHub repository was transferred into [EA-Agentic/company](https://github.com/EA-Agentic/company), retaining ID `1476040642` and history. This repository is not a mirror, separate runtime, release or implementation backlog.
+Run `git remote get-url origin` in your local checkout. The active application is [EA-Agentic/company](https://github.com/EA-Agentic/company). If your remote points to `company-bootstrap`, you have the historical project. Keep any local work and clone the active repository separately.
 
-Use the canonical repository for current development, documentation, issues, security reporting and licensing. The architecture below records the earlier design direction only.
+## Timeline
 
-## Historical architecture
+<img src="assets/plan.svg" alt="14 DEC — Organization record, 15 DEC — Transfer verified, 16 DEC — Canonical name confirmed" width="100%" />
 
-<img src="assets/architecture.svg" alt="Historical conceptual architecture, not current runtime evidence" width="100%" />
-
-The native Company owns work and Agent identity, grants, budget, approvals, cancellation and receipts. Workrooms compose experiences, never grant permissions. Optional companions are independently qualified; consult the live canonical plans rather than treating this archived view as current acceptance.
+See [the integration record](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_RECORD.md) and the [original bootstrap README](https://github.com/EA-Agentic/company-bootstrap/blob/7a3be280d87c27f230a07d3be7b7cc1be933f170/README.md).
 
 ## Current references
 
-- [Canonical Company](https://github.com/EA-Agentic/company)
-- [Capability inventory](https://github.com/EA-Agentic/company/blob/develop/docs/FEATURES.md)
-- [Native architecture](https://github.com/EA-Agentic/company/blob/develop/docs/ARCHITECTURE.md)
-- [Ecosystem roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/README.md)
-- [Architecture atlas and target boundaries](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
-- [Public readiness of the active alpha](https://github.com/EA-Agentic/company/blob/develop/docs/PUBLIC_READINESS.md)
-- [Transfer history](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_RECORD.md)
+- [Public readiness](https://github.com/EA-Agentic/company/blob/develop/docs/PUBLIC_READINESS.md) and [capability inventory](https://github.com/EA-Agentic/company/blob/develop/docs/FEATURES.md).
+- [Native architecture](https://github.com/EA-Agentic/company/blob/develop/docs/ARCHITECTURE.md) and [ecosystem atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md).
+- [Canonical roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/README.md).
 
-## Provenance
+[View the original architecture in the archive](assets/architecture.svg). For contributions or security reports, use [EA-Agentic/company](https://github.com/EA-Agentic/company). No separate source license, release, funding or adoption is asserted.
 
-Original bootstrap materials remain in Git history, including the [original published README](https://github.com/EA-Agentic/company-bootstrap/blob/7a3be280d87c27f230a07d3be7b7cc1be933f170/README.md) and its historical diagrams. No separate source license, release, funding or adoption is asserted here. For actual contributions, use [EA-Agentic/company](https://github.com/EA-Agentic/company).
+[EA Agentic](https://github.com/EA-Agentic) · [Canonical roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · [Previous detailed README](https://github.com/EA-Agentic/company/blob/451bb4567b1882a1f7cbc7028f487287c6e0c92b/docs/plan/ecosystem/readmes/company/README.md)

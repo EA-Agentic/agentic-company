@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="526" viewBox="0 0 680 526" role="img" aria-labelledby="t d">
+<title id="t">Gateway • ECO-02</title><desc id="d">Gateway • ECO-02. 01 — Assess engines — Freeze transport contracts. 02 — Qualify bounded reads — Model endpoint and MCP. 03 — Extend on evidence — A2A and routing gates. Plan snapshot 16 December 2026; no committed release dates. Gate-dependent sequence.</desc>
+<rect width="680" height="526" rx="24" fill="#101e2b"/>
+<text x="32" y="55" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#76bce0" font-weight="700">PLAN • 16 DEC 2026</text>
+<path d="M 46 112 V 233" stroke="#76bce0" stroke-opacity=".5" stroke-width="4"/>
+<circle cx="46" cy="112" r="11" fill="#76bce0"/>
+<rect x="70" y="82" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#76bce0" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="109" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#76bce0" font-weight="700">01</text>
+<text x="90" y="148" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Assess engines</text>
+<text x="90" y="180" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">Freeze transport contracts</text>
+<path d="M 46 234 V 355" stroke="#76bce0" stroke-opacity=".5" stroke-width="4"/>
+<circle cx="46" cy="234" r="11" fill="#76bce0"/>
+<rect x="70" y="204" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#76bce0" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="231" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#76bce0" font-weight="700">02</text>
+<text x="90" y="270" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Qualify bounded reads</text>
+<text x="90" y="302" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">Model endpoint and MCP</text>
+<circle cx="46" cy="356" r="11" fill="#76bce0"/>
+<rect x="70" y="326" width="580" height="111" rx="14" fill="#1c2e3b" stroke="#76bce0" stroke-opacity=".48" stroke-width="2"/>
+<text x="90" y="353" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#76bce0" font-weight="700">03</text>
+<text x="90" y="392" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#edf5f5" font-weight="700">Extend on evidence</text>
+<text x="90" y="424" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#b9ccd4" font-weight="400">A2A and routing gates</text>
+<text x="340" y="500" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#adc3ce" font-weight="400">Gate-dependent • release dates TBD</text>
+</svg>

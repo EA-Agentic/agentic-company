@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="680" viewBox="0 0 680 680" role="img" aria-labelledby="t d">
+<title id="t">Context Engine overview</title><desc id="d">FUTURE • NOT A RUNTIME. Read scoped sources: Versions and origin rights; Build context: Provenance and retrieval; Reauthorize use: Retention and deletion. Memory grants no access.</desc>
+<rect width="680" height="680" rx="24" fill="#101e2b"/>
+<text x="33" y="60" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="28" fill="#c1a8e7" font-weight="700">FUTURE • NOT A RUNTIME</text>
+<rect x="30" y="83" width="620" height="133" rx="18" fill="#1c2e3b" stroke="#c1a8e7" stroke-opacity=".65" stroke-width="2"/>
+<rect x="30" y="83" width="8" height="133" rx="4" fill="#c1a8e7"/>
+<text x="58" y="136" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="41" fill="#edf5f5" font-weight="700">Read scoped sources</text>
+<text x="58" y="182" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#b9ccd4" font-weight="400">Versions and origin rights</text>
+<path d="M 340 221 V 243 M 332 235 L 340 244 L 348 235" fill="none" stroke="#c1a8e7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="250" width="620" height="133" rx="18" fill="#1c2e3b" stroke="#c1a8e7" stroke-opacity=".65" stroke-width="2"/>
+<rect x="30" y="250" width="8" height="133" rx="4" fill="#c1a8e7"/>
+<text x="58" y="303" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="41" fill="#edf5f5" font-weight="700">Build context</text>
+<text x="58" y="349" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#b9ccd4" font-weight="400">Provenance and retrieval</text>
+<path d="M 340 388 V 410 M 332 402 L 340 411 L 348 402" fill="none" stroke="#c1a8e7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="417" width="620" height="133" rx="18" fill="#1c2e3b" stroke="#c1a8e7" stroke-opacity=".65" stroke-width="2"/>
+<rect x="30" y="417" width="8" height="133" rx="4" fill="#c1a8e7"/>
+<text x="58" y="470" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="41" fill="#edf5f5" font-weight="700">Reauthorize use</text>
+<text x="58" y="516" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#b9ccd4" font-weight="400">Retention and deletion</text>
+<rect x="30" y="577" width="620" height="75" rx="14" fill="#20363e"/>
+<text x="340" y="625" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="31" fill="#c1a8e7" font-weight="700">Memory grants no access.</text>
+</svg>
