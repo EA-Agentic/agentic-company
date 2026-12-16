@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="346" viewBox="0 0 720 346"><title>Security Fabric · 16 DEC 2026   /   PLAN</title><rect width="720" height="346" fill="#0B1628" rx="16"/>
+<text x="32" y="50" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700">16 DEC 2026   /   PLAN</text>
+<path d="M32 71H688" stroke="#304462"/><circle cx="47" cy="107" r="8" fill="#FF803E"/>
+<text x="74" y="117" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">01</text>
+<text x="216" y="117" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Map native permissions</text>
+<path d="M32 149H688" stroke="#304462"/><circle cx="47" cy="185" r="8" fill="#FF803E"/>
+<path d="M47 116v60" stroke="#FF803E" stroke-width="3"/>
+<text x="74" y="195" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">02</text>
+<text x="216" y="195" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Test two policy consumers</text>
+<path d="M32 227H688" stroke="#304462"/><circle cx="47" cy="263" r="8" fill="#FF803E"/>
+<path d="M47 194v60" stroke="#FF803E" stroke-width="3"/>
+<text x="74" y="273" text-anchor="start" fill="#AAC5F9" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700">03</text>
+<text x="216" y="273" text-anchor="start" fill="#F6FAFF" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700">Verify revocation and outages</text>
+</svg>

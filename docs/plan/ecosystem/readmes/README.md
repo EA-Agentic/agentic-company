@@ -18,4 +18,14 @@ The 2026-12-15 provider-neutral presentation packet updates source templates and
 
 See the [BRAND-08 public publication audit and handoff](../branding/BRAND_08_PUBLICATION_20261216.md) for the approved metadata, exact existing public source hashes, publication and independent verification gates.
 
-The [mobile-first README v3 design and publication receipt](../branding/README_V3_20261216.md) supersedes the older presentation layout without changing product status. Copy all new readme-v3 SVGs only after canonical merge; the Company public main candidate is recorded separately in `company-public-v3.json`.
+## README v4 · 16 December 2026
+
+Use the templates above and the root Company README for review. The previous [v3 packet](../branding/README_V3_20261216.md) is historical. Its publication instructions and `company-public-v3.json` are superseded.
+
+After canonical review and merge, publish each template with its own `assets/cover.jpg`, `assets/map.svg` and `assets/plan.svg`. The archive only needs the cover and timeline. Preserve existing legacy assets and provenance. Use `company-public-v4.json` for the separate Company main documentation PR. Check the baseline and existing paths before applying. Never copy develop runtime changes to main for this purpose.
+
+The owner requested fresh art direction and copy across all eight surfaces. The covers use AI-generated industrial illustrations with typeset titles. The diagrams encode design relationships, not live service connections. The workshop screenshot is an existing sample. The plan dates identify the snapshot, not delivery commitments.
+
+### Codex verification
+
+Check the docs build and existing workflows, internal links, portable paths and the rendered GitHub READMEs at narrow and desktop widths in both themes. Confirm that the public branch keeps its own quickstart, that the profile assets resolve from profile/assets, and that no proposal appears installable. Record exact published revisions in the integration record only after destination review and merge. No runtime, license, milestone or acceptance changes.

@@ -1,26 +1,16 @@
-<div align="center">
-
-<img src="assets/readme-v3-hero.svg" alt="Company Bootstrap — historical record" width="100%" />
-
-[Canonical Company](https://github.com/EA-Agentic/company) · [Timeline](#timeline) · [Current references](#current-references)
-
-</div>
+<img src="assets/cover.jpg" alt="Company Bootstrap · archive" width="100%" />
 
 # Where development moved
 
-> **Historical documentation, not a second application.** The original repository transferred into [EA-Agentic/company](https://github.com/EA-Agentic/company), retaining repository ID `1476040642` and Git history.
+**Looking for the app?** [Open Agentic Company](https://github.com/EA-Agentic/company) or [start on develop](https://github.com/EA-Agentic/company/tree/develop).
 
-[Open the active application](https://github.com/EA-Agentic/company) · [Active development](https://github.com/EA-Agentic/company/tree/develop)
-
-<p align="center"><img src="assets/readme-v3-architecture.svg" alt="Original bootstrap, repository transfer and canonical Company application" width="540" /></p>
-
+This repository preserves the original organization setup. The application moved with its Git history and retained repository ID `1476040642`. Use the canonical repository for new branches and issues.
 
 ## Timeline
 
-<p align="center"><img src="assets/readme-v3-roadmap.svg" alt="Historical organization record on 14 December, verified transfer on 15 December, canonical Company name on 16 December 2026" width="540" /></p>
+<img src="assets/plan.svg" alt="14 DEC — Organization record, 15 DEC — Transfer verified, 16 DEC — Canonical name confirmed" width="100%" />
 
-
-This is transfer provenance, not a release roadmap. See [the integration record](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_RECORD.md) and the [original bootstrap README](https://github.com/EA-Agentic/company-bootstrap/blob/7a3be280d87c27f230a07d3be7b7cc1be933f170/README.md).
+See [the integration record](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_RECORD.md) and the [original bootstrap README](https://github.com/EA-Agentic/company-bootstrap/blob/7a3be280d87c27f230a07d3be7b7cc1be933f170/README.md).
 
 ## Current references
 

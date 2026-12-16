@@ -1,55 +1,52 @@
-<div align="center">
+<img src="assets/cover.jpg" alt="AI Gateway · proposal" width="100%" />
 
-<img src="assets/readme-v3-hero.svg" alt="AI Gateway" width="100%" />
+# Trace a request across endpoints
 
-[Start here](#start-here) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
+Route model requests and tool calls through one interface while each application controls what its agents can do.
 
-</div>
+**AI Gateway · Design proposal** · This repository has no installable service yet. [Explore the working Company alpha](https://github.com/EA-Agentic/company/tree/develop).
 
-# Connect models, tools and agents
+## A request timed out. Did it run?
 
-A proposed transport boundary for configurable model endpoints, MCP tools and future A2A adapters. Keep execution authority in the consuming application.
+A support assistant requests a read from an approved MCP server. The connection drops after the request leaves the client. A useful trace would identify the route revision, the endpoint and whether any reply arrived.
 
-> **Architecture concept.** No installable runtime, published release or verified integration. Current Company capabilities belong to the [canonical alpha](https://github.com/EA-Agentic/company).
-
-## Start here
-
-- [Native bounded MCP read](https://github.com/EA-Agentic/company/blob/develop/docs/MCP_READ_OPERATION.md)
-- [Reference engine evaluation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/research/REFERENCE_ENGINES.md)
-- [Full architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
+If the gateway cannot confirm delivery, it should record the outcome as unknown. The caller can investigate before deciding whether a retry is safe.
 
 ## Architecture
 
-<p align="center"><img src="assets/readme-v3-architecture.svg" alt="Target path: model/tool endpoints, versioned route selection and transport receipts" width="540" /></p>
-
-**Proposed capabilities**
+<img src="assets/map.svg" alt="AI Gateway · Route revision · Application · Grants scope · Model endpoint · Inference · MCP endpoint · Scoped read · Receipt · Route + outcome" width="100%" />
 
 - **Models:** versioned endpoints, streaming, route profiles, quotas and usage.
 - **Tools and protocols:** scoped catalog, capability negotiation and target LLM/MCP/A2A adapters.
 - **Evidence:** correlated transport receipts, timeout and unknown-outcome handling.
 
-**Owns:** Endpoints, route/profile revisions, capability catalogs, key references and transport receipts.
+## What would prove it works?
 
-**Does not own:** Application grants, business state, identity or final effect authority. Routing is not authorization.
-
-Versioned API/event contracts, scoped service identities, tested failure behavior and independent deployment are prerequisites. No shared writable database.
-
-**Reference candidates, not integrations:** [LiteLLM](https://github.com/BerriAI/litellm), [IBM ContextForge](https://github.com/IBM/mcp-context-forge) and [agentgateway](https://agentgateway.dev/). Evaluate pinned versions, licensing, fit and failure behavior before reuse.
+Pin a model endpoint and a scoped MCP read. Repeat both from Company and a second client. Compare receipts for success, timeout and quota refusal.
 
 ## Roadmap
 
-<p align="center"><img src="assets/readme-v3-roadmap.svg" alt="AI Gateway concept stages dated 16 December 2026; release dates TBD" width="540" /></p>
+<img src="assets/plan.svg" alt="01 — Compare routing engines, 02 — Test a model and MCP read, 03 — Evaluate A2A support" width="100%" />
 
-**Plan snapshot: 16 December 2026.** Assess engines and freeze contracts; qualify one model endpoint and scoped MCP read; add A2A/routing only after conformance.
+[Full plan and acceptance criteria](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · Stages depend on verification. Release dates are open.
 
-**Qualification and rollback:** Independent client + Company consumer, pinned model and MCP read, timeout/unknown/retry, quota and isolation receipts. Roll back compatible route revisions and drain; ambiguous sends remain unknown.
+<details>
+<summary>Design notes and technologies under consideration</summary>
+
+- [Native bounded MCP read](https://github.com/EA-Agentic/company/blob/develop/docs/MCP_READ_OPERATION.md)
+- [Reference engine evaluation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/research/REFERENCE_ENGINES.md)
+- [Full architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
+
+Candidates for comparison include [LiteLLM](https://github.com/BerriAI/litellm), [IBM ContextForge](https://github.com/IBM/mcp-context-forge) and [agentgateway](https://agentgateway.dev/). No integration or license choice is implied.
+
+</details>
 
 ## Contributing
 
-- **Report a reproducible issue or propose a contract:** [Company issues](https://github.com/EA-Agentic/company/issues) and [contribution guide](https://github.com/EA-Agentic/company/blob/develop/CONTRIBUTING.md).
-- **Review integration boundaries:** [contract specifications](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and [product ownership](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md).
-- **Report sensitive issues privately:** [security policy](https://github.com/EA-Agentic/company/blob/develop/SECURITY.md).
+Share a timeout trace with credentials removed and describe which outcome you could verify.
 
-No partnership, funding or production readiness is asserted. Concept documentation has no separately approved source license or implementation release.
+[Open an issue](https://github.com/EA-Agentic/company/issues) · [Contributor guide](https://github.com/EA-Agentic/company/blob/develop/CONTRIBUTING.md) · [Private security reports](https://github.com/EA-Agentic/company/blob/develop/SECURITY.md)
 
-[EA Agentic](https://github.com/EA-Agentic) · [Canonical roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · [Previous detailed README](https://github.com/EA-Agentic/company/blob/451bb4567b1882a1f7cbc7028f487287c6e0c92b/docs/plan/ecosystem/readmes/gateway/README.md)
+---
+
+[EA Agentic](https://github.com/EA-Agentic) · [Integration contracts](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) · [Earlier overview](https://github.com/EA-Agentic/company/blob/451bb4567b1882a1f7cbc7028f487287c6e0c92b/docs/plan/ecosystem/readmes/gateway/README.md)

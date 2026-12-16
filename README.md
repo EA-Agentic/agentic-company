@@ -1,28 +1,28 @@
-<div align="center">
+<img src="docs/assets/cover.jpg" alt="Agentic Company · local alpha" width="100%" />
 
-<img src="docs/assets/readme-v3-hero.svg" alt="Agentic Company — build, run and govern" width="100%" />
+# Delegate a task. Review the evidence.
 
-[![License](https://img.shields.io/badge/license-Apache--2.0-357a70)](LICENSE) [![Status](https://img.shields.io/badge/status-alpha-d9a441)](docs/PUBLIC_READINESS.md) [![Deployment](https://img.shields.io/badge/deployment-self--hosted-357a70)](docs/DEPLOYMENT.md)
+**Agentic Company** is a self-hosted workspace where people and AI agents share tasks, record what they did and review the result.
 
-[Quickstart](#quickstart) · [Capabilities](#capabilities) · [Architecture](#architecture) · [Roadmap](#roadmap)
+**[Run locally](#quickstart)** · [Sample video](docs/assets/workshop-demo.mp4) · [Architecture](#architecture) · [Roadmap](#roadmap)
 
-</div>
+**Alpha** · Designed for one trusted local operator. You are reading the active development branch. [Read the deployment limits](docs/PUBLIC_READINESS.md).
 
-# Organize AI work. Verify the outcome.
+## What counts as done?
 
-**Agentic Company** is a self-hosted, native-first workspace for building and governing AI-powered organizations. Create structured work, assign human and AI specialists, define scope, inspect results and review evidence.
+Suppose a teammate asks for release notes after a preview is checked. You want to see the response from the preview, who checked it and which claims that result supports.
 
-> **Alpha — under active development; not production-ready.** This branch contains the active development candidate. A model response, Task status, approved output and external effect are different facts. Check [current readiness](docs/PUBLIC_READINESS.md) before relying on a capability.
+- **Define the work.** Put the expected result in a task. Make the release notes depend on the check.
+- **Record the observation.** Keep the HTTP status, response and time with the task. For agent work, inspect the run and its outputs.
+- **Review the claim.** A healthy API tells you the endpoint responded. Database, worker and model health each need their own checks.
 
-## See the product
+<img src="docs/assets/workshop-board.webp" alt="Workshop board with an invitation review ready to start and the final draft waiting on that review" width="100%" />
 
-<img src="docs/assets/workshop-board.webp" alt="Genuine historical Local workshop sample work board" width="100%" />
-
-*Historical screenshot of the fictional Local workshop, not a current-head acceptance receipt or a planned UI mockup.*
-
-[First workspace](docs/WORKSPACE.md) · [Mobile screenshot](docs/assets/workshop-mobile.webp) · [Sample video](docs/assets/workshop-demo.mp4)
+*Earlier local demo · The final invitation waits for the review on the left.* [Mobile view](docs/assets/workshop-mobile.webp)
 
 ## Quickstart
+
+The sample uses fictional data and runs without a model key.
 
 Prerequisites: Linux x86-64, Git, Docker Engine with Compose 2.24+, Python 3.12+ and Make.
 
@@ -37,15 +37,27 @@ make local-smoke
 python3 scripts/demo_workspace.py
 ```
 
-Open the printed **Sample tasks** link and follow the fictional workshop from draft to review. Try the software preview scenario with:
+Open **Sample tasks** and choose **Review the workshop invitation**. Start manual work, record the agenda and unresolved questions, then report the review. **Prepare the final workshop invitation** should now be ready to start.
+
+### Try the preview check
 
 ```bash
 python3 scripts/demo_workspace.py --scenario software
 ```
 
-Use `make local-down` to stop the services while retaining data. For the active candidate, use the [develop branch](https://github.com/EA-Agentic/company/tree/develop) and its matching instructions. Do not deploy the alpha as a production service without qualification.
+Open **Release checklist** and run the health check it provides. Record the observed result in **Verify the preview health endpoint**. If it fails, leave the task open. Otherwise, write release notes that cite the check.
 
-[Deployment and troubleshooting](docs/DEPLOYMENT.md) · [First workspace](docs/WORKSPACE.md) · [Model setup](docs/MODEL_CONNECTIONS.md)
+Stop the stack with `make local-down`. Your local data stays in place.
+
+[Walkthrough](docs/WORKSPACE.md) · [Model setup](docs/MODEL_CONNECTIONS.md) · [Troubleshooting](docs/DEPLOYMENT.md)
+
+## Architecture
+
+The React client sends work to the FastAPI application. Company checks scope, keeps state in PostgreSQL and assigns background work to workers. Configured models provide inference. Company retains responsibility for permissions and review.
+
+<img src="docs/assets/map.svg" alt="Native API · FastAPI · Web client · React / Vite · State · PostgreSQL · Workers · Run processing · Endpoints · Model calls" width="100%" />
+
+[Native architecture](docs/ARCHITECTURE.md) · [Execution checks](https://github.com/EA-Agentic/company/blob/develop/docs/plan/EXECUTION_ASSURANCE.md) · [Architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
 
 ## Capabilities
 
@@ -58,47 +70,21 @@ Use `make local-down` to stop the services while retaining data. For the active 
 
 [Exact capability inventory](docs/FEATURES.md) · [Acceptance records](https://github.com/EA-Agentic/company/tree/develop/docs/acceptance) · [Public readiness](docs/PUBLIC_READINESS.md)
 
-## Architecture
-
-<p align="center"><img src="docs/assets/readme-v3-runtime.svg" alt="Company Local alpha source layout: React/Vite, FastAPI native API, PostgreSQL and separate worker roles" width="540" /></p>
-
-
-The native application adopts a React/Vite client, FastAPI, PostgreSQL and explicit worker roles. Model endpoints supply inference; authorized tools provide bounded capabilities. External protocols do not become a second executor or authorization system.
-
-<p align="center"><img src="docs/assets/readme-v3-architecture.svg" alt="Bounded alpha source lifecycle: organize work, check native scope, review exact evidence" width="540" /></p>
-
-
-[Native architecture](docs/ARCHITECTURE.md) · [Execution assurance](https://github.com/EA-Agentic/company/blob/develop/docs/plan/EXECUTION_ASSURANCE.md) · [Full architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
-
-## Composable Workrooms
-
-**One Company. One Core. Reusable Workrooms.** Target product direction, not currently implemented Builder or domain modules.
-
-<p align="center"><img src="docs/assets/readme-v3-workrooms.svg" alt="Target Workroom direction: reviewed composition, versioned capabilities, one authoritative native Core" width="540" /></p>
-
-
-- **Builder and templates:** visual or AI-assisted draft definitions, controlled previews and reviewed publication.
-- **Modules and SDK:** versioned domain contracts, authorized components and reusable capabilities.
-- **Examples:** WebOps, Creative, CloudOps, DataOps, Engineering, Commerce and a composite Digital Agency — proposed, not deployed.
-
-Installing a module, publishing a Workroom and authorizing execution are distinct. A Workroom never becomes another tenant, executor or permission boundary. Core work and native identities stay authoritative; external policy can only narrow native authority.
-
-[Workrooms direction](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/WORKROOMS.md) · [Illustrated feature and Workroom gallery](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/FEATURE_ILLUSTRATIONS.md) · [Governance and policy architecture](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/GOVERNANCE.md)
-
 ## Roadmap
 
-<p align="center"><img src="docs/assets/readme-v3-roadmap.svg" alt="Master program roadmap: P00 native Core qualification, P01–P08 capability expansion, P09 platform, P10 Builder and P11 reusable Workrooms" width="540" /></p>
+The first priority is verifying the core workflow on a single candidate. The [171 original tasks](https://github.com/EA-Agentic/company/blob/develop/docs/plan/PROGRAM_ROADMAP.md) track that effort. The [master plan](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/ROADMAP.md) groups later work by dependency. Some groups can overlap. Release dates remain open.
 
+<img src="docs/assets/plan.svg" alt="P00 — Verify the native core, P01–03 — Memory and orchestration, P04–06 — Tools, workflows and routing, P07–08 — Interface and messaging, P09 — Module contracts and SDK, P10–11 — Builder and Workrooms" width="100%" />
 
-**Plan snapshot: 16 December 2026.** The original 171-card M0–M9 program and master P00–P11 remain separately tracked. P00 readiness gates dependent expansion; P01–P08 may run in parallel where their existing dependencies allow. No calendar release date is committed, and the illustration does not change accepted progress.
+### What would a Workroom look like?
 
-[Original program roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/PROGRAM_ROADMAP.md) · [Master phases and dependencies](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/ROADMAP.md) · [Native Memory program](https://github.com/EA-Agentic/company/blob/develop/docs/plan/memory/README.md)
+A proposed **WebOps Workroom** could bring a site checklist, a content draft and a review queue into one view. A second team could reuse the review module without adopting the rest of that view. Publishing a layout would grant no extra permission to change a site.
+
+The Builder and reusable modules are planned. [Workroom design](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/WORKROOMS.md) · [Illustrated examples](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/FEATURE_ILLUSTRATIONS.md) · [Native memory](https://github.com/EA-Agentic/company/blob/develop/docs/plan/memory/README.md)
 
 ## Ecosystem
 
-Company is the active alpha in a planned provider-independent portfolio. [AI Gateway](https://github.com/EA-Agentic/gateway), [Security Fabric](https://github.com/EA-Agentic/security-fabric), [Context Engine](https://github.com/EA-Agentic/context-engine) and [Model Engine](https://github.com/EA-Agentic/model-engine) are independent product concepts. [EA Agentic Platform](https://github.com/EA-Agentic/platform) coordinates compatibility and documentation, not another executor. [Historical bootstrap](https://github.com/EA-Agentic/company-bootstrap) records the original namespace.
-
-[Organization](https://github.com/EA-Agentic) · [Product boundaries](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md) · [Separation roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md)
+Company runs independently. [AI Gateway](https://github.com/EA-Agentic/gateway), [Security Fabric](https://github.com/EA-Agentic/security-fabric), [Context Engine](https://github.com/EA-Agentic/context-engine) and [Model Engine](https://github.com/EA-Agentic/model-engine) are proposals. [Platform](https://github.com/EA-Agentic/platform) documents their interfaces.
 
 ## Documentation
 
@@ -120,7 +106,3 @@ We welcome technical feedback and collaboration in AI infrastructure and open-so
 ## License
 
 [Apache License 2.0](LICENSE) · [NOTICE](NOTICE)
-
----
-
-<p align="center"><strong>Build. Run. Govern. Evolve.</strong></p>

@@ -1,55 +1,52 @@
-<div align="center">
+<img src="assets/cover.jpg" alt="Model Engine · proposal" width="100%" />
 
-<img src="assets/readme-v3-hero.svg" alt="Model Engine" width="100%" />
+# Track a model from data to deployment
 
-[Start here](#start-here) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
+Connect a deployed model revision to the dataset, training run and evaluation that produced it.
 
-</div>
+**Model Engine · Design proposal** · This repository has no installable service yet. [Explore the working Company alpha](https://github.com/EA-Agentic/company/tree/develop).
 
-# Make model lifecycle reproducible
+## Which model answered yesterday?
 
-A future model-lifecycle layer intended to keep dataset rights, experiment artifacts, evaluation and serving revisions traceable.
+After a rollout, the same prompt produces a different answer. Start with the serving revision, follow the artifact digest to its training job and compare the evaluation with the previous version.
 
-> **Future product concept.** No installable runtime, published release or verified integration. Current Company capabilities belong to the [canonical alpha](https://github.com/EA-Agentic/company).
-
-## Start here
-
-- [Reference engine evaluation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/research/REFERENCE_ENGINES.md)
-- [Product boundaries](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md)
-- [Full architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
+Restoring the previous serving revision should preserve the newer experiment, its metrics and the cost of the run.
 
 ## Architecture
 
-<p align="center"><img src="assets/readme-v3-architecture.svg" alt="Target path: pinned datasets, experiments and lineage, reviewed serving revisions" width="540" /></p>
-
-**Proposed capabilities**
+<img src="assets/map.svg" alt="Model artifact · Version + digest · Dataset · Pinned snapshot · Training run · Job + checkpoint · Evaluation · Recorded metrics · Serving · Active revision" width="100%" />
 
 - **Datasets and training:** rights, snapshots, experiments, fine-tuning and checkpoint lineage.
 - **Evaluation and registry:** metrics, digests, optimization and reviewed promotion.
 - **Serving lifecycle:** pinned revisions, quotas, cancellation and rollback.
 
-**Owns:** Dataset snapshots, experiment/job/checkpoint and model artifact identities, metrics, digests and serving revisions.
+## What would prove it works?
 
-**Does not own:** Physical scheduler authority, native Agent execution/evaluation or Gateway traffic routing. Infrastructure schedulers own physical resources.
-
-Versioned API/event contracts, scoped service identities, tested failure behavior and independent deployment are prerequisites. No shared writable database.
-
-**Reference candidates, not integrations:** [Hugging Face](https://huggingface.co/docs), [MLflow](https://mlflow.org/docs/latest/), [Unsloth](https://github.com/unslothai/unsloth), [Axolotl](https://github.com/axolotl-ai-cloud/axolotl), [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory), [vLLM](https://github.com/vllm-project/vllm), [SGLang](https://github.com/sgl-project/sglang), [Ollama](https://github.com/ollama/ollama) and [KServe](https://kserve.github.io/website/). Evaluate pinned versions, licensing, fit and failure behavior before reuse.
+Use a small synthetic dataset with recorded rights and checksums. Reproduce the evaluation, cancel a job and verify that an independent client can use the restored revision.
 
 ## Roadmap
 
-<p align="center"><img src="assets/readme-v3-roadmap.svg" alt="Model Engine concept stages dated 16 December 2026; release dates TBD" width="540" /></p>
+<img src="assets/plan.svg" alt="01 — Run a synthetic dataset, 02 — Trace training and evaluation, 03 — Test serving and rollback" width="100%" />
 
-**Plan snapshot: 16 December 2026.** Prove a synthetic local dataset-to-serving lifecycle; qualify training/evaluation and registry lineage; then resource control and standalone serving.
+[Full plan and acceptance criteria](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · Stages depend on verification. Release dates are open.
 
-**Qualification and rollback:** Rights and digest verification, resource isolation, cancellation, registry/serving rollback and standalone consumer evidence. Retain costs and lineage; never claim an already run training job was undone.
+<details>
+<summary>Design notes and technologies under consideration</summary>
+
+- [Reference engine evaluation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/research/REFERENCE_ENGINES.md)
+- [Product boundaries](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md)
+- [Full architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
+
+Candidates for comparison include [Hugging Face](https://huggingface.co/docs), [MLflow](https://mlflow.org/docs/latest/), [Unsloth](https://github.com/unslothai/unsloth), [Axolotl](https://github.com/axolotl-ai-cloud/axolotl), [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory), [vLLM](https://github.com/vllm-project/vllm), [SGLang](https://github.com/sgl-project/sglang), [Ollama](https://github.com/ollama/ollama) and [KServe](https://kserve.github.io/website/). No integration or license choice is implied.
+
+</details>
 
 ## Contributing
 
-- **Report a reproducible issue or propose a contract:** [Company issues](https://github.com/EA-Agentic/company/issues) and [contribution guide](https://github.com/EA-Agentic/company/blob/develop/CONTRIBUTING.md).
-- **Review integration boundaries:** [contract specifications](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and [product ownership](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md).
-- **Report sensitive issues privately:** [security policy](https://github.com/EA-Agentic/company/blob/develop/SECURITY.md).
+Describe a small reproducibility test using data you have permission to share.
 
-No partnership, funding or production readiness is asserted. Concept documentation has no separately approved source license or implementation release.
+[Open an issue](https://github.com/EA-Agentic/company/issues) · [Contributor guide](https://github.com/EA-Agentic/company/blob/develop/CONTRIBUTING.md) · [Private security reports](https://github.com/EA-Agentic/company/blob/develop/SECURITY.md)
 
-[EA Agentic](https://github.com/EA-Agentic) · [Canonical roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · [Previous detailed README](https://github.com/EA-Agentic/company/blob/451bb4567b1882a1f7cbc7028f487287c6e0c92b/docs/plan/ecosystem/readmes/model-engine/README.md)
+---
+
+[EA Agentic](https://github.com/EA-Agentic) · [Integration contracts](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) · [Earlier overview](https://github.com/EA-Agentic/company/blob/451bb4567b1882a1f7cbc7028f487287c6e0c92b/docs/plan/ecosystem/readmes/model-engine/README.md)
