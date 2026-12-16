@@ -16,7 +16,7 @@ Restoring the previous serving revision should preserve the newer experiment, it
 
 ## Architecture
 
-<img src="assets/map.svg" alt="Model artifact · Version + digest · Dataset · Pinned snapshot · Training run · Job + checkpoint · Evaluation · Recorded metrics · Serving · Active revision" width="100%" />
+<img src="assets/map.svg" alt="The proposed model workflow connects data snapshots, training checkpoints, evaluation and approved deployments. Operators can restore the previous version." width="100%" />
 
 ### How can a release be traced?
 

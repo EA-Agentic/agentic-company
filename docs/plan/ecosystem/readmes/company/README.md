@@ -10,6 +10,8 @@ This repository preserves the original organization setup. The application moved
 
 Run `git remote get-url origin` in your local checkout. The active application is [EA-Agentic/company](https://github.com/EA-Agentic/company). If your remote points to `company-bootstrap`, you have the historical project. Keep any local work and clone the active repository separately.
 
+<img src="assets/map.svg" alt="The bootstrap repository is an archive. EA-Agentic/company contains the public main branch and the active develop branch." width="100%" />
+
 ## Timeline
 
 <img src="assets/plan.svg" alt="14 DEC — Organization record, 15 DEC — Transfer verified, 16 DEC — Canonical name confirmed" width="100%" />
