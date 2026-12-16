@@ -11,7 +11,7 @@ from sqlalchemy import UniqueConstraint, and_, create_engine, func, inspect, or_
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apps/api"))
 from agentic_company.db import Base  # noqa: E402
-from agentic_company import security_models  # noqa: E402,F401
+from agentic_company import mission_delivery_models, security_models  # noqa: E402,F401
 from agentic_company.task_qa_flow import TaskQAJobRow, TaskQAReviewRow  # noqa: E402,F401
 from agentic_company.task_qa_registry import TaskQARecipeRow, TaskQAReceiptRow  # noqa: E402,F401
 from agentic_company.task_qa_gate import _canonical  # noqa: E402
@@ -93,6 +93,15 @@ LINKS = (
     ("model_run_state_events", "run_id", "model_runs"),
     ("model_run_calls", "run_id", "model_runs"),
     ("mission_plan_revisions", "mission_id", "missions"),
+    ("mission_contract_revisions", "mission_id", "missions"),
+    ("mission_criterion_evidence", "task_id", "mission_tasks"),
+    ("mission_document_outputs", "task_id", "mission_tasks"),
+    ("mission_document_outputs", "run_id", "model_runs"),
+    ("mission_document_outputs", "conversation_id", "conversations"),
+    ("mission_document_outputs", "artifact_id", "managed_artifacts"),
+    ("mission_document_outputs", "mission_id", "missions"),
+    ("mission_document_outputs", "turn_id", "conversation_turns"),
+    ("mission_document_reviews", "output_id", "mission_document_outputs"),
     ("plan_clarifications", "mission_id", "missions"),
     ("model_runs", "price_revision_id", "model_price_revisions"),
     ("model_runs", "capacity_revision_id", "model_capacity_revisions"),
