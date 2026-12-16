@@ -4,9 +4,9 @@
 
 **EA Agentic** helps teams assign work to AI agents, inspect the output and decide what to accept.
 
-**[Try Agentic Company](https://github.com/EA-Agentic/company/tree/develop)** · [Watch the sample](https://github.com/EA-Agentic/company/blob/develop/docs/assets/workshop-demo.mp4) · [Read the architecture](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
+**[Try Agentic Company](https://github.com/EA-Agentic/company/tree/develop)** · [Watch the sample](https://github.com/EA-Agentic/company/blob/develop/docs/assets/workshop-demo.mp4) · [Explore services](#explore-the-proposed-services) · [Roadmap](#roadmap)
 
-## Start with one task
+## Start with Agentic Company
 
 Imagine asking an agent to verify a preview before you publish release notes. The reviewer needs the endpoint, the response and the time of the check. A green task alone leaves all three unanswered.
 
@@ -14,7 +14,7 @@ Imagine asking an agent to verify a preview before you publish release notes. Th
 
 **Available today** · Company is an Apache-2.0 alpha for a trusted local operator. [Check current limits](https://github.com/EA-Agentic/company/blob/develop/docs/PUBLIC_READINESS.md) before deploying.
 
-## Four questions behind the design
+## Explore the proposed services
 
 These four projects are proposals. You can run Company without installing any of them.
 
@@ -26,6 +26,12 @@ These four projects are proposals. You can run Company without installing any of
 <img src="assets/map.svg" alt="Agentic Company · Local alpha · AI Gateway · Transport · Security Fabric · Policy · Context Engine · Memory · Model Engine · Models" width="100%" />
 
 [Platform](https://github.com/EA-Agentic/platform) describes how the projects could connect while Company keeps control of tasks, permissions and review. [Company Bootstrap](https://github.com/EA-Agentic/company-bootstrap) preserves the transfer history.
+
+## How the pieces fit together
+
+Company owns tasks, permissions and review. A service could supply a model response, a policy decision or a cited excerpt. The caller still decides whether the result meets the task’s requirements.
+
+[Architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md) · [Illustrated workflows](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/FEATURE_ILLUSTRATIONS.md) · [Ownership rules](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md)
 
 ## Roadmap
 

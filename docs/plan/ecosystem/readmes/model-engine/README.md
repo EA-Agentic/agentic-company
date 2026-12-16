@@ -6,6 +6,8 @@ Connect a deployed model revision to the dataset, training run and evaluation th
 
 **Model Engine · Design proposal** · This repository has no installable service yet. [Explore the working Company alpha](https://github.com/EA-Agentic/company/tree/develop).
 
+[Architecture](#architecture) · [Verification example](#verification-example) · [Roadmap](#roadmap) · [Contributing](#contributing)
+
 ## Which model answered yesterday?
 
 After a rollout, the same prompt produces a different answer. Start with the serving revision, follow the artifact digest to its training job and compare the evaluation with the previous version.
@@ -16,13 +18,19 @@ Restoring the previous serving revision should preserve the newer experiment, it
 
 <img src="assets/map.svg" alt="Model artifact · Version + digest · Dataset · Pinned snapshot · Training run · Job + checkpoint · Evaluation · Recorded metrics · Serving · Active revision" width="100%" />
 
-- **Datasets and training:** rights, snapshots, experiments, fine-tuning and checkpoint lineage.
-- **Evaluation and registry:** metrics, digests, optimization and reviewed promotion.
-- **Serving lifecycle:** pinned revisions, quotas, cancellation and rollback.
+### How can a release be traced?
 
-## What would prove it works?
+- **Dataset.** Record the snapshot, permitted use and checksum of the training input.
+- **Experiment.** Link the training configuration and checkpoint to the evaluation results and artifact digest.
+- **Serving.** Pin the deployed revision and retain the previous mapping so an operator can restore it.
+
+## Verification example
 
 Use a small synthetic dataset with recorded rights and checksums. Reproduce the evaluation, cancel a job and verify that an independent client can use the restored revision.
+
+**Evidence to keep** — Dataset checksum, training run, artifact digest, evaluation and active revision.
+
+[Review model ownership](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md) · [Proposed interface](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md)
 
 ## Roadmap
 

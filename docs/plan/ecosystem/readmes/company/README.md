@@ -6,6 +6,10 @@
 
 This repository preserves the original organization setup. The application moved with its Git history and retained repository ID `1476040642`. Use the canonical repository for new branches and issues.
 
+## Check your checkout
+
+Run `git remote get-url origin` in your local checkout. The active application is [EA-Agentic/company](https://github.com/EA-Agentic/company). If your remote points to `company-bootstrap`, you have the historical project. Keep any local work and clone the active repository separately.
+
 ## Timeline
 
 <img src="assets/plan.svg" alt="14 DEC — Organization record, 15 DEC — Transfer verified, 16 DEC — Canonical name confirmed" width="100%" />
@@ -18,6 +22,6 @@ See [the integration record](https://github.com/EA-Agentic/company/blob/develop/
 - [Native architecture](https://github.com/EA-Agentic/company/blob/develop/docs/ARCHITECTURE.md) and [ecosystem atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md).
 - [Canonical roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/README.md).
 
-Historical architecture is preserved in Git; the original visual is [available here](assets/architecture.svg). For contributions or security reports, use [EA-Agentic/company](https://github.com/EA-Agentic/company). No separate source license, release, funding or adoption is asserted.
+[View the original architecture in the archive](assets/architecture.svg). For contributions or security reports, use [EA-Agentic/company](https://github.com/EA-Agentic/company). No separate source license, release, funding or adoption is asserted.
 
 [EA Agentic](https://github.com/EA-Agentic) · [Canonical roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · [Previous detailed README](https://github.com/EA-Agentic/company/blob/451bb4567b1882a1f7cbc7028f487287c6e0c92b/docs/plan/ecosystem/readmes/company/README.md)

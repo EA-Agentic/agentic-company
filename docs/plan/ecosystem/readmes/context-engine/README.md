@@ -6,6 +6,8 @@ Return relevant passages with their sources, revisions and access rules so a rev
 
 **Context Engine · Design proposal** · This repository has no installable service yet. [Explore the working Company alpha](https://github.com/EA-Agentic/company/tree/develop).
 
+[Architecture](#architecture) · [Verification example](#verification-example) · [Roadmap](#roadmap) · [Contributing](#contributing)
+
 ## A runbook changed overnight
 
 An agent retrieves an old deployment command. The reviewer needs to know which runbook revision supplied it and whether a newer revision superseded it.
@@ -16,13 +18,19 @@ The proposed service would check access before returning an excerpt and attach a
 
 <img src="assets/map.svg" alt="Context query · Within scope · Source · Revision + rights · Index · Find candidates · Access check · Still permitted? · Manifest · Cited excerpts" width="100%" />
 
-- **Memory lifecycle:** episodic, semantic and procedural memory; source revisions, retention and forgetting.
-- **Retrieval:** hybrid retrieval, RAG, graph and temporal context candidates.
-- **Context compilation:** versioned context, token limits, provenance and reauthorization.
+### What makes an excerpt usable?
 
-## What would prove it works?
+- **Find candidates.** Search within the requested workspace and keep a reference to each source revision.
+- **Check visibility.** Recheck access and retention before returning text, including summaries derived from the source.
+- **Assemble the answer.** Fit approved excerpts into the available context and return citations so the reader can inspect the originals.
+
+## Verification example
 
 Index two synthetic revisions, revoke one and query again. Export, restore and repeat the query. Erased content must stay absent throughout recovery.
+
+**Evidence to keep** — Source revision, visibility decision and the passages returned after access changed.
+
+[Explore the native memory plan](https://github.com/EA-Agentic/company/blob/develop/docs/plan/memory/README.md) · [Proposed interface](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md)
 
 ## Roadmap
 

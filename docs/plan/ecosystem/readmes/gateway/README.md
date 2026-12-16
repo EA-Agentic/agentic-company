@@ -6,6 +6,8 @@ Route model requests and tool calls through one interface while each application
 
 **AI Gateway · Design proposal** · This repository has no installable service yet. [Explore the working Company alpha](https://github.com/EA-Agentic/company/tree/develop).
 
+[Architecture](#architecture) · [Verification example](#verification-example) · [Roadmap](#roadmap) · [Contributing](#contributing)
+
 ## A request timed out. Did it run?
 
 A support assistant requests a read from an approved MCP server. The connection drops after the request leaves the client. A useful trace would identify the route revision, the endpoint and whether any reply arrived.
@@ -16,13 +18,19 @@ If the gateway cannot confirm delivery, it should record the outcome as unknown.
 
 <img src="assets/map.svg" alt="AI Gateway · Route revision · Application · Grants scope · Model endpoint · Inference · MCP endpoint · Scoped read · Receipt · Route + outcome" width="100%" />
 
-- **Models:** versioned endpoints, streaming, route profiles, quotas and usage.
-- **Tools and protocols:** scoped catalog, capability negotiation and target LLM/MCP/A2A adapters.
-- **Evidence:** correlated transport receipts, timeout and unknown-outcome handling.
+### Which requests can be routed?
 
-## What would prove it works?
+- **Model calls.** Select an endpoint using a versioned route. Record usage and quota decisions with the selected revision.
+- **Tool calls.** Discover tools through the Model Context Protocol (MCP) and limit each request to the scope the application grants.
+- **Receipts.** Distinguish a confirmed reply, a refusal and a lost connection after dispatch. Only the application can decide whether to repeat the operation.
+
+## Verification example
 
 Pin a model endpoint and a scoped MCP read. Repeat both from Company and a second client. Compare receipts for success, timeout and quota refusal.
+
+**Evidence to keep** — Route revision, request ID, dispatch time and last observed response.
+
+[See the bounded read in Company](https://github.com/EA-Agentic/company/blob/develop/docs/MCP_READ_OPERATION.md) · [Proposed interface](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md)
 
 ## Roadmap
 

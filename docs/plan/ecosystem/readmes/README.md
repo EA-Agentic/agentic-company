@@ -24,11 +24,11 @@ Use the templates above and the root Company README for review. The previous [v3
 
 After canonical review and merge, publish each template with its own `assets/cover.jpg`, `assets/map.svg` and `assets/plan.svg`. The archive only needs the cover and timeline. Preserve existing legacy assets and provenance. Use `company-public-v4.json` for the separate Company main documentation PR. Check the baseline and existing paths before applying. Never copy develop runtime changes to main for this purpose.
 
-The owner requested fresh art direction and copy across all eight surfaces. All eight covers pair the [supplied cloud and infinity mark](../../../assets/ea-agentic-mark.webp) with AI-generated parametric line and particle illustrations. Keep the original blue and turquoise mark on white. The adjacent diagrams of agent coordination, routing, retrieval and other product themes are illustrative. The diagrams encode design relationships, not live service connections. The workshop screenshot is an existing sample. The plan dates identify the snapshot, not delivery commitments.
+The owner requested fresh art direction and copy across all eight surfaces. All eight covers pair the [supplied cloud and infinity mark](../../../assets/ea-agentic-mark.webp) with blue and turquoise product illustrations based on the same broad curves and circuit terminals. Keep the original blue and turquoise mark on white. The adjacent diagrams of agent coordination, routing, retrieval and other product themes are illustrative. The diagrams encode design relationships, not live service connections. The workshop screenshot is an existing sample. The plan dates identify the snapshot, not delivery commitments.
 
 ### Visual identity
 
-Use the supplied mark on white across covers, architecture maps and roadmaps. Each diagram embeds a small copy so it renders independently. Keep the product color consistent across headings, paths and nodes. Curves group related components and connect plan entries. Particle density carries no quantitative meaning. Preserve text alternatives and distinguish proposed integrations from the active alpha.
+Use the supplied mark on white across covers, architecture maps and roadmaps. Each diagram embeds a small copy so it renders independently. Use one shared palette across all products. Distinguish product roles through silhouettes. Use solid curved bands, short inset traces and round terminals for diagrams. Avoid particle effects and wireframes. The [architecture atlas](../branding/ATLAS.md) and [feature gallery](../branding/FEATURE_ILLUSTRATIONS.md) use the same style. Preserve text alternatives and distinguish proposed integrations from the active alpha.
 
 ### Codex verification
 

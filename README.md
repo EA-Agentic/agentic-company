@@ -8,9 +8,9 @@
 
 **Alpha** · Designed for one trusted local operator. You are reading the active development branch. [Read the deployment limits](docs/PUBLIC_READINESS.md).
 
-## What counts as done?
+## From assignment to review
 
-Suppose a teammate asks for release notes after a preview is checked. You want to see the response from the preview, who checked it and which claims that result supports.
+A teammate asks for release notes. Before writing them, someone needs to check the preview. Here’s how to keep the result traceable from the first assignment to the final draft.
 
 - **Define the work.** Put the expected result in a task. Make the release notes depend on the check.
 - **Record the observation.** Keep the HTTP status, response and time with the task. For agent work, inspect the run and its outputs.
@@ -22,7 +22,7 @@ Suppose a teammate asks for release notes after a preview is checked. You want t
 
 ## Quickstart
 
-The sample uses fictional data and runs without a model key.
+The local demo gives you two linked tasks and a saved draft. It uses fictional data and runs without a model key. You perform the sample review yourself.
 
 Prerequisites: Linux x86-64, Git, Docker Engine with Compose 2.24+, Python 3.12+ and Make.
 
@@ -39,7 +39,7 @@ python3 scripts/demo_workspace.py
 
 Open **Sample tasks** and choose **Review the workshop invitation**. Start manual work, record the agenda and unresolved questions, then report the review. **Prepare the final workshop invitation** should now be ready to start.
 
-### Try the preview check
+### Verify a software preview
 
 ```bash
 python3 scripts/demo_workspace.py --scenario software
@@ -47,7 +47,7 @@ python3 scripts/demo_workspace.py --scenario software
 
 Open **Release checklist** and run the health check it provides. Record the observed result in **Verify the preview health endpoint**. If it fails, leave the task open. Otherwise, write release notes that cite the check.
 
-Stop the stack with `make local-down`. Your local data stays in place.
+**Repeat the demo.** Running the seed again preserves completed work and the saved invitation. Stop the stack with `make local-down`. Your local data stays in place.
 
 [Walkthrough](docs/WORKSPACE.md) · [Model setup](docs/MODEL_CONNECTIONS.md) · [Troubleshooting](docs/DEPLOYMENT.md)
 
@@ -58,6 +58,10 @@ The React client sends work to the FastAPI application. Company checks scope, ke
 <img src="docs/assets/map.svg" alt="Native API · FastAPI · Web client · React / Vite · State · PostgreSQL · Workers · Run processing · Endpoints · Model calls" width="100%" />
 
 [Native architecture](docs/ARCHITECTURE.md) · [Execution checks](https://github.com/EA-Agentic/company/blob/develop/docs/plan/EXECUTION_ASSURANCE.md) · [Architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
+
+### Who controls an action?
+
+A model can propose a tool call. Company checks the caller’s permissions and the task scope. When reviewing the result, inspect the artifact or receipt for the specific action. If delivery is uncertain, check the destination before retrying.
 
 ## Capabilities
 
@@ -97,7 +101,7 @@ Company runs independently. [AI Gateway](https://github.com/EA-Agentic/gateway),
 
 ## Contributing
 
-Help improve reproducible bug reports, documentation, model/provider compatibility, MCP interoperability, evaluation fixtures, accessibility or self-hosted operation.
+Try the local workshop and report the first step that behaves differently from the walkthrough. Include the branch, commit, expected result and a redacted log. For a model compatibility report, include the provider and model identifier.
 
 [Contribution guide](CONTRIBUTING.md) · [Report an issue](https://github.com/EA-Agentic/company/issues) · [Security policy](SECURITY.md)
 

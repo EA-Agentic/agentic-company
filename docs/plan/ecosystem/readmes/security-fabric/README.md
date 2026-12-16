@@ -6,6 +6,8 @@ Let applications consult a shared policy while keeping each permission check clo
 
 **Security Fabric · Design proposal** · This repository has no installable service yet. [Explore the working Company alpha](https://github.com/EA-Agentic/company/tree/develop).
 
+[Architecture](#architecture) · [Verification example](#verification-example) · [Roadmap](#roadmap) · [Contributing](#contributing)
+
 ## Access changed after approval
 
 A teammate approves a report. Before an agent exports it, the teammate loses access to the workspace. The application should check the live permission again at export time.
@@ -16,13 +18,19 @@ A policy decision can narrow access. It cannot restore a revoked native grant. I
 
 <img src="assets/map.svg" alt="Access check · In application · Identity · Who is calling? · Native grant · Allowed here? · Policy decision · Which revision? · Audit record · What happened?" width="100%" />
 
-- **Identity and policy:** scoped identity, access reviews, RBAC/ABAC/ReBAC, JIT and revocation.
-- **Enforcement:** versioned policy, decision adapters and native enforcement points.
-- **Security posture:** authorized evaluation, redaction, supply-chain scanning and auditable findings.
+### Where is access enforced?
 
-## What would prove it works?
+- **Identify the caller.** Carry the human, service or agent identity and the requested action to the enforcement point.
+- **Check the live grant.** Evaluate the current application permission and any required policy before invoking the tool.
+- **Keep the decision.** Record the policy revision, decision and enforcement result without exposing credentials.
+
+## Verification example
 
 Try the same revocation in two consumers. Record the policy revision and the decision each one enforced. Roll back the policy and verify that access stays revoked.
+
+**Evidence to keep** — Caller, requested action, policy version and whether the export was blocked.
+
+[Read the governance design](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/GOVERNANCE.md) · [Proposed interface](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md)
 
 ## Roadmap
 

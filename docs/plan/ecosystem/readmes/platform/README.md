@@ -6,6 +6,8 @@ What would it take to replace a model router without changing who can approve a 
 
 This repository documents how EA Agentic projects could work together. Start with the [architecture](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/ARCHITECTURE.md), [ownership rules](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md) or [versioned interfaces](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md). To run software locally, use [Agentic Company](https://github.com/EA-Agentic/company/tree/develop).
 
+[Example request](#architecture) · [Services](#proposed-services) · [Roadmap](#roadmap)
+
 ## Architecture
 
 Consider a request that times out after it leaves the application. Here is how the proposed contract divides responsibility.
@@ -17,6 +19,10 @@ Consider a request that times out after it leaves the application. Here is how t
 <img src="assets/map.svg" alt="Versioned API · Proposed contract · Consumer · Sends a request · Provider · Owns its data · Evidence · Records outcome · Recovery · Reverts revision" width="100%" />
 
 Each service would own its data. A consumer would use a versioned interface instead of writing to another product’s database.
+
+### What should a receipt tell you?
+
+A reviewer should be able to match the request to its caller, operation, interface version and observed outcome. When a service cannot confirm completion, the caller needs a way to check the destination without replaying the request.
 
 ## Proposed services
 
