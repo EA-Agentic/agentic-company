@@ -1,65 +1,55 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Context Engine — Retrieve context with provenance." width="100%" />
+<img src="assets/readme-v3-hero.svg" alt="Context Engine" width="100%" />
 
-[EA Agentic](https://github.com/EA-Agentic) · [Start here](#start-here) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
+[Start here](#start-here) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
 </div>
 
-# Context Engine
+# Retrieve context with provenance
 
-**Retrieve context with provenance.** Scoped memory, retrieval and context lifecycle. Part of the EA Agentic ecosystem.
+A future context and memory lifecycle service intended to respect source authority, visibility, freshness and deletion.
 
-> **Status: future product concept.** This repository documents the intended product. It has no installable runtime, published release or verified integration. Current Company capabilities belong to the canonical native application.
+> **Future product concept.** No installable runtime, published release or verified integration. Current Company capabilities belong to the [canonical alpha](https://github.com/EA-Agentic/company).
 
 ## Start here
 
-Start with the [native Memory program](https://github.com/EA-Agentic/company/blob/develop/docs/plan/memory/README.md) and [architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md). Propose a scoped retrieval, provenance, deletion or consumer-contract fixture. Native Memory qualification precedes extraction.
-
-## Problem and direction
-
-Long-lived Agent systems need reusable context that respects source authority, visibility, freshness and deletion rather than an unbounded shared memory store.
+- [Native Memory program](https://github.com/EA-Agentic/company/blob/develop/docs/plan/memory/README.md)
+- [Product boundaries](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md)
+- [Full architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
 
 ## Architecture
 
-<img src="assets/architecture.svg" alt="Context Engine proposed conceptual architecture; Memory cannot confer permission." width="100%" />
+<p align="center"><img src="assets/readme-v3-architecture.svg" alt="Target path: scoped sources, provenance-aware retrieval, reauthorized use" width="540" /></p>
 
-| Target capability | Intended scope |
-| --- | --- |
-| Memory lifecycle | Episodic, semantic and procedural memory; source revisions, retention and forgetting |
-| Retrieval | Hybrid retrieval, RAG, graph and temporal context candidates |
-| Context engineering | Versioned context compilation, token limits, provenance and reauthorization |
+**Proposed capabilities**
 
-**Owns:** Explicitly migrated source copies, scoped memory entries, versions, indexes, manifests and lifecycle evidence.
+- **Memory lifecycle:** episodic, semantic and procedural memory; source revisions, retention and forgetting.
+- **Retrieval:** hybrid retrieval, RAG, graph and temporal context candidates.
+- **Context compilation:** versioned context, token limits, provenance and reauthorization.
 
-**Does not own:** Origin business state, current grants, Agent execution, cost authority or permission to expose derived data.
+**Owns:** Explicitly migrated scoped entries, indexes, manifests, versions and lifecycle evidence.
 
-Memory cannot confer permission. Versioned API/event contracts, scoped service identities, tested failure behavior and independent deployment are prerequisites. No shared writable database.
+**Does not own:** Origin business state, live grants, execution and budget authority. Memory cannot confer permission.
 
-**Reference candidates (not integrations):** [Native Memory program](https://github.com/EA-Agentic/company/blob/develop/docs/plan/memory/README.md) (Hindsight, Mem0, Zep/Graphiti, Letta, Cognee and GBrain research). Evaluate exact versions, licenses, fit and failure behavior before reuse.
+Versioned API/event contracts, scoped service identities, tested failure behavior and independent deployment are prerequisites. No shared writable database.
+
+**Reference candidates, not integrations:** [Native Memory research (Hindsight, Mem0, Zep/Graphiti, Letta, Cognee, GBrain)](https://github.com/EA-Agentic/company/blob/develop/docs/plan/memory/README.md). Evaluate pinned versions, licensing, fit and failure behavior before reuse.
 
 ## Roadmap
 
-1. Complete native Memory contracts and independent acceptance.
-2. Prove interoperable context API, portable export/import and a second consumer.
-3. Extract only with authority, deletion, recovery and migration evidence.
+<p align="center"><img src="assets/readme-v3-roadmap.svg" alt="Context Engine concept stages dated 16 December 2026; release dates TBD" width="540" /></p>
 
-**Separation gate:** Native Memory evidence; scoped hybrid retrieval and quality measures; independent consumer; access revocation, derived disclosure, export/import, erasure and recovery. **Rollback:** Return reads to native profile only if current grants, revisions and tombstones are synchronized; reconcile writes and preserve deletion; no resurrection of erased data.
+**Plan snapshot: 16 December 2026.** Qualify native Memory first; prove interoperable context, portable data and a second consumer; extract only after lifecycle evidence.
 
-## Ecosystem
-
-| Product | Responsibility | Status |
-| --- | --- | --- |
-| [Agentic Company](https://github.com/EA-Agentic/company) | Native work, identities, Agents, reviews and evidence | Alpha; see exact candidate |
-| [AI Gateway](https://github.com/EA-Agentic/gateway) | Model, tool and protocol connectivity | Architecture concept |
-| [Security Fabric](https://github.com/EA-Agentic/security-fabric) | Policy, access and security evidence | Architecture concept |
-| [Context Engine](https://github.com/EA-Agentic/context-engine) | Governed context and memory lifecycle | Future concept |
-| [Model Engine](https://github.com/EA-Agentic/model-engine) | Dataset, training, evaluation and serving lifecycle | Future concept |
+**Qualification and rollback:** Scoped hybrid retrieval and quality measures, independent consumer, revocation, derived disclosure, export/import, erasure and recovery. No resurrection of erased data on rollback.
 
 ## Contributing
 
-Start with the [canonical ecosystem program](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/README.md), [proposed contracts](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and [Company contribution guide](https://github.com/EA-Agentic/company/blob/develop/CONTRIBUTING.md). Use the [canonical issue tracker](https://github.com/EA-Agentic/company/issues) for a scoped proposal with source, ownership, failure cases and verification requirements. Do not expose credentials or private deployment information; use the [canonical security policy](https://github.com/EA-Agentic/company/blob/develop/SECURITY.md) for sensitive reports.
+- **Report a reproducible issue or propose a contract:** [Company issues](https://github.com/EA-Agentic/company/issues) and [contribution guide](https://github.com/EA-Agentic/company/blob/develop/CONTRIBUTING.md).
+- **Review integration boundaries:** [contract specifications](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and [product ownership](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md).
+- **Report sensitive issues privately:** [security policy](https://github.com/EA-Agentic/company/blob/develop/SECURITY.md).
 
-No sponsor, funding, partnership or production readiness is asserted. This repository publishes design documentation; a separate source license and implementation release require review.
+No partnership, funding or production readiness is asserted. Concept documentation has no separately approved source license or implementation release.
 
-[Brand and public presentation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/README.md) · [Public project readiness](https://github.com/EA-Agentic/company/blob/develop/docs/plan/funding/READINESS.md)
+[EA Agentic](https://github.com/EA-Agentic) · [Canonical roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · [Previous detailed README](https://github.com/EA-Agentic/company/blob/451bb4567b1882a1f7cbc7028f487287c6e0c92b/docs/plan/ecosystem/readmes/context-engine/README.md)

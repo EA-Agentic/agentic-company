@@ -17,3 +17,5 @@ Use original canonical source, preserve existing unique content, no unverified c
 The 2026-12-15 provider-neutral presentation packet updates source templates and family assets for all seven destinations. After canonical integration, record the exact revision in a provenance footer on each published destination; keep existing historical refs. Concept licenses remain unset by explicit owner decision. Main publication must not transfer develop application code or trigger release/deployment.
 
 See the [BRAND-08 public publication audit and handoff](../branding/BRAND_08_PUBLICATION_20261216.md) for the approved metadata, exact existing public source hashes, publication and independent verification gates.
+
+The [mobile-first README v3 design and publication receipt](../branding/README_V3_20261216.md) supersedes the older presentation layout without changing product status. Copy all new readme-v3 SVGs only after canonical merge; the Company public main candidate is recorded separately in `company-public-v3.json`.

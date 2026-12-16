@@ -1,65 +1,55 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Security Fabric — Govern access and enforce policy." width="100%" />
+<img src="assets/readme-v3-hero.svg" alt="Security Fabric" width="100%" />
 
-[EA Agentic](https://github.com/EA-Agentic) · [Start here](#start-here) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
+[Start here](#start-here) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
 </div>
 
-# Security Fabric
+# Govern access without moving authority
 
-**Govern access and enforce policy.** Deterministic checks and inspectable decisions. Part of the EA Agentic ecosystem.
+A proposed policy and security layer for human, service and Agent identities across AI systems.
 
-> **Status: architecture concept.** This repository documents the intended product. It has no installable runtime, published release or verified integration. Current Company capabilities belong to the canonical native application.
+> **Architecture concept.** No installable runtime, published release or verified integration. Current Company capabilities belong to the [canonical alpha](https://github.com/EA-Agentic/company).
 
 ## Start here
 
-Start with [native governance program](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/GOVERNANCE.md), [reference engine evaluation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/research/REFERENCE_ENGINES.md) and the [architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md). Propose a policy or negative-path fixture without expanding native grants; this concept has no standalone enforcement runtime.
-
-## Problem and direction
-
-AI applications need explicit decision and enforcement boundaries across human, service and Agent identities without replacing existing identity or resource owners.
+- [Native governance program](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/GOVERNANCE.md)
+- [Reference engine evaluation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/research/REFERENCE_ENGINES.md)
+- [Full architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
 
 ## Architecture
 
-<img src="assets/architecture.svg" alt="Security Fabric proposed conceptual architecture; A native deny always prevails." width="100%" />
+<p align="center"><img src="assets/readme-v3-architecture.svg" alt="Target path: policy inputs, versioned decisions, native enforcement" width="540" /></p>
 
-| Target capability | Intended scope |
-| --- | --- |
-| Identity and policy | Scoped identity, access reviews, RBAC/ABAC/ReBAC, JIT and revocation |
-| Enforcement | Versioned policy bundles, decision adapters and native PEPs |
-| Security posture | Authorized evaluation, redaction, supply-chain scanning and auditable findings |
+**Proposed capabilities**
 
-**Owns:** Policy revisions and distribution, decision and enforcement evidence, security findings and review workflow.
+- **Identity and policy:** scoped identity, access reviews, RBAC/ABAC/ReBAC, JIT and revocation.
+- **Enforcement:** versioned policy, decision adapters and native enforcement points.
+- **Security posture:** authorized evaluation, redaction, supply-chain scanning and auditable findings.
 
-**Does not own:** Identity provider authentication, native grants, application data or an Agent's business authority.
+**Owns:** Policy revisions, distribution, decisions, enforcement evidence and security findings.
 
-A native deny always prevails. Versioned API/event contracts, scoped service identities, tested failure behavior and independent deployment are prerequisites. No shared writable database.
+**Does not own:** Identity provider authentication, native grants, application data or an Agent's business authority. A native deny always prevails.
 
-**Reference candidates (not integrations):** [OPA](https://www.openpolicyagent.org/), [Cerbos](https://www.cerbos.dev/), [Cedar](https://www.cedarpolicy.com/), [OpenFGA](https://openfga.dev/), [Keycloak](https://www.keycloak.org/), [AuthZEN](https://openid.net/wg/authzen/), [Envoy](https://www.envoyproxy.io/), [ToolHive](https://github.com/stacklok/toolhive), [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails), [Guardrails AI](https://github.com/guardrails-ai/guardrails). Evaluate exact versions, licenses, fit and failure behavior before reuse.
+Versioned API/event contracts, scoped service identities, tested failure behavior and independent deployment are prerequisites. No shared writable database.
+
+**Reference candidates, not integrations:** [OPA](https://www.openpolicyagent.org/), [Cerbos](https://www.cerbos.dev/), [Cedar](https://www.cedarpolicy.com/), [OpenFGA](https://openfga.dev/), [Keycloak](https://www.keycloak.org/), [AuthZEN](https://openid.net/wg/authzen/), [Envoy](https://www.envoyproxy.io/), [ToolHive](https://github.com/stacklok/toolhive), [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) and [Guardrails AI](https://github.com/guardrails-ai/guardrails). Evaluate pinned versions, licensing, fit and failure behavior before reuse.
 
 ## Roadmap
 
-1. Map existing native controls and threat model; compare engines.
-2. Freeze authorization contract; qualify first native PEP and independent gateway.
-3. Add governed security posture/evaluation and independent deployment after evidence.
+<p align="center"><img src="assets/readme-v3-roadmap.svg" alt="Security Fabric concept stages dated 16 December 2026; release dates TBD" width="540" /></p>
 
-**Separation gate:** GOV-01–07 mapping; two independently governed consumers; actual invocation auth, negative/revocation/outage/rollback tests; versioned policy and audit; license/security review. **Rollback:** Reviewed previous compatible policy bundle; never revive revoked access, restore unsafe credentials or undo effects. Required external policy fails closed.
+**Plan snapshot: 16 December 2026.** Map existing native controls and threat model; qualify policy contracts with two consumers; expand security posture only with evidence.
 
-## Ecosystem
-
-| Product | Responsibility | Status |
-| --- | --- | --- |
-| [Agentic Company](https://github.com/EA-Agentic/company) | Native work, identities, Agents, reviews and evidence | Alpha; see exact candidate |
-| [AI Gateway](https://github.com/EA-Agentic/gateway) | Model, tool and protocol connectivity | Architecture concept |
-| [Security Fabric](https://github.com/EA-Agentic/security-fabric) | Policy, access and security evidence | Architecture concept |
-| [Context Engine](https://github.com/EA-Agentic/context-engine) | Governed context and memory lifecycle | Future concept |
-| [Model Engine](https://github.com/EA-Agentic/model-engine) | Dataset, training, evaluation and serving lifecycle | Future concept |
+**Qualification and rollback:** GOV-01–07 mapping, actual invocation authorization, negative/revocation/outage/rollback tests. Required external policy fails closed; rollback never revives revoked access.
 
 ## Contributing
 
-Start with the [canonical ecosystem program](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/README.md), [proposed contracts](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and [Company contribution guide](https://github.com/EA-Agentic/company/blob/develop/CONTRIBUTING.md). Use the [canonical issue tracker](https://github.com/EA-Agentic/company/issues) for a scoped proposal with source, ownership, failure cases and verification requirements. Do not expose credentials or private deployment information; use the [canonical security policy](https://github.com/EA-Agentic/company/blob/develop/SECURITY.md) for sensitive reports.
+- **Report a reproducible issue or propose a contract:** [Company issues](https://github.com/EA-Agentic/company/issues) and [contribution guide](https://github.com/EA-Agentic/company/blob/develop/CONTRIBUTING.md).
+- **Review integration boundaries:** [contract specifications](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_CONTRACTS.md) and [product ownership](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/PRODUCT_BOUNDARIES.md).
+- **Report sensitive issues privately:** [security policy](https://github.com/EA-Agentic/company/blob/develop/SECURITY.md).
 
-No sponsor, funding, partnership or production readiness is asserted. This repository publishes design documentation; a separate source license and implementation release require review.
+No partnership, funding or production readiness is asserted. Concept documentation has no separately approved source license or implementation release.
 
-[Brand and public presentation](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/README.md) · [Public project readiness](https://github.com/EA-Agentic/company/blob/develop/docs/plan/funding/READINESS.md)
+[EA Agentic](https://github.com/EA-Agentic) · [Canonical roadmap](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · [Previous detailed README](https://github.com/EA-Agentic/company/blob/451bb4567b1882a1f7cbc7028f487287c6e0c92b/docs/plan/ecosystem/readmes/security-fabric/README.md)

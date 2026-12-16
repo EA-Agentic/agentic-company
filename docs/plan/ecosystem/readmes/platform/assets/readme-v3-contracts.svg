@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="756" viewBox="0 0 680 756" role="img" aria-labelledby="t d">
+<title id="t">Optional product contracts</title><desc id="d">Company alpha source owns native work and grants. Future versioned API and event contracts connect independently qualified Gateway, Security Fabric, Context Engine and Model Engine. Platform coordinates compatibility only. No required shared runtime or writable database.</desc>
+<rect width="680" height="756" rx="24" fill="#101e2b"/>
+<text x="32" y="56" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#78d2b9" font-weight="700">OPTIONAL CONTRACTS • TARGET</text>
+<rect x="30" y="79" width="620" height="97" rx="15" fill="#1c2e3b" stroke="#78d2b9" stroke-width="2"/>
+<text x="340.0" y="120" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#edf5f5" font-weight="700">Agentic Company</text>
+<text x="340.0" y="154" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#c4d2da" font-weight="400">Native work and authority</text>
+<path d="M340 176 V215" stroke="#78d2b9" stroke-width="4" stroke-dasharray="7 7"/>
+<rect x="30" y="216" width="620" height="98" rx="15" fill="#1c2e3b" stroke="#adc3ce" stroke-width="2"/>
+<text x="340.0" y="257" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#edf5f5" font-weight="700">Versioned contracts</text>
+<text x="340.0" y="291" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#c4d2da" font-weight="400">APIs, events and receipts</text>
+<path d="M340 314 V350 M177 350 H503 M177 350 V380 M503 350 V380 M340 350 V485 M177 485 H503 M177 485 V520 M503 485 V520" stroke="#adc3ce" stroke-width="3" stroke-dasharray="6 7" fill="none"/>
+<rect x="30" y="381" width="300" height="99" rx="15" fill="#1c2e3b" stroke="#76bce0" stroke-width="2"/>
+<text x="180.0" y="422" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#edf5f5" font-weight="700">AI Gateway</text>
+<text x="180.0" y="456" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#c4d2da" font-weight="400">Transport</text>
+<rect x="350" y="381" width="300" height="99" rx="15" fill="#1c2e3b" stroke="#8fcdb8" stroke-width="2"/>
+<text x="500.0" y="422" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#edf5f5" font-weight="700">Security Fabric</text>
+<text x="500.0" y="456" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#c4d2da" font-weight="400">Policy</text>
+<rect x="30" y="521" width="300" height="99" rx="15" fill="#1c2e3b" stroke="#c1a8e7" stroke-width="2"/>
+<text x="180.0" y="562" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="31" fill="#edf5f5" font-weight="700">Context Engine</text>
+<text x="180.0" y="596" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#c4d2da" font-weight="400">Context</text>
+<rect x="350" y="521" width="300" height="99" rx="15" fill="#1c2e3b" stroke="#e5b775" stroke-width="2"/>
+<text x="500.0" y="562" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#edf5f5" font-weight="700">Model Engine</text>
+<text x="500.0" y="596" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#c4d2da" font-weight="400">Model lifecycle</text>
+<text x="340" y="671" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="31" fill="#78d2b9" font-weight="700">Platform coordinates compatibility</text>
+<text x="340" y="714" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#adc3ce" font-weight="400">No shared writable database</text>
+</svg>
