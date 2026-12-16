@@ -54,7 +54,7 @@ Open **Release checklist** and run the health check it provides. Record the obse
 
 The React client sends work to the FastAPI application. Company checks scope, keeps state in PostgreSQL and assigns background work to workers. Configured models provide inference. Company retains responsibility for permissions and review.
 
-<img src="docs/assets/map.svg" alt="Native API · FastAPI · Web client · React / Vite · State · PostgreSQL · Workers · Run processing · Endpoints · Model calls" width="100%" />
+<img src="docs/assets/map.svg" alt="React submits a task to FastAPI. PostgreSQL holds the queue and results. A worker calls the model and the reviewer sees its output in React." width="100%" />
 
 [Native architecture](docs/ARCHITECTURE.md) · [Execution checks](https://github.com/EA-Agentic/company/blob/develop/docs/plan/EXECUTION_ASSURANCE.md) · [Architecture atlas](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/branding/ATLAS.md)
 
