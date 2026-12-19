@@ -492,12 +492,18 @@ def assistant_recovery(browser, expect, output, api, origin, guard, width, heigh
     page = context.new_page()
     page.set_default_timeout(10000)
     projected, errors, attempts, shots = {}, [], [], []
+    run_path = thread + '/turns/' + guard.turn_id + '/run'
+    stops = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     context.route_web_socket('**/*', lambda ws: (errors.append('Unexpected websocket'), ws.close()))
     context.route('**/*', lambda r: (errors.append('Unexpected popup'), r.abort('blockedbyclient')))
 
     def serve(route):
         req = route.request
+        if req.method == 'POST' and req.url == origin + run_path + '/cancel':
+            stops.append(req.url)
+            projected[run_path].update(state='completed', turn_state='completed', can_cancel=False)
+            return route.fulfill(status=409, json={'detail': 'Already completed'})
         if req.method == 'POST' and req.url == origin + actions + '/0':
             attempts.append(req.post_data_json)
             return route.fulfill(status=409, json={'detail': 'Proposal changed'})
@@ -508,6 +514,8 @@ def assistant_recovery(browser, expect, output, api, origin, guard, width, heigh
             return route.fulfill(json={'items': [], 'next_cursor': None})
         for path, data in projected.items():
             if req.url == origin + path:
+                if path == run_path and data is None:
+                    return route.fulfill(status=503, json={'detail': 'Read interrupted'})
                 return route.fulfill(json=data)
         guard.route(route)
 
@@ -576,6 +584,59 @@ def assistant_recovery(browser, expect, output, api, origin, guard, width, heigh
         expect(saved).to_have_attribute('href', f'/workspaces/{guard.workspace_id}/tasks/{guard.task_id}')
         saved.scroll_into_view_if_needed()
         capture('saved-link')
+        # Separate recorded Run snapshots from the live Local turn. No control request
+        # can reach the Local service, including a cancel racing completion.
+        baseline = api.read(run_path)
+        assert baseline['state'] == 'completed' and not baseline['can_cancel'] and not baseline['can_pause']
+        actual_events = api.read(run_path + '/events')
+        assert actual_events['items'] and actual_events['items'][-1]['state'] == 'completed'
+        assert actual_events['items'][-1]['run_version'] > 0
+        (root / 'run-api.json').write_text(json.dumps({
+            'run_id': baseline['id'], 'state': baseline['state'], 'can_cancel': baseline['can_cancel'],
+            'can_pause': baseline['can_pause'], 'last_recorded_state': actual_events['items'][-1]['state'],
+            'version': actual_events['items'][-1]['run_version']}))
+        projected[run_path + '/events'] = {'items': [], 'next_cursor': None, 'history_complete': False}
+        projected[run_path] = {'id': baseline['id'], 'state': 'queued', 'turn_state': 'queued',
+                               'usage_steps': [], 'tool_calls': [], 'blocked_reason': ''}
+        details = page.locator('.run-inspection')
+        details.locator('summary').press('Enter')
+        refresh_run = details.get_by_role('button', name='Refresh run details')
+        cancel = details.get_by_role('button', name='Cancel queued run')
+        expect(details).to_contain_text('Waiting for the worker')
+        expect(cancel).to_have_count(0)
+        expect(details).to_contain_text('history is incomplete')
+        projected[run_path]['can_cancel'] = True
+        refresh_run.press('Enter')
+        expect(cancel).to_be_enabled()
+        cancel.press('Enter')
+        expect(details).to_contain_text('Run completed.')
+        expect(cancel).to_have_count(0)
+        expect(details.get_by_role('alert')).to_be_visible()
+        assert len(stops) == 1
+        capture('cancel-race')
+        projected[run_path].update(state='dispatching', can_cancel=True)
+        refresh_run.press('Enter')
+        expect(details).to_contain_text('A provider call may already have been sent')
+        stop = details.get_by_role('button', name='Cancel after current call')
+        expect(stop).to_be_enabled()
+        projected[run_path] = None
+        refresh_run.press('Enter')
+        expect(details.get_by_role('alert')).to_contain_text('503')
+        expect(stop).to_be_disabled()
+        capture('disconnected')
+        projected[run_path] = {'id': baseline['id'], 'state': 'unknown', 'turn_state': 'unknown',
+                               'usage_steps': [], 'tool_calls': [], 'blocked_reason': 'PROVIDER_OUTCOME_UNKNOWN'}
+        refresh_run.press('Enter')
+        expect(details).to_contain_text('Outcome unknown')
+        expect(stop).to_have_count(0)
+        expect(details.get_by_role('alert')).to_have_count(0)
+        capture('unknown')
+        projected[run_path].update(state='cancelled', turn_state='blocked', blocked_reason='RUN_CANCELLED')
+        refresh_run.press('Enter')
+        expect(details).to_contain_text('Earlier calls may still have incurred usage')
+        assert len(stops) == 1
+        capture('cancelled')
+        details.locator('summary').press('Enter')
         turns = api.read(thread + '/turns')
         turns['items'][0].update(response_available=False, response_text=None, blocked_reason='REFERENCE_INVALID')
         projected[thread + '/turns'] = turns
