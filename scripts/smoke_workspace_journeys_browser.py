@@ -562,7 +562,36 @@ def browser_scenario(browser, expect, report, api, origin, width, height, theme)
         page.get_by_role('textbox', name='Ask the Assistant', exact=True).fill(PROMPT)
         page.get_by_role('button', name='Continue in Assistant', exact=True).click()
         expect(page.get_by_role('textbox', name='Message the Assistant', exact=True)).to_have_value(PROMPT)
-        page.get_by_role('button', name='Save request', exact=True).click()
+        submit = page.get_by_role('button', name='Save request', exact=True)
+        expect(submit).to_be_enabled()
+        receipt['submit_contrast'] = {}
+        for state in ('default', 'hover'):
+            if state == 'hover':
+                submit.hover()
+            else:
+                page.mouse.move(0, 0)
+            ratio = submit.evaluate("""async button => {
+                const style = getComputedStyle(button);
+                await Promise.all(button.getAnimations().filter(anim => anim instanceof CSSTransition).map(anim => anim.finished.catch(() => {})));
+                const ctx = document.createElement('canvas').getContext('2d');
+                function luminance(color) {
+                    ctx.clearRect(0, 0, 1, 1);
+                    ctx.fillStyle = color;
+                    ctx.fillRect(0, 0, 1, 1);
+                    const rgba = ctx.getImageData(0, 0, 1, 1).data;
+                    if (rgba[3] !== 255) throw Error('Expected an opaque action color');
+                    const [r, g, b] = Array.from(rgba, v => {
+                        const x = v / 255;
+                        return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4;
+                    });
+                    return .2126 * r + .7152 * g + .0722 * b;
+                }
+                const a = luminance(style.color), b = luminance(style.backgroundColor);
+                return (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
+            }""")
+            receipt['submit_contrast'][state] = round(ratio, 2)
+            assert ratio >= 4.5, (theme, width, state, ratio)
+        submit.click()
         expect(page.get_by_role('button', name='Confirm model request', exact=True)).to_be_visible()
         expect(page.get_by_role('region', name='Assistant action readiness')).to_contain_text('Ready to continue')
         assert guard.conversation_id and guard.turn_id

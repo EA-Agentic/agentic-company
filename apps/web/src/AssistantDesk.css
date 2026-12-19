@@ -231,16 +231,21 @@
 }
 .assistant-request-status p { margin: 0; color: var(--ink); font-size: 13px; }
 .assistant-request-status button { min-height: 36px; }
-.assistant-desk .assistant-send {
+.agentic-company-ui .assistant-desk .assistant-composer-bar .assistant-send {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   min-height: 40px;
-  background: var(--accent-action);
-  border-color: var(--accent-action);
-  color: #fff;
+  background: var(--ux-lead-action);
+  border-color: var(--ux-lead-action);
+  color: var(--ux-on-lead-action);
   font-weight: 700;
+}
+.agentic-company-ui .assistant-desk .assistant-composer-bar .assistant-send:enabled:hover {
+  background: var(--ux-lead-action-hover);
+  border-color: var(--ux-lead-action-hover);
+  color: var(--ux-on-lead-action);
 }
 .assistant-starters {
   display: flex;
