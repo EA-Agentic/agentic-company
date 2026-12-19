@@ -315,6 +315,12 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
         apply(applied);
         searchInput.current?.focus();
     }
+    function dismissFilters() {
+        // Hidden controls must not affect the next toolbar search.
+        setDraft({...filters.current, q:draft.q});
+        setFiltersOpen(false);
+        filterToggle.current?.focus();
+    }
     function clearFilters() {
         setDraft({});
         apply({});
@@ -436,7 +442,7 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
           <UiButton type="submit" variant="quiet" disabled={loading}>Search</UiButton>
         </div>
         <UiButton ref={filterToggle} className="work-inbox-filter-toggle" variant="quiet" aria-expanded={filtersOpen}
-          aria-controls={filterPanelId} onClick={() => setFiltersOpen(current => !current)}>
+          aria-controls={filterPanelId} onClick={() => filtersOpen ? dismissFilters() : setFiltersOpen(true)}>
           <Icon name="settings" size={15}/>Filters{filterCount > 0 && <span className="work-filter-count">{filterCount}</span>}
           <Icon name="chevronDown" size={13}/>
         </UiButton>
@@ -445,7 +451,12 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
           <UiButton variant="quiet" aria-pressed={view === 'board'} onClick={() => chooseView('board')}><Icon name="panel" size={15}/>Board</UiButton>
         </div>
       </div>
-      <div id={filterPanelId} className="work-inbox-filter-options" hidden={!filtersOpen}>
+      <div id={filterPanelId} className="work-inbox-filter-options" hidden={!filtersOpen} onKeyDown={event => {
+        if (event.key !== 'Escape' || event.defaultPrevented || event.nativeEvent.isComposing) return;
+        event.preventDefault();
+        event.stopPropagation();
+        dismissFilters();
+      }}>
         <div className="work-inbox-filter-fields">
           <label>Task type <select value={draft.kind ?? ''} onChange={event => setDraft({...draft, kind:event.target.value as WorkInboxFilters['kind']})}><option value="">All tasks</option><option value="mission">Mission tasks</option><option value="standalone">Standalone tasks</option></select></label>
           <label>Owner <select value={draft.owner ?? ''} onChange={event => setDraft({...draft, owner:event.target.value as WorkInboxFilters['owner']})}><option value="">All owners</option><option value="mine">My tasks</option><option value="agent">Agent tasks</option><option value="unassigned">Unassigned</option></select></label>
