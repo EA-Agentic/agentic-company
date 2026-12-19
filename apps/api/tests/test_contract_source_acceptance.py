@@ -136,6 +136,7 @@ def test_invalid_successor_preserves_approved_contract_and_task(tmp_path, monkey
             url = f"{contracts}/{number}"
             covered = author_client.post(url + "/coverage", json={**pin, "items": items}, headers=author_headers)
             assert covered.status_code == 200, covered.text
+            pin["expected_coverage_sha256"] = covered.json()["coverage_sha256"]
             if number == 2 and damage == "private-oidc":
                 denied = secured.post(url + "/approve", json=pin, headers=author_headers)
                 assert denied.status_code == 403, denied.text

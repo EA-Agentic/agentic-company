@@ -65,7 +65,7 @@ def test_change_budget_limit_requires_new_exact_approved_revision(native_task, u
         assert res.status_code == 201, res.text
         pin = {"expected_contract_sha256": res.json()["contract_sha256"]}
         assert api.post(f"{contracts}/{previous+1}/coverage", json={**pin, "items": base["coverage"]}).status_code == 200
-        return pin
+        return {**pin, "expected_coverage_sha256": base["coverage_sha256"]}
 
     narrow = propose(1, amount-1)
     assert quote().json()["quote_sha256"] == initial["quote_sha256"]

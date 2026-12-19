@@ -24,6 +24,7 @@ def test_optional_checks_cannot_implicitly_verify_mandatory_work(native_task):
     assert checked(api.get(ledger), 200)["verified_completion"] is False
     pin = {"expected_contract_sha256": added["contract_sha256"]}
     checked(api.post(contracts + "/2/coverage", json={**pin, "items": first["coverage"]}), 200)
+    pin["expected_coverage_sha256"] = first["coverage_sha256"]
     checked(api.post(contracts + "/2/approve", json=pin), 200)
     status = checked(api.get(ledger), 200)
     assert status["verified_completion"] is False
@@ -109,6 +110,7 @@ def test_completed_run_report_belongs_to_one_task(native_task):
         "contract": {**contract, "criteria": [{**criterion, "evidence_class": "model_run"}]}}), 201)
     pin = {"expected_contract_sha256": added["contract_sha256"]}
     checked(api.post(contracts + "/2/coverage", json={**pin, "items": first["coverage"]}), 200)
+    pin["expected_coverage_sha256"] = first["coverage_sha256"]
     checked(api.post(contracts + "/2/approve", json=pin), 200)
     fixture = (*native_task[:5], checked(api.get(task_url), 200), *native_task[6:])
     _, execution = continued_task(fixture)
@@ -166,7 +168,8 @@ def test_mandatory_functional_check_requires_the_reviewed_contract_test_revision
                          "check_ids": [c["check_id"] for c in checks]}] + [
                 {"target_kind": "criterion", "target_id": c["id"], "task_ids": [task["id"]],
                  "check_ids": [c["check_id"]]} for c in checks]
-            checked(api.post(contracts + "/1/coverage", json={**expected, "items": coverage}), 200)
+            saved = checked(api.post(contracts + "/1/coverage", json={**expected, "items": coverage}), 200)
+            expected["expected_coverage_sha256"] = saved["coverage_sha256"]
             grant(signed, token, task["workspace_id"], "contract-reviewer", "reviewer")
             checked(api.post(contracts + "/1/approve", json=expected,
                 headers={"Authorization": "Bearer " + token("contract-reviewer")}), 200)
