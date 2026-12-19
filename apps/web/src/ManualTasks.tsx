@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { ActionButton, ActionForm, useAccess } from './Access';
 import { readContextVersion } from './pendingReads';
 import ActionReadiness from './ui/ActionReadiness';
-import { api, type ManualTask, type ManualTaskFilters, type OrgAgent } from './api';
+import { api, ApiError, type ManualTask, type ManualTaskFilters, type OrgAgent } from './api';
 import './ManualTasks.css';
 import ManualTaskProgress from './ManualTaskProgress';
 import ManualTaskRelationshipsPanel from './ManualTaskRelationshipsPanel';
@@ -43,6 +43,9 @@ export default function ManualTasks({workspaceId, taskId, navigate, showList=tru
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [editFailure, setEditFailure] = useState<{message:string; conflict:boolean} | null>(null);
+  const editAlert = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (editFailure) editAlert.current?.focus(); }, [editFailure]);
   const [error, setError] = useState<string | null>(null);
   const [attempted, setAttempted] = useState(false);
   const [editing, setEditing] = useState<ManualTask | null>(null);
@@ -85,9 +88,9 @@ export default function ManualTasks({workspaceId, taskId, navigate, showList=tru
     const live = () => active && context === readContextVersion();
     const invalidate = () => {
       active=false; generation.current++; scopeGeneration.current++; writeLock.current=false;
-      setTasks([]); setAgents([]); setEditing(null); setBusy(false); setError(null); setNotice('');
+      setTasks([]); setAgents([]); setEditing(null); setEditFailure(null); setBusy(false); setError(null); setNotice('');
     };
-    setTasks([]); setAgents([]); setAgentsError(false); setLoading(true); setError(null); setEditing(null); setNotice('');
+    setTasks([]); setAgents([]); setAgentsError(false); setLoading(true); setError(null); setEditing(null); setEditFailure(null); setNotice('');
     if (!access) { writeLock.current = false; setBusy(false); }
     if (access) {
       if (taskId || showList) void refresh(); else setLoading(false);
@@ -127,11 +130,11 @@ export default function ManualTasks({workspaceId, taskId, navigate, showList=tru
     finally { if(live()){writeLock.current=false;setBusy(false);} }
   }
   async function saveEdit() {
-    if (!access?.edit || !editing || writeLock.current || busy || (editing.state === 'pending' && !validFields(editing.title, editing.expected_result))) return;
+    if (!access?.edit || !editing || editFailure?.conflict || writeLock.current || busy || (editing.state === 'pending' && !validFields(editing.title, editing.expected_result))) return;
     writeLock.current=true;
     const epoch=scopeGeneration.current, context=readContextVersion();
     const live=()=>epoch===scopeGeneration.current&&context===readContextVersion();
-    setBusy(true); setError(null);
+    setBusy(true); setError(null); setEditFailure(null);
     try {
       const updated = await api.updateManualTask(workspaceId, editing.id, {expected_version: editing.version,
         title: editing.title.trim(), expected_result: editing.expected_result.trim(),
@@ -139,8 +142,19 @@ export default function ManualTasks({workspaceId, taskId, navigate, showList=tru
         assign_to_self: editingOwner === 'existing-human' ? null : editingOwner === 'self',
         priority: editing.priority, due_on: editing.due_on});
       if (!live()) return;
-      setNotice(taskId ? `Task “${updated.title}” updated.` : `Task “${updated.title}” updated. Current filters may hide it.`); setEditing(null); await refreshAfterUpdate();
-    } catch (cause) { if(live())setError(cause instanceof Error ? cause.message : 'Unable to update task.'); }
+      setNotice(taskId ? `Task “${updated.title}” updated.` : `Task “${updated.title}” updated. Current filters may hide it.`); setEditing(null); setEditFailure(null); await refreshAfterUpdate();
+    } catch (cause) {
+      if (!live()) return;
+      if (cause instanceof ApiError && [401,403,404].includes(cause.status)) {
+        setEditing(null); setTasks([]); setCursor(null);
+        setError('This task is no longer available. Return to Work to check your access.');
+        return;
+      }
+      const conflict = cause instanceof ApiError && cause.status === 409;
+      setEditFailure({conflict, message: conflict
+        ? 'The task changed. Copy your edits before reloading the saved version.'
+        : 'Save could not be confirmed. Your edits are still here. Check the saved task before trying again.'});
+    }
     finally { if(live()){writeLock.current=false;setBusy(false);} }
   }
   const back=returnPath ?? workspacePath(workspaceId,'tasks');
@@ -224,6 +238,13 @@ export default function ManualTasks({workspaceId, taskId, navigate, showList=tru
             navigate={navigate} onChanged={refreshAfterUpdate}/>}
         </div>
         {editing?.id === task.id && <ActionForm noValidate className="manual-task-form manual-task-edit" permission="edit" onSubmit={event => {event.preventDefault(); void saveEdit();}}>
+          {editFailure && <div role="alert" tabIndex={-1} ref={editAlert} className="task-form-errors">
+            <p>{editFailure.message}</p>
+            <button type="button" disabled={busy} onClick={()=>{
+              if (!window.confirm('Discard your edits and reload the saved task?')) return;
+              setEditing(null); setEditFailure(null); void refresh();
+            }}>Reload saved task</button>
+          </div>}
           {validationSummary}
           {editing.state === 'pending' && <><label className="manual-task-main-field">Edit title
             <input id={fieldId + '-title'} aria-invalid={!!titleError} aria-describedby={titleError ? fieldId + '-title-error' : undefined}
@@ -243,8 +264,8 @@ export default function ManualTasks({workspaceId, taskId, navigate, showList=tru
           </select></label>
           <label>Edit due date <input type="date" value={editing.due_on ?? ''} onChange={event => setEditing({...editing,due_on:event.target.value || null})}/></label></>}
           <div className="manual-task-edit-actions">
-            <button type="button" disabled={busy} onClick={() => { setEditing(null); detailHeading.current?.focus({ preventScroll: true }); }}>Cancel</button>
-            <ActionButton permission="edit" type="submit" disabled={busy}>Save changes</ActionButton>
+            <button type="button" disabled={busy} onClick={() => { setEditing(null); setEditFailure(null); detailHeading.current?.focus({ preventScroll: true }); }}>Cancel</button>
+            <ActionButton permission="edit" type="submit" disabled={busy || editFailure?.conflict}>Save changes</ActionButton>
           </div>
         </ActionForm>}
       </li>)}</ul>)}
