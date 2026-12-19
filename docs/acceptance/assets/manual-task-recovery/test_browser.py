@@ -282,3 +282,202 @@ def test_keyless_workshop_unlocks_only_after_report(tmp_path, width, height, the
             "viewport": [width, height], "color_scheme": theme, "observations": snapshots,
             "progress_posts": len(writes), "live_model": "NOT_RUN",
         }, indent=2) + "\n", encoding="utf-8")
+
+
+def gate_output(tmp_path):
+    import json
+    import subprocess
+    root = Path(os.environ.get("LOCAL_JOURNEY_EVIDENCE_DIR", tmp_path)) / "gate-01"
+    root.mkdir(exist_ok=True, parents=True)
+    (root / "source.json").write_text(json.dumps({
+        key: subprocess.check_output(["git", "rev-parse", rev], text=True).strip()
+        for key, rev in (("commit", "HEAD"), ("tree", "HEAD^{tree}"))
+    }))
+    return root
+
+
+def test_gate01_scoped_checks(tmp_path):
+    """Retain the named selections separately from optional integration skips."""
+    import subprocess
+    import sys
+    import xml.etree.ElementTree as ET
+
+    root = gate_output(tmp_path)
+    for name, paths in (
+        ("plan", ["scripts/tests/test_implementation_plan.py"]),
+        ("scope", ["apps/api/tests/test_workspace_overview.py"]),
+        ("readiness", ["apps/api/tests/test_action_readiness.py"]),
+    ):
+        report = root / (name + ".xml")
+        subprocess.run([sys.executable, "-m", "pytest", "-q", *paths, "--junitxml", str(report)], check=True)
+        cases = ET.parse(report).findall(".//testcase")
+        assert cases and all(case.find("skipped") is None for case in cases)
+
+
+@pytest.mark.parametrize("configured,width,height,theme", [
+    (False, 390, 844, "light"), (True, 1366, 768, "dark"),
+    (True, 320, 740, "light"), (False, 1024, 768, "dark"),
+])
+def test_gate01_entry(tmp_path, monkeypatch, configured, width, height, theme):
+    import json
+    from cryptography.fernet import Fernet
+    from demo_workspace import seed_example
+    from smoke_workspace_journeys_browser import configure_native_agent
+
+    root = gate_output(tmp_path) / f"{width}-{theme}"
+    root.mkdir(exist_ok=True)
+    key = tmp_path / "master.key"
+    key.write_bytes(Fernet.generate_key())
+    key.chmod(0o600)
+    monkeypatch.setenv("AGENTIC_COMPANY_PROVIDER_MASTER_KEY_FILE", str(key))
+    app = create_app(f"sqlite:///{tmp_path}/entry.db")
+    with TestClient(app) as client, serve(app, DIST) as origin, sync_playwright() as pw, pw.chromium.launch(
+        headless=True, executable_path=CHROME
+    ) as browser:
+        wid, project, _ = seed_example(origin + "/api")
+        base = f"/api/workspaces/{wid}"
+
+        class Local:
+            @staticmethod
+            def request(method, path, body):
+                result = client.request(method, path, json=body)
+                assert result.is_success, (path, result.status_code)
+                return result.json()
+
+        if configured:
+            configure_native_agent(Local, wid)
+            name = "Synthetic review assistant"
+        else:
+            name = "Unconfigured reviewer"
+            agent = Local.request("POST", base + "/organization/agents", {"name": name, "role": "Review"})
+            Local.request("PUT", base + "/assistant/settings", {"agent_id": agent["id"], "expected_version": 0})
+        inbox = client.get(base + "/work-inbox?include_summary=true").json()
+        assert inbox["summary"]["total"] == len(inbox["items"]) == 2
+        page = browser.new_page(viewport={"width": width, "height": height}, color_scheme=theme,
+                                service_workers="block")
+        page.set_default_timeout(8000)
+        writes, errors = [], []
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
+
+        def protect(route):
+            req = route.request
+            if req.method != "GET":
+                writes.append((req.method, req.url))
+            if req.url.startswith(origin + "/") and (req.method == "GET" or
+                    (req.method == "POST" and req.url == origin + base + "/assistant/requests" and len(writes) == 1)):
+                route.continue_()
+            else:
+                route.abort("blockedbyclient")
+
+        page.route("**/*", protect)
+
+        def snap(label):
+            assert not errors, errors
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            page.screenshot(path=root / (label + ".png"), full_page=True)
+
+        home = origin + f"/workspaces/{wid}/overview"
+        page.goto(home, wait_until="networkidle")
+        expect(page.locator(".overview-work-summary summary")).to_contain_text("2 matching tasks in this view")
+        snap("home")
+        prompt = "Prepare the workshop review."
+        ask = page.get_by_role("textbox", name="Ask the Assistant")
+        ask.fill(prompt)
+        page.locator(".overview-context > summary").press("Enter")
+        project_field = page.get_by_label("Project context", exact=True)
+        project_field.select_option(project)
+        page.locator("input[type=file]").set_input_files({
+            "name": "agenda.txt", "mimeType": "text/plain", "buffer": b"Workshop agenda"})
+        page.get_by_role("button", name="Continue in Assistant", exact=True).press("Enter")
+        message = page.get_by_role("textbox", name="Message the Assistant")
+        expect(message).to_have_value(prompt)
+        setup = page.get_by_role("button", name="Setup", exact=True)
+        if not setup.is_visible():
+            toggle = page.locator('button[aria-controls="assistant-context"]:visible').first
+            toggle.press("Enter")
+        setup.press("Enter")
+        expect(page.locator("#assistant-context")).to_contain_text(name)
+        snap("setup")
+        if page.locator(".assistant-context-mobile").is_visible():
+            page.locator(".assistant-context-mobile").press("Enter")
+        expect(message).to_have_value(prompt)
+        expect(project_field).to_have_value(project)
+        expect(page.get_by_role("list", name="Draft attachments")).to_contain_text("agenda.txt")
+        page.go_back(wait_until="networkidle")
+        expect(ask).to_have_value(prompt)
+        expect(page.locator(".overview-context-selection")).to_contain_text("1 attachment")
+        assert not writes
+        snap("return")
+
+        # Use a fresh, text-only request so that the setup probe cannot upload the private draft.
+        page.reload(wait_until="networkidle")
+        ask.fill("Review the workshop agenda.")
+        page.get_by_role("button", name="Continue in Assistant", exact=True).press("Enter")
+        with page.expect_response(lambda r: r.url == origin + base + "/assistant/requests") as response:
+            page.get_by_role("button", name="Save request", exact=True).press("Enter")
+        receipt = response.value.json()
+        cid, tid = receipt["conversation"]["id"], receipt["turn"]["id"]
+        check = client.get(base + "/action-readiness", params={
+            "action": "assistant_reply", "conversation_id": cid, "turn_id": tid}).json()
+        expected = "ready" if configured else "blocked"
+        assert check["readiness"] == expected
+        indicator = page.get_by_role("region", name="Assistant action readiness")
+        expect(indicator).to_have_attribute("data-state", expected)
+        confirm = page.get_by_role("button", name="Confirm model request", exact=True)
+        if configured:
+            expect(confirm).to_be_enabled()
+        else:
+            expect(confirm).to_have_count(0)
+            expect(page.get_by_role("button", name="Check setup again")).to_be_visible()
+        snap(expected)
+        assert writes == [("POST", origin + base + "/assistant/requests")]
+        (root / "result.json").write_text(json.dumps({
+            "route": page.url.removeprefix(origin), "entry": home.removeprefix(origin),
+            "viewport": [width, height], "theme": theme, "role": "local operator",
+            "count": len(inbox["items"]), "state": expected, "draft_retained": True, "dispatches": 0
+        }))
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_gate01_chromium_zoom(tmp_path, theme):
+    """Use Chromium's tab zoom API rather than CSS resizing or a pinch gesture."""
+    import json
+    from demo_workspace import seed_example
+
+    root = gate_output(tmp_path)
+    ext = tmp_path / "zoom"
+    ext.mkdir()
+    (ext / "manifest.json").write_text(json.dumps({
+        "name": "Local zoom check", "manifest_version": 3, "version": "1.0",
+        "host_permissions": ["http://127.0.0.1/*"], "background": {"service_worker": "worker.js"}
+    }))
+    (ext / "worker.js").write_text("chrome.runtime.onInstalled.addListener(() => {})")
+    app = create_app(f"sqlite:///{tmp_path}/zoom.db")
+    with TestClient(app), serve(app, DIST) as origin, sync_playwright() as pw, pw.chromium.launch_persistent_context(
+        tmp_path / "profile", channel="chromium", headless=True, no_viewport=True, color_scheme=theme,
+        args=[f"--disable-extensions-except={ext}", f"--load-extension={ext}", "--window-size=1440,900"]
+    ) as context:
+        wid, _, _ = seed_example(origin + "/api")
+        worker = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker", timeout=10000)
+        page = context.pages[0]
+        page.set_default_timeout(10000)
+        page.route("**/*", lambda r: r.continue_() if r.request.method == "GET" and
+                   r.request.url.startswith(origin + "/") else r.abort("blockedbyclient"))
+        page.goto(origin + f"/workspaces/{wid}/overview", wait_until="networkidle")
+        before = page.evaluate("innerWidth")
+        actual = worker.evaluate("""async () => {
+            const [tab] = await chrome.tabs.query({active:true, currentWindow:true})
+            await chrome.tabs.setZoom(tab.id, 2)
+            return chrome.tabs.getZoom(tab.id)
+        }""")
+        assert actual == pytest.approx(2)
+        page.wait_for_function("width => innerWidth <= width / 2 + 1", arg=before)
+        after = page.evaluate("innerWidth")
+        for stage in ("home", "assistant"):
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            page.screenshot(path=root / f"zoom-{theme}-{stage}.png", full_page=True)
+            if stage == "home":
+                page.get_by_role("textbox", name="Ask the Assistant").fill("Review workshop")
+                page.get_by_role("button", name="Continue in Assistant", exact=True).press("Enter")
+                expect(page.get_by_role("textbox", name="Message the Assistant")).to_have_value("Review workshop")
+        (root / f"zoom-{theme}.json").write_text(json.dumps({"zoom": actual, "before": before, "after": after}))
