@@ -129,6 +129,18 @@ def _view(row, manifest, result):
             "model_tool_invocation": False, "functional_qa": False}
 
 
+def _profiles():
+    key = configured_key()
+    for capability, variable in IMAGE_ENV.items():
+        image = os.getenv(variable, "")
+        configured = bool(key and re.fullmatch(IMAGE_PATTERN, image))
+        yield {"capability": capability, "configured": configured,
+               "image_id": image if configured else None,
+               "runner_key_sha256": key[1] if configured else None,
+               "blocker": None if configured else "WORKBENCH_RUNNER_OR_IMAGE_UNCONFIGURED",
+               "runner_online": None, "execution_mode": "operator_transfer"}
+
+
 def register_workbench_routes(app, factory):
     root = "/api/workspaces/{workspace_id}"
     run_path = root + "/conversations/{conversation_id}/turns/{turn_id}/run/workbench-jobs"
@@ -140,16 +152,7 @@ def register_workbench_routes(app, factory):
         with factory() as session:
             if not session.get(WorkspaceRow, workspace_id):
                 raise HTTPException(404, "Workspace unavailable")
-        key = configured_key()
-        items = []
-        for capability, variable in IMAGE_ENV.items():
-            image = os.getenv(variable, "")
-            configured = bool(key and re.fullmatch(IMAGE_PATTERN, image))
-            items.append({"capability": capability, "configured": configured,
-                          "image_id": image if configured else None,
-                          "runner_key_sha256": key[1] if configured else None,
-                          "runner_online": None, "execution_mode": "operator_transfer"})
-        return {"items": items}
+        return {"items": list(_profiles())}
 
     @app.post(run_path, status_code=201)
     def queue(workspace_id: str, conversation_id: str, turn_id: str, payload: QueueJob, request: Request):
@@ -207,6 +210,8 @@ def register_workbench_routes(app, factory):
             try:
                 current_run = _run(session, workspace_id, conversation_id, turn_id, actor)
                 if role in ("editor", "admin"):
+                    if not any(item["configured"] for item in _profiles()):
+                        blocked = "WORKBENCH_RUNNER_OR_IMAGE_UNCONFIGURED"
                     grants = session.scalars(select(ToolGrantRow).where(
                         ToolGrantRow.workspace_id == workspace_id, ToolGrantRow.agent_id == current_run.agent_id,
                         ToolGrantRow.tool_key == "workbench.fixed", ToolGrantRow.state == "active",
@@ -219,8 +224,12 @@ def register_workbench_routes(app, factory):
                             eligible.append({"id": grant.id, "version": grant.version,
                                              "target": target.model_dump(mode="json"),
                                              "remaining_calls": grant.max_calls - grant.used_calls})
-                        except HTTPException:
+                        except HTTPException as error:
+                            if error.detail == "WORKBENCH_RUNNER_OR_IMAGE_UNCONFIGURED":
+                                blocked = error.detail
                             continue
+                    if eligible:
+                        blocked = None
             except HTTPException as error:
                 blocked = str(error.detail)
             return {"run_id": run.id, "items": items, "truncated": len(rows) > 10,
