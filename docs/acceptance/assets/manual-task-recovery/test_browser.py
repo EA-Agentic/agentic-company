@@ -481,3 +481,120 @@ def test_gate01_chromium_zoom(tmp_path, theme):
                 page.get_by_role("button", name="Continue in Assistant", exact=True).press("Enter")
                 expect(page.get_by_role("textbox", name="Message the Assistant")).to_have_value("Review workshop")
         (root / f"zoom-{theme}.json").write_text(json.dumps({"zoom": actual, "before": before, "after": after}))
+
+
+@pytest.mark.parametrize("width,height", [(1366, 768), (390, 844), (320, 740)])
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_inspector_return_and_conflict(tmp_path, width, height, theme):
+    """Use seeded tasks with an intercepted two-page projection and a rejected edit."""
+    import json
+    from urllib.parse import parse_qs, urlparse
+    from demo_workspace import seed_example
+
+    app = create_app(f"sqlite:///{tmp_path}/inspector.db")
+    root = Path(os.environ.get("LOCAL_JOURNEY_EVIDENCE_DIR", tmp_path)) / "inspector" / f"{width}-{theme}"
+    root.mkdir(exist_ok=True, parents=True)
+    with TestClient(app) as client, serve(app, DIST) as origin, sync_playwright() as pw, pw.chromium.launch(
+        headless=True, executable_path=CHROME
+    ) as browser:
+        wid, _, _ = seed_example(origin + "/api")
+        base = f"/api/workspaces/{wid}"
+        home = origin + f"/workspaces/{wid}/tasks"
+        collection = client.get(base + "/work-inbox?q=workshop&include_summary=true").json()
+        first, second = collection["items"]
+        detail = home + "/" + second["id"]
+        task = base + "/manual-tasks/" + second["id"]
+        original = client.get(task).json()
+        page = browser.new_page(viewport={"width": width, "height": height}, color_scheme=theme,
+                                service_workers="block")
+        page.set_default_timeout(10000)
+        writes, reads, errors, dialogs = [], [], [], []
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
+
+        def protect(route):
+            req = route.request
+            url = urlparse(req.url)
+            if not req.url.startswith(origin + "/"):
+                return route.abort("blockedbyclient")
+            if req.method == "GET":
+                query = parse_qs(url.query)
+                if url.path == base + "/work-inbox" and query.get("q") == ["workshop"]:
+                    if query.get("after") == ["second"]:
+                        reads.append(2)
+                        return route.fulfill(json={"items": [second], "next_cursor": None})
+                    reads.append(1)
+                    return route.fulfill(json={**collection, "items": [first], "next_cursor": "second"})
+                return route.continue_()
+            writes.append((req.method, url.path))
+            if req.method == "PUT" and url.path == task:
+                return route.fulfill(status=409 if len(writes) == 1 else 503, json={"detail": "Synthetic rejection"})
+            route.abort("blockedbyclient")
+
+        def confirm(dialog):
+            dialogs.append(dialog.message)
+            if len(dialogs) == 1:
+                dialog.dismiss()
+            else:
+                dialog.accept()
+
+        def capture(label):
+            assert not errors, errors
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            page.screenshot(path=root / (label + ".png"), full_page=True)
+
+        page.route("**/*", protect)
+        page.on("dialog", confirm)
+        page.goto(home, wait_until="networkidle")
+        search = page.locator(".work-inbox-filters input[type=search]")
+        search.fill("workshop")
+        search.press("Enter")
+        page.get_by_role("button", name="Load more work").press("Enter")
+        page.get_by_role("button", name="Board", exact=True).press("Enter")
+        row = page.locator(f'.work-board [data-task-id="{second["id"]}"]')
+        row.focus()
+        row.press("Enter")
+        expect(page).to_have_url(detail)
+        expect(page.get_by_role("heading", name=second["title"], exact=True)).to_be_visible()
+        edit = page.get_by_role("button", name="Edit task", exact=True)
+        title = page.locator(".manual-task-edit input[id$='-title']")
+        save = page.get_by_role("button", name="Save changes", exact=True)
+        alert = page.locator(".manual-task-edit [role=alert]")
+        for index, label in enumerate(("conflict", "temporary")):
+            edit.press("Enter")
+            title.fill("Keep my workshop edits")
+            save.press("Enter")
+            expect(alert).to_be_focused()
+            expect(title).to_have_value("Keep my workshop edits")
+            if index == 0:
+                expect(save).to_be_disabled()
+                page.keyboard.press("Escape")
+                expect(title).to_have_value("Keep my workshop edits")
+            else:
+                expect(save).to_be_enabled()
+            capture(label)
+            if index == 0:
+                page.get_by_role("button", name="Reload saved task").press("Enter")
+                expect(edit).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(page).to_have_url(home)
+        expect(row).to_be_focused()
+        expect(row).to_be_in_viewport()
+        expect(search).to_have_value("workshop")
+        expect(page.locator(".work-board .work-inbox-row")).to_have_count(2)
+        # An inline inspector keeps the mounted queue. Reconstructing the queue
+        # on return is also valid, but it must include the same second page.
+        assert reads in ([1, 2], [1, 2, 1, 2])
+        assert len(dialogs) == 3 and writes == [("PUT", task)] * 2
+        assert client.get(task).json()["title"] == original["title"]
+        capture("restored")
+        page.goto(detail, wait_until="networkidle")
+        expect(page.get_by_role("heading", name=second["title"], exact=True)).to_be_visible()
+        page.goto(home + "/" + str(uuid4()), wait_until="networkidle")
+        expect(page.locator(".manual-tasks > [role=alert]")).to_be_visible()
+        expect(page.locator(".manual-task-list")).to_have_count(0)
+        capture("missing")
+        (root / "result.json").write_text(json.dumps({
+            "entry": home.removeprefix(origin), "detail": detail.removeprefix(origin),
+            "missing": page.url.removeprefix(origin), "pages": reads,
+            "viewport": [width, height], "theme": theme, "forwarded_writes": 0
+        }))

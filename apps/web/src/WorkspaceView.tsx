@@ -64,7 +64,15 @@ export default function WorkspaceView({ workspace, blueprint, identityId, route,
         previousRoute.current = routeKey;
         if (window.location.hash || (!changed && !hasSpaNavigation()))
             return;
-        const frame = window.requestAnimationFrame(() => heading.current?.focus({preventScroll: true}));
+        const frame = window.requestAnimationFrame(() => {
+            // The queue and its parent can schedule focus for the same frame.
+            // Keep the exact restored row when the child already handled return.
+            const active = document.activeElement;
+            if (!route.taskId && returned?.context === readContextVersion() &&
+                active instanceof HTMLElement && active.matches('.work-inbox-row') &&
+                active.dataset.taskId === returned.id) return;
+            heading.current?.focus({preventScroll: true});
+        });
         return () => window.cancelAnimationFrame(frame);
     }, [routeKey]);
     const go = (tab: WorkspaceTab, missionId?: string) => navigate(workspacePath(workspace.id, tab, missionId));
