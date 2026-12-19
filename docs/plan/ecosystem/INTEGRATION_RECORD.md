@@ -160,3 +160,22 @@ Compared the published maps and prior plans with [Company develop at review](htt
 | [.github](https://github.com/EA-Agentic/.github/blob/5cfa746a580872144a328a28b65c708670ddc0ab/profile/README.md) | [5cfa746a5808](https://github.com/EA-Agentic/.github/commit/5cfa746a580872144a328a28b65c708670ddc0ab) | [#8](https://github.com/EA-Agentic/.github/pull/8) |
 
 The proposed roadmap revisions pair stages with observable checks. A local render at 340 and 920 pixels covers layout only. After canonical integration, compare each destination again, preserve branch-specific text, update roadmap alt text with the image and verify the resulting GitHub page before recording new publication receipts.
+
+## Roadmap publication on 2026-12-19
+
+[Canonical revision](https://github.com/EA-Agentic/company/commit/45978ce952933130f5965ee01f01c8b5adddf3ba) · [Reviewed changes](https://github.com/EA-Agentic/company/pull/240)
+
+All eight main branches were read back after publication. Each companion guide points to the reviewed revision. Security Fabric uses the diagram’s exact outage description in its alt text. This record also aligns the template with that published wording. Company keeps its branch-specific setup and MCP description. Its public walkthrough now includes preview and Assistant review diagrams. The proposed timeout and historical acceptance illustrations live in the planning documents on develop.
+
+| Public page | Review | Published commit |
+| --- | --- | --- |
+| [company](https://github.com/EA-Agentic/company/blob/710e9f8183cb1eb749cd86d0203acc3dfe4f294f/README.md) | [#243](https://github.com/EA-Agentic/company/pull/243) | [`710e9f8183cb`](https://github.com/EA-Agentic/company/commit/710e9f8183cb1eb749cd86d0203acc3dfe4f294f) |
+| [platform](https://github.com/EA-Agentic/platform/blob/2cd17fd9236aa65b530b7150fb5375eb63547b5d/README.md) | [#7](https://github.com/EA-Agentic/platform/pull/7) | [`2cd17fd9236a`](https://github.com/EA-Agentic/platform/commit/2cd17fd9236aa65b530b7150fb5375eb63547b5d) |
+| [gateway](https://github.com/EA-Agentic/gateway/blob/8b4072f4db9d38460f76321ae54b231fbdfa9bfe/README.md) | [#7](https://github.com/EA-Agentic/gateway/pull/7) | [`8b4072f4db9d`](https://github.com/EA-Agentic/gateway/commit/8b4072f4db9d38460f76321ae54b231fbdfa9bfe) |
+| [company-bootstrap](https://github.com/EA-Agentic/company-bootstrap/blob/dd8c3b00c845205359e50f36b4700959186d015b/README.md) | [#7](https://github.com/EA-Agentic/company-bootstrap/pull/7) | [`dd8c3b00c845`](https://github.com/EA-Agentic/company-bootstrap/commit/dd8c3b00c845205359e50f36b4700959186d015b) |
+| [context-engine](https://github.com/EA-Agentic/context-engine/blob/8567eca3b1ad26d0bbd776dce7777261fbbe630f/README.md) | [#7](https://github.com/EA-Agentic/context-engine/pull/7) | [`8567eca3b1ad`](https://github.com/EA-Agentic/context-engine/commit/8567eca3b1ad26d0bbd776dce7777261fbbe630f) |
+| [security-fabric](https://github.com/EA-Agentic/security-fabric/blob/5db59331019693bf5887a7aca6bed2d59c58765c/README.md) | [#7](https://github.com/EA-Agentic/security-fabric/pull/7) | [`5db593310196`](https://github.com/EA-Agentic/security-fabric/commit/5db59331019693bf5887a7aca6bed2d59c58765c) |
+| [model-engine](https://github.com/EA-Agentic/model-engine/blob/514d66bc5da67f91bbbf7d6d7ea34b15e066ba41/README.md) | [#7](https://github.com/EA-Agentic/model-engine/pull/7) | [`514d66bc5da6`](https://github.com/EA-Agentic/model-engine/commit/514d66bc5da67f91bbbf7d6d7ea34b15e066ba41) |
+| [.github](https://github.com/EA-Agentic/.github/blob/83f61f3cc9db052757551d230dc87a55f2457da4/profile/README.md) | [#9](https://github.com/EA-Agentic/.github/pull/9) | [`83f61f3cc9db`](https://github.com/EA-Agentic/.github/commit/83f61f3cc9db052757551d230dc87a55f2457da4) |
+
+All 19 destination files matched the intended writes. Before publication, 37 unique linked Markdown targets across main and develop returned content. The SVGs were rendered locally at 340 and 920 pixels. Source comparison covers exact file content. It does not confirm browser caches, repository settings, application behavior or owner acceptance.

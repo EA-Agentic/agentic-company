@@ -34,7 +34,7 @@ Try the same revocation in two consumers. Record the policy revision and the dec
 
 ## Roadmap
 
-<img src="assets/plan.svg" alt="01 — Map native permissions — Identify who can approve a call. 02 — Compare two clients — Check the same policy decision. 03 — Revoke access mid-task — Test policy outages separately." width="100%" />
+<img src="assets/plan.svg" alt="01 — Map native permissions — Identify who can approve a call. 02 — Compare two clients — Check the same policy decision. 03 — Revoke access mid-task — Verify denial during an outage." width="100%" />
 
 [Full plan and acceptance criteria](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · Stages depend on verification. Release dates are open.
 

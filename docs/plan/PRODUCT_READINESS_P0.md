@@ -10,6 +10,8 @@ Rechecked [develop at 7618e4e565f1](https://github.com/EA-Agentic/company/commit
 
 The [eight published architecture revisions](ecosystem/INTEGRATION_RECORD.md#architecture-publication-verified-on-2026-12-19) supersede earlier publication references. PR #218 closed. [Draft #117 comparison](https://github.com/EA-Agentic/company/compare/7618e4e565f1768dae7504115897793375c7948c...ecc7d517fae08892eb20c6d812348a8fea236da0) shows eight draft-only and 535 develop-only commits. Review its test fixture and evidence independently before disposition. Issues #114 and #145 remain open.
 
+[Company #243](https://github.com/EA-Agentic/company/pull/243) published the main guide and two walkthrough diagrams after CI and Documentation passed. See the [eight roadmap publications](ecosystem/INTEGRATION_RECORD.md#roadmap-publication-on-2026-12-19). Earlier blockers below describe the December 16 checkpoint.
+
 ## Repository health
 
 - Canonical identity and seven public companion publications verified in [publication receipt](ecosystem/BRANDING_PUBLICATION_20261215.json). PR #220 records their commits; exact source readback, not visual acceptance.
@@ -34,7 +36,7 @@ These refs are ancestors of their preserved targets (GitHub compare), so they co
 | context-engine | `docs/provider-neutral-branding-20261215` | `cc0b7c5a5511` → `8eecc7da7d07` |
 | model-engine | `docs/provider-neutral-branding-20261215` | `1c02322fd2ec` → `ae5d4191a695` |
 
-## Branding
+## Branding at the original inspection
 
 BRAND-01/02/03/04/08 source deliverables and seven companion publications exist (see [branding record](ecosystem/branding/README.md)). Current Company develop source has the public README, existing real historical hero, and the atlas. The claim registry now links the exact narrow native MCP read and SDK evidence. Independent review of pinned references, owner approval of wording/identity, rendering on desktop/mobile and in both themes, and social-preview configuration remain separate. Main README is blocked by its legacy checks. BRAND-05 stays deferred, BRAND-06 genuine-only/optional, BRAND-07/09/10 paused.
 

@@ -6,7 +6,7 @@ Preserve identifiers and gate ordering from [master/ECOSYSTEM.md](../master/ECOS
 
 | Stage | Work packet | Exit evidence | Current status |
 |---|---|---|---|
-| ECO-00 | Source-of-truth docs, verified organization, concept README, branding, license and publication decision | Canonical PR, verified destination commits, rendered/link review, explicit no-runtime claims, license and ownership review | Canonical documents and all seven destinations published; rendered/link, license and ownership review remain open |
+| ECO-00 | Source-of-truth docs, verified organization, concept README, branding, license and publication decision | Canonical PR, verified destination commits, rendered/link review, explicit no-runtime claims, license and ownership review | [Eight published guides](INTEGRATION_RECORD.md#roadmap-publication-on-2026-12-19) verified by source readback. Local render and Markdown target checks complete. GitHub visual, license and ownership review remain open |
 | ECO-01 | Stabilize Company and native integration seams | P00 readiness; exact candidate; port inventories, native profile and negative tests | Planned |
 | ECO-02 | Security Fabric and Gateway reference contracts | Existing-engine assessment, one native and one independent consumer, conformance, failure, revocation and receipts | Planned |
 | ECO-03 | Context Engine candidate | Native Memory evidence, independent useful retrieval, ownership inventory, export/import, revocation, erasure, recovery and reviewed cutover | Planned |
