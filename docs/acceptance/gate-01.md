@@ -1,6 +1,6 @@
 # GATE-01 · Workspace usability
 
-**Open.** The [core ledger](../plan/progress.json) at [7618e4e565f1](https://github.com/EA-Agentic/company/commit/7618e4e565f1768dae7504115897793375c7948c) records all twelve prerequisites as done. The [card](../plan/backlog.json) requires fresh integrated evidence. The following references establish eligibility to start review.
+**Verification in progress.** See the [integration checkpoint](../plan/master/FINAL_COMPLETION_REPORT.md). The [core ledger](../plan/progress.json) at [7618e4e565f1](https://github.com/EA-Agentic/company/commit/7618e4e565f1768dae7504115897793375c7948c) records all twelve prerequisites as done. The [card](../plan/backlog.json) requires fresh integrated evidence. The following references establish eligibility to start review.
 
 | Card | Prerequisite | Recorded commit |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Review the [runtime report](https://github.com/EA-Agentic/company/blob/7618e4e56
 | Start and return by keyboard on laptop and narrow screens, including a failed action. | Focus loss, unreachable controls or page overflow. | Production-route captures at 1366×768, 1440, 1024, 390 and 320 CSS pixels, zoom and theme checks per [UX spec](../plan/UX_SPEC.md). |
 | Compare the actual result to FND-05. | Prototype-only screenshots or missing revision, role, viewport or fixture provenance. | Independent review with remaining differences including [#114](https://github.com/EA-Agentic/company/issues/114). |
 
-For each of plan, api-unit, api-scope, web and browser record the exact revision, command, executed, passed, failed and skipped counts and artifact paths. Include diff, compatibility, scope, recovery and migration impact. Retain the prior ledger state until every required outcome is reviewed. Provider calls and product-wide visual approval are separate decisions.
+For each of plan, api-unit, api-scope, web and browser record the exact revision, command, executed, passed, failed and skipped counts and artifact paths. Include diff, compatibility, scope, recovery and migration impact. Keep acceptance open until every required outcome is reviewed. Provider calls and product-wide visual approval are separate decisions.
 
 ## Workshop dependency regression
 

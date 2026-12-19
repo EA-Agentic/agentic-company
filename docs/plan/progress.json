@@ -7451,13 +7451,13 @@
       "notes": "Original production summary from PR #34. Scoped regression verifies first-page/list classification, bounded totals, unknown and idle outcomes, current Project and Workspace authorization, no stale heartbeat inference, and repeatable read on restricted PostgreSQL. Integrated M1 visual/usability acceptance is separate."
     },
     "GATE-01": {
-      "status": "not_started",
-      "branch": "feat/m0-m1-code-completion",
-      "pr": null,
-      "commit": null,
+      "status": "in_progress",
+      "branch": "test/gate01-workshop-20261219",
+      "pr": "https://github.com/EA-Agentic/company/pull/245",
+      "commit": "1c79adef0f4930696b7fa648599a90c3e00e4cef",
       "local_reason": null,
       "evidence": [],
-      "notes": "No additional product code is owned by this gate. M1 implementation surfaces are complete: Home/Work/Team summaries, request composer continuity, command menu, shared readiness and scoped remediation links. Gate remains not_started pending Codex plan/API/scope/web/browser evidence and integrated visual/user review."
+      "notes": "All twelve prerequisites have recorded acceptance. Verification started with the built Local workshop dependency and reload journey (#245). See docs/plan/master/FINAL_COMPLETION_REPORT.md for scope. Keep the gate open until the integrated plan, API, scope, web, browser and independent visual review are complete."
     },
     "UX-01": {
       "status": "done",
@@ -25540,7 +25540,7 @@
       "commit": "e909321b0c4f246d3cb2597fa8cd109b8dd84ca5",
       "local_reason": null,
       "evidence": [],
-      "notes": "Assistant and specialist/private-note history labels distinguish actual thread mode, saved request/note and native output reference integrity from QA/release; mobile transcript sizing avoids the previous viewport/page-scroll conflict. Existing creation/action paths preserved. Broader visual acceptance pending."
+      "notes": "Assistant and specialist/private-note history labels distinguish actual thread mode, saved request/note and native output reference integrity from QA/release; mobile transcript sizing avoids the previous viewport/page-scroll conflict. Existing creation/action paths preserved. Broader visual acceptance pending. Keyboard return to an unsent draft and measured submit contrast in #247 (a6cdfed337b0eb4077e93c162d17ff490e7c4e56). Independent acceptance pending."
     },
     "UX-10": {
       "status": "in_progress",
@@ -25558,7 +25558,7 @@
       "commit": "e909321b0c4f246d3cb2597fa8cd109b8dd84ca5",
       "local_reason": null,
       "evidence": [],
-      "notes": "Work List/Board now preserve applied filters and view with exact scoped return state; quick view and chip actions synchronize draft and server-applied filters, board overflow contained, bounded restore paging. Remaining browser acceptance pending."
+      "notes": "Work List/Board now preserve applied filters and view with exact scoped return state; quick view and chip actions synchronize draft and server-applied filters, board overflow contained, bounded restore paging. Remaining browser acceptance pending. Filter cancellation, compact search and paged List/Board parity in #246 (338cb827b454233e61e6690001e82b6dd31bf89a). Independent acceptance pending."
     },
     "UX-12": {
       "status": "in_progress",

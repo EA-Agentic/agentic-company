@@ -1,5 +1,7 @@
 # Unified product roadmap
 
+[19 December verification checkpoint](master/FINAL_COMPLETION_REPORT.md) · GATE-01 in progress · 63 of 171 accepted.
+
 The [development closure matrix](FINAL_DEVELOPMENT_COMPLETION_REPORT.md) maps the 171 canonical cards to implementation evidence and open checks.
 
 **Product promise:** delegate an outcome and receive the requested result, with a traceable contract, controlled execution, objective evidence and an exact review. A fluent completion report is not completion.
