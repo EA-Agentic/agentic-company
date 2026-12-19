@@ -4,6 +4,12 @@ The owner requests completion of Repository Health, Branding and Product Readine
 
 Inspected develop [b20741919581](https://github.com/EA-Agentic/company/commit/b207419195811dc0871a9f05f49e8ba86ac37a39), with unchanged canonical ledgers. [PR #220](https://github.com/EA-Agentic/company/pull/220) merged after its hosted CI and Documentation passed. Source audit corrected obsolete public statements about native classified MCP read, invitation scope and operations; no runtime behavior or history changed.
 
+## Follow-up on 2026-12-19
+
+Rechecked [develop at 7618e4e565f1](https://github.com/EA-Agentic/company/commit/7618e4e565f1768dae7504115897793375c7948c). The program validator, status and next commands confirmed the table below and selected GATE-01. All twelve direct prerequisites have recorded acceptance. The 108 outstanding cards include 93 in progress, 12 explicitly unstarted and three without ledger entries (E-GATE-02 through E-GATE-04). The planner treats those three as unstarted for scheduling. Preserve the existing evidence and denominator.
+
+The [eight published architecture revisions](ecosystem/INTEGRATION_RECORD.md#architecture-publication-verified-on-2026-12-19) supersede earlier publication references. PR #218 closed. [Draft #117 comparison](https://github.com/EA-Agentic/company/compare/7618e4e565f1768dae7504115897793375c7948c...ecc7d517fae08892eb20c6d812348a8fea236da0) shows eight draft-only and 535 develop-only commits. Review its test fixture and evidence independently before disposition. Issues #114 and #145 remain open.
+
 ## Repository health
 
 - Canonical identity and seven public companion publications verified in [publication receipt](ecosystem/BRANDING_PUBLICATION_20261215.json). PR #220 records their commits; exact source readback, not visual acceptance.
@@ -33,6 +39,8 @@ These refs are ancestors of their preserved targets (GitHub compare), so they co
 BRAND-01/02/03/04/08 source deliverables and seven companion publications exist (see [branding record](ecosystem/branding/README.md)). Current Company develop source has the public README, existing real historical hero, and the atlas. The claim registry now links the exact narrow native MCP read and SDK evidence. Independent review of pinned references, owner approval of wording/identity, rendering on desktop/mobile and in both themes, and social-preview configuration remain separate. Main README is blocked by its legacy checks. BRAND-05 stays deferred, BRAND-06 genuine-only/optional, BRAND-07/09/10 paused.
 
 ## Product readiness (canonical P00)
+
+<img src="../assets/core-acceptance.svg" width="100%" alt="63 — Accepted — Each has a recorded acceptance decision. 93 — In progress — These still need an acceptance decision. 15 — Without a recorded start — 12 unstarted and 3 without entries." />
 
 The two canonical task maps, [core](progress.json) and [program](program-progress.json), were read together with [program mapping](program.json). No ledger values were modified; source starts are not completed development. **63/171 accepted (36.8%); 156/171 started or accepted (91.2%); 108 not yet accepted.** Source-bearing starts are 154/154 under the existing definition; this is not proof of implementation completion.
 

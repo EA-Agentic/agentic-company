@@ -35,7 +35,7 @@ For example, an agent checking a preview could ask Security Fabric whether it ma
 
 ## Roadmap
 
-<img src="assets/plan.svg" alt="ECO-00 — Publish project boundaries, ECO-01 — Verify Company on its own, ECO-02 — Test routing and policy, ECO-03 — Prove portable memory, ECO-04 — Trace models to datasets, ECO-05 — Test optional packaging" width="100%" />
+<img src="assets/plan.svg" alt="ECO-00 — Define project roles — Document who owns each action. ECO-01 — Verify Company alone — Run a task without extra services. ECO-02 — Route a permitted call — Check the decision and the reply. ECO-03 — Move saved context — Keep citations intact after import. ECO-04 — Trace a model release — Find the dataset behind a reply. ECO-05 — Package the services — Rehearse upgrades and rollback." width="100%" />
 
 [Full plan and acceptance criteria](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · Stages depend on verification. Release dates are open.
 

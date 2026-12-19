@@ -28,7 +28,7 @@ The owner requested fresh art direction and copy across all eight surfaces. Comp
 
 ### Visual identity
 
-Use the Company mark on its own cover and the supplied organization mark on the other covers, architecture maps and roadmaps. Each diagram embeds a small copy so it renders independently. Use one shared palette across all products. Distinguish product roles through silhouettes. Use solid curved bands, short inset traces and round terminals for diagrams. Avoid particle effects and wireframes. The [architecture atlas](../branding/ATLAS.md) and [feature gallery](../branding/FEATURE_ILLUSTRATIONS.md) use the same style. Preserve text alternatives and distinguish proposed integrations from the active alpha.
+Retain the existing covers and architecture maps. For roadmaps, use each project's existing vector from the [identity kit](../branding/assets/circuit-kit/README.md). Each diagram embeds a small copy so it renders independently. Use one shared palette across all products. Distinguish product roles through silhouettes. Use solid curved bands, short inset traces and round terminals for diagrams. Avoid particle effects and wireframes. The [architecture atlas](../branding/ATLAS.md) and [feature gallery](../branding/FEATURE_ILLUSTRATIONS.md) use the same style. Preserve text alternatives and distinguish proposed integrations from the active alpha.
 
 ### Codex verification
 

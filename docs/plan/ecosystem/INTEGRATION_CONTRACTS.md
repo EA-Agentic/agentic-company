@@ -18,6 +18,8 @@ Use OpenAPI, OAuth/OIDC, MCP/A2A and AuthZEN-shaped decisions where applicable, 
 
 ## Lifecycle and failure semantics
 
+<img src="assets/timeout.svg" width="100%" alt="01 — Record the request — Keep the operation ID and revision. 02 — Mark the result unknown — A timeout cannot confirm failure. 03 — Check the destination — Reconcile the effect before a retry." />
+
 Distinguish admission, delivery, external effect and evidence. At-least-once delivery with durable dedupe is not exactly-once effect. Use transactional native fences and correlation; never blindly retry ambiguous effects; reauthorize delayed or resumed work. Protect sensitive payloads, rotate references via approved secret systems, and never embed secrets in Git or prompts.
 
 ## Compatibility

@@ -34,7 +34,7 @@ Use a small synthetic dataset with recorded rights and checksums. Reproduce the 
 
 ## Roadmap
 
-<img src="assets/plan.svg" alt="01 — Run a synthetic dataset, 02 — Trace training and evaluation, 03 — Test serving and rollback" width="100%" />
+<img src="assets/plan.svg" alt="01 — Prepare synthetic data — Record its version and origin. 02 — Train and evaluate — Link scores to a specific build. 03 — Rehearse rollback — Restore the prior serving version." width="100%" />
 
 [Full plan and acceptance criteria](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · Stages depend on verification. Release dates are open.
 

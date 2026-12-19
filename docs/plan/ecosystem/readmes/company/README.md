@@ -14,7 +14,7 @@ Run `git remote get-url origin` in your local checkout. The active application i
 
 ## Timeline
 
-<img src="assets/plan.svg" alt="14 DEC — Organization record, 15 DEC — Transfer verified, 16 DEC — Canonical name confirmed" width="100%" />
+<img src="assets/plan.svg" alt="14 DEC — Organization recorded — The original setup is preserved. 15 DEC — Transfer verified — The app kept its Git history. 16 DEC — Repository confirmed — Work continues in EA-Agentic/company." width="100%" />
 
 See [the integration record](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/INTEGRATION_RECORD.md) and the [original bootstrap README](https://github.com/EA-Agentic/company-bootstrap/blob/7a3be280d87c27f230a07d3be7b7cc1be933f170/README.md).
 

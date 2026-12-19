@@ -2,6 +2,8 @@
 
 Status: reconciliation in progress. This report records the integration baseline. A release candidate has not been qualified.
 
+> For the later milestone counts, see the [P00 readiness table](PRODUCT_READINESS_P0.md#product-readiness-canonical-p00). Run `python3 scripts/program_plan.py status` for the checkout you are reviewing. The following counts describe the pinned baseline.
+
 Verified integration snapshot `d0b4ae762ea574c090a5a1e2eab9636fd3971329`, tree `09e44266c9c0b627bf81a88ff10e264a0d719714`. The ledgers record 56/171 accepted cards (32.7%), 154/154 development-bearing starts and 156/171 canonical starts or acceptances. The initial reconciliation at `ff459761` recorded 44 accepted cards. Actual implementation completion across the remaining cards has not been established.
 
 | Milestone | Canonical starts or acceptances | Accepted | Functional implementation |

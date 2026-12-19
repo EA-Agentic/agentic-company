@@ -37,7 +37,7 @@ A second client must be able to use it independently. Reviewers should be able t
 
 ## Roadmap
 
-<img src="assets/plan.svg" alt="ECO-00 — Define product ownership, ECO-01 — Check standalone operation, ECO-02 — Test first service contracts, ECO-03 — Verify context portability, ECO-04 — Verify model provenance, ECO-05 — Test upgrades and rollback" width="100%" />
+<img src="assets/plan.svg" alt="ECO-00 — Assign ownership — Name the writer for each record. ECO-01 — Test the local path — Run Company on its own. ECO-02 — Verify shared interfaces — Compare receipts from two clients. ECO-03 — Move context safely — Recheck access after import. ECO-04 — Reproduce a release — Match the model to its evaluation. ECO-05 — Upgrade one service — Restore a compatible version." width="100%" />
 
 [Full plan and acceptance criteria](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · Stages depend on verification. Release dates are open.
 
