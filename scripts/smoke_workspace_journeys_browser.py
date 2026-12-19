@@ -651,7 +651,28 @@ def assistant_recovery(browser, expect, output, api, origin, guard, width, heigh
         expect(details).to_contain_text('Earlier calls may still have incurred usage')
         assert len(stops) == 1
         capture('cancelled')
-        details.locator('summary').press('Enter')
+        rid = baseline['id']
+        projected[run_path + '/history'] = {
+            'schema_version': 1, 'current_run_id': rid, 'historical_only': True,
+            'attempts': [{'id': rid, 'state': 'cancelled', 'version': 2, 'model_calls': [],
+                          'configuration_sha256': 'a' * 64, 'historical_only': True,
+                          'recording': {'reproduction_blockers': ['inputs_unavailable'], 'fork_available': False}}]}
+        projected[run_path + '/history/' + rid + '/events'] = {
+            'historical_only': True, 'run_id': rid, 'next_cursor': None, 'history_complete': True,
+            'items': [{'cursor': i, 'run_id': rid, 'run_version': i, 'state': state,
+                       'occurred_at': '2026-01-01T00:00:00Z'} for i, state in enumerate(['queued', 'cancelled'], 1)]}
+        details.get_by_role('button', name='Load recorded attempts').press('Enter')
+        details.get_by_role('button', name='Read state events').press('Enter')
+        replay = details.get_by_role('group', name='Read-only replay')
+        expect(replay).to_contain_text('1 of 2 on this page · queued')
+        replay.get_by_role('button', name='Next step').press('Enter')
+        expect(replay).to_contain_text('2 of 2 on this page · cancelled')
+        expect(replay.get_by_role('button', name='Next step')).to_be_disabled()
+        replay.get_by_role('button', name='Previous step').press('Enter')
+        expect(replay).to_contain_text('1 of 2 on this page · queued')
+        assert len(stops) == 1
+        capture('read-only-replay')
+        details.locator('summary').first.press('Enter')
         turns = api.read(thread + '/turns')
         turns['items'][0].update(response_available=False, response_text=None, blocked_reason='REFERENCE_INVALID')
         projected[thread + '/turns'] = turns

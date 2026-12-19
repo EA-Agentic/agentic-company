@@ -23,7 +23,7 @@ from agentic_company.model_budgets import reservation_amounts
 from agentic_company.research_briefs import research_brief
 from agentic_company.native_run_projection import model_run_scope, model_run_view, model_state_events
 from agentic_company.security import allowed
-from agentic_company.run_history import authorized_lineage, attempt_view, attempt_events
+from agentic_company.run_history import authorized_lineage, attempt_view, attempt_events, check_cursor
 from agentic_company.telemetry import run_trace
 from agentic_company.task_native_admission import task_native_run_bound, task_native_run_inspection
 
@@ -205,7 +205,7 @@ def register_run_inspection_routes(app: FastAPI, factory: sessionmaker) -> None:
             chain, _ = authorized_lineage(session, conversation, turn, current, owner)
             response.headers["Cache-Control"] = "no-store"
             return {"schema_version": 1, "current_run_id": current.id,
-                    "attempts": [attempt_view(session, run) for run in chain],
+                    "attempts": [attempt_view(session, run, turn, owner) for run in chain],
                     "historical_only": True, "replay_available": False, "reproduction_available": False}
 
     @app.get('/api/workspaces/{workspace_id}/conversations/{conversation_id}/turns/{turn_id}/run/history/{run_id}/events')
@@ -231,6 +231,7 @@ def register_run_inspection_routes(app: FastAPI, factory: sessionmaker) -> None:
             owner = principal(request)
             turn, run = _private_run(session, workspace_id, conversation_id, turn_id, owner)
             response.headers['Cache-Control'] = 'no-store'
+            check_cursor(session, run, after)
             first = session.scalar(select(ModelRunStateEventRow).where(
                 ModelRunStateEventRow.workspace_id == workspace_id,
                 ModelRunStateEventRow.run_id == run.id)
