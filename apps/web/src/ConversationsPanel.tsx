@@ -1,11 +1,10 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type ClipboardEvent } from 'react';
 import { ActionButton, ActionForm, useAccess } from './Access';
-import { api, ApiError, type AssistantSettings, type Conversation, type ConversationMessage, type ConversationReadiness as ConversationReadinessData, type ConversationTurn, type MessageAttachmentRef, type OrgAgent, type Project, type ProjectExecution, type ProjectContext, type RunInspection as RunInspectionData, type RunStateEvent, type SelectedReferences, type ToolGrant } from './api';
+import { api, ApiError, type AssistantSettings, type Conversation, type ConversationMessage, type ConversationReadiness as ConversationReadinessData, type ConversationTurn, type MessageAttachmentRef, type OrgAgent, type Project, type ProjectExecution, type ProjectContext, type SelectedReferences, type ToolGrant } from './api';
 import { formatModelAmount } from './budgetAmounts';
 import './ConversationsPanel.css';
 import ConversationReadiness from './ConversationReadiness';
-import RunHistory from './RunHistory';
-const WorkbenchJobsPanel = lazy(() => import('./WorkbenchJobsPanel'));
+import RunInspectionPanel from './RunInspectionPanel';
 import { addAttachmentFiles, ConversationAttachments, emptyAttachmentDraft, pastedFiles, SavedConversationAttachments, uploadDraftAttachments, type AttachmentDraft } from './ConversationAttachments';
 import {RequestComposerInput, RequestComposerLabel} from './ui/RequestComposer';
 import { ConversationSummary } from './ConversationSummary';
@@ -17,7 +16,6 @@ import RunReferencePicker from './RunReferencePicker';
 import SuggestedKnowledge from './SuggestedKnowledge';
 import { readToolLabel } from './ToolGrantsPanel';
 import { Icon } from './ui/Icon';
-import { UiBadge } from './ui/Primitives';
 import RelatedTasksSearch from './RelatedTasksSearch';
 import AssistantProjectContext from './AssistantProjectContext';
 import AssistantContext, {type AssistantSection} from './AssistantContext';
@@ -960,7 +958,7 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
                 <TaskFromResponse workspaceId={workspaceId} conversationId={selected.id} turnId={turn.id} savedTaskId={turn.saved_task_id}
                   responseText={rawReply} draft={parseTaskDraft(rawReply)} assistantMode={assistantInThread}/>)}
             </>}</div>}
-            {turn.run_id && <RunDetails key={turn.run_id} workspaceId={workspaceId} conversationId={selected.id} turnId={turn.id}
+            {turn.run_id && <RunInspectionPanel key={turn.run_id} runId={turn.run_id} archived={!!assistantDesk?.archived} workspaceId={workspaceId} conversationId={selected.id} turnId={turn.id}
               onTurnChange={next => setTurns(rows => rows.map(row => row.id === next.id ? next : row))}/>}
             {!turn.decision && !selected.project_id && !assistantDesk?.archived && turn.state === 'completed' && turn.response_origin !== 'workspace' && turn.response_available && (turn.grounding_state === null || turn.grounding_state === 'cited') && <RememberResponse workspaceId={workspaceId} turnId={turn.id} responseText={turn.response_text ?? ''}/>}
             {!!selected.agent_id && !assistantDesk?.archived && turn.state === 'blocked' &&
@@ -1017,161 +1015,7 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
     </div>
   </section>;
 }
-function RunDetails({ workspaceId, conversationId, turnId, onTurnChange }: {
-    workspaceId: string;
-    conversationId: string;
-    turnId: string;
-    onTurnChange: (turn: ConversationTurn) => void;
-}) {
-    const [open, setOpen] = useState(false);
-    const [data, setData] = useState<RunInspectionData | null>(null);
-    const [events, setEvents] = useState<RunStateEvent[]>([]);
-    const [eventCursor, setEventCursor] = useState<number | null>(null);
-    const [historyComplete, setHistoryComplete] = useState(false);
-    const [error, setError] = useState('');
-    const [loading, setLoading] = useState(false);
-    const [canceling, setCanceling] = useState(false);
-    const [pausing, setPausing] = useState(false);
-    const [receivedAt, setReceivedAt] = useState<number | null>(null);
-    const [recentEventIds, setRecentEventIds] = useState<Set<number>>(() => new Set());
-    const seenEventIds = useRef<Set<number> | null>(null);
-    const inFlight = useRef(false);
-    useEffect(() => { seenEventIds.current = null; setRecentEventIds(new Set()); setData(null); setEvents([]); setEventCursor(null); setHistoryComplete(false); setReceivedAt(null); }, [workspaceId, conversationId, turnId]);
-    async function refresh() {
-        if (inFlight.current)
-            return;
-        inFlight.current = true;
-        setLoading(true);
-        setError('');
-        try {
-            const [inspection, page] = await Promise.all([
-                api.inspectConversationRun(workspaceId, conversationId, turnId),
-                api.conversationRunEvents(workspaceId, conversationId, turnId)
-            ]);
-            const prior = seenEventIds.current;
-            const animate = open && !document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            setRecentEventIds(new Set(prior && animate ? page.items.filter(item => !prior.has(item.id)).map(item => item.id) : []));
-            seenEventIds.current = new Set([...(prior ?? []), ...page.items.map(item => item.id)]);
-            setData(inspection);
-            setEvents(page.items);
-            setEventCursor(page.next_cursor);
-            setHistoryComplete(page.history_complete);
-            setReceivedAt(Date.now());
-        }
-        catch (cause) {
-            setError(cause instanceof Error ? cause.message : 'Could not inspect run');
-        }
-        finally {
-            inFlight.current = false;
-            setLoading(false);
-        }
-    }
-    useEffect(() => {
-        if (!open || !data || !['queued', 'dispatching'].includes(data.state))
-            return;
-        let polls = 0;
-        const timer = window.setInterval(() => { if (document.hidden || polls >= 12 || inFlight.current)
-            return; polls++; void refresh(); }, 5000);
-        return () => window.clearInterval(timer);
-    }, [open, data?.state, workspaceId, conversationId, turnId]);
-    async function loadMore() {
-        if (eventCursor === null || loading)
-            return;
-        setLoading(true);
-        setError('');
-        try {
-            const page = await api.conversationRunEvents(workspaceId, conversationId, turnId, eventCursor);
-            seenEventIds.current = new Set([...(seenEventIds.current ?? []), ...page.items.map(item => item.id)]);
-            setRecentEventIds(new Set());
-            setEvents(rows => [...rows, ...page.items.filter(item => !rows.some(previous => previous.id === item.id))]);
-            setEventCursor(page.next_cursor);
-            setHistoryComplete(page.history_complete);
-        }
-        catch (cause) {
-            setError(cause instanceof Error ? cause.message : 'Could not load run events');
-        }
-        finally {
-            setLoading(false);
-        }
-    }
-    async function cancel() {
-        if (canceling || !(data?.can_cancel ?? (data?.state === 'queued'))) return;
-        setCanceling(true);
-        try {
-            onTurnChange(await api.cancelConversationRun(workspaceId, conversationId, turnId));
-            await refresh();
-        } catch (cause) {
-            await refresh();
-            setError(cause instanceof Error ? cause.message : 'Could not cancel this run');
-        } finally {
-            setCanceling(false);
-        }
-    }
-    async function pause() {
-        if (pausing || !(data?.can_pause ?? (data?.state === 'queued'))) return;
-        setPausing(true);
-        try {
-            onTurnChange(await api.pauseConversationRun(workspaceId, conversationId, turnId));
-            await refresh();
-        } catch (cause) {
-            await refresh();
-            setError(cause instanceof Error ? cause.message : 'Could not pause this run');
-        } finally {
-            setPausing(false);
-        }
-    }
 
-    return <details onToggle={event => { setOpen(event.currentTarget.open); if (event.currentTarget.open && !data)
-        void refresh(); }}>
-    <summary>Run details</summary>
-    {loading && <p role="status">Loading run details…</p>}
-    {error && <p role="alert">{error}</p>}
-    {data && <><p><UiBadge domain="run" tone={data.state === 'completed' ? 'success' : ['unknown','failed','blocked','paused','cancelled'].includes(data.state) ? 'warning' : 'info'}>{data.state}</UiBadge>{data.blocked_reason ? ` · ${data.blocked_reason}` : ''}</p>
-      {data.resume_from_run_id && <p>Continued from Run <code>{data.resume_from_run_id.slice(0, 12)}</code> · checkpoint <code>{data.resume_checkpoint_sha256?.slice(0, 12)}</code></p>}
-      {data.resume_from_run_id && <RunHistory key={data.id} workspaceId={workspaceId} conversationId={conversationId} turnId={turnId} currentRunId={data.id}/>}
-      {data.stop_requested && <p role="status">Stop requested. The current provider call will finish or be marked unknown; no new model or tool step will start.</p>}
-      {(data.can_pause ?? (data.state === 'queued')) && <ActionButton permission="edit" type="button" disabled={loading || pausing || canceling}
-        onClick={() => void pause()}>{data.state === 'queued' ? 'Pause queued run' : 'Pause after current call'}</ActionButton>}
-      {(data.can_cancel ?? (data.state === 'queued')) && <ActionButton permission="edit" type="button" disabled={loading || canceling || pausing}
-        onClick={() => void cancel()}>{data.state === 'queued' ? 'Cancel queued run' : 'Cancel after current call'}</ActionButton>}
-      {receivedAt && <p>Last received: {new Date(receivedAt).toLocaleTimeString()}{error ? ' · last loaded snapshot' : ''}. Automatic checks are bounded and pause while this tab is hidden.</p>}
-      <p>Usage: {data.input_tokens_used ?? 'unknown'} input / {data.output_tokens_used ?? 'unknown'} output tokens.</p>
-      {data.usage_steps.length > 1 && <p>{data.usage_steps.length} model calls were recorded for this response.</p>}
-      {data.configuration_pin?.identity.runtime_skill_activation && <p>
-        Skill release {data.configuration_pin.identity.runtime_skill_activation.release_id}
-        {' · '}Workspace runtime generation {data.configuration_pin.identity.runtime_skill_activation.generation}
-      </p>}
-      {!!data.prompt_skills?.revisions.length && <ul aria-label="Prompt Skills">{data.prompt_skills.revisions.map(skill=><li key={skill.slug}>
-        {skill.slug} · v{skill.version} · <code>{skill.content_sha256.slice(0,12)}</code>
-      </li>)}</ul>}
-      {!!data.model_calls?.length && <ol aria-label="Model call evidence">{data.model_calls.map(call => <li key={call.sequence}>
-        Call {call.sequence} · {call.state === 'not_sent' ? 'not sent' : call.state}
-        {call.state === 'recorded' && <> · {call.input_tokens} input / {call.output_tokens} output tokens</>}
-      </li>)}</ol>}
-      {data.reservation && <p>Reserved: {formatModelAmount(data.reservation.reserved_microcredits ?? data.reservation.reserved_microusd, data.reservation.currency)} ·
-        {data.unknown_close ? ` ${data.reservation.source === 'operator_reviewed_usage' ? 'Charge based on reviewed usage' : 'Full declared maximum charged to the Workspace budget'}: ${formatModelAmount(data.unknown_close.charged_microcredits ?? data.unknown_close.charged_microusd, data.unknown_close.currency)}` :
-          data.reservation.actual_microcredits == null && data.reservation.actual_microusd == null ? ' Recorded cost unknown' :
-          ` Recorded estimate: ${formatModelAmount(data.reservation.actual_microcredits ?? data.reservation.actual_microusd, data.reservation.currency)}`}.
-        {' '}Rates are administrator declared, not a provider invoice.</p>}
-      {data.tool_calls.length > 0 && <ul>{data.tool_calls.map(call => <li key={call.id}>
-        {call.tool_key} · {call.state} · {new Date(call.created_at).toLocaleString()}
-        {call.source_ref?.kind === 'https' && <> · <a href={call.source_ref.url} target="_blank" rel="noopener noreferrer">Open source URL</a></>}
-        {call.source_ref?.kind === 'repository' && <> · Commit <code>{call.source_ref.revision_sha.slice(0,12)}</code></>}
-        {call.source_ref?.kind === 'knowledge' && <> · Knowledge revision {call.source_ref.revision}</>}
-        {call.source_ref?.kind === 'catalog' && <> · SKU <bdi>{call.source_ref.sku}</bdi> · {call.source_ref.status === 'found' ? 'Found' : 'Missing'} · receipt <code>{call.source_ref.report_sha256.slice(0,12)}</code></>}
-      </li>)}</ul>}
-      {data.tool_calls_truncated && <p>Only the first 50 tool calls are shown.</p>}
-      {open && data.workbench_jobs_href && ['completed','paused'].includes(data.state) && <Suspense fallback={<p role="status">Loading Workbench controls…</p>}><WorkbenchJobsPanel key={data.id} workspaceId={workspaceId} conversationId={conversationId} turnId={turnId} runId={data.id}/></Suspense>}
-      <h4>Run state history</h4>
-      {!historyComplete && <p>Earlier transitions were not recorded for this Run.</p>}
-      {events.length ? <ol>{events.map(event => <li key={event.id} className={recentEventIds.has(event.id) ? 'ux-run-event-enter' : undefined}>{event.state}
-        {event.reason ? ` · ${event.reason}` : ''} · {new Date(event.created_at).toLocaleString()}</li>)}</ol> :
-                <p>No recorded transitions.</p>}
-      {eventCursor !== null && <button type="button" disabled={loading} onClick={() => void loadMore()}>Load more events</button>}
-      <button type="button" disabled={loading} onClick={() => void refresh()}>Refresh run details</button>
-    </>}
-  </details>;
-}
 function ReadinessDetails({ workspaceId, conversationId }: {
     workspaceId: string;
     conversationId: string;
