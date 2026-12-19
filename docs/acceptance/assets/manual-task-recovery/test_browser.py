@@ -581,7 +581,9 @@ def test_inspector_return_and_conflict(tmp_path, width, height, theme):
         expect(row).to_be_in_viewport()
         expect(search).to_have_value("workshop")
         expect(page.locator(".work-board .work-inbox-row")).to_have_count(2)
-        assert reads[-2:] == [1, 2] and len(reads) >= 4
+        # An inline inspector keeps the mounted queue. Reconstructing the queue
+        # on return is also valid, but it must include the same second page.
+        assert reads in ([1, 2], [1, 2, 1, 2])
         assert len(dialogs) == 3 and writes == [("PUT", task)] * 2
         assert client.get(task).json()["title"] == original["title"]
         capture("restored")
