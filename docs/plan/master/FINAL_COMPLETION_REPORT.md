@@ -24,7 +24,7 @@ No API, schema, role, SDK, execution, migration or application contract change. 
 
 ## Draft #117 reconciliation
 
-[Draft ecc7d51](https://github.com/EA-Agentic/company/pull/117) proposed eight additions against [0ef9934](https://github.com/EA-Agentic/company/commit/0ef9934dd7acb22d64ab78d2839b4c839901c499). Comparing the core and program ledgers shows GATE-00, KNW-01, A-02, E-IDN-01, E-IDN-02, E-VER-01, E-VER-02, E-VER-03 already accepted at different revisions. The [current role test](../../../apps/api/tests/test_database_process_role.py) covers the draft dispatcher checks for both project link tables and adds two roles, more columns and extra grant cases. Keep the historical evidence available for review. Importing the old ledger would misrepresent current decisions.
+[Draft ecc7d51](https://github.com/EA-Agentic/company/pull/117) proposed eight additions against [0ef9934](https://github.com/EA-Agentic/company/commit/0ef9934dd7acb22d64ab78d2839b4c839901c499). Comparing the core and program ledgers shows GATE-00, KNW-01, A-02, E-IDN-01, E-IDN-02, E-VER-01, E-VER-02, E-VER-03 already accepted at different revisions. The [current role test](https://github.com/EA-Agentic/company/blob/0c3c80ed8eb7d3e742c332fc19c22bc521b1d947/apps/api/tests/test_database_process_role.py) covers the draft dispatcher checks for both project link tables and adds two roles, more columns and extra grant cases. Keep the historical evidence available for review. Importing the old ledger would misrepresent current decisions.
 
 ## Progress and dependencies
 
