@@ -1,0 +1,37 @@
+{
+  "observations": {
+    "workspace_source": "new disposable SQLite using blank blueprint",
+    "agent_selected_by": "workspace Agents API after creating a synthetic Writer",
+    "connection_count": 0,
+    "model_profile_bound": false,
+    "model_binding_revision": 0,
+    "readiness_blocker": "MODEL_NOT_CONFIGURED",
+    "budget_configured": false,
+    "budget_policy_revision": 0,
+    "capacity_lookup": "no bound profile",
+    "price_lookup": "no bound profile",
+    "authorized_spending_limit": null,
+    "independent_human_reviewer_authorized": false,
+    "external_network_attempts": 0
+  },
+  "live": {
+    "sent": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "charged_microusd": 0,
+    "provider": null,
+    "profile": null,
+    "price_revision": null,
+    "run_ids": [],
+    "outputs": [],
+    "review_decisions": []
+  },
+  "blocked_checks": [
+    "select-approved-agent-binding-and-confirm-live-price-capacity-and-budget",
+    "confirm-and-dispatch-first-live-native-run",
+    "inspect-and-download-live-immutable-revision-and-check-revocation",
+    "record-independent-human-change-request",
+    "dispatch-corrected-live-revision-and-check-stale-review",
+    "record-independent-human-acceptance-of-the-intended-revision"
+  ]
+}

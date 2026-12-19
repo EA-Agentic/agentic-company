@@ -1,0 +1,78 @@
+{
+  "source_commit": "eaf7385d11a7bc317a6d2328cb69aecb8c5160c4",
+  "source_tree": "97fb10d790fdb3b4508bdd5e859addfc2745ca5e",
+  "status": "PASS",
+  "isolated_roles": true,
+  "real_idp": "NOT_RUN",
+  "tls": "NOT_RUN",
+  "live_model": "NOT_RUN",
+  "schema_revision": "0148_native_dependency_inputs",
+  "backup_sha256": {
+    "database.dump": "507058eeda6c2d99fbe317154d46d0cb89deb601810b7610f6bfe6fc7379467e",
+    "workspaces.tar.gz": "7be136309d7fd6ab93ae3203b1c8af002d15f380b024a92d92a61b0bb7f882e8"
+  },
+  "restored_fingerprints": {
+    "workspace_rows_sha256": "1a346b4e43047f5eb74b616d89f1c815d3e5846c137f0909f29559a39a0fcb53",
+    "workspace_artifact_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+    "recovered_edit_sha256": "6500cdfb12fa01e2615be36d64f4d8615c9e03325c9ae1f62f42a3a8897efb1c",
+    "applied_edit_sha256": "0322ee82ae90fb29a3474be0b9e22813c36c40262f0c9d47ce38be58c481e1bd"
+  },
+  "images": {
+    "source": {
+      "api": "sha256:9b65c6d770133950683ba341ba5c5dbe56930a2b5362cf5a0a2806e6aa499829",
+      "web": "sha256:3d692ea84b3a791161772625961b0c45efc6f18e6675c016f61592597a446525",
+      "db": "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c"
+    },
+    "restored": {
+      "api": "sha256:9b65c6d770133950683ba341ba5c5dbe56930a2b5362cf5a0a2806e6aa499829",
+      "web": "sha256:3d692ea84b3a791161772625961b0c45efc6f18e6675c016f61592597a446525",
+      "db": "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c"
+    }
+  },
+  "checks": [
+    "synthetic_acl",
+    "interrupted_effect_readback",
+    "database_restore",
+    "artifact_bytes",
+    "reject_nonempty_database",
+    "restored_sessions_invalid",
+    "restored_invitation_revoked",
+    "restore_review_fence",
+    "restored_scope",
+    "restored_http_smoke",
+    "watch_recovery",
+    "expired_planner_claim",
+    "bounded_http_concurrency"
+  ],
+  "capacity": {
+    "parallel_clients": 16,
+    "durable_tasks": 25,
+    "creation_events": 25,
+    "same_key_posts": {
+      "count": 24,
+      "p50_ms": 3452.2,
+      "p95_ms": 3675.0,
+      "max_ms": 3677.0,
+      "requests_per_second": 6.5
+    },
+    "distinct_posts": {
+      "count": 24,
+      "p50_ms": 462.5,
+      "p95_ms": 2418.3,
+      "max_ms": 2468.1,
+      "requests_per_second": 9.6
+    },
+    "authenticated_reads": {
+      "count": 96,
+      "p50_ms": 226.9,
+      "p95_ms": 3654.8,
+      "max_ms": 3739.9,
+      "requests_per_second": 25.4
+    }
+  },
+  "timings_seconds": {
+    "quiesced_backup_seconds": 17.09,
+    "empty_restore_seconds": 10.19,
+    "restored_startup_and_smoke_seconds": 35.29
+  }
+}

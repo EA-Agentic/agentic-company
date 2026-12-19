@@ -2,6 +2,14 @@
 
 **In progress.** [Individual prerequisite evidence](m2-delivery.md) covers the other 35 M2 cards. The final gate requires a separate integrated decision.
 
+## Verification on eaf7385
+
+[Exact candidate evidence](assets/gate-02-eaf7385/README.md) records 28 of 28 direct prerequisites and M2 at 35 of 36 accepted. The tested tree is `97fb10d790fdb3b4508bdd5e859addfc2745ca5e`. Plan, API unit and scope, restricted PostgreSQL, isolated Docker and Web checks passed for their recorded selections. The three dedicated PostgreSQL process exits passed again, preserving unknown reservations and settled results without resending.
+
+The original production React candidate failed two attempts to return keyboard focus to Refresh actions at 320 CSS pixels after a synthetic stale action response. [PR #260](https://github.com/EA-Agentic/company/pull/260) isolates the correction and passed the unmodified browser selection on its own tree. A fresh exact integration check is required after that correction.
+
+Live-model and real independent rework review remain blocked. The disposable workspace preflight found no authorized connection, Agent binding, verified profile price or spending ceiling. No real model requests, tokens, charges or review decisions were recorded. GATE-02 remains in progress.
+
 ## Recovery verified on f8df078a
 
 A disposable PostgreSQL 17.12 database with restricted process roles ran all three process-exit cases from `apps/api/tests/test_native_recovery_faults.py`. No case failed or skipped. The [case index](assets/m2-f8df078a/tests.json) includes a separate SQLite run.
