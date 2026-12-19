@@ -28,6 +28,11 @@ ROOT = Path(__file__).resolve().parents[1]
 API = ROOT / "apps/api"
 ROLE_SUITE = "apps/api/tests/test_db_roles_postgres.py"
 EXPECTED_CASES = 27
+APPROVAL_CASES = (
+    "docs/acceptance/assets/compact-thread-20261207/a04/test_plan_coverage.py"
+    "::test_unresolved_mutually_exclusive_requirements_cannot_bind_task",
+    "apps/api/tests/test_mission_contract_approval.py::test_approved_contract_binds_exact_current_task",
+)
 
 
 def command(*args, environment=None, timeout=30):
@@ -84,7 +89,7 @@ def database():
         command("docker", "rm", "--force", "--volumes", container)
 
 
-def test_receipt(path):
+def test_receipt(path, suite_path=ROLE_SUITE):
     suites = ElementTree.parse(path).findall("testsuite")
     if len(suites) != 1:
         raise RuntimeError("Expected one isolated role test suite")
@@ -97,7 +102,7 @@ def test_receipt(path):
             raise RuntimeError("Unexpected role case identity")
         failed = case.find("failure") is not None or case.find("error") is not None
         status = "FAIL" if failed else "SKIPPED" if case.find("skipped") is not None else "PASS"
-        cases.append({"id": f"{ROLE_SUITE}::{name}", "status": status})
+        cases.append({"id": f"{suite_path}::{name}", "status": status})
     if len(cases) != totals["tests"] or len({case["id"] for case in cases}) != len(cases):
         raise RuntimeError("Role test report case inventory differs")
     if totals["failures"] + totals["errors"] != sum(case["status"] == "FAIL" for case in cases):
@@ -105,6 +110,31 @@ def test_receipt(path):
     if totals["skipped"] != sum(case["status"] == "SKIPPED" for case in cases):
         raise RuntimeError("Role test report skipped totals differ")
     return totals, cases
+
+
+def approval_receipt(directory, engine, environment):
+    """Run the original issue 145 case and the positive control without emitting connection details."""
+    env = {key: environment[key] for key in ("PATH", "HOME", "LANG")}
+    env["PYTHONPATH"] = os.pathsep.join(map(str, (API, API / "tests", ROOT / "scripts")))
+    if engine == "postgres":
+        url = environment.get("AGENTIC_COMPANY_TEST_DB_API_URL")
+        if not url or not url.startswith("postgresql+psycopg://agentic_company_api:"):
+            raise ValueError("A restricted API role is required")
+        env["AGENTIC_COMPANY_TEST_DB_API_URL"] = url
+    elif engine != "sqlite":
+        raise ValueError("Unexpected approval database")
+    junit = directory / f"approval-{engine}.xml"
+    process = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", *APPROVAL_CASES, f"--junitxml={junit}"],
+        cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120
+    )
+    counts, cases = test_receipt(junit, "approval")
+    names = {case["id"].split("::")[-1]: case["status"] for case in cases}
+    expected = {selector.split("::")[-1] for selector in APPROVAL_CASES}
+    if set(names) != expected:
+        raise RuntimeError("Approval regression inventory differs")
+    passed = process.returncode == 0 and all(status == "PASS" for status in names.values())
+    return {"status": "PASS" if passed else "FAIL", "counts": counts, "cases": names}
 
 
 def run(report):
@@ -148,6 +178,14 @@ def run(report):
             result.update(counts=counts, cases=cases, expected_cases=EXPECTED_CASES)
             passed = (process.returncode == 0 and counts["tests"] == EXPECTED_CASES
                       and not any(counts[key] for key in ("failures", "errors", "skipped")))
+            if passed:
+                result["approval_regressions"] = {}
+                for engine in ("sqlite", "postgres"):
+                    step = f"contract_approval_{engine}"
+                    receipt = approval_receipt(target, engine, environment)
+                    result["approval_regressions"][engine] = receipt
+                    print(f"Contract approval {engine}: {receipt['status']} {receipt['counts']}")
+                    passed = passed and receipt["status"] == "PASS"
             step = "fixture_cleanup"
         result["status"] = "PASS" if passed else "FAIL"
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, psycopg.Error, ElementTree.ParseError):
