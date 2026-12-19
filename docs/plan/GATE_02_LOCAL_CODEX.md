@@ -2,6 +2,12 @@
 
 Copy the instructions below into Codex at the root of EA-Agentic/company.
 
+## Resume after the integrated browser fix
+
+Fetch develop and confirm it contains `93b90ea2e712d00551e5a06bd5cc123afcaef3d5`. The Assistant focus fix already shipped in #259. Keep #260 closed. Use Playwright with full Chromium installed for the extension zoom checks. Selecting a headless shell through CHROME_EXECUTABLE alone misses those checks.
+
+A new blank disposable workspace starts with no connections. Its preflight only describes that workspace. For the live phase, use an operator-designated isolated workspace with authorized model access. Do not copy secrets or settings from a personal or production workspace. If access is missing, ask for the test workspace identifier, permission and total spending limit, and the independent reviewer's identity. The operator should configure credentials privately. Never request secret values in chat or Git. Verify both Agent bindings, pricing and budget at runtime. Keep working through safe offline checks while live prerequisites are missing.
+
 ## Assignment
 
 Own GATE-02 integrated acceptance only. Execute the checks, retain sanitized proof in Git, and open a pull request targeting develop even if blocked. Never modify production, main, unrelated tasks, M3 work or another checkout's uncommitted changes. No release, automatic merge, force push or paid authorization is granted here.
