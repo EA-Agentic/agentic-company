@@ -34,7 +34,7 @@ Index two synthetic revisions, revoke one and query again. Export, restore and r
 
 ## Roadmap
 
-<img src="assets/plan.svg" alt="01 — Validate native memory, 02 — Test export and retrieval, 03 — Prove erasure and recovery" width="100%" />
+<img src="assets/plan.svg" alt="01 — Check native memory — Trace an excerpt to its source. 02 — Export and retrieve — Preserve citations across imports. 03 — Test deletion and restore — Keep erased records out of search." width="100%" />
 
 [Full plan and acceptance criteria](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · Stages depend on verification. Release dates are open.
 

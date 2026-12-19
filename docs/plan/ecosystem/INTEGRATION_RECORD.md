@@ -143,3 +143,20 @@ All 32 files in the eight published sets were read back on main. README bodies m
 | [security-fabric](https://github.com/EA-Agentic/security-fabric/commit/8e87d3e9ae9a282decbe0381b942cc68e0d92b81) | `8e87d3e9ae9a282decbe0381b942cc68e0d92b81` | 4 |
 | [context-engine](https://github.com/EA-Agentic/context-engine/commit/2a0eb991c9641c3e08865ba99afb8452c957b358) | `2a0eb991c9641c3e08865ba99afb8452c957b358` | 4 |
 | [model-engine](https://github.com/EA-Agentic/model-engine/commit/cbeb7e5acf98dcd78f952a3a32a458a8499efdc1) | `cbeb7e5acf98dcd78f952a3a32a458a8499efdc1` | 4 |
+
+## Architecture publication verified on 2026-12-19
+
+Compared the published maps and prior plans with [Company develop at review](https://github.com/EA-Agentic/company/commit/7618e4e565f1768dae7504115897793375c7948c). All eight pairs matched. The seven template bodies matched after removing publication footers. Company main retains its branch-specific setup and MCP scope.
+
+| Published guide | Main revision | Architecture PR |
+| --- | --- | --- |
+| [company](https://github.com/EA-Agentic/company/blob/f77ccfb8688e7abf009ce84589c564446c09b372/README.md) | [f77ccfb8688e](https://github.com/EA-Agentic/company/commit/f77ccfb8688e7abf009ce84589c564446c09b372) | [#238](https://github.com/EA-Agentic/company/pull/238) |
+| [platform](https://github.com/EA-Agentic/platform/blob/b6d13fd4acd5247a746b86dfe77522847f7bae71/README.md) | [b6d13fd4acd5](https://github.com/EA-Agentic/platform/commit/b6d13fd4acd5247a746b86dfe77522847f7bae71) | [#6](https://github.com/EA-Agentic/platform/pull/6) |
+| [gateway](https://github.com/EA-Agentic/gateway/blob/45e635d1406871298034147fa11e24b7001fa474/README.md) | [45e635d14068](https://github.com/EA-Agentic/gateway/commit/45e635d1406871298034147fa11e24b7001fa474) | [#6](https://github.com/EA-Agentic/gateway/pull/6) |
+| [company-bootstrap](https://github.com/EA-Agentic/company-bootstrap/blob/129f8a8d5958b38ba7b5c10fccbf3c7d2ce96c25/README.md) | [129f8a8d5958](https://github.com/EA-Agentic/company-bootstrap/commit/129f8a8d5958b38ba7b5c10fccbf3c7d2ce96c25) | [#6](https://github.com/EA-Agentic/company-bootstrap/pull/6) |
+| [context-engine](https://github.com/EA-Agentic/context-engine/blob/5af8d2ac0fe8b586f937206d2858ee9ef560d7ad/README.md) | [5af8d2ac0fe8](https://github.com/EA-Agentic/context-engine/commit/5af8d2ac0fe8b586f937206d2858ee9ef560d7ad) | [#6](https://github.com/EA-Agentic/context-engine/pull/6) |
+| [security-fabric](https://github.com/EA-Agentic/security-fabric/blob/ff88ba8f4579f5eecf581f46eaae23bb63e3909b/README.md) | [ff88ba8f4579](https://github.com/EA-Agentic/security-fabric/commit/ff88ba8f4579f5eecf581f46eaae23bb63e3909b) | [#6](https://github.com/EA-Agentic/security-fabric/pull/6) |
+| [model-engine](https://github.com/EA-Agentic/model-engine/blob/cb8cb35e9a48b06e02d7b0db93ef95261cbce345/README.md) | [cb8cb35e9a48](https://github.com/EA-Agentic/model-engine/commit/cb8cb35e9a48b06e02d7b0db93ef95261cbce345) | [#6](https://github.com/EA-Agentic/model-engine/pull/6) |
+| [.github](https://github.com/EA-Agentic/.github/blob/5cfa746a580872144a328a28b65c708670ddc0ab/profile/README.md) | [5cfa746a5808](https://github.com/EA-Agentic/.github/commit/5cfa746a580872144a328a28b65c708670ddc0ab) | [#8](https://github.com/EA-Agentic/.github/pull/8) |
+
+The proposed roadmap revisions pair stages with observable checks. A local render at 340 and 920 pixels covers layout only. After canonical integration, compare each destination again, preserve branch-specific text, update roadmap alt text with the image and verify the resulting GitHub page before recording new publication receipts.

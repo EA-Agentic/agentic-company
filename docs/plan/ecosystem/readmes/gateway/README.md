@@ -34,7 +34,7 @@ Pin a model endpoint and a scoped MCP read. Repeat both from Company and a secon
 
 ## Roadmap
 
-<img src="assets/plan.svg" alt="01 — Compare routing engines, 02 — Test a model and MCP read, 03 — Evaluate A2A support" width="100%" />
+<img src="assets/plan.svg" alt="01 — Compare routers — Replay the same request on each. 02 — Check model and MCP calls — Trace a reply and a timeout. 03 — Evaluate A2A support — Test a handoff between agents." width="100%" />
 
 [Full plan and acceptance criteria](https://github.com/EA-Agentic/company/blob/develop/docs/plan/ecosystem/SEPARATION_ROADMAP.md) · Stages depend on verification. Release dates are open.
 

@@ -78,7 +78,7 @@ A model can propose a tool call. Company checks the caller’s permissions and t
 
 The first priority is verifying the core workflow on a single candidate. The [171 original tasks](https://github.com/EA-Agentic/company/blob/develop/docs/plan/PROGRAM_ROADMAP.md) track that effort. The [master plan](https://github.com/EA-Agentic/company/blob/develop/docs/plan/master/ROADMAP.md) groups later work by dependency. Some groups can overlap. Release dates remain open.
 
-<img src="docs/assets/plan.svg" alt="P00 — Verify the native core, P01–03 — Memory and orchestration, P04–06 — Tools, workflows and routing, P07–08 — Interface and messaging, P09 — Module contracts and SDK, P10–11 — Builder and Workrooms" width="100%" />
+<img src="docs/assets/plan.svg" alt="P00 — Verify the core — Review each task on one build. P01–03 — Coordinate agents — Trace memory and delegated work. P04–06 — Automate workflows — Inspect tool runs and model choices. P07–08 — Connect conversations — Follow a message into a task. P09 — Define the SDK — Check a module’s permissions. P10–11 — Build Workrooms — Reuse a module across layouts." width="100%" />
 
 ### What would a Workroom look like?
 
