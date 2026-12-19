@@ -1,6 +1,29 @@
 # GATE-02 — Native request, output review and recovery
 
-**Status:** Not accepted. Production implementation is in progress; no exact-head acceptance evidence is recorded.
+**In progress.** [Individual prerequisite evidence](m2-delivery.md) covers the other 35 M2 cards. The final gate requires a separate integrated decision.
+
+## Recovery verified on f8df078a
+
+A disposable PostgreSQL 17.12 database with restricted process roles ran all three process-exit cases from `apps/api/tests/test_native_recovery_faults.py`. No case failed or skipped. The [case index](assets/m2-f8df078a/tests.json) includes a separate SQLite run.
+
+| Worker boundary | Observed state | Provider submissions in the fixture |
+| --- | --- | ---: |
+| Claimed before call | Cancelled | 0 |
+| Result received before commit | Unknown, no automatic resend | 1 |
+| Committed before worker return | Completed, spend preserved | 1 |
+
+## Remaining integrated decision
+
+Use one exact integration checkout and a disposable workspace. Keep identifiers synthetic. Select only an authorized model profile with a confirmed spending ceiling. Keep credentials outside Git. If the profile or limit is unavailable, record the live selection as unrun.
+
+1. Revalidate the plan and all prerequisite receipts against the candidate. Rerun the required API, scope, restricted PostgreSQL, Docker, web and browser selections on that candidate. Identify actual skipped checks separately.
+2. Start a bounded Mission with an explicitly permitted source. Review the plan, contract digest, Task mapping and estimate. Record the approved configuration, provider and model identifiers, pricing revision, context, native Run IDs and usage settlement from the real response.
+3. Save the response as immutable output. Open its exact authorized bytes from Work. Record the revision, SHA-256, source visibility and tool receipts. Confirm stale and revoked reads do not disclose the output.
+4. Have an independent reviewer request a bounded correction. Verify that the next revision starts without an inherited decision. Reject a stale decision and record the authorized verdict on the intended version.
+5. On the same build run the three controlled worker exits above. Never repeat an uncertain live submission to force a result. Confirm that replay cannot duplicate an effect or free an unresolved reservation.
+6. Retain redacted receipt digests, actual commands, image IDs, per-gate counts and role context under the [evidence policy](../plan/VALIDATION.md). Record the real model selection separately from every intercepted or deterministic case. Verify both original ledgers before updating GATE-02.
+
+No production deployment, paid test or release is authorized by this checklist.
 
 ## Implemented source slice
 

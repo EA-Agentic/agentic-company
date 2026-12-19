@@ -2,9 +2,9 @@
 
 **P00 remains active.** The application is on develop. Release qualification, promotion and independent visual approval remain open.
 
-M1 passed on [b38fbaa6](../../acceptance/gate-01.md) with all eleven cards accepted. M2 has 24 of 36 accepted.
+M1 passed on [b38fbaa6](../../acceptance/gate-01.md) with all eleven cards accepted. M2 has [35 of 36 accepted](../../acceptance/m2-delivery.md). GATE-02 needs a real model delivery and review on a single qualified revision.
 
-## M2 verification
+## First M2 checkpoint
 
 - [UX-08](../../acceptance/ux-08.md)
 - [UX-11](../../acceptance/ux-11.md)
@@ -41,11 +41,11 @@ No API, schema, role, SDK, execution, migration or application contract change. 
 
 ## Progress and dependencies
 
-The [core matrix](../FINAL_DEVELOPMENT_COMPLETION_REPORT.md) and [milestones](../PRODUCT_READINESS_P0.md#product-readiness-canonical-p00) retain the original card mapping. GATE-01 verification brings starts to 157/171. The 154/154 source starts do not establish implementation completion. M1 has 11/11 accepted. Of 103 outstanding cards, 89 are in progress and 14 have no recorded start. The planner currently offers no new eligible card. Continue active work.
+The [core matrix](../FINAL_DEVELOPMENT_COMPLETION_REPORT.md) and [milestones](../PRODUCT_READINESS_P0.md#product-readiness-canonical-p00) retain the original card mapping. GATE-02 recovery verification brings starts to 158/171. The 154/154 source starts do not establish implementation completion. M1 has 11/11 accepted. Of 92 outstanding cards, 79 are in progress and 13 have no recorded start. The planner currently offers no new eligible card. Continue active work.
 
 | Phase | Scope | Source completion | Acceptance |
 | --- | --- | --- | --- |
-| P00 · Original Agentic Company Core | 154 source cards | Unverified | 68/171 (39.8%) |
+| P00 · Original Agentic Company Core | 154 source cards | Unverified | 79/171 (46.2%) |
 | P01 · Native Memory Engine | 80 cards + 14 gates | Unverified | 0/94 |
 | P02 · SuperAgent Harness | 6 planned packages | Unverified | Child scope pending |
 | P03 · Advanced Multi-Agent Orchestration | 6 planned packages | Unverified | Child scope pending |
