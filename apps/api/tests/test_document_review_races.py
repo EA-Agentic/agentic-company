@@ -27,12 +27,20 @@ def test_review_races_bind_exact_revision_and_actor(native_task, signing_key, mo
         auth = {"Authorization": "Bearer " + token("revision-reviewer")}
         review_url = f"{docs}/{second['id']}/reviews"
         request = {"request_id": str(uuid4()), "expected_revision": 2, "expected_sha256": second["content_sha256"],
-                   "expected_review_version": 0, "decision": "request_changes", "feedback": "Add the inventory date."}
+                   "expected_review_version": 0, "decision": "request_changes", "feedback": "Add the inventory date.\nCite the source."}
 
         def review():
             return reviewer.post(review_url, json=request, headers=auth)
 
+        for invalid in ("  ", "row\n" * 13, "not\x00valid"):
+            assert reviewer.post(review_url, headers=auth, json={**request, "feedback": invalid}).status_code == 422
         first_feedback, repeated_feedback = parallel(review, review)
+        output = checked(reviewer.get(f"{docs}/{second['id']}", headers=auth), 200)
+        assert output["rework"] == {
+            "output_id": second["id"], "revision": 2, "content_sha256": second["content_sha256"],
+            "review_version": 1, "reviewer": identity,
+            "unresolved_criteria": ["Add the inventory date.", "Cite the source."],
+        }
         assert checked(first_feedback, 201) == checked(repeated_feedback, 201)
         assert reviewer.post(review_url, headers=auth, json={**request, "feedback": "Different feedback."}).status_code == 409
         for changes in ({"expected_sha256": "0"*64}, {"expected_revision": 3}, {"expected_review_version": 0}):
@@ -48,6 +56,8 @@ def test_review_races_bind_exact_revision_and_actor(native_task, signing_key, mo
         third = checked(next_draft, 201)
         assert third["revision"] == 3 and third["artifact_id"] != second["artifact_id"]
         assert third["content_sha256"] == second["content_sha256"]
+        assert third["rework"] is None
+        assert checked(reviewer.get(f"{docs}/{second['id']}", headers=auth), 200)["rework"] is None
         assert third["latest_review"] is None and third["review_version"] == 0
         assert reviewer.post(f"{docs}/{third['id']}/reviews", headers=auth, json=accepted).status_code == 409
         history = checked(reviewer.get(review_url, headers=auth), 200)["items"]
