@@ -1,5 +1,6 @@
 import { ActionButton, ActionForm, useAccess } from './Access';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { readContextVersion } from './pendingReads';
 import { api, type OrgAgent, type OrgTeam, type OrgTemplate, type OrgTemplatePreview, type OrgRelation, type OrgCollaboration, type Mission, type SkillSummary, type WorkInboxSummary } from './api';
 import SkillBuilderPanel from './SkillBuilderPanel';
 import ToolGrantsPanel from './ToolGrantsPanel';
@@ -25,10 +26,17 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
     workspaceId: string;
     navigate: (path: string) => void;
 }) {
-    const canManage = useAccess()?.manage === true;
+    const access = useAccess();
+    const canManage = access?.manage === true;
+    const origin = useRef<HTMLElement | null>(null);
+    const notice = useRef<HTMLParagraphElement>(null);
+    const pending = useRef(false);
+    const [result, setResult] = useState('');
+    const [search, setSearch] = useState('');
+    const [limit, setLimit] = useState(12);
     const [templates, setTemplates] = useState<OrgTemplate[]>([]);
-    const [review, setReview] = useState<{ workspaceId: string; plan: OrgTemplatePreview } | null>(null);
-    const templatePreview = review?.workspaceId === workspaceId ? review.plan : null;
+    const [review, setReview] = useState<{ workspaceId: string; context: number; plan: OrgTemplatePreview } | null>(null);
+    const templatePreview = canManage && review?.workspaceId === workspaceId && review.context === readContextVersion() ? review.plan : null;
     const previewHeading = useRef<HTMLHeadingElement>(null);
     const [agents, setAgents] = useState<OrgAgent[]>([]);
     const [teams, setTeams] = useState<OrgTeam[]>([]);
@@ -59,6 +67,7 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
     const refreshSequence = useRef(0);
     async function refresh() {
         const sequence = ++refreshSequence.current;
+        setReview(null);
         setAgentWorkLoading(true);
         setAgentWorkSummary(null);
         try {
@@ -98,25 +107,77 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
         }
     }
     useEffect(() => {
+        setReview(null);
+        setResult('');
+        setLoaded(false);
+        setAgents([]);
+        setTeams([]);
+        setTemplates([]);
+        setSearch('');
+        setLimit(12);
         void refresh();
         return () => { refreshSequence.current++; };
-    }, [workspaceId]);
+    }, [workspaceId, access?.role, access?.manage, access?.edit]);
     useEffect(() => {
         if (templatePreview) previewHeading.current?.focus();
     }, [templatePreview]);
+    useEffect(() => {
+        if (result) notice.current?.focus();
+    }, [result]);
+    function closeReview() {
+        setReview(null);
+        origin.current?.focus();
+    }
     async function reviewTemplate(templateId: string, teamId?: string) {
-        if (busy) return;
+        if (!canManage || busy || pending.current || !loaded) return;
+        const button = document.activeElement;
+        origin.current = button instanceof HTMLElement ? button : null;
+        const ticket = refreshSequence.current;
+        const context = readContextVersion();
+        pending.current = true;
         setBusy(true);
         setError(null);
         setReview(null);
+        setResult('');
         try {
             const plan = await api.orgPreviewTemplate(workspaceId, templateId, teamId);
-            setReview({ workspaceId, plan });
+            if (ticket !== refreshSequence.current || context !== readContextVersion()) return;
+            if (plan.template_id !== templateId || plan.upgrade?.team_id !== teamId ||
+                !/^[0-9a-f]{64}$/.test(plan.plan_sha256)) {
+                setResult('This preview does not match the requested team. Refresh activity and review again.');
+                return;
+            }
+            setReview({ workspaceId, plan, context });
+        } catch (err) {
+            if (ticket === refreshSequence.current && context === readContextVersion())
+                setResult(err instanceof Error ? err.message : 'Could not preview template.');
+        } finally {
+            pending.current = false;
+            setBusy(false);
         }
-        catch (err) {
-            setError(err instanceof Error ? err.message : 'Could not preview template');
-        }
-        finally {
+    }
+    async function applyReviewed() {
+        if (!templatePreview || !review || review.context !== readContextVersion() ||
+            busy || pending.current || templatePreview.conflicts.length) return;
+        const ticket = refreshSequence.current;
+        pending.current = true;
+        setBusy(true);
+        setError(null);
+        try {
+            await api.orgApplyTemplate(workspaceId, templatePreview.template_id,
+                templatePreview.plan_sha256, templatePreview.upgrade?.team_id);
+            if (ticket !== refreshSequence.current || review.context !== readContextVersion()) return;
+            setShowDirectory(true);
+            setSearch('');
+            setLimit(12);
+            setResult('Team saved. Check each profile’s model, budget and permissions before starting work.');
+            await refresh();
+        } catch (err) {
+            if (ticket !== refreshSequence.current || review.context !== readContextVersion()) return;
+            setReview(null);
+            setResult('Team change not confirmed. Refresh activity and inspect the team before requesting a new preview.');
+        } finally {
+            pending.current = false;
             setBusy(false);
         }
     }
@@ -139,6 +200,9 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
     function labelFor(id: string) {
         return agents.find(a => a.id === id)?.name ?? id.slice(0, 8);
     }
+    const term = search.trim().toLocaleLowerCase();
+    const matching = agents.filter(agent => !term || [agent.name, agent.role, ...agent.capabilities]
+        .some(value => value.toLocaleLowerCase().includes(term)));
     const choices = agents.filter(agent => agent.enabled);
     const fromId = source || choices[0]?.id || '';
     const toId = target || choices[1]?.id || '';
@@ -150,15 +214,16 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
           <h2>Team and collaboration</h2>
         </div>
         <div className="organization-actions">
-          <button type="button" onClick={() => { void refresh(); }}>Refresh activity</button>
+          <button type="button" disabled={busy} onClick={() => { setResult(''); void refresh(); }}>Refresh activity</button>
           <button type="button" aria-expanded={advanced} onClick={() => { setAdvanced(v => !v); }}>{advanced ? 'Hide options' : 'Customize'}</button>
         </div>
       </div>
+      {result && <p className="team-result" tabIndex={-1} ref={notice} role="status">{result}</p>}
       {error && <p role="alert" className="organization-error">{error}</p>}
       {<button type="button" className="ux-team-directory-toggle" aria-expanded={showDirectory} onClick={() => setShowDirectory(value => !value)}>{showDirectory ? 'Hide profile cards' : 'Browse profile cards'}</button>}
       {(showDirectory) && <section className="organization-directory" aria-labelledby="agent-directory-heading">
         <div className="organization-directory-heading"><div><h3 id="agent-directory-heading">Agent profiles</h3>
-          <p>See every profile, including disabled profiles and profiles not assigned to a team.</p></div>
+          <p>Profile counts include disabled Agents. Check readiness for the selected action.</p></div>
           {loaded && <span>{agents.length} profiles</span>}</div>
         {agentWorkSummary && <details className="organization-agent-work-overview">
           <summary><span>Agent-owned work</span><small>{workSummaryScopeLabel(agentWorkSummary)}</small></summary>
@@ -168,8 +233,16 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
         {!loaded && !error && <p role="status">Loading profiles…</p>}
         {!loaded && error && <p>Profiles are unavailable. Refresh activity to try again.</p>}
         {loaded && error && <p role="status">Showing the last loaded profiles; information may be out of date.</p>}
-        {loaded && !agents.length && <p>No Agent profiles have been created. <a href={workspacePath(workspaceId,"tasks")}>Continue with manual Work</a> or create a profile when needed.</p>}
-        <div className="organization-agent-grid">{agents.map(agent => {
+        {loaded && !agents.length && <p>No Agent profiles have been created. <a href={workspacePath(workspaceId,"tasks")}>Continue with manual Work</a>. {canManage ? 'Optional setup starts with a template preview below.' : 'A workspace administrator can add profiles.'}</p>}
+        {loaded && agents.length > 0 && <div className="team-filter">
+          <label>Search profiles by name, role or capability
+            <input type="search" dir="auto" value={search} onChange={event => {
+              setSearch(event.target.value); setLimit(12);
+            }}/>
+          </label>
+          <span role="status">{matching.length ? `Showing ${Math.min(limit,matching.length)} of ${matching.length} profiles` : 'No matching profiles'}</span>
+        </div>}
+        <div className="organization-agent-grid">{matching.slice(0,limit).map(agent => {
                 const memberships = teams.filter(team => team.member_ids.includes(agent.id));
                 const chatPath = newAgentConversationPath(workspaceId, agent.id);
                 return <article className="organization-agent-card" key={agent.id}>
@@ -181,7 +254,7 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
             <p dir="auto">{agent.capabilities.length?agent.capabilities.join(" · "):"No capabilities declared"}</p>
             {agent.enabled && <AgentResponseReadiness workspaceId={workspaceId} agentId={agent.id}/>}
             <AgentWorkSummary summary={agentWorkSummary} agentId={agent.id} loading={agentWorkLoading}/>
-            <div className="organization-agent-actions">{agent.enabled && <a href={chatPath} onClick={event => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            <div className="organization-agent-actions">{agent.enabled && access?.edit && <a href={chatPath} onClick={event => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                     event.preventDefault();
                     navigate(chatPath);
                 } }}>Start a conversation →</a>}
@@ -201,10 +274,15 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
             <p className="organization-note">A profile or model label does not confirm a running Agent or model connection.</p></details></div>
           </article>;
             })}</div>
+        {limit < matching.length && <button className="ux-team-directory-toggle" type="button"
+          onClick={() => setLimit(value => value + 12)}>Show more profiles</button>}
       </section>}
       {loaded && agents.length > 0 && <details><summary>Explore configured team structure</summary><p>Configured relationships are not recorded execution or collaboration.</p><TeamStructureExplorer workspaceId={workspaceId} agents={agents} teams={teams} relations={relations} stale={!!error} navigate={navigate}/></details>}
       {loaded && agents.length > 0 && <TeamCollaboration workspaceId={workspaceId} agents={agents} relations={relations} requests={requests} navigate={navigate}/>}
-      {!teams.length && <div className="organization-templates">
+      {loaded && canManage && !teams.length && templates.some(t => t.builtin) && <section aria-label="Optional team setup">
+        <h3>Start with a team template</h3>
+        <p>Preview the roles and relationships first. Creating profiles does not connect a model or start a run.</p>
+        <div className="organization-templates">
         {templates.filter(t => t.builtin).map(template => (<ActionButton permission="manage" type="button" key={template.id} disabled={busy} onClick={() => void reviewTemplate(template.id)}>
             <strong>{template.definition.name}</strong>
             <small>{template.definition.roles.length
@@ -212,9 +290,11 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
                     : 'Empty structure, add roles when needed'}</small>
             <span>Preview template</span>
           </ActionButton>))}
-      </div>}
+        </div></section>}
       {templatePreview && <section className="organization-section" aria-labelledby="organization-template-review">
         <h3 ref={previewHeading} tabIndex={-1} id="organization-template-review">Review {templatePreview.team_name}</h3>
+        <p>Review the proposed changes. Model connections, budget and tool access require separate configuration.</p>
+        <details className="team-digest"><summary>Reviewed plan fingerprint</summary><code>{templatePreview.plan_sha256}</code></details>
         {templatePreview.upgrade
           ? <TeamTemplateUpgrade review={templatePreview.upgrade} version={templatePreview.version}/>
           : <p>Template version {templatePreview.version}. {templatePreview.agents.length} Agent profiles and {templatePreview.relations.length} relationships.</p>}
@@ -232,12 +312,8 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
         </details>}
         {templatePreview.conflicts.length > 0 && <ul className="organization-error">{templatePreview.conflicts.map(conflict => <li key={conflict}>{conflict}</li>)}</ul>}
         <div className="organization-form">
-          <ActionButton permission="manage" type="button" disabled={busy || templatePreview.conflicts.length > 0} onClick={() => void act(async () => {
-              await api.orgApplyTemplate(workspaceId, templatePreview.template_id, templatePreview.plan_sha256,
-                  templatePreview.upgrade?.team_id);
-              setReview(null);
-          })}>{templatePreview.upgrade ? 'Apply reviewed upgrade' : 'Create reviewed team'}</ActionButton>
-          <button type="button" disabled={busy} onClick={() => setReview(null)}>Close preview</button>
+          <ActionButton permission="manage" type="button" disabled={busy || templatePreview.conflicts.length > 0} onClick={() => void applyReviewed()}>{templatePreview.upgrade ? 'Apply reviewed upgrade' : 'Create reviewed team'}</ActionButton>
+          <button type="button" disabled={busy} onClick={closeReview}>Close preview</button>
         </div>
       </section>}
       {advanced && <>
