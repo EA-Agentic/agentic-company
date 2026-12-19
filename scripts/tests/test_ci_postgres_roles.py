@@ -68,3 +68,28 @@ def test_dirty_checkout_cannot_publish_passing_evidence(tmp_path, monkeypatch):
     report = tmp_path / "receipt.json"
     assert roles.run(report) == 1
     assert json.loads(report.read_text())["blocked_step"] == "source_checkout"
+
+
+@pytest.mark.parametrize("engine", ["sqlite", "postgres"])
+def test_approval_regressions_are_isolated_and_skips_fail(tmp_path, monkeypatch, engine):
+    env = {"PATH": "/bin", "HOME": str(tmp_path), "LANG": "C.UTF-8",
+           "AGENTIC_COMPANY_TEST_DB_API_URL": "postgresql+psycopg://agentic_company_api:synthetic@127.0.0.1/test",
+           "AGENTIC_COMPANY_TEST_DB_OWNER_URL": "must-not-propagate"}
+
+    def fake(command, **kwargs):
+        scoped = kwargs["env"]
+        assert "AGENTIC_COMPANY_TEST_DB_OWNER_URL" not in scoped
+        assert ("AGENTIC_COMPANY_TEST_DB_API_URL" in scoped) == (engine == "postgres")
+        first, second = [case.split("::")[-1] for case in roles.APPROVAL_CASES]
+        Path(command[-1].split("=", 1)[1]).write_text(
+            '<testsuites><testsuite tests="2" failures="0" errors="0" skipped="1">'
+            f'<testcase name="{first}"/><testcase name="{second}"><skipped>private</skipped></testcase>'
+            '</testsuite></testsuites>'
+        )
+        return roles.subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(roles.subprocess, "run", fake)
+    receipt = roles.approval_receipt(tmp_path, engine, env)
+    assert receipt["status"] == "FAIL"
+    assert receipt["counts"]["skipped"] == 1
+    assert "private" not in repr(receipt) and "synthetic" not in repr(receipt)
