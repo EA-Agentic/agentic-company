@@ -57,3 +57,7 @@ Review the [runtime report](https://github.com/EA-Agentic/company/blob/7618e4e56
 | Compare the actual result to FND-05. | Prototype-only screenshots or missing revision, role, viewport or fixture provenance. | Independent review with remaining differences including [#114](https://github.com/EA-Agentic/company/issues/114). |
 
 For each of plan, api-unit, api-scope, web and browser record the exact revision, command, executed, passed, failed and skipped counts and artifact paths. Include diff, compatibility, scope, recovery and migration impact. Retain the prior ledger state until every required outcome is reviewed. Provider calls and product-wide visual approval are separate decisions.
+
+## Workshop dependency regression
+
+Run the production browser CI job or use its built frontend and API environment with `PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q docs/acceptance/assets/manual-task-recovery/test_browser.py -k keyless_workshop`. The Local test uses a new SQLite database for each viewport. It checks the dependency before and after the first task starts, saves a completion report, seeds the sample again and reloads the dependent task. The Local journey artifact includes screenshots and a receipt under `workshop/`. Inspect the actual run before citing results. This check covers manual reporting only.
