@@ -338,3 +338,25 @@
 .work-board { overflow-x:auto; min-width:0; max-width:100%; }
 .work-selected-outcome { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 @media(max-width:360px){.work-inbox-quick-views{flex-wrap:wrap}.work-inbox-quick-views .ux-button{white-space:normal}}
+
+/* Keep task search visible and open the broader search from the queue header. */
+.work-inbox .work-search-toggle[aria-expanded="true"] { color: var(--ux-action); background: var(--ux-raised); }
+.work-space-search[hidden] { display: none; }
+.work-space-search h3 { margin-block: 0 8px; }
+.work-space-search .work-inbox-search { max-width: none; margin-inline-start: 0; }
+@media (max-width: 760px) {
+  .work-inbox .work-search-toggle { min-inline-size: 44px; min-block-size: 44px; }
+  .work-inbox .work-search-toggle span { display: none; }
+  .work-inbox-filters { margin-block-end: 8px; }
+  .work-inbox-overview:not([open]) { padding-block: 0; margin-block-end: 8px; }
+  .work-inbox-overview > summary { min-block-size: 44px; align-items: center; }
+}
+@media (max-width: 460px) {
+  .work-inbox-actions .ux-button-quiet:has(> .work-refresh-label) { min-inline-size: 44px; }
+  .work-inbox-actions .work-refresh-label { display: none; }
+}
+@media (max-width: 360px) {
+  .work-inbox-header:has(.work-search-toggle) h2 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .work-inbox-header:has(.work-search-toggle) .work-inbox-actions { width: 100%; }
+  .work-inbox-header .work-inbox-new { margin-inline-start: auto; }
+}

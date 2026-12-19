@@ -35,6 +35,28 @@ class FixtureRequestTests(unittest.TestCase):
     def kind(self, path, method='GET'):
         return browser_fixture.request_kind(method, path, BASE, self.records)
 
+    def test_work_search_cursor_is_bound_to_the_notes_query(self):
+        def read(query):
+            route = Mock(request=SimpleNamespace(method='GET', url=PREFIX + 'work-inbox?' + query))
+            unexpected = []
+            browser_fixture.guard_route(route, BASE, self.records, unexpected)
+            self.assertFalse(unexpected)
+            return route.fulfill.call_args.kwargs['json']
+
+        first = read('q=notes&include_summary=true')
+        self.assertEqual(first['summary']['total'], 2)
+        self.assertEqual(first['summary']['scope']['filters']['q'], 'notes')
+        second = read('after=' + first['next_cursor'] + '&q=notes')
+        self.assertIsNone(second['next_cursor'])
+        self.assertNotIn('summary', second)
+        self.assertEqual([x['title'] for x in first['items'] + second['items']],
+                         ['Review the source notes', 'Write the preview release notes'])
+        self.assertEqual(read('q=no-such-task&include_summary=true')['items'], [])
+        for suffix in ('after=notes-page-two', 'after=notes-page-two&q=no-such-task',
+                       'after=foreign&q=notes', 'after=notes-page-two&q=notes&include_summary=true'):
+            with self.assertRaises(ValueError):
+                self.kind(PREFIX + 'work-inbox?' + suffix)
+
     def test_only_plain_loopback_preview_origins_are_accepted(self):
         for value in (BASE, 'http://localhost:5173/', 'http://[::1]:5173'):
             self.assertIsNotNone(browser_fixture.preview_origin(value))

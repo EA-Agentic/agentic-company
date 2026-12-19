@@ -5,7 +5,11 @@ import { readContextVersion } from './pendingReads';
 import { UiButton } from './ui/Primitives';
 
 type Cursors = {tasks_after?:string;documents_after?:string;knowledge_after?:string};
-export default function WorkSearch({ workspaceId, identityId }: {workspaceId: string; identityId: string}) {
+export default function WorkSearch({ workspaceId, identityId, panelId, open, onDismiss }: {
+  workspaceId: string; identityId: string; panelId: string; open: boolean; onDismiss: () => void;
+}) {
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (open) input.current?.focus(); }, [open]);
   const [query, setQuery] = useState('');
   const [result, setResult] = useState<WorkSearchResults | null>(null);
   const [loading, setLoading] = useState(false);
@@ -37,10 +41,16 @@ export default function WorkSearch({ workspaceId, identityId }: {workspaceId: st
       }
     } finally { if (current === generation.current) setLoading(false); }
   }
-  return <details className="work-inbox-overview">
-    <summary>Search work, knowledge and documents</summary>
+  return <section id={panelId} hidden={!open} className="work-inbox-overview work-space-search"
+    aria-label="Workspace search" onKeyDown={event => {
+      if (event.key !== 'Escape' || event.defaultPrevented || event.nativeEvent.isComposing) return;
+      event.preventDefault();
+      event.stopPropagation();
+      onDismiss();
+    }}>
+    <h3>Search work, knowledge and documents</h3>
     <form className="work-inbox-search" onSubmit={event => {event.preventDefault(); void search();}}>
-      <input aria-label="Search work, knowledge and documents" type="search" dir="auto" value={query} maxLength={120}
+      <input ref={input} aria-label="Search work, knowledge and documents" type="search" dir="auto" value={query} maxLength={120}
         onChange={event => {generation.current++; setQuery(event.target.value); setResult(null); setLoading(false); setError('');setCursors({});}}/>
       <UiButton type="submit" disabled={loading || !query.trim()}>Search workspace</UiButton>
     </form>
@@ -62,5 +72,5 @@ export default function WorkSearch({ workspaceId, identityId }: {workspaceId: st
       {cursors.documents_after&&<UiButton onClick={()=>void search({...cursors,documents_after:undefined})}>First document page</UiButton>}
       {result.document_next_cursor&&<UiButton onClick={()=>void search({...cursors,documents_after:result.document_next_cursor!})}>Next document page</UiButton>}
     </>}
-  </details>;
+  </section>;
 }

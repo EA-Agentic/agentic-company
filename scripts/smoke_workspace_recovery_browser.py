@@ -26,8 +26,8 @@ REPORT = '00000000-0000-4000-8000-000000005124'
 PLAN = 'a' * 64
 VIEWPORTS = ((1366, 768), (1440, 900), (1024, 768), (390, 900), (320, 900))
 APPEARANCES = ('dark', 'light')
-CHECKS = ('component-sheet', 'navigation', 'home', 'home-partial-failure', 'home-empty', 'command-menu', 'handoff', 'work-filter', 'work', 'work-board', 'mission-results', 'mission', 'access-failure')
-FIXTURE_ID = 'workspace-recovery-v2'
+CHECKS = ('component-sheet', 'navigation', 'home', 'home-partial-failure', 'home-empty', 'command-menu', 'handoff', 'work-filter', 'work-empty-search', 'work-pagination', 'work', 'work-board', 'mission-results', 'mission', 'access-failure')
+FIXTURE_ID = 'workspace-recovery-v3'
 REPOSITORY = Path(__file__).resolve().parents[1]
 NOT_RUN = ['Persisted manual task creation', 'Configured native conversation', 'Live API mutations',
     'Model-provider execution', 'Real OIDC', 'Docker/restore', 'Real browser zoom',
@@ -72,7 +72,10 @@ def request_kind(method, url, base_url, records):
             'reviews': ({'offset': ['0']},),
             'conversations': ({'assistant': ['true']},),
             'work-inbox': ({}, {'owner': ['mine']}, {'include_summary': ['true']},
-                           {'owner': ['mine'], 'include_summary': ['true']}),
+                           {'owner': ['mine'], 'include_summary': ['true']},
+                           {'q': ['no-such-task'], 'include_summary': ['true']},
+                           {'q': ['notes'], 'include_summary': ['true']},
+                           {'q': ['notes'], 'after': ['notes-page-two']}),
         }.get(key, ({},))
         if query not in allowed:
             raise ValueError('API query is outside the configured scenario.')
@@ -152,9 +155,16 @@ def guard_route(route, base_url, records, unexpected):
         owner = 'mine' if query.get('owner') == ['mine'] else None
         if owner == 'mine':
             values = [item for item in values if item['owner_is_current_user']]
-        payload = {'items': values, 'next_cursor': None}
+        term = query.get('q', [None])[0]
+        if term:
+            values = [item for item in values if term in item['title'].casefold()]
+        offset = 1 if 'after' in query else 0
+        more = term == 'notes' and not offset and len(values) > 1
+        payload = {'items': values[:1] if more else values[offset:],
+                   'next_cursor': 'notes-page-two' if more else None}
         if query.get('include_summary') == ['true']:
             payload['summary'] = work_summary_fixture(values, owner)
+            payload['summary']['scope']['filters']['q'] = term
         route.fulfill(json=payload)
     elif kind == 'api':
         route.fallback()  # The existing strict API fixture answers the allowed read.
@@ -573,6 +583,65 @@ def run(args):
                             expect(work_summary).to_contain_text('1 assigned agent profile · 0 queued · 0 dispatching · 0 unknown outcomes')
                             assert not unexpected and not failures, (unexpected, failures)
                             report.passed()
+                            report.begin(width, height, appearance, 'work-empty-search')
+                            search = page.locator('.work-inbox-filters input[type=search]')
+                            toggle = page.locator('.work-inbox-filter-toggle')
+                            expect(page.locator('.work-inbox input[type=search]:visible')).to_have_count(1)
+                            workspace_toggle = page.locator('.work-search-toggle')
+                            workspace_query = page.locator('.work-space-search input')
+                            workspace_toggle.press('Enter')
+                            expect(workspace_query).to_be_focused()
+                            workspace_query.fill('unsubmitted workspace query')
+                            workspace_query.press('Escape')
+                            expect(workspace_toggle).to_be_focused()
+                            expect(workspace_query).to_be_hidden()
+                            expect(search).to_have_value('')
+                            workspace_toggle.press('Enter')
+                            expect(workspace_query).to_have_value('unsubmitted workspace query')
+                            workspace_toggle.click()
+                            expect(workspace_query).to_be_hidden()
+                            search.fill('no-such-task')
+                            toggle.press('Enter')
+                            tag = page.locator('.work-inbox-filter-fields input')
+                            tag.fill('draft-only')
+                            tag.press('Escape')
+                            expect(toggle).to_be_focused()
+                            expect(toggle).to_have_attribute('aria-expanded', 'false')
+                            expect(tag).to_have_value('')
+                            expect(search).to_have_value('no-such-task')
+                            search.press('Enter')
+                            expect(page.get_by_role('heading', name='No matching tasks', exact=True)).to_be_visible()
+                            expect(search).to_have_value('no-such-task')
+                            expect(work_summary).to_contain_text('0 matching tasks in this view')
+                            capture('work-empty-search')
+                            page.locator('.work-inbox-empty-clear').press('Enter')
+                            expect(page.get_by_role('button', name='All tasks', exact=True)).to_be_focused()
+                            expect(search).to_have_value('')
+                            expect(page.locator('.work-inbox-row')).to_have_count(3)
+                            report.passed()
+
+                            report.begin(width, height, appearance, 'work-pagination')
+                            search.fill('notes')
+                            search.press('Enter')
+                            more = page.locator('.work-inbox-pagination button')
+                            expect(more).to_be_enabled()
+                            expect(page.locator('.work-inbox-row')).to_have_count(1)
+                            expect(work_summary).to_contain_text('2 matching tasks in this view')
+                            page.get_by_role('button', name='Board', exact=True).press('Enter')
+                            expect(page.locator('.work-board')).to_contain_text('Review the source notes')
+                            more.press('Enter')
+                            expect(page.locator('.work-board .work-inbox-row')).to_have_count(2)
+                            expect(more).to_have_count(0)
+                            expect(work_summary).to_contain_text('2 matching tasks in this view')
+                            expect(search).to_have_value('notes')
+                            capture('work-pagination')
+                            page.get_by_role('button', name='List', exact=True).press('Enter')
+                            expect(page.locator('.work-inbox-table .work-inbox-row')).to_contain_text(
+                                ['Review the source notes', 'Write the preview release notes'])
+                            page.locator('.work-inbox-clear').press('Enter')
+                            expect(page.locator('.work-inbox-row')).to_have_count(3)
+                            report.passed()
+
                             report.begin(width, height, appearance, 'work')
                             expect(work_summary).to_be_visible()
                             capture('work')
