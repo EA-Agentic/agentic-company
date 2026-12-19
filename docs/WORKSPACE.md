@@ -11,6 +11,8 @@ The work queue distinguishes human-reported completion from evidence produced by
 
 ## Verify a software preview
 
+<img src="assets/preview-check.svg" width="100%" alt="01 — Read the checklist — Find the URL and expected response. 02 — Check the endpoint — Log the status, response and UTC time. 03 — Decide what to report — If the check fails, keep the task open." />
+
 With the [Local stack](DEPLOYMENT.md) running, seed a second project in the same sample workspace.
 
 ```bash
@@ -24,6 +26,8 @@ python3 scripts/demo_workspace.py --scenario software
 This exercise takes a preview URL and a checklist as input and produces a recorded API check and a draft release note. The health route checks API availability. Database, worker, and model checks are separate. Repeating the seed preserves recorded progress in both projects.
 
 ## Request an Assistant reply
+
+<img src="assets/assistant-review.svg" width="100%" alt="01 — Confirm the scope — Review the project, files and budget. 02 — Inspect Run details — Check for a reply and recorded usage. 03 — Resolve uncertainty — Check the run before paying for a retry." />
 
 Follow [model setup](DEPLOYMENT.md#connect-a-model) before asking the Assistant for a model-backed reply. Open **Assistant** in the Workspace and describe the outcome. Set Project context when the request is about a specific Project. When confirming a Run, review the model, budget estimate and any attachments. The model reply, a proposed task, and work performed on that task have separate states.
 
