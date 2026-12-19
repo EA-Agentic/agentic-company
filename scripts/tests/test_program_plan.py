@@ -31,9 +31,15 @@ class ProgramPlanTests(unittest.TestCase):
             self.assemble()
 
     def test_in_progress_card_requires_exact_commit(self):
-        self.progress["tasks"]["DEL-04"]["commit"] = None
-        with self.assertRaisesRegex(ValueError, "branch and exact source commit"):
-            self.assemble()
+        # A completed delivery card must not remove coverage for active work.
+        valid = {"status": "in_progress", "branch": "feat/sample", "commit": "a" * 40}
+        self.progress = {"schema_version": 1, "tasks": {"DEL-04": valid}}
+        self.assemble()
+        for field, value in (("commit", None), ("commit", "abc1234"), ("branch", None)):
+            with self.subTest(field=field, value=value):
+                self.progress["tasks"]["DEL-04"] = {**valid, field: value}
+                with self.assertRaisesRegex(ValueError, "branch and exact source commit"):
+                    self.assemble()
 
     def test_complete_inventory_and_status(self):
         tasks, states = self.assemble()
