@@ -9,7 +9,9 @@ import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import os
 import subprocess
+from tempfile import NamedTemporaryFile
 import sys
 from urllib.parse import urlparse
 from uuid import UUID
@@ -36,6 +38,23 @@ CASES = [
     ('lazy-section-recovery', 'smoke_ux1_lazy_section_browser.py', []),
     ('scope-and-account', 'smoke_ux1_scope_browser.py', []),
 ]
+
+
+def save_report(output, report):
+    """Keep the last complete snapshot readable if the suite is interrupted."""
+    rows = report['cases']
+    report['counts'] = {
+        status: sum(row['status'] == status for row in rows)
+        for status in ('NOT_RUN', 'RUNNING', 'PASS', 'FAIL', 'TIMEOUT', 'ERROR')
+    }
+    tmp = NamedTemporaryFile('w', encoding='utf-8', dir=output.parent, delete=False)
+    try:
+        with tmp:
+            json.dump(report, tmp, indent=2)
+            tmp.write('\n')
+        os.replace(tmp.name, output)
+    finally:
+        Path(tmp.name).unlink(missing_ok=True)
 
 
 def run(args):
@@ -66,26 +85,29 @@ def run(args):
     if args.expected_web_revision:
         commands.append(('local-web-evidence', [sys.executable, 'scripts/ux1_local_evidence.py',
             '--expected-web-revision', args.expected_web_revision]))
-    for name, command in commands:
-        row = {'name': name, 'status': 'NOT_RUN'}
-        report['cases'].append(row)
-        output.write_text(json.dumps(report, indent=2))
+    report.update(status='RUNNING', workspace_id=args.workspace_id,
+                  expected_web_revision=args.expected_web_revision,
+                  omitted_cases=[name for name, _, _ in CASES if name not in selected],
+                  cases=[{'name': name, 'status': 'NOT_RUN'} for name, _ in commands])
+    for row, (name, command) in zip(report['cases'], commands, strict=True):
+        row['status'] = 'RUNNING'
+        save_report(output, report)
         try:
             result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=args.timeout)
             row.update(status='PASS' if result.returncode == 0 else 'FAIL', exit_code=result.returncode,
                        stdout=result.stdout, stderr=result.stderr)
         except subprocess.TimeoutExpired:
             row.update(status='TIMEOUT', reason='Bounded execution timeout; no automatic retry')
+        except OSError as exc:
+            row.update(status='ERROR', reason=f'Cannot start {Path(command[0]).name}: {exc.strerror}')
         print(json.dumps({'case': name, 'status': row['status']}), flush=True)
-        output.write_text(json.dumps(report, indent=2))
         if row['status'] != 'PASS' and args.fail_fast:
-            report['status'] = 'FAIL'
-            output.write_text(json.dumps(report, indent=2))
-            return 1
-    complete = selected == {case[0] for case in CASES} and args.with_build
+            break
+        save_report(output, report)
+    complete = selected == {case[0] for case in CASES} and args.with_build and not args.only
     failed = any(row['status'] != 'PASS' for row in report['cases'])
     report.update(status='FAIL' if failed else 'PASS' if complete else 'PARTIAL', finished_at=datetime.now(timezone.utc).isoformat())
-    output.write_text(json.dumps(report, indent=2))
+    save_report(output, report)
     return 1 if failed else 0
 
 
