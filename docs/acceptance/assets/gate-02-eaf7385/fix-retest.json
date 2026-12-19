@@ -1,0 +1,16 @@
+{
+  "candidate": "4bbecf90a4fe2bfa78914954a634acccd92ba3c2",
+  "tree": "d01304153b8ccdc1bceee682ec7697c526dc0fea",
+  "browser": "151.0.7922.34",
+  "seeded_cases": 21,
+  "assistant_recovery_profiles": [
+    "1366-light",
+    "1366-dark",
+    "390-light",
+    "390-dark",
+    "320-light",
+    "320-dark"
+  ],
+  "independent_fix_pr": "https://github.com/EA-Agentic/company/pull/260",
+  "checks_are_not_counted_on_original_candidate": true
+}
