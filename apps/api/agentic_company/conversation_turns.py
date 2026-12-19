@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import sessionmaker
+from agentic_company.agent_test_policy import agent_test_quote
 from agentic_company.assistant_images import DEFAULT_IMAGE_OUTPUT_TOKENS, quote_assistant_images
 from agentic_company.conversations import principal
 from agentic_company.chat_admission import MAX_REQUEST_OUTPUT_TOKENS, admission_for_agent
@@ -194,7 +195,7 @@ def register_conversation_turn_routes(app: FastAPI, factory: sessionmaker):
                             'MODEL_PRESET_DISABLED', 'MODEL_PRESET_CHANGED'}:
                         setup_blocker = {'setup_blocker': error.code}
                 except ModelResolutionError as error:
-                    if error.code.startswith("MODEL_PRESET") or error.code in {
+                    if (conv.test_agent_version is not None and error.code == "MODEL_NOT_CONFIGURED") or error.code.startswith("MODEL_PRESET") or error.code in {
                         "MODEL_DISABLED", "MODEL_TOOLS_UNSUPPORTED", "MODEL_VISION_UNSUPPORTED",
                         "MODEL_STRUCTURED_OUTPUT_UNSUPPORTED", "TRANSPORT_UNSUPPORTED",
                     }:
@@ -282,6 +283,21 @@ def register_conversation_turn_routes(app: FastAPI, factory: sessionmaker):
                         setup_blocker = {'setup_blocker': error.code}
                 else:
                     admission = None
+            if conv.test_agent_version is not None and admission:
+                if not turn or turn.run_id or not context_summary.get("context_sha256") or admission.model_call_limit != 1:
+                    admission = None
+                    setup_blocker = {"setup_blocker": "AGENT_TEST_SCOPE_CHANGED"}
+                else:
+                    try:
+                        skills = prompt_skills_for_agent(session, workspace_id, conv.agent_id, "conversation")
+                        context_summary["test_quote_sha256"] = agent_test_quote(
+                            turn.id, context_summary["context_sha256"], admission.config_sha256,
+                            admission.price_revision_id, admission.capacity_revision_id,
+                            skills.pin if skills.revisions else None, admission.output_token_bound,
+                            admission.currency, admission.reservation_amount)
+                    except ModelRunError as error:
+                        admission = None
+                        setup_blocker = {"setup_blocker": error.code}
             if role!='admin':
                 if not admission:
                     return {'details_available':False,'execution_available':False,'ready':False,
@@ -315,6 +331,7 @@ def register_conversation_turn_routes(app: FastAPI, factory: sessionmaker):
                 remaining = None
             return {'details_available':True, 'agent':agent_state,
                     **({'recipient_name': provider.name} if provider else {}),
+                    **({'test_model_id': model.model_id} if model and admission and conv.test_agent_version is not None else {}),
                     'model':'missing' if not model else 'enabled' if model.enabled else 'disabled',
                     'connection':'missing' if not provider else 'enabled' if provider.enabled else 'disabled',
                     'connection_verified':False, 'declared_pricing':bool(price),

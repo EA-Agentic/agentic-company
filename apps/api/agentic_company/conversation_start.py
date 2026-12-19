@@ -16,6 +16,7 @@ from agentic_company.conversation_context import ConversationContextError
 from agentic_company.conversation_runs import ConversationRunLinkError
 from agentic_company.conversation_turns import view
 from agentic_company.conversations import principal
+from agentic_company.agent_test_policy import run_test_quote
 from agentic_company.context_preview import ContextSelection
 from agentic_company.db import ConversationRow, ConversationTurnRow, ModelCapacityRevisionRow, ModelPriceRevisionRow, ModelRunRow
 from agentic_company.mission_coordination import can_approve_repair
@@ -41,6 +42,7 @@ class StartTurnRequest(BaseModel):
     confirm_max_reservation_microusd: int | None = Field(default=None, ge=1)
     confirm_max_reservation_microcredits: int | None = Field(default=None, ge=1)
     output_tokens: int | None = Field(default=None, ge=1, le=MAX_REQUEST_OUTPUT_TOKENS)
+    expected_test_quote_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     expected_context_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     confirm_image_manifest_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     selected_references: ContextSelection | None = None
@@ -140,6 +142,8 @@ def register_conversation_start_routes(app: FastAPI, factory: sessionmaker):
             from agentic_company.routine_admission import routine_turn_bound
             if routine_turn_bound(session, workspace_id, tid):
                 raise HTTPException(409, "Routine occurrences cannot be replayed or resumed as ordinary chat turns")
+            if (conversation.test_agent_version is not None) != (payload.expected_test_quote_sha256 is not None):
+                raise HTTPException(409, "Refresh the exact Agent test quote before starting")
             if conversation.test_agent_version is not None:
                 if (payload.output_tokens is None or payload.output_tokens > 256 or not payload.expected_context_sha256 or
                         payload.model_preset != "default" or payload.selected_references or payload.tool_grant_id or
@@ -197,6 +201,8 @@ def register_conversation_start_routes(app: FastAPI, factory: sessionmaker):
                     raise HTTPException(409, "Reservation, output limit or reference selection differs from the queued request")
                 if payload.expected_context_sha256 and run.context_sha256 != payload.expected_context_sha256:
                     raise HTTPException(409, "Conversation context differs from the queued request")
+                if conversation.test_agent_version is not None and run_test_quote(run, tid) != payload.expected_test_quote_sha256:
+                    raise HTTPException(409, "Agent test quote differs from the queued request")
                 if not assistant_followup_matches(session, turn, assistant_followup):
                     raise HTTPException(409, "Assistant follow-up consent differs from the queued request")
                 return view(turn)
@@ -245,6 +251,9 @@ def register_conversation_start_routes(app: FastAPI, factory: sessionmaker):
                 if (transcript.compaction_sha256 and not payload.expected_context_sha256
                         or payload.expected_context_sha256 and transcript.sha256 != payload.expected_context_sha256):
                     raise HTTPException(409, "Conversation context changed; refresh before starting")
+                if conversation.test_agent_version is not None and (
+                        admission.model_call_limit != 1 or run_test_quote(run, tid) != payload.expected_test_quote_sha256):
+                    raise HTTPException(409, "Agent test configuration changed. Review a new quote.")
                 snapshot = json.loads(run.config_snapshot_json)
                 if (run.price_revision_id != admission.price_revision_id or
                         snapshot.get("profile_id") != admission.profile_id or

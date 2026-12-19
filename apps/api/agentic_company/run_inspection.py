@@ -144,7 +144,16 @@ def register_run_inspection_routes(app: FastAPI, factory: sessionmaker) -> None:
                 if first_call["sequence"] == 1 and first_call["availability"] == "current":
                     context["initial_text_messages_sha256"] = first_call["messages_sha256"]
             context["subsequent_tool_context"] = "recorded_when_available"
+            test_model = {}
+            if role == "admin":
+                conversation = session.get(ConversationRow, conversation_id)
+                if conversation.test_agent_version is not None:
+                    snapshot = json.loads(run.config_snapshot_json)
+                    if (snapshot.get("workspace_id") == workspace_id and snapshot.get("agent_id") == conversation.agent_id
+                            and snapshot.get("agent_version") == conversation.test_agent_version):
+                        test_model = {"test_model_id": snapshot.get("model_id")}
             return {
+                **test_model,
                 'id': run.id, 'state': run.state, 'turn_state': turn.state,
                 'blocked_reason': turn.blocked_reason,
                 'created_at': run.created_at,
