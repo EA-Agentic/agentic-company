@@ -23,3 +23,26 @@
 .workspace-invitation-link { display:grid; gap:8px; padding:12px; border:1px solid var(--ux-line); border-radius:8px; margin:12px 0; }
 .workspace-invitation-link input { width:100%; min-width:0; }
 .workspace-invitation-landing { display:grid; gap:12px; }
+.workspace-administration > section, .workspace-administration .workspace-member-list,
+.workspace-administration .workspace-member-list li > *, .workspace-administration label { min-width:0; overflow-wrap:anywhere; }
+.workspace-administration :is(.workspace-member-actions, .workspace-member-form, .workspace-invitation-form) button { min-height:44px; }
+.workspace-administration [tabindex="-1"]:focus { outline:2px solid currentColor; outline-offset:3px; }
+.workspace-administration .workspace-member-actions p { flex-basis:100%; margin:0; }
+.workspace-administration :is([aria-labelledby="workspace-members-heading"], [aria-labelledby="workspace-invitations-heading"]) :is(input, select, button) {
+  color:var(--ux-text);
+  background:var(--ux-surface);
+  border:1px solid var(--ux-control);
+  border-radius:9px;
+  min-height:44px;
+  padding:9px 12px;
+  font:inherit;
+  max-width:100%;
+}
+.workspace-administration :is(.workspace-member-form, .workspace-invitation-form) label { display:grid; gap:6px; }
+.workspace-administration button:enabled:hover { background:var(--ux-raised); cursor:pointer; }
+.workspace-administration :is(.workspace-member-form, .workspace-invitation-form) button[type="submit"]:enabled {
+  background:var(--ux-action);
+  border-color:var(--ux-action);
+  color:white;
+}
+.workspace-administration button:disabled { color:var(--ux-muted); border-color:var(--ux-line); cursor:not-allowed; }
