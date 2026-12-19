@@ -237,7 +237,10 @@ def test_keyless_workshop_unlocks_only_after_report(tmp_path, width, height, the
         def observe(label, expected, remaining):
             states = [request(api, tasks + "/" + key) for key in (review, final)]
             assert [item["state"] for item in states] == [expected, "pending"]
-            assert states[1]["unfinished_prerequisites"] == remaining
+            # The read API omits the count at zero. Verify the link itself survives.
+            assert states[1].get("unfinished_prerequisites", 0) == remaining
+            links = request(api, tasks + "/" + final + "/relationships")["prerequisites"]
+            assert [(link["id"], link["reported_done"]) for link in links] == [(review, remaining == 0)]
             assert not errors, errors
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
             page.screenshot(path=evidence / (label + ".png"), full_page=True)
