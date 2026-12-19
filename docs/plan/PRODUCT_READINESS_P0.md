@@ -40,6 +40,8 @@ BRAND-01/02/03/04/08 source deliverables and seven companion publications exist 
 
 ## Product readiness (canonical P00)
 
+<img src="../assets/core-acceptance.svg" width="100%" alt="63 — Accepted — Each has a recorded acceptance decision. 93 — In progress — These still need an acceptance decision. 15 — Without a recorded start — 12 unstarted and 3 without entries." />
+
 The two canonical task maps, [core](progress.json) and [program](program-progress.json), were read together with [program mapping](program.json). No ledger values were modified; source starts are not completed development. **63/171 accepted (36.8%); 156/171 started or accepted (91.2%); 108 not yet accepted.** Source-bearing starts are 154/154 under the existing definition; this is not proof of implementation completion.
 
 | Milestone | Started or accepted | Accepted | Remaining |
