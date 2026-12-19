@@ -103,6 +103,15 @@ def run(args):
             modal = page.get_by_role('dialog', name='Switch workspace')
             modal.get_by_role('link', name='Synthetic Beta workspace', exact=True).last.click()
             page.wait_for_url(f'**/workspaces/{B}/overview')
+            def reveal_architecture():
+                disclosure = page.locator('details.overview-architecture')
+                summary = disclosure.locator(':scope > summary')
+                summary.wait_for()
+                if disclosure.get_attribute('open') is None:
+                    summary.press('Enter')
+                disclosure.locator('.ux-overview-map').wait_for()
+
+            reveal_architecture()
             page.get_by_text('BETA_TASK', exact=True).wait_for()
             delay[0] = False
             assert held, 'The delayed A read was not exercised.'
@@ -113,7 +122,7 @@ def run(args):
             page.locator('.workspace-switcher-button').click()
             page.get_by_role('dialog',name='Switch workspace').get_by_role('link',name='Synthetic Alpha workspace',exact=True).last.click()
             page.wait_for_url(f'**/workspaces/{A}/overview')
-            page.get_by_text('Workspace architecture',exact=True).press('Enter')
+            reveal_architecture()
             page.get_by_role('button',name='Structure',exact=True).click()
             page.get_by_role('button',name='List',exact=True).click()
             page.get_by_text('ALPHA_FRESH_AGENT',exact=True).first.wait_for()
