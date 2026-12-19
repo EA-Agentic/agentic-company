@@ -1,0 +1,512 @@
+{
+  "commit": "787fb476865ba6ef28392e3d2be674c6dfe540ed",
+  "tree": "1e37e601827cc30a2d3828a24cbb8d669bc71fde",
+  "selections": {
+    "UX-18": [
+      {
+        "id": "apps/api/tests/test_agent_model_bindings.py::test_agent_binding_is_scoped_versioned_and_not_execution",
+        "source_paths": [
+          "apps/api/tests/test_agent_model_bindings.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_model_bindings.py::test_agent_model_binding_requires_admin",
+        "source_paths": [
+          "apps/api/tests/test_agent_model_bindings.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_model_bindings.py::test_binding_downgrade_refuses_to_discard_selection",
+        "source_paths": [
+          "apps/api/tests/test_agent_model_bindings.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_tool_grants.py::test_granted_search_is_workspace_visible_only_and_replay_is_current",
+        "source_paths": [
+          "apps/api/tests/test_tool_grants.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_tool_grants.py::test_cross_workspace_grant_and_run_cannot_mix",
+        "source_paths": [
+          "apps/api/tests/test_tool_grants.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_tool_grants.py::test_expired_or_disabled_grant_cannot_read",
+        "source_paths": [
+          "apps/api/tests/test_tool_grants.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_tool_grants.py::test_only_admin_can_issue_or_revoke_grant",
+        "source_paths": [
+          "apps/api/tests/test_tool_grants.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_tool_grants.py::test_tool_migration_round_trip_on_empty_database",
+        "source_paths": [
+          "apps/api/tests/test_tool_grants.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_knowledge_policy.py::test_only_workspace_admin_can_manage_agent_knowledge_policy",
+        "source_paths": [
+          "apps/api/tests/test_agent_knowledge_policy.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_knowledge_policy.py::test_project_references_share_search_suggestion_and_replay_policy[complete]",
+        "source_paths": [
+          "apps/api/tests/test_agent_knowledge_policy.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_knowledge_policy.py::test_project_references_share_search_suggestion_and_replay_policy[revoke_queued]",
+        "source_paths": [
+          "apps/api/tests/test_agent_knowledge_policy.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_knowledge_policy.py::test_project_references_share_search_suggestion_and_replay_policy[revoke_during_send]",
+        "source_paths": [
+          "apps/api/tests/test_agent_knowledge_policy.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_knowledge_policy.py::test_workspace_tool_grant_cannot_override_saved_knowledge_policy",
+        "source_paths": [
+          "apps/api/tests/test_agent_knowledge_policy.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      }
+    ],
+    "UX-20": [
+      {
+        "id": "apps/api/tests/test_memory_records.py::test_create_correct_expire_and_forget_purges_revisions",
+        "source_paths": [
+          "apps/api/tests/test_memory_records.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_memory_records.py::test_workspace_visibility_and_owner_controls",
+        "source_paths": [
+          "apps/api/tests/test_memory_records.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_memory_records.py::test_reply_sourced_memory_stays_marked_as_model_suggestion",
+        "source_paths": [
+          "apps/api/tests/test_memory_records.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_memory_records.py::test_memory_migration_refuses_downgrade_with_data",
+        "source_paths": [
+          "apps/api/tests/test_memory_records.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_memory_search.py::test_memory_search_current_revision_expiry_and_forget",
+        "source_paths": [
+          "apps/api/tests/test_memory_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_memory_search.py::test_memory_search_scope_and_corruption",
+        "source_paths": [
+          "apps/api/tests/test_memory_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_memory_search.py::test_exact_memory_phrase_ignores_embedded_and_longer_identifiers",
+        "source_paths": [
+          "apps/api/tests/test_memory_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_memory_search.py::test_memory_search_refuses_partial_corpus",
+        "source_paths": [
+          "apps/api/tests/test_memory_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_skill_revision_requires_eval_and_exact_human_action",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_versions_immutable_rollback_explicit_cas_and_deactivation",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_privileged_skill_manifests_rejected_by_contract[extra0]",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_privileged_skill_manifests_rejected_by_contract[extra1]",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_privileged_skill_manifests_rejected_by_contract[extra2]",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_privileged_skill_manifests_rejected_by_contract[extra3]",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_privileged_skill_manifests_rejected_by_contract[extra4]",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_cross_workspace_revision_is_not_activatable",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_active_skill_is_pinned_to_real_advisory_context_and_trace",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_provider_payload_is_pinned_and_rechecked_through_advisory_completion[before_send]",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_provider_payload_is_pinned_and_rechecked_through_advisory_completion[after_send]",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_provider_payload_is_pinned_and_rechecked_through_advisory_completion[wire_drift]",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_provider_payload_is_pinned_and_rechecked_through_advisory_completion[current]",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_unactivated_skill_is_not_silently_used",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_active_skill_integrity_failure_blocks_worker",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_activated_skill_requires_untampered_manifest",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_skills.py::test_runtime_keeps_skill_guidance_in_lower_trust_user_message",
+        "source_paths": [
+          "apps/api/tests/test_skills.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      }
+    ],
+    "UX-21": [
+      {
+        "id": "apps/api/tests/test_operations_api.py::test_operations_reports_queue_age_and_diagnostics_without_cross_workspace_data",
+        "source_paths": [
+          "apps/api/tests/test_operations_api.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_model_unknown_close.py::test_admin_full_charge_is_idempotent_and_run_remains_unknown",
+        "source_paths": [
+          "apps/api/tests/test_model_unknown_close.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_model_unknown_close.py::test_unknown_close_is_admin_only_and_workspace_scoped",
+        "source_paths": [
+          "apps/api/tests/test_model_unknown_close.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_model_unknown_close.py::test_reviewed_usage_prices_all_calls_without_completing_the_run",
+        "source_paths": [
+          "apps/api/tests/test_model_unknown_close.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_model_budget_policy.py::test_budget_policy_version_scope_and_outstanding_reservations",
+        "source_paths": [
+          "apps/api/tests/test_model_budget_policy.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_model_budget_policy.py::test_budget_policy_requires_workspace_admin",
+        "source_paths": [
+          "apps/api/tests/test_model_budget_policy.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_mcp_registry.py::test_mcp_catalog_requires_operator_approval_and_workspace_admin",
+        "source_paths": [
+          "apps/api/tests/test_mcp_registry.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_mcp_registry.py::test_stateless_catalog_exchange_and_failed_refresh_keep_saved_revision",
+        "source_paths": [
+          "apps/api/tests/test_mcp_registry.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_mcp_registry.py::test_catalog_pagination_uses_the_same_session_and_digest",
+        "source_paths": [
+          "apps/api/tests/test_mcp_registry.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_mcp_registry.py::test_catalog_rejects_repeated_cursor_duplicate_tool_and_unbounded_pages",
+        "source_paths": [
+          "apps/api/tests/test_mcp_registry.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      }
+    ],
+    "ORG-05": [
+      {
+        "id": "apps/api/tests/test_workspace_invitations.py::test_invitation_binds_identity_role_and_audit_without_disclosing_secret",
+        "source_paths": [
+          "apps/api/tests/test_workspace_invitations.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_workspace_invitations.py::test_expiry_revocation_and_issuer_demotion_revoke_pending_authority",
+        "source_paths": [
+          "apps/api/tests/test_workspace_invitations.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_workspace_invitations.py::test_invitation_has_one_atomic_transition_under_concurrency[duplicate-accept]",
+        "source_paths": [
+          "apps/api/tests/test_workspace_invitations.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_workspace_invitations.py::test_invitation_has_one_atomic_transition_under_concurrency[accept-versus-revoke]",
+        "source_paths": [
+          "apps/api/tests/test_workspace_invitations.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_security.py::test_membership_changes_record_the_target_and_role",
+        "source_paths": [
+          "apps/api/tests/test_security.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_security.py::test_membership_revocation_takes_effect_immediately",
+        "source_paths": [
+          "apps/api/tests/test_security.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      }
+    ],
+    "ORG-06": [
+      {
+        "id": "apps/api/tests/test_agent_test_sessions.py::test_equal_cost_model_change_requires_new_consent",
+        "source_paths": [
+          "apps/api/tests/test_agent_test_sessions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_test_sessions.py::test_test_session_denies_unquoted_authority_and_additional_messages",
+        "source_paths": [
+          "apps/api/tests/test_agent_test_sessions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_test_sessions.py::test_one_native_dispatch_and_private_cost_receipt[False]",
+        "source_paths": [
+          "apps/api/tests/test_agent_test_sessions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_test_sessions.py::test_one_native_dispatch_and_private_cost_receipt[True]",
+        "source_paths": [
+          "apps/api/tests/test_agent_test_sessions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_test_sessions.py::test_administrator_cannot_inspect_another_actors_test",
+        "source_paths": [
+          "apps/api/tests/test_agent_test_sessions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_test_sessions.py::test_profile_or_budget_change_blocks_previously_quoted_test[profile]",
+        "source_paths": [
+          "apps/api/tests/test_agent_test_sessions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_test_sessions.py::test_profile_or_budget_change_blocks_previously_quoted_test[budget]",
+        "source_paths": [
+          "apps/api/tests/test_agent_test_sessions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_agent_test_sessions.py::test_editor_quote_and_receipt_do_not_expose_admin_binding",
+        "source_paths": [
+          "apps/api/tests/test_agent_test_sessions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      }
+    ]
+  }
+}
