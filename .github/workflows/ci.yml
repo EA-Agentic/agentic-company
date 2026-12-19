@@ -171,6 +171,7 @@ jobs:
           python scripts/smoke_mission_delivery_browser.py --dist apps/web/dist --chrome "$chrome" --output "$BROWSER_EVIDENCE_DIR/delivery"
           python scripts/smoke_m2_decisions_browser.py --base-url http://127.0.0.1:5173 --output "$BROWSER_EVIDENCE_DIR/decisions"
           python scripts/smoke_m3_team.py --base-url http://127.0.0.1:5173 --output "$BROWSER_EVIDENCE_DIR/team"
+          python scripts/smoke_m3_studio.py --base-url http://127.0.0.1:5173
           python scripts/smoke_m3_knowledge.py --base-url http://127.0.0.1:5173 --output "$BROWSER_EVIDENCE_DIR/knowledge"
           python scripts/smoke_m3_discussion.py --dist apps/web/dist --chrome "$chrome" --output "$BROWSER_EVIDENCE_DIR/discussion"
       - name: Install the disposable Local API dependencies

@@ -14,7 +14,8 @@ type Data={agents:OrgAgent[]|null;teams:OrgTeam[]|null;relations:OrgRelation[]|n
 const emptyData: Data={agents:null,teams:null,relations:null,binding:null,skills:null,grants:null,forbidden:false};
 
 export default function AgentDetail({workspaceId,agentId,initialView,navigate}:{workspaceId:string;agentId:string;initialView?:'configuration';navigate:(path:string)=>void}){
-  const canManage=useAccess()?.manage===true;
+  const access=useAccess();
+  const canManage=access?.manage===true;
   const [data,setData]=useState<Data>(emptyData);
   const [loading,setLoading]=useState(true);
   const [revision,setRevision]=useState(0);
@@ -53,7 +54,7 @@ export default function AgentDetail({workspaceId,agentId,initialView,navigate}:{
         <h2 dir="auto">{agent.name}</h2><p dir="auto">{agent.role}</p></div></div>
         <UiBadge tone={agent.enabled?'success':'neutral'}>{agent.enabled?'Enabled profile':'Disabled profile'}</UiBadge>
         <p role="status">{modelStatus(agent.enabled,canManage,data.binding)}</p>
-        {agent.enabled&&<a className="ux-agent-chat" href={newAgentConversationPath(workspaceId,agent.id)} onClick={open(newAgentConversationPath(workspaceId,agent.id))}><Icon name="chat"/> Start a conversation</a>}
+        {agent.enabled&&access?.edit&&<a className="ux-agent-chat" href={newAgentConversationPath(workspaceId,agent.id)} onClick={open(newAgentConversationPath(workspaceId,agent.id))}><Icon name="chat"/> Start a conversation</a>}
       </UiPanel>
       <nav className="ux-agent-views" aria-label="Agent profile sections">{(['overview','configuration','relationships','history'] as const).map(item=><button key={item} type="button" aria-pressed={view===item} onClick={()=>setView(item)}>{item[0].toUpperCase()+item.slice(1)}</button>)}</nav>
       {view==='overview'&&<div className="ux-agent-detail-grid"><UiPanel><h3>Membership</h3>{data.teams===null?<p>Team data unavailable.</p>:teams?.length?<ul>{teams.map(team=><li key={team.id}>{team.name}</li>)}</ul>:<p>No team assignment recorded.</p>}
@@ -67,7 +68,7 @@ export default function AgentDetail({workspaceId,agentId,initialView,navigate}:{
       })}</ul>:<p>No configured relationships.</p>}</UiPanel><UiPanel><h3>Recorded collaboration</h3><p>Configured edges do not prove that a consultation or delegation happened. Open related Tasks for recorded interactions and evidence.</p><a href={workspacePath(workspaceId,'tasks')} onClick={open(workspacePath(workspaceId,'tasks'))}>Open Work inbox</a></UiPanel></div>}
       {view==='history'&&<ResourceHistory key={workspaceId+':'+agentId} workspaceId={workspaceId} resourceId={agentId} kind="agent"/>}
       {view==='configuration'&&<AgentConfiguration workspaceId={workspaceId} agent={agent}
-        binding={canManage?data.binding:null} skills={data.skills} grants={data.grants} canManage={canManage}
+        binding={canManage?data.binding:null} skills={data.skills} grants={canManage?data.grants:null} canManage={canManage}
         onRefresh={()=>setRevision(value=>value+1)}/>}</>}
   </section>;
 }

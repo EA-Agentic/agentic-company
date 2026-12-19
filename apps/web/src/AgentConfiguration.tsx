@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {useId, useState} from 'react';
+import {useAccess} from './Access';
 import AgentTestSession from './AgentTestSession';
 import ToolGrantsPanel from './ToolGrantsPanel';
 import AgentModelAssignment from './AgentModelAssignment';
@@ -33,18 +34,28 @@ export default function AgentConfiguration({workspaceId, agent, binding, skills,
   workspaceId: string; agent: OrgAgent; binding: AgentModelBinding | null;
   skills: SkillSummary[] | null; grants: ToolGrant[] | null; canManage: boolean; onRefresh: () => void;
 }) {
+  const prefix = useId();
+  const editable = useAccess()?.edit === true;
   const [editingModel, setEditingModel] = useState(false);
   const settings = workspacePath(workspaceId, 'settings');
   const readiness = binding?.consultation_readiness;
   const assigned = [...new Set(agent.skills)];
   return <div className="ux-agent-detail-grid">
-    <UiPanel><h3>Role and capability</h3><p dir="auto">{agent.role}</p><p>Saved profile v{agent.version} · {agent.enabled?"Enabled":"Disabled"}</p><p dir="auto">{agent.capabilities.join(" · ") || "No capabilities declared"}</p><p>Profile capability labels are not execution permissions.</p></UiPanel>
+    <nav className="ux-agent-views ux-agent-jump" aria-label="Agent Studio sections">
+      {['Role', 'Model', 'Skills', 'Knowledge', 'Tools', 'Test'].map(label =>
+        <button type="button" key={label} onClick={() => {
+          const heading = document.getElementById(prefix + label);
+          heading?.focus({preventScroll:true});
+          heading?.scrollIntoView({block:'center'});
+        }}>{label}</button>)}
+    </nav>
+    <UiPanel><h3 id={prefix+"Role"} tabIndex={-1}>Role and capability</h3><p dir="auto">{agent.role}</p><p>Saved profile v{agent.version} · {agent.enabled?"Enabled":"Disabled"}</p><p dir="auto">{agent.capabilities.join(" · ") || "No capabilities declared"}</p><p>Profile capability labels are not execution permissions.</p></UiPanel>
     <UiPanel>
-      <h3>Model</h3>
+      <h3 id={prefix+"Model"} tabIndex={-1}>Model</h3>
       {binding?.model_id && <p><code dir="ltr">{binding.model_id}</code></p>}
       <p>{modelStatus(agent.enabled, canManage, binding)}</p>
-      <ActionReadiness workspaceId={workspaceId} action="assistant_reply" scope={{agent_id: agent.id}} title="New assistant reply readiness"/>
-      {readiness?.ready && <p>Maximum reservation per consultation {' '}
+      {agent.enabled && editable && <ActionReadiness workspaceId={workspaceId} action="assistant_reply" scope={{agent_id: agent.id}} title="New assistant reply readiness"/>}
+      {agent.enabled && editable && readiness?.ready && <p>Maximum reservation per consultation {' '}
         <strong>{formatModelAmount(readiness.max_reservation_microcredits ?? readiness.max_reservation_microusd,
           readiness.reservation_currency)}</strong> · {readiness.output_tokens} output tokens</p>}
       {canManage && <div className="ux-agent-model-actions">
@@ -56,7 +67,7 @@ export default function AgentConfiguration({workspaceId, agent, binding, skills,
         binding={binding} onCancel={() => setEditingModel(false)} onRefresh={onRefresh}/>}
     </UiPanel>
     <UiPanel>
-      <h3>Advisory skills</h3>
+      <h3 id={prefix+"Skills"} tabIndex={-1}>Advisory skills</h3>
       {!assigned.length ? <p>No assigned skills.</p> : skills === null ? <p>Skill registry unavailable.</p> :
         <ul>{assigned.map(slug => {
           const skill = skills.find(item => item.slug === slug);
@@ -68,13 +79,13 @@ export default function AgentConfiguration({workspaceId, agent, binding, skills,
       <a href={workspacePath(workspaceId, 'team')}>Open Team settings</a>
     </UiPanel>
     <UiPanel>
-      <h3>Knowledge</h3>
+      <h3 id={prefix+"Knowledge"} tabIndex={-1}>Knowledge</h3>
       <p>Set which sources this Agent may use in conversations.</p>
       <a href={workspacePath(workspaceId, 'knowledge')}>Open Knowledge</a>
       {canManage&&<AgentKnowledgePolicyPanel key={agent.id} workspaceId={workspaceId} agentId={agent.id}/>}
     </UiPanel>
     <UiPanel>
-      <h3>Tool access</h3>
+      <h3 id={prefix+"Tools"} tabIndex={-1}>Tool access</h3>
       {!canManage ? <p>Only administrators can view tool grants.</p> :
         grants === null ? <p>Tool grants unavailable.</p> : !grants.length ? <p>No grants recorded.</p> :
           <ul>{grants.map(grant => <li key={grant.id}><strong dir="ltr">{grant.tool_key}</strong>
@@ -84,7 +95,9 @@ export default function AgentConfiguration({workspaceId, agent, binding, skills,
         <ToolGrantsPanel workspaceId={workspaceId} agents={[agent]} onChange={onRefresh}/>
       </details>}
     </UiPanel>
-    <UiPanel><h3>Test session</h3><AgentTestSession workspaceId={workspaceId} agent={agent}/></UiPanel>
+    <UiPanel><h3 id={prefix+"Test"} tabIndex={-1}>Test session</h3>{!agent.enabled ? <p>Enable this profile before requesting a test.</p>
+      : !editable ? <p>Testing requires edit access in an active workspace.</p>
+      : <AgentTestSession workspaceId={workspaceId} agent={agent}/>}</UiPanel>
     <button className="ux-agent-config-refresh" type="button" onClick={onRefresh}>Refresh configuration</button>
   </div>;
 }
