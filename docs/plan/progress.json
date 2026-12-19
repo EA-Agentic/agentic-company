@@ -21398,7 +21398,7 @@
     "GATE-02": {
       "status": "in_progress",
       "branch": "verify/gate-02-20261219",
-      "pr": null,
+      "pr": "https://github.com/EA-Agentic/company/pull/261",
       "commit": "eaf7385d11a7bc317a6d2328cb69aecb8c5160c4",
       "local_reason": null,
       "evidence": [
