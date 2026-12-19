@@ -1,0 +1,74 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "light",
+    "intercepted": [
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/context-preview",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources/00000000-0000-4000-8000-000000005109/revisions"
+    ],
+    "forwarded_writes": 0
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "dark",
+    "intercepted": [
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/context-preview",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources/00000000-0000-4000-8000-000000005109/revisions"
+    ],
+    "forwarded_writes": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "intercepted": [
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/context-preview",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources/00000000-0000-4000-8000-000000005109/revisions"
+    ],
+    "forwarded_writes": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "intercepted": [
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/context-preview",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources/00000000-0000-4000-8000-000000005109/revisions"
+    ],
+    "forwarded_writes": 0
+  },
+  {
+    "width": 320,
+    "height": 740,
+    "theme": "light",
+    "intercepted": [
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/context-preview",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources/00000000-0000-4000-8000-000000005109/revisions"
+    ],
+    "forwarded_writes": 0
+  },
+  {
+    "width": 320,
+    "height": 740,
+    "theme": "dark",
+    "intercepted": [
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/context-preview",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/citations/verify",
+      "/api/workspaces/12345678-1234-4123-8123-123456789abc/knowledge/sources/00000000-0000-4000-8000-000000005109/revisions"
+    ],
+    "forwarded_writes": 0
+  }
+]

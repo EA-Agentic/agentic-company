@@ -1,0 +1,580 @@
+{
+  "commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+  "tree": "ac3dfa448f0cf24d12558d9753b7749e01043622",
+  "selections": {
+    "service": [
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_service_authentication_and_audit",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_service_task_must_remain_in_exact_project",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[revoke]",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[expire]",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[member]",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[replay]",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_only_one_worker_can_consume_a_delegated_read",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "apps/api/tests/test_knowledge_sources.py::test_source_revision_idempotency_and_revoke",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_sources.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_sources.py::test_workspace_visibility_private_owner_and_role",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_sources.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_sources.py::test_source_validation_and_pagination",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_sources.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_sources.py::test_knowledge_migration_refuses_data_loss",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_sources.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_import_queue_publishes_once_and_drops_a_cancelled_claim",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_replacement_restart_preserves_revision_and_fences_old_claim",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_import_rechecks_current_signed_editor_when_finishing",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_worker_exit_before_and_after_import_commit",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_failed_pdf_job_keeps_an_empty_source_list[invalid-pdf]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_failed_pdf_job_keeps_an_empty_source_list[output-limit]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_failed_pdf_job_keeps_an_empty_source_list[parser-timeout]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_failed_pdf_job_keeps_an_empty_source_list[worker-exit]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_import_applies_text_limit_before_processing_and_bounds_owner_queue",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_workspace_queue_limit_is_independent_of_owner_limit[active-jobs]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_workspace_queue_limit_is_independent_of_owner_limit[active-bytes]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_import_jobs.py::test_pdf_child_bounds_resources_before_parser_failure",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_import_jobs.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_synthetic_search_fixture_citations_follow_current_revision",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_exact_search_normalizes_unicode_and_tracks_revision_and_revoke",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_exact_identifier_query_does_not_cite_longer_sku_or_version",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_exact_phrase_with_identifier_does_not_cite_embedded_identifier",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_search_scope_applies_before_reading_private_content",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_synonym_fallback_uses_visible_original_text_for_citations",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_search_refuses_revision_with_broken_content_digest",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_multi_term_fallback_is_scoped_and_cites_current_text",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_fallback_prefers_named_topic_over_generic_body_terms",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_fallback_ignores_question_words_without_guessing",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_fallback_does_not_guess_changed_sku_or_version",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_mixed_numeric_identifier_keeps_hyphenated_topic_as_context",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_fallback_requires_exact_identifier_and_cites_its_local_context",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_fallback_keeps_schema_field_queries_unanchored",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_fallback_cites_two_terms_across_adjacent_lines",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_synonym_queries_match_plural_forms",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_fallback_cites_bounded_distant_terms_without_joining_unrelated_sections",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_search.py::test_fallback_keeps_private_and_workspace_scopes",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_search.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_document_origins.py::test_imported_document_knowledge_revalidates_its_origin",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_document_origins.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_citations.py::test_citation_verifies_exact_current_quote_and_rejects_stale_or_false",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_citations.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_citations.py::test_citation_acl_and_corrupt_revision",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_citations.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_lifecycle.py::test_export_contains_only_current_revision_and_safe_metadata",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_lifecycle.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_lifecycle.py::test_rebuild_restores_current_index_without_touching_other_sources_or_citations",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_lifecycle.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_lifecycle.py::test_revision_drift_and_revocation_cannot_resurrect_old_text",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_lifecycle.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_lifecycle.py::test_invalid_original_digest_cannot_be_exported_or_reindexed",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_lifecycle.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_lifecycle.py::test_rebuild_error_rolls_back_deleted_chunks[IntegrityError-409]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_lifecycle.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_lifecycle.py::test_rebuild_error_rolls_back_deleted_chunks[OperationalError-503]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_lifecycle.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_lifecycle.py::test_existing_workspace_and_owner_permissions_also_apply_to_exports_and_rebuilds",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_lifecycle.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_lifecycle.py::test_rebuild_requires_only_strict_pinned_identity[payload0]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_lifecycle.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_lifecycle.py::test_rebuild_requires_only_strict_pinned_identity[payload1]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_lifecycle.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_lifecycle.py::test_rebuild_requires_only_strict_pinned_identity[payload2]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_lifecycle.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_knowledge_lifecycle.py::test_rebuild_requires_only_strict_pinned_identity[payload3]",
+        "source_paths": [
+          "apps/api/tests/test_knowledge_lifecycle.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_context_preview.py::test_preview_pins_exact_selected_sources_and_rechecks_changes",
+        "source_paths": [
+          "apps/api/tests/test_context_preview.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_context_preview.py::test_preview_rejects_oversized_selection",
+        "source_paths": [
+          "apps/api/tests/test_context_preview.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_context_preview.py::test_preview_expiry_and_corrupt_memory_fail_closed",
+        "source_paths": [
+          "apps/api/tests/test_context_preview.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_context_preview.py::test_preview_is_scoped_to_current_reader",
+        "source_paths": [
+          "apps/api/tests/test_context_preview.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      }
+    ],
+    "pg": [
+      {
+        "id": "apps/api/tests/test_work_discussions.py::test_discussion_replays_versions_and_tombstones_without_revealing_old_content",
+        "source_paths": [
+          "apps/api/tests/test_work_discussions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_work_discussions.py::test_discussion_rechecks_shared_artifact_visibility_and_task_scope",
+        "source_paths": [
+          "apps/api/tests/test_work_discussions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_work_discussions.py::test_discussion_concurrent_duplicate_and_conflicting_revisions",
+        "source_paths": [
+          "apps/api/tests/test_work_discussions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_work_discussions.py::test_project_discussion_scope_and_concurrent_project_link",
+        "source_paths": [
+          "apps/api/tests/test_work_discussions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_work_discussions.py::test_discussion_history_append_only_and_identity_tables_denied_to_worker",
+        "source_paths": [
+          "apps/api/tests/test_work_discussions.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_service_authentication_and_audit",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_service_task_must_remain_in_exact_project",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[revoke]",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[expire]",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[member]",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[replay]",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      },
+      {
+        "id": "apps/api/tests/test_service_identity.py::test_only_one_worker_can_consume_a_delegated_read",
+        "source_paths": [
+          "apps/api/tests/test_service_identity.py"
+        ],
+        "executed": true,
+        "status": "PASS"
+      }
+    ]
+  }
+}

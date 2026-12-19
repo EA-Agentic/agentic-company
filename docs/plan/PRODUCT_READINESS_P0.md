@@ -6,7 +6,7 @@ Inspected develop [b20741919581](https://github.com/EA-Agentic/company/commit/b2
 
 ## Follow-up on 2026-12-19
 
-[GATE-01](../acceptance/gate-01.md) passed on the reviewed integration tree. All twelve direct prerequisites have recorded acceptance. The 92 outstanding cards include 79 in progress, 10 explicitly unstarted and three without ledger entries (E-GATE-02 through E-GATE-04). The planner treats those three as unstarted for scheduling.
+[GATE-01](../acceptance/gate-01.md) passed on the reviewed integration tree. All twelve direct prerequisites have recorded acceptance. The 88 outstanding cards include 75 in progress, 10 explicitly unstarted and three without ledger entries (E-GATE-02 through E-GATE-04). The planner treats those three as unstarted for scheduling.
 
 The [eight published architecture revisions](ecosystem/INTEGRATION_RECORD.md#architecture-publication-verified-on-2026-12-19) supersede earlier publication references. PR #218 closed. [Draft #117 comparison](https://github.com/EA-Agentic/company/compare/7618e4e565f1768dae7504115897793375c7948c...ecc7d517fae08892eb20c6d812348a8fea236da0) shows eight draft-only and 535 develop-only commits. Review its test fixture and evidence independently before disposition. Issues #114 and #145 remain open.
 
@@ -42,16 +42,16 @@ BRAND-01/02/03/04/08 source deliverables and seven companion publications exist 
 
 ## Product readiness (canonical P00)
 
-<img src="../assets/core-acceptance.svg" width="100%" alt="79 — Accepted — Each has a recorded acceptance decision. 79 — In progress — These still need an acceptance decision. 13 — Without a recorded start — 10 unstarted and 3 without entries." />
+<img src="../assets/core-acceptance.svg" width="100%" alt="83 — Accepted — Each has a recorded acceptance decision. 75 — In progress — These still need an acceptance decision. 13 — Without a recorded start — 10 unstarted and 3 without entries." />
 
-The two canonical task maps, [core](progress.json) and [program](program-progress.json), were read together with [program mapping](program.json). The additional start records verification work. **68/171 accepted (39.8%); 158/171 started or accepted (92.4%); 92 not yet accepted.** Source-bearing starts are 154/154 under the existing definition; this is not proof of implementation completion.
+The two canonical task maps, [core](progress.json) and [program](program-progress.json), were read together with [program mapping](program.json). The additional start records verification work. **83/171 accepted (48.5%); 158/171 started or accepted (92.4%); 88 not yet accepted.** Source-bearing starts are 154/154 under the existing definition; this is not proof of implementation completion.
 
 | Milestone | Started or accepted | Accepted | Remaining |
 | --- | ---: | ---: | ---: |
 | M0 | 14/14 | 14/14 (100.0%) | 0 |
 | M1 | 11/11 | 11/11 (100.0%) | 0 |
 | M2 | 36/36 | 35/36 (97.2%) | 1 |
-| M3 | 17/19 | 8/19 (42.1%) | 11 |
+| M3 | 17/19 | 12/19 (63.2%) | 7 |
 | M4 | 13/15 | 0/15 (0.0%) | 15 |
 | M5 | 17/18 | 6/18 (33.3%) | 12 |
 | M6 | 17/18 | 0/18 (0.0%) | 18 |
