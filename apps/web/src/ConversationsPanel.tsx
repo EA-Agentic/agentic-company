@@ -894,6 +894,8 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
                 const longPrompt = message.length > 280 && turn?.state === 'completed' && turn.response_available;
                 const rawReply = turn?.response_text ?? '';
                 const reply = selected.assistant_mode ? assistantReplyText(rawReply) : rawReply;
+                const canReturnToDraft = !!assistantDesk && canEdit && !awaitingWrite && !taskNativeTarget &&
+                    !!turn && turn.id === latestTurn?.id;
                 return <article key={item.id} id={assistantDesk && turn ? `assistant-turn-${turn.id}` : undefined}
                   tabIndex={assistantDesk && turn ? -1 : undefined} className="conversation-message"><div className="conversation-user-message"><small>You · saved {selected.agent_id ? 'request' : 'note'} {item.sequence}</small>
           {longPrompt ? <details className="conversation-long-message">
@@ -911,7 +913,14 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
               <p>The source or its access changed during the request. Usage was recorded and the reply was withheld.</p>}
             {turn.state === 'completed' && ['RUN_CANCELLED', 'TOOL_CONTINUATION_STOPPED', 'TOOL_CALL_REPEATED'].includes(turn.blocked_reason) &&
               <p>The run stopped between model calls. Recorded usage was charged to the budget.</p>}
-            {turn.state === 'completed' && turn.response_available && <div className="conversation-agent-response" tabIndex={-1}><small>{turn.decision?.kind === 'input_required' ? 'Waiting for your input' : turn.decision?.kind === 'final' ? (turn.decision.text_delivery ? 'Native Task text deliverable' : 'Native result · output references') : turn.response_origin === 'workspace' ? 'Workspace update' : assistantDesk ? 'Assistant' : 'Agent response'}</small>
+            {turn.state === 'completed' && turn.response_available && <div className="conversation-agent-response" tabIndex={-1}
+              onKeyDown={event => {
+                if (!canReturnToDraft || event.key !== 'Escape' || event.defaultPrevented ||
+                    event.target !== event.currentTarget || event.nativeEvent.isComposing) return;
+                event.preventDefault();
+                event.stopPropagation();
+                composer.current?.focus();
+              }}><small>{turn.decision?.kind === 'input_required' ? 'Waiting for your input' : turn.decision?.kind === 'final' ? (turn.decision.text_delivery ? 'Native Task text deliverable' : 'Native result · output references') : turn.response_origin === 'workspace' ? 'Workspace update' : assistantDesk ? 'Assistant' : 'Agent response'}</small>
             {turn.decision?.kind === 'input_required' ? <section className="conversation-native-decision" aria-label="Required input">
               <p>{turn.decision.question}</p>
               {Object.entries(turn.decision.answer_schema.properties).map(([key, field]) => <p key={key} className="conversation-native-decision-field">
@@ -925,6 +934,8 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
               {turn.grounding_state === 'no_answer' && <p>No answer was found in the selected references.</p>}
               {turn.grounding_state === 'conflicting_sources' && <p role="status">The model reported conflicting sources. Compare the cited passages before using this reply.</p>}
               {!!reply && <div className="conversation-response-text safe-markdown" dir="auto" lang={persianSpeechLanguage(reply)}><Suspense fallback={<p>{reply}</p>}><SafeMarkdown text={reply}/></Suspense></div>}
+              {reply && canReturnToDraft && <button type="button" className="assistant-return-to-draft"
+                onClick={() => composer.current?.focus()}>Back to message</button>}
               {turn.decision?.kind === 'final' && turn.decision.text_delivery && <p className="quiet">
                 Recorded text · SHA-256 <code>{turn.decision.text_delivery.content_sha256.slice(0,12)}</code>.
                 {turn.task_native_target && <> <a href={taskPath(workspaceId, turn.task_native_target.mission_id, turn.task_native_target.task_id)}>Open Task to attach and review the document</a>.</>}

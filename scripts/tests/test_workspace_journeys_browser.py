@@ -168,7 +168,7 @@ class IsolationAndReceiptTests(unittest.TestCase):
     def test_initial_manifest_and_partial_failure_do_not_claim_browser_acceptance(self):
         with tempfile.TemporaryDirectory() as temporary:
             report = journey.JourneyReport(temporary)
-            self.assertEqual((report.value['status'], report.value['executed'], report.value['skipped']), ('NOT_RUN', 0, 14))
+            self.assertEqual((report.value['status'], report.value['executed'], report.value['skipped']), ('NOT_RUN', 0, 21))
             self.assertIn('Live model provider', report.value['not_run'])
             report.begin(1366, 768, 'dark', 'directory')
             report.passed()
@@ -177,7 +177,7 @@ class IsolationAndReceiptTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 report.complete()
             stored = json.loads((Path(temporary) / 'report.json').read_text())
-            self.assertEqual((stored['status'], stored['passed'], stored['failed'], stored['skipped']), ('FAIL', 1, 1, 12))
+            self.assertEqual((stored['status'], stored['passed'], stored['failed'], stored['skipped']), ('FAIL', 1, 1, 19))
 
     def test_predependency_initialization_records_source_without_a_browser(self):
         with tempfile.TemporaryDirectory() as temporary, patch.object(journey, 'source_provenance', return_value={'tested_sha': 'a' * 40}):
