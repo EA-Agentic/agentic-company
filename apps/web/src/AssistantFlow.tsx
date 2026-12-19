@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ActionButton, useAccess } from './Access';
-import { api, type AssistantAction, type ConversationReadiness, type ConversationTurn, type Project } from './api';
+import { api, ApiError, type AssistantAction, type ConversationReadiness, type ConversationTurn, type Project } from './api';
 import { formatModelAmount } from './budgetAmounts';
 import { conversationTurnStatus } from './conversationTurnStatus';
 import { modelBlockers } from './modelReadiness';
@@ -237,29 +237,42 @@ export function AssistantActions({workspaceId,turnId,archived,refreshKey,onWorkP
     const [taskPending,setTaskPending] = useState(false);
     const [coordination,setCoordination] = useState('');
     const writing = useRef(false);
+    const needsReview = useRef(false);
+    const readVersion = useRef(0);
+    const refreshButton = useRef<HTMLButtonElement>(null);
     const queued = repairPending || taskPending || (items?.some(item=>item.consultation?.state==='queued') ?? false);
     useEffect(()=>{
         let current=true;
-        const refresh=()=>{void api.assistantActions(workspaceId,turnId).then(page=>{
-            if (current) {
-                setItems(page.items);
-                const repair = page.items.find(item=>item.kind==='create_repair_mission' &&
-                    ['proposed','approved'].includes(item.mission_state ?? ''));
-                onWorkPlan?.(turnId,repair?.kind==='create_repair_mission' ? repair.plan_sha256 ?? null : null,
-                    repair?.kind==='create_repair_mission' ? repair.project_id : null, repair?.target_id ?? null);
-                setRepairPending(!!page.repair_pending);
-                setTaskPending(!!page.task_pending);
-                setError('');
-            }
-        }).catch(cause=>{if (current) setError(cause.message);});};
+        const refresh=()=>{
+            if (writing.current || needsReview.current) return;
+            const ticket=++readVersion.current;
+            void api.assistantActions(workspaceId,turnId).then(page=>{
+                if (current && ticket===readVersion.current) {
+                    setItems(page.items);
+                    const repair = page.items.find(item=>item.kind==='create_repair_mission' &&
+                        ['proposed','approved'].includes(item.mission_state ?? ''));
+                    onWorkPlan?.(turnId,repair?.kind==='create_repair_mission' ? repair.plan_sha256 ?? null : null,
+                        repair?.kind==='create_repair_mission' ? repair.project_id : null, repair?.target_id ?? null);
+                    setRepairPending(!!page.repair_pending);
+                    setTaskPending(!!page.task_pending);
+                    setError('');
+                }
+            }).catch(cause=>{
+                if (!current || ticket!==readVersion.current) return;
+                setItems(null);
+                onWorkPlan?.(turnId,null,null,null);
+                setError(cause instanceof Error ? cause.message : 'Actions are unavailable.');
+            });
+        };
         refresh();
         const timer=queued ? window.setInterval(()=>{if (!document.hidden) refresh();},3000) : undefined;
         return ()=>{current=false;window.clearInterval(timer);};
     },[workspaceId,turnId,revision,queued,refreshKey,onWorkPlan]);
 
     async function apply(item:AssistantAction, projectId?:string) {
-        if (writing.current || archived || (item.target_id && item.kind!=='create_repair_mission')) return;
+        if (writing.current || needsReview.current || archived || (item.target_id && item.kind!=='create_repair_mission')) return;
         writing.current=true;
+        ++readVersion.current;
         setBusy(item.index);
         setError('');
         try {
@@ -269,7 +282,20 @@ export function AssistantActions({workspaceId,turnId,archived,refreshKey,onWorkP
             setRevision(value=>value+1);
             onActionApplied?.();
         } catch (cause) {
-            setError(cause instanceof Error ? cause.message : 'Could not apply this action.');
+            if (cause instanceof ApiError && [401,403,404,409].includes(cause.status)) {
+                setItems(null);
+                needsReview.current=true;
+                setTaskPending(false);
+                setRepairPending(false);
+                setCoordination('');
+                onWorkPlan?.(turnId,null,null,null);
+                setError(cause.status===409
+                    ? 'This proposal could not be applied. Refresh actions and review the current proposal.'
+                    : 'This action is unavailable. Refresh actions to check access.');
+                requestAnimationFrame(()=>refreshButton.current?.focus());
+            } else {
+                setError(cause instanceof Error ? cause.message : 'Could not apply this action.');
+            }
         } finally {
             writing.current=false;
             setBusy(null);
@@ -279,7 +305,7 @@ export function AssistantActions({workspaceId,turnId,archived,refreshKey,onWorkP
         setItems(old=>old?.map(item=>item.index===index ? {...item,consultation:result} : item) ?? null);
     }
     return <div className="assistant-proposals">
-      {error && <p role="alert">{error} <button type="button" onClick={()=>setRevision(old=>old+1)}>Refresh actions</button></p>}
+      {error && <p role="alert">{error} <button type="button" ref={refreshButton} onClick={()=>{needsReview.current=false;setRevision(old=>old+1);}}>Refresh actions</button></p>}
       {coordination && <div role="status"><Suspense fallback={<p>{coordination}</p>}><Markdown text={coordination}/></Suspense></div>}
       {items?.map(item=>{
         if (item.kind==='inspect_agent') return item.agent && <section className="assistant-proposal" key={item.index}>
@@ -310,7 +336,7 @@ export function AssistantActions({workspaceId,turnId,archived,refreshKey,onWorkP
             {!archived && !repairPending && item.can_choose_project && <RepairProjectPicker workspaceId={workspaceId}
               busy={busy!==null} approved={item.mission_state==='approved'} onSave={projectId=>void apply(item,projectId)}/>}
           </> : link ? <a href={link}>{task ? 'Open saved task' : agent ? 'Open disabled profile' : 'Open specialist conversation'}</a> : <>
-            <p>{task ? 'Assigned to you and visible in workspace tasks.' : agent ?
+            <p>{task ? 'Creating this task will assign it to you and add it to workspace tasks.' : agent ?
               'An admin can save this profile as disabled.' : 'Only this question will be sent to the specialist.'}</p>
             {task&&taskPending&&<p role="status">Saving the proposed task…</p>}
             {!archived && !(task&&taskPending) && <ActionButton permission={agent ? 'manage' : 'edit'} type="button"

@@ -37,11 +37,12 @@ function requestStatus(request: AssistantActivity['latest_request']) {
   return stateLabel(request.state);
 }
 
-export default function AssistantActivityPanel({workspaceId, conversationId, refreshKey, onJump, onRefresh, onSelectRepair, selectedRepairId, latestRepairId}: {
+export default function AssistantActivityPanel({workspaceId, conversationId, refreshKey, onJump, onRefresh, onSelectRepair, selectedRepairId, latestRepairId, visibleReply, partialHistory}: {
   workspaceId: string; conversationId: string; refreshKey: string;
   onJump: (turnId: string) => boolean; onRefresh: () => void;
   onSelectRepair?: (id: string, title: string, revision: string | null, projectId: string | null) => void;
   selectedRepairId?: string; latestRepairId?: string;
+  visibleReply?: boolean; partialHistory?: boolean;
 }) {
   const [revision, setRevision] = useState(0);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -58,7 +59,11 @@ export default function AssistantActivityPanel({workspaceId, conversationId, ref
   const legacy = repairs.filter(repair => !repair.progress);
   const workLabel = primary?.progress ? repairProgressSummary(primary.progress).headline
     : legacy.length ? missionStatus(legacy[0]).label : undefined;
-  const activityLabel = activity ? requestStatus(activity.latest_request) : loading ? 'Loading…' : 'Unavailable';
+  // Activity and transcript reads can complete at different times. The activity
+  // projection alone cannot promise access to a reply missing from this thread.
+  const activityLabel = activity?.latest_request?.response_available && !visibleReply
+    ? partialHistory ? 'History partially loaded' : 'Check response status'
+    : activity ? requestStatus(activity.latest_request) : loading ? 'Loading…' : 'Unavailable';
   const visibleLabel = [primary?.progress?.project?.name, workLabel ?? activityLabel].filter(Boolean).join(' · ');
 
   function closeAndContinue(action: () => void) {
