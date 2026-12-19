@@ -1,0 +1,8 @@
+form.creation-form { max-inline-size: 44rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.creation-form :is(fieldset, label, input, textarea, select) { min-inline-size: 0; max-inline-size: 100%; }
+.creation-form summary { cursor: pointer; color: var(--muted); font-size: .875rem; }
+.creation-form details[open] summary { margin-block-end: .6rem; }
+.creation-form [role=alert] { color: var(--ux-danger-text); padding: .5rem; }
+.creation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; }
+.creation-actions button { min-block-size: 2.5rem; white-space: normal; }
+.creation-form .creation-actions button[type=button] { background: var(--paper); color: var(--ink); border: 1px solid var(--line-strong); }

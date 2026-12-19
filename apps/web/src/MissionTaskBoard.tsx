@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import TaskDiscussion from './TaskDiscussion';
 import { ActionButton, ActionForm, useAccess } from './Access';
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
@@ -17,7 +18,7 @@ import TaskWorkReports, { WorkReportAttachment } from './TaskWorkReports';
 import MissionDocuments from './MissionDocuments';
 import { SkillImprovementDraft } from './SkillImprovements';
 
-type Props = { workspaceId: string; missionId: string; taskId?: string; navigate: (path: string) => void };
+type Props = { ownershipSlot?: HTMLElement | null; planSha?: string | null; workspaceId: string; missionId: string; taskId?: string; navigate: (path: string) => void };
 
 function returnSelectionKey(item: TaskInteraction) {
   return item.child_return?.evidence_kind === 'reviewed_document'
@@ -25,7 +26,7 @@ function returnSelectionKey(item: TaskInteraction) {
     : item.collaboration_id;
 }
 
-export default function MissionTaskBoard({ workspaceId, missionId, taskId, navigate }: Props) {
+export default function MissionTaskBoard({ ownershipSlot, planSha, workspaceId, missionId, taskId, navigate }: Props) {
   const access = useAccess();
   const store = useMissionTasks(workspaceId, missionId);
   const { tasks, agents, collabs, loading, error, setError, refresh } = store;
@@ -135,9 +136,14 @@ export default function MissionTaskBoard({ workspaceId, missionId, taskId, navig
   }
 
   const enabled = agents.filter(a => a.enabled);
-  const names = Object.fromEntries(agents.map(a => [a.id, a.name]));
+  const names = Object.fromEntries(agents.filter(a => a.workspace_id === workspaceId).map(a => [a.id, a.name]));
   const taskNames = Object.fromEntries(tasks.map(t => [t.id, t.title]));
 
+  // The overview and task cards must agree, even during polling and reassignment.
+  const currentTasks = tasks.filter(task => planSha && task.plan_sha256 === planSha &&
+    task.workspace_id === workspaceId && task.mission_id === missionId);
+  const primary = currentTasks.find(task => task.owner_issue && task.state === 'pending')
+    ?? currentTasks.find(task => task.state !== 'reviewed') ?? currentTasks[0];
   const selected = tasks.find(task => task.id === taskId);
   const rows = taskId ? (selected ? [selected] : []) : tasks;
   useLinkedSection('task-review-', !!selected, taskId);
@@ -145,6 +151,17 @@ export default function MissionTaskBoard({ workspaceId, missionId, taskId, navig
   useLinkedSection('task-reports-', !!selected && detailView === 'evidence', taskId);
   useLinkedSection('documents-', !!selected && detailView === 'evidence', taskId);
   return <section className="mission-task-board" aria-label={taskId ? 'Task detail' : 'Mission Tasks'}>
+    {ownershipSlot && access && !loading && !error && createPortal(
+      <div className="mission-ownership" aria-label="Current plan responsibility" role="group">
+        {primary ? <>
+          <span>Task owner · <strong><bdi>{primary.owner_agent_id ? names[primary.owner_agent_id] ?? 'Profile unavailable' : 'Not assigned'}</bdi></strong></span>
+          <a href={taskPath(workspaceId, missionId, primary.id)} onClick={link(taskPath(workspaceId, missionId, primary.id))}>
+            <bdi>{primary.title}</bdi></a>
+          <span>{taskStatus(primary, agents).label}</span>
+          <span>Independent QA · {functionalQAState(primary.functional_qa?.state)?.label ?? 'No status recorded'}</span>
+          {currentTasks.length > 1 && <a href={'#tasks-' + missionId}>All {currentTasks.length} current plan tasks</a>}
+        </> : <span>{planSha ? 'No tasks recorded for this plan.' : 'Current plan revision unavailable.'}</span>}
+      </div>, ownershipSlot)}
     <div className="mission-task-content">
       <div className="mission-task-heading">
         <div>{taskId ? <h2>Task work & evidence</h2> : <h3>Tasks</h3>}

@@ -108,15 +108,18 @@ export default function WorkspaceView({ workspace, blueprint, identityId, route,
       {fromReview && <a href={workspacePath(workspace.id,'reviews')} onClick={open(workspacePath(workspace.id,'reviews'))}
         className="workspace-back-link">← Decisions</a>}
       {(detail || isNew) && !route.taskId && <button className={detail ? 'text-button workspace-back-link mission-detail-back' : 'text-button workspace-back-link'} onClick={() => go('missions')}>← All missions</button>}
-      {isNew ? <DirectorPanel workspaceId={workspace.id} defaultPerspective={blueprint?.operating_model ?? 'custom'} objective={objective} onObjectiveChange={setObjective} busy={!!store.busy} onSubmit={async () => {
+      {isNew && workspace.archived_at ? <p role="status">Mission creation is unavailable in this archived workspace.</p>
+        : isNew && (workspaceAccessDenied || (access && !access.edit)) ? <p role="status">Creating a mission requires editor access.</p>
+        : isNew ? <DirectorPanel workspaceId={workspace.id} defaultPerspective={blueprint?.operating_model ?? 'custom'} objective={objective} onObjectiveChange={setObjective} busy={!!store.busy} onCancel={() => go('missions')} onSubmit={async () => {
                     const id = await store.create(objective);
                     if (id) {
                         setObjective('');
                         go('missions', id);
                     }
+                    return !!id;
                 }}/> : detail && !store.loading && !selectedMission ? <div className="empty-state"><h3>{store.error ? 'Unable to load mission' : 'Mission unavailable'}</h3><p>{store.error ? 'Refresh before deciding what to do next.' : 'This mission is not in the current workspace. Return to the list or refresh.'}</p>
           <button onClick={() => { void store.refresh(); }}>Refresh missions</button></div> :
-                <MissionsPanel workspaceId={workspace.id} store={store} missionId={route.missionId} taskId={route.taskId} navigate={navigate} returnPath={workReturn} onOpen={id => go('missions', id)}/>}
+                <MissionsPanel archived={!!workspace.archived_at} workspaceId={workspace.id} store={store} missionId={route.missionId} taskId={route.taskId} navigate={navigate} returnPath={workReturn} onOpen={id => go('missions', id)}/>}
     </>}
     {(route.tab === 'conversations' || route.tab === 'assistant') && <ConversationsPanel key={`${workspace.id}:${route.tab}`} workspaceId={workspace.id}
       startNew={route.newConversation} taskAssistant={route.taskAssistant || route.tab === 'assistant'} initialAgentId={route.newConversationAgentId}
@@ -156,8 +159,8 @@ export default function WorkspaceView({ workspace, blueprint, identityId, route,
       {route.taskId && <ManualTasks key={workspace.id + route.taskId} workspaceId={workspace.id} taskId={route.taskId}
         navigate={navigate} returnPath={workReturn} onChanged={() => setTaskListVersion(version => version + 1)}/>}
     </div>)}
-    {route.tab === 'projects' && <ProjectsPanel key={workspace.id} workspaceId={workspace.id} projectId={route.projectId} missions={store.missions} navigate={navigate}/>}
-    {route.tab === 'goals' && <><GoalsPanel key={workspace.id} workspaceId={workspace.id} goalId={route.goalId} navigate={navigate}
+    {route.tab === 'projects' && <ProjectsPanel archived={!!workspace.archived_at} key={workspace.id} workspaceId={workspace.id} projectId={route.projectId} missions={store.missions} navigate={navigate}/>}
+    {route.tab === 'goals' && <><GoalsPanel archived={!!workspace.archived_at} key={workspace.id} workspaceId={workspace.id} goalId={route.goalId} navigate={navigate}
       missions={store.missions} onMissionChange={store.remember}/>{!route.goalId&&<RoutinePanel key={workspace.id+':'+identityId} workspaceId={workspace.id} archived={!!workspace.archived_at}/>}</>}
     {route.tab === 'team' && (route.agentId ? <AgentDetail key={`${workspace.id}:${route.agentId}`} workspaceId={workspace.id} agentId={route.agentId} initialView={route.agentView} navigate={navigate}/> : <OrganizationPanel workspaceId={workspace.id} navigate={navigate}/>)}
     {route.tab === 'settings' && <>

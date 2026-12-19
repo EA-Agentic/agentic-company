@@ -768,8 +768,10 @@ def register_task_routes(app: FastAPI, factory: sessionmaker):
     @app.post(base + "/{tid}/dispatch", status_code=202)
     def queue_dispatch(wid: str, mid: str, tid: str, payload: DispatchTask):
         """Queue an explicit DB-only dispatcher; no code/QA/release authority."""
+        from agentic_company.mission_execution_policy import check_dispatch_claims, lock_dispatch_graph
+
         with factory() as session:
-            lock_task_graph(session, mid)
+            lock_dispatch_graph(session, mid)
             mission, plan_sha = approved_mission(session, wid, mid)
             task = task_or_404(session, wid, mid, tid)
             owner_caps = clean_capabilities(payload.owner_capabilities)
@@ -793,6 +795,7 @@ def register_task_routes(app: FastAPI, factory: sessionmaker):
                 raise HTTPException(409, "Task is not ready for bounded dispatch")
             if latest_consultation(session, task.id):
                 raise HTTPException(409, "Task already has a consultation")
+            check_dispatch_claims(session, mission, plan_sha, [task.id], single=True)
             row = TaskDispatchRow(
                 task_id=task.id, workspace_id=wid, mission_id=mid,
                 expected_version=task.version,

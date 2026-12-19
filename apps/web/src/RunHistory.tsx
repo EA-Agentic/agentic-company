@@ -9,6 +9,7 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
   const [history,setHistory]=useState<History|null>(null);
   const [selected,setSelected]=useState('');
   const [page,setPage]=useState<RunHistoryEventPage|null>(null);
+  const [step,setStep]=useState(0);
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
   const generation=useRef(0);
@@ -25,7 +26,7 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
     try {
       const next=await api.conversationRunHistory(workspaceId,conversationId,turnId);
       if(ticket!==generation.current||context!==readContextVersion())return;
-      if(next.current_run_id!==currentRunId){setError('Current Run changed. Refresh Run details first.');return;}
+      if(!next.historical_only||next.current_run_id!==currentRunId){setError('Current Run changed. Refresh Run details first.');return;}
       setHistory(next);
     } catch {if(ticket===generation.current&&context===readContextVersion())setError('Run history is unavailable with current access.');}
     finally{if(ticket===generation.current)setBusy(false);}
@@ -36,8 +37,9 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
     try {
       const next=await api.conversationRunHistoryEvents(workspaceId,conversationId,turnId,id,after);
       if(ticket===generation.current&&context===readContextVersion()){
-        if(next.run_id!==id)throw new Error('Run changed');
-        setPage(next);
+        if(!next.historical_only||next.run_id!==id||next.items.some((event,i)=>
+          event.run_id!==id||event.cursor<=(i?next.items[i-1].cursor:(after??0))))throw new Error('Run changed');
+        setStep(0);setPage(next);
       }
     } catch {if(ticket===generation.current&&context===readContextVersion()){setHistory(null);setError('Recorded events unavailable. Refresh Run history.');}}
     finally{if(ticket===generation.current)setBusy(false);}
@@ -54,6 +56,14 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
       {run.reservation&&<p>Reservation {run.reservation.state}: {formatModelAmount(run.reservation.reserved_microcredits??run.reservation.reserved_microusd,run.reservation.currency)}.
         Actual: {formatModelAmount(run.reservation.actual_microcredits??run.reservation.actual_microusd,run.reservation.currency)}.</p>}
       <details><summary>Recorded configuration and checkpoint</summary>
+        {run.recording&&<>
+          <p>Release pin <code dir="ltr">{run.recording.release_pin_sha256??'Unavailable'}</code></p>
+          <p>Input digest <code dir="ltr">{run.recording.input_sha256??'Unavailable'}</code></p>
+          <p>Output digest <code dir="ltr">{run.recording.output_sha256??'Unavailable'}</code></p>
+          <p>Sandbox reproduction and forking require separate authorization.</p>
+          {run.recording.reproduction_blockers.includes('inputs_unavailable')&&<p>Inputs cannot be verified with current access.</p>}
+          {run.recording.reproduction_blockers.includes('provider_outcome_uncertain')&&<p>Provider outcome uncertain. Do not retry.</p>}
+        </>}
         <p>Configuration digest: <code dir="ltr">{run.configuration_sha256}</code></p>
         <p>Price revision: <code dir="ltr">{run.price_revision_id??'Not recorded'}</code></p>
         <p>Capacity revision: <code dir="ltr">{run.capacity_revision_id??'Not recorded'}</code></p>
@@ -63,8 +73,13 @@ export default function RunHistory({workspaceId,conversationId,turnId,currentRun
       </details>
       <button type="button" disabled={busy} onClick={()=>void events(run.id)}>Read state events</button>
       {selected===run.id&&page&&<div>
-        {!page.history_complete&&<p>Initial event was not recorded. No missing history has been reconstructed.</p>}
-        {page.items.length?<ol>{page.items.map(event=><li key={event.cursor}>{event.state} · v{event.run_version} · <time dateTime={event.occurred_at}>{new Date(event.occurred_at).toLocaleString()}</time>{event.reason&&<> · {event.reason}</>}</li>)}</ol>:<p>No events in this page.</p>}
+        {!page.history_complete&&<p>History is incomplete. Only recorded events are shown.</p>}
+        {page.items[step]&&<div role="group" aria-label="Read-only replay">
+          <p role="status">Recorded step {step+1} of {page.items.length} on this page · {page.items[step].state}</p>
+          <button type="button" disabled={step===0} onClick={()=>setStep(step-1)}>Previous step</button>
+          <button type="button" disabled={step+1>=page.items.length} onClick={()=>setStep(step+1)}>Next step</button>
+        </div>}
+        {page.items.length?<ol>{page.items.map((event,index)=><li key={event.cursor} aria-current={step===index?'step':undefined}>{event.state} · v{event.run_version} · <time dateTime={event.occurred_at}>{new Date(event.occurred_at).toLocaleString()}</time>{event.reason&&<> · {event.reason}</>}</li>)}</ol>:<p>No events in this page.</p>}
         {page.next_cursor!==null&&<button type="button" disabled={busy} onClick={()=>void events(run.id,page.next_cursor!)}>Next events</button>}
       </div>}
     </li>)}</ol>}

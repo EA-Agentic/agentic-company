@@ -24,3 +24,22 @@
 .inbox-views a { display:flex; align-items:center; min-height:44px; padding-inline:12px; border-radius:var(--ux-radius-control); color:var(--muted); text-decoration:none; font-weight:650; }
 .inbox-views a:hover { background:var(--paper-muted); }
 .inbox-views a[aria-current="page"] { background:var(--accent-pale); color:var(--accent); }
+
+.review-pages { flex-wrap: wrap; }
+.review-inbox :is(.review-item,.review-inbox-count):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.review-item > *, .review-item-meta > *, .review-revision-notice {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.review-item, .review-inbox-count { scroll-margin-block: 80px; }
+.review-revision-notice a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 6px;
+  padding-block: 10px;
+  scroll-margin-block: 140px;
+}

@@ -1,3 +1,4 @@
+import { CreationActions, useCreation } from './CreationActions';
 import {useEffect,useRef,useState,type FormEvent,type MouseEvent} from 'react';
 import {ActionButton,ActionForm} from './Access';
 import {api,type Goal,type GoalObservation,type ManualTask,type Mission} from './api';
@@ -11,7 +12,7 @@ import './GoalsPanel.css';
 const blank=()=>({title:'',description:'',metric_name:'',metric_unit:'',baseline_value:'',target_value:'',
   direction:'increase' as 'increase'|'decrease',horizon_on:''});
 
-export default function GoalsPanel({workspaceId,goalId,navigate,missions,onMissionChange}:{workspaceId:string;goalId?:string;
+export default function GoalsPanel({archived, workspaceId,goalId,navigate,missions,onMissionChange}:{archived?: boolean; workspaceId:string;goalId?:string;
   missions:Mission[];onMissionChange:(mission:Mission)=>void;navigate:(path:string)=>void}){
   const [goals,setGoals]=useState<Goal[]>([]);
   const [cursor,setCursor]=useState<string|null>(null);
@@ -62,18 +63,32 @@ export default function GoalsPanel({workspaceId,goalId,navigate,missions,onMissi
     finally{if(ticket===detailTicket.current)setDetailLoading(false);}
   }
   useEffect(()=>{setGoal(null);setObservations([]);setSelectedReview(null);setActionError('');void loadDetail();return()=>{detailTicket.current++;};},[workspaceId,goalId]);
-  async function create(event:FormEvent<HTMLFormElement>){
-    event.preventDefault();if(busy)return;
+  const creation = useCreation();
+  function cancelCreation() {
+    if (busy) return;
+    setShowCreate(false);
+    requestAnimationFrame(() => document.getElementById('new-goal')?.focus());
+  }
+  async function create(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy || !creation.begin()) return;
     setBusy(true);setActionError('');
     try{
       const saved=await api.createGoal(workspaceId,{request_id:createRequestId,...form,
         title:form.title.trim(),description:form.description.trim(),metric_name:form.metric_name.trim(),
         metric_unit:form.metric_unit.trim()});
+      if (!creation.live()) return;
+      creation.reset();
       setForm(blank());setCreateRequestId(crypto.randomUUID());setShowCreate(false);
       void loadGoals();navigate(goalPath(workspaceId,saved.id));
-    }catch(cause){setActionError((cause instanceof Error?cause.message:'Goal could not be created.')+
-      ' Review the saved list before changing or retrying this request.');}
-    finally{setBusy(false);}
+    }catch (cause) {
+      if (!creation.live()) return;
+      creation.failed(cause);
+      setActionError(cause instanceof Error ? cause.message : 'Goal could not be created.');
+    } finally {
+      creation.finish();
+      if (creation.mounted.current) setBusy(false);
+    }
   }
   async function changeStatus(){
     if(!goal||busy||!goal.owner_is_current_user)return;
@@ -109,19 +124,26 @@ export default function GoalsPanel({workspaceId,goalId,navigate,missions,onMissi
   }
   if(!goalId)return <section className="goals-panel" aria-label="Workspace goals">
     <div className="goals-intro"><p>Set a measurable target and review progress toward it.</p>
-      <ActionButton permission="edit" type="button" className="primary-button" onClick={()=>{setShowCreate(value=>!value);setActionError('');}}>{showCreate?'Cancel':'＋ New goal'}</ActionButton></div>
-    {showCreate&&<ActionForm className="goal-form" onSubmit={event=>{void create(event);}}><h3>Define the outcome</h3>
-      <label>Goal title<input required minLength={2} maxLength={120} value={form.title} onChange={event=>setForm({...form,title:event.target.value})} placeholder="e.g. Reduce returns"/></label>
-      <label>Description <span>(optional)</span><textarea maxLength={500} rows={2} value={form.description} onChange={event=>setForm({...form,description:event.target.value})}/></label>
-      <div className="goal-fields-two"><label>Metric name<input required minLength={2} maxLength={120} value={form.metric_name} onChange={event=>setForm({...form,metric_name:event.target.value})} placeholder="Return rate"/></label>
-        <label>Unit<input required maxLength={40} value={form.metric_unit} onChange={event=>setForm({...form,metric_unit:event.target.value})} placeholder="percent"/></label></div>
-      <div className="goal-fields-three"><label>Baseline<input required inputMode="decimal" value={form.baseline_value} onChange={event=>setForm({...form,baseline_value:event.target.value})} placeholder="12.5"/></label>
-        <label>Target<input required inputMode="decimal" value={form.target_value} onChange={event=>setForm({...form,target_value:event.target.value})} placeholder="9.25"/></label>
-        <label>Direction<select value={form.direction} onChange={event=>setForm({...form,direction:event.target.value as 'increase'|'decrease'})}><option value="increase">Increase</option><option value="decrease">Decrease</option></select></label></div>
-      <label>Time horizon<input required type="date" value={form.horizon_on} onChange={event=>setForm({...form,horizon_on:event.target.value})}/></label>
+      {!archived && <ActionButton id="new-goal" permission="edit" type="button" className="primary-button"
+        aria-expanded={showCreate} disabled={busy} onClick={() => showCreate ? cancelCreation() : setShowCreate(true)}>＋ New goal</ActionButton>}</div>
+    {!archived && showCreate&&<ActionForm className="creation-form goal-form" onSubmit={event=>{void create(event);}}><h3>Define the outcome</h3>
+      <small>All fields are required unless marked optional.</small>
+      <label>Goal title<input disabled={busy || creation.uncertain} dir="auto" autoFocus required pattern=".*\S.*\S.*" minLength={2} maxLength={120} value={form.title} onChange={event=>setForm({...form,title:event.target.value})} placeholder="e.g. Reduce returns"/></label>
+      <div className="goal-fields-two"><label>Metric name<input disabled={busy || creation.uncertain} dir="auto" required pattern=".*\S.*\S.*" minLength={2} maxLength={120} value={form.metric_name} onChange={event=>setForm({...form,metric_name:event.target.value})} placeholder="Return rate"/></label>
+        <label>Unit<input disabled={busy || creation.uncertain} dir="auto" required pattern=".*\S.*" maxLength={40} value={form.metric_unit} onChange={event=>setForm({...form,metric_unit:event.target.value})} placeholder="percent"/></label></div>
+      <div className="goal-fields-three"><label>Baseline<input disabled={busy || creation.uncertain} dir="auto" required inputMode="decimal" value={form.baseline_value} onChange={event=>setForm({...form,baseline_value:event.target.value})} placeholder="12.5"/></label>
+        <label>Target<input disabled={busy || creation.uncertain} dir="auto" required inputMode="decimal" value={form.target_value} onChange={event=>setForm({...form,target_value:event.target.value})} placeholder="9.25"/></label>
+        <label>Direction<select disabled={busy || creation.uncertain} value={form.direction} onChange={event=>setForm({...form,direction:event.target.value as 'increase'|'decrease'})}><option value="increase">Increase</option><option value="decrease">Decrease</option></select></label></div>
+      <label>Time horizon<input disabled={busy || creation.uncertain} dir="auto" required type="date" value={form.horizon_on} onChange={event=>setForm({...form,horizon_on:event.target.value})}/></label>
       <p className="goal-form-note">The metric and target stay fixed after creation. Use exact decimal values; reported values are not verified progress.</p>
-      <button type="submit" disabled={busy}>{busy?'Saving…':'Create goal'}</button></ActionForm>}
-    {actionError&&<p role="alert" className="goal-alert">{actionError}</p>}
+      <details><summary>Optional description</summary><label>Description <span>(optional)</span><textarea disabled={busy || creation.uncertain} dir="auto" maxLength={500} rows={2} value={form.description} onChange={event=>setForm({...form,description:event.target.value})}/></label></details>
+      <CreationActions busy={busy} uncertain={creation.uncertain} error={actionError}
+        label="Create goal" cancel={cancelCreation} restart={() => {
+          creation.reset();
+          setCreateRequestId(crypto.randomUUID());
+          setActionError('');
+        }}/></ActionForm>}
+    {!showCreate && actionError&&<p role="alert" className="goal-alert">{actionError}</p>}
     <div className="goals-toolbar"><label><input type="checkbox" checked={showArchived} onChange={event=>setShowArchived(event.target.checked)}/> Show archived</label>
       <button type="button" disabled={listLoading} onClick={()=>void loadGoals()}>Refresh</button></div>
     {listError&&<p role="alert" className="goal-alert">Goals could not be loaded: {listError}</p>}

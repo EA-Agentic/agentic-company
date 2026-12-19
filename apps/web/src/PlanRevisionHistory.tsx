@@ -7,7 +7,7 @@ function planText(plan:NonNullable<PlanRevision['result']>){return [
   ...plan.steps.map((step,index)=>`Step ${index+1}: ${step}`),
   ...plan.acceptance_criteria.map((item,index)=>`Accept ${index+1}: ${item}`),
   ...plan.open_questions.map((item,index)=>`Question ${index+1}: ${item}`),
-  ...(plan.tasks??[]).map(task=>`Task ${task.key}: ${task.title} | ${task.deliverable} | capabilities=${task.required_capabilities.join(',')} | after=${task.depends_on.join(',')}`),
+  ...(plan.tasks??[]).map(task=>`Task ${task.key}: ${task.title} | ${task.deliverable} | capabilities=${task.required_capabilities.join(',')} | after=${task.depends_on.join(',')} | exclusive outputs=${task.exclusive_outputs?.join(',') || 'none'}`),
 ].join('\n');}
 
 export default function PlanRevisionHistory({workspaceId,missionId,planState}:{workspaceId:string;missionId:string;planState:string}){

@@ -401,6 +401,25 @@ def authorize_document_artifact(session, artifact: ManagedArtifactRow, actor: st
             raise HTTPException(404, "Document not found") from None
 
 
+def _criteria(feedback: str) -> list[str]:
+    return [line.strip() for line in feedback.splitlines() if line.strip()]
+
+
+def _rework(output, latest):
+    # The durable review is the only source of this request. It does not
+    # create a task, approve a candidate or grant execution authority.
+    if (not latest or latest.decision != "request_changes" or
+            latest.expected_revision != output.revision or latest.artifact_sha256 != output.content_sha256 or
+            latest.review_version != output.review_version):
+        return None
+    criteria = _criteria(latest.feedback)
+    if not 1 <= len(criteria) <= 12:  # Older feedback stays in immutable history.
+        return None
+    return {"output_id": output.id, "revision": output.revision, "content_sha256": output.content_sha256,
+            "review_version": latest.review_version, "reviewer": latest.reviewer,
+            "unresolved_criteria": criteria}
+
+
 def _output_view(session, output: MissionDocumentOutputRow, actor: str) -> dict:
     artifact = visible_artifact(session, output.workspace_id, output.artifact_id, actor)
     access = _document_access(session, output, actor, artifact=artifact)
@@ -430,6 +449,7 @@ def _output_view(session, output: MissionDocumentOutputRow, actor: str) -> dict:
         # Shared output consent is not consent to disclose a private transcript's
         # source IDs, tool inputs or selected private memory references.
         "source_refs": json.loads(output.source_refs_json) if access["available"] and output.created_by == actor else None,
+        "rework": _rework(output, latest) if access["available"] else None,
         "latest_review": ({
             "review_version": latest.review_version, "decision": latest.decision,
             "feedback": latest.feedback, "reviewer": latest.reviewer,
@@ -888,7 +908,12 @@ def register_mission_document_routes(app: FastAPI, factory: sessionmaker) -> Non
                 raise HTTPException(409, "Document revision or review state changed; refresh")
             if request.app.state.security.enabled and payload.decision == "accepted" and output.created_by == actor:
                 raise HTTPException(403, "The document author cannot approve their own output")
-            feedback = valid_text(payload.feedback)
+            try:
+                feedback = valid_text(payload.feedback)
+            except ValueError:
+                raise HTTPException(422, "Review feedback must be valid text") from None
+            if payload.decision == "request_changes" and not 1 <= len(_criteria(feedback)) <= 12:
+                raise HTTPException(422, "List 1 to 12 unresolved criteria, one per line")
             review = MissionDocumentReviewRow(
                 workspace_id=workspace_id, output_id=output.id,
                 review_version=output.review_version + 1,

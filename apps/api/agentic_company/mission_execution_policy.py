@@ -12,7 +12,7 @@ from uuid import UUID
 
 from fastapi import HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
-from sqlalchemy import func, select, update
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError, OperationalError
 
 from agentic_company.db import TaskDispatchRow
@@ -85,6 +85,81 @@ def lock_local_dispatch_claim(session) -> bool:
             raise
         session.rollback()
         return False
+
+
+def lock_dispatch_graph(session, mid):
+    """Serialize API-side advisory admissions with native budget and graph locks."""
+    from agentic_company.mission_tasks import lock_task_graph
+
+    if session.get_bind().dialect.name == "sqlite":
+        # Acquire the writer before reading even an empty queue.
+        session.execute(update(TaskDispatchRow).where(TaskDispatchRow.mission_id == mid)
+                        .values(state=TaskDispatchRow.state).execution_options(synchronize_session=False))
+    lock_task_graph(session, mid)
+
+
+def _native_claims(session, wid, mid):
+    """Each unresolved reservation, including a continuation, holds its own slot."""
+    from agentic_company.db import ModelBudgetReservationRow as reservation
+    from agentic_company.task_native_models import TaskNativeAdmissionRow as root, TaskNativeContinuationRow as child
+
+    bounds = (root.workspace_id == wid, root.mission_id == mid)
+    roots = select(root.run_id, root.task_id, root.plan_sha256).where(*bounds)
+    children = select(child.run_id, root.task_id, root.plan_sha256).join(
+        root, root.run_id == child.root_run_id).where(*bounds, child.workspace_id == wid)
+    runs = roots.union_all(children).subquery()
+    return session.execute(select(runs.c.task_id, runs.c.plan_sha256).outerjoin(reservation,
+        (reservation.workspace_id == wid) & (reservation.run_id == runs.c.run_id)
+    ).where(reservation.state.is_distinct_from("settled"))).all()
+
+
+def check_dispatch_claims(session, mission, plan_sha, ids, *, native=False, deferred=False, single=False):
+    """Check under the graph lock after exact replay and before creating any rows.
+
+    The restricted dispatcher cannot inspect provider reservations. Charge every
+    unclaimed advisory intent against overlapping native capacity here instead.
+    Settlement or cancellation releases the durable claim without a lease timer.
+    """
+    from agentic_company.db import MissionTaskRow
+    from agentic_company.mission_graph import PlanDraft
+    from agentic_company.task_dispatcher import active_dispatches
+
+    wid, mid = mission.workspace_id, mission.id
+    runs = _native_claims(session, wid, mid)
+    intents = session.execute(select(TaskDispatchRow.task_id, TaskDispatchRow.state).where(
+        TaskDispatchRow.workspace_id == wid, TaskDispatchRow.mission_id == mid,
+        TaskDispatchRow.state.in_(("queued", PLANNED_DISPATCH_STATE)))).all()
+    active = list(session.scalars(active_dispatches(wid, mid, task_ids=True)))
+    if native or runs:
+        if len(runs) + len(active) + len(intents) + len(ids) > MAX_ACTIVE_DISPATCHES:
+            raise HTTPException(409, "Mission dispatch capacity unavailable")
+    elif not single:
+        queued = sum(deferred or state == "queued" for _, state in intents)
+        if queued + len(active) + len(ids) > (MAX_PLANNED_TASKS if deferred else MAX_ACTIVE_DISPATCHES):
+            raise HTTPException(409, "Mission dispatch capacity unavailable")
+
+    if any(digest != plan_sha for _, digest in runs):
+        raise HTTPException(409, "Unsettled native Task belongs to an earlier plan")
+    try:
+        proposal = json.loads(mission.proposal_json)
+        if not any(item.get("exclusive_outputs") for item in proposal.get("tasks", [])):
+            return
+        plan = PlanDraft.model_validate(proposal)
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(409, "Invalid approved Mission dispatch resources") from None
+    outputs = {item.key: set(item.exclusive_outputs) for item in plan.tasks}
+    held = [*active, *(tid for tid, _ in intents), *(tid for tid, _ in runs)]
+    keys = dict(session.execute(select(MissionTaskRow.id, MissionTaskRow.task_key).where(
+        MissionTaskRow.workspace_id == wid, MissionTaskRow.mission_id == mid,
+        MissionTaskRow.plan_sha256 == plan_sha, MissionTaskRow.id.in_([*held, *ids]))).all())
+    claimed = set()
+    for tid in [*held, *ids]:
+        if keys.get(tid) not in outputs:
+            raise HTTPException(409, "Exclusive outputs require a current approved plan Task")
+        resources = outputs[keys[tid]]
+        if claimed.intersection(resources):
+            raise HTTPException(409, "Mission output already claimed")
+        claimed.update(resources)
 
 
 def _checked_caps(task, item):
@@ -188,11 +263,11 @@ def _queue_dispatch_intents(factory, wid, mid, payload, request, *, deferred):
     from agentic_company.mission_documents import _require_write_authority
     from agentic_company.mission_tasks import (
         MAX_ATTEMPTS, approved_contract, approved_mission, delegation_projects,
-        dispatch_view, latest_consultation, lock_task_graph, pending_dependencies,
+        dispatch_view, latest_consultation, pending_dependencies,
         require_task_contract, task_or_404,
     )
     from agentic_company.security import request_principal
-    from agentic_company.task_dispatcher import active_dispatches, resolve_dispatch_agents
+    from agentic_company.task_dispatcher import resolve_dispatch_agents
 
     actor = request_principal(request)
     # The current dispatch row does not retain an OIDC actor/lease. Do not
@@ -202,7 +277,7 @@ def _queue_dispatch_intents(factory, wid, mid, payload, request, *, deferred):
     try:
         with factory.begin() as session:
             _require_write_authority(session, request, wid, actor, "edit")
-            lock_task_graph(session, mid)
+            lock_dispatch_graph(session, mid)
             mission, plan_sha = approved_mission(session, wid, mid)
             if plan_sha != payload.expected_plan_sha256:
                 raise HTTPException(409, "Approved Mission plan changed")
@@ -232,15 +307,8 @@ def _queue_dispatch_intents(factory, wid, mid, payload, request, *, deferred):
             if mission.state not in {"approved", "review_ready", "reviewed"}:
                 raise HTTPException(409, "Mission is not accepting new advisory dispatch")
 
-            pending_states = ("queued", PLANNED_DISPATCH_STATE) if deferred else ("queued",)
-            queued = session.scalar(select(func.count()).select_from(TaskDispatchRow).where(
-                TaskDispatchRow.workspace_id == wid, TaskDispatchRow.mission_id == mid,
-                TaskDispatchRow.state.in_(pending_states),
-            ))
-            active = session.scalar(active_dispatches(wid, mid))
-            limit = MAX_PLANNED_TASKS if deferred else MAX_ACTIVE_DISPATCHES
-            if queued + active + len(entries) > limit:
-                raise HTTPException(409, "Mission dispatch capacity unavailable")
+            check_dispatch_claims(session, mission, plan_sha,
+                                  [task.id for _, task, *_ in entries], deferred=deferred)
 
             rows = []
             for item, task, owner, specialist, _ in entries:

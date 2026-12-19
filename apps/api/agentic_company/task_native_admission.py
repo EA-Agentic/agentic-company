@@ -15,7 +15,7 @@ from uuid import NAMESPACE_URL, UUID, uuid5
 
 from fastapi import HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select, text
+from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError, OperationalError
 
 from agentic_company.agent_revision_codec import canonical_json
@@ -342,6 +342,9 @@ def _task_prompt(task, mission, contract_row, scope, session, *, input_resolutio
         )).hexdigest(),
         "task_version": scope["task_version"], "task_attempt": scope["task_attempt"],
         "mission_id": mission.id, "mission_objective": mission.objective,
+        # Preserve the original request alongside the approved refinement.
+        # Coverage can change independently while a revision is in draft.
+        "contract_objective": contract.objective, "coverage_sha256": scope["coverage_sha256"],
         "task_title": task.title, "expected_result": task.expected_result,
         "plan_sha256": scope["plan_sha256"], "contract_sha256": scope["contract_sha256"],
         "contract_revision": scope["contract_revision"], "parent_task_id": scope["parent_task_id"],
@@ -618,25 +621,6 @@ def _view(session, row, actor, *, run_id=None):
     return result
 
 
-def require_native_capacity(session, wid, mid):
-    """Call under the workspace budget and Mission graph locks, after exact replay."""
-    from agentic_company.mission_execution_policy import MAX_ACTIVE_DISPATCHES
-
-    root = TaskNativeAdmissionRow
-    child = TaskNativeContinuationRow
-    bounds = (root.workspace_id == wid, root.mission_id == mid)
-    roots = select(root.run_id).where(*bounds)
-    children = select(child.run_id).join(root, root.run_id == child.root_run_id).where(
-        *bounds, child.workspace_id == wid)
-    runs = roots.union_all(children).subquery()
-    reservation = ModelBudgetReservationRow
-    occupied = session.scalar(select(func.count()).select_from(runs).outerjoin(reservation,
-        (reservation.workspace_id == wid) & (reservation.run_id == runs.c.run_id)
-    ).where(reservation.state.is_distinct_from("settled")))
-    if occupied >= MAX_ACTIVE_DISPATCHES:
-        raise HTTPException(409, "Mission native dispatch capacity unavailable")
-
-
 def _admit(session, request, wid, mid, tid, actor, payload):
     from agentic_company.assistant_intake import prepared_message
     from agentic_company.chat_run_preparation import prepare_linked_chat_run
@@ -677,7 +661,11 @@ def _admit(session, request, wid, mid, tid, actor, payload):
                 root.actor != actor or previous_child.request_sha256 != request_sha):
             raise HTTPException(409, "Native continuation request identity changed")
         return _view(session, root, actor, run_id=previous_child.run_id)
-    require_native_capacity(session, wid, mid)
+    from agentic_company.mission_execution_policy import check_dispatch_claims
+    from agentic_company.mission_tasks import approved_mission
+
+    mission, plan_sha = approved_mission(session, wid, mid)
+    check_dispatch_claims(session, mission, plan_sha, [tid], native=True)
     if payload.resume_from_run_id is not None:
         return _admit_resume(session, request, wid, mid, tid, actor, payload, key, request_sha)
     task, prompt, quote, values, digest = _quote(session, request, wid, mid, tid, actor, payload)

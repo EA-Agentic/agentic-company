@@ -11,8 +11,8 @@ const label:Record<DocumentDecision,string> = {
 };
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const identity=(doc:MissionDocument)=>[doc.id,doc.revision,doc.content_sha256,doc.review_version].join(':');
-async function sha256(text:string) {
-  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+async function sha256(text:string | ArrayBuffer) {
+  const digest=await crypto.subtle.digest('SHA-256',typeof text === 'string' ? new TextEncoder().encode(text) : text);
   return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
 }
 
@@ -67,7 +67,7 @@ export default function MissionDocuments({workspaceId,missionId,taskId,refreshKe
     }catch(cause){if(current()){setSelected(null);setError(cause instanceof Error?cause.message:'Documents unavailable.');}}
     finally{if(ticket===read.current){inFlight.current=false;setBusy(false);}}
   }
-  async function selectDocument(id:string){
+  async function selectDocument(id:string, expected?:MissionDocument){
     if(inFlight.current||!currentAccess.current)return;
     const ticket=++read.current,context=readContextVersion(),boundScope=scope;
     const current=()=>ticket===read.current&&scopeRef.current===boundScope&&context===readContextVersion()&&!!currentAccess.current;
@@ -76,6 +76,9 @@ export default function MissionDocuments({workspaceId,missionId,taskId,refreshKe
       const next=await api.missionDocument(workspaceId,missionId,id);
       if(current()){
         if(!inScope(next)||next.id!==id)throw new Error('Document scope changed.');
+        if(expected && (identity(next)!==identity(expected) || next.artifact_id!==expected.artifact_id)){
+          throw new Error('Document revision changed. Refresh documents and choose the exact revision again.');
+        }
         setSelected(next);
       }
     }catch(cause){if(current())setError(cause instanceof Error?cause.message:'Document unavailable.');}
@@ -90,7 +93,7 @@ export default function MissionDocuments({workspaceId,missionId,taskId,refreshKe
     {access&&page&&<div className="document-list">
       {!page.items.length&&<p>No document records returned for this scope. Review the current plan and available native responses before creating a document.</p>}
       {page.items.map(doc=><button type="button" className="document-row" key={doc.id} aria-pressed={selected?.id===doc.id}
-        disabled={busy} onClick={()=>void selectDocument(doc.id)}>
+        disabled={busy} onClick={()=>void selectDocument(doc.id, doc)}>
         <span><strong dir="auto">{doc.title}</strong><small>Revision {doc.revision} · {doc.visibility} · {doc.media_type}</small></span>
         <span>{doc.availability==='unavailable'?'Unavailable':doc.latest_review?label[doc.latest_review.decision]:'Awaiting review'}</span>
       </button>)}
@@ -123,6 +126,45 @@ function DocumentDetail({document:doc,onRefresh,onRecorded}:{document:MissionDoc
     return()=>{ticket.current++;running.current=false;window.removeEventListener('agentic_company:permissions-refresh',clear);window.removeEventListener('agentic_company:session-expired',clear);};
   },[]);
   const available=doc.availability==='available'&&!mustRefresh&&!!access;
+  const criteria = feedback.split(/[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/).filter(line => line.trim());
+  const invalidRequest = choice==='request_changes' && (criteria.length<1 || criteria.length>12);
+  const rework = doc.latest_review?.decision==='request_changes' && doc.rework?.output_id===doc.id &&
+    doc.rework.revision===doc.revision && doc.rework.content_sha256===doc.content_sha256 &&
+    doc.rework.review_version===doc.review_version ? doc.rework : null;
+  const supported = doc.media_type === 'text/markdown' || doc.media_type === 'text/plain';
+  const exact = new URL(window.location.href);
+  exact.searchParams.set('document',doc.id);
+  exact.hash = 'documents-' + (exact.pathname.includes('/tasks/') && doc.task_id ? doc.task_id : doc.mission_id);
+  async function download(){
+    if(!available || !doc.artifact_id || running.current)return;
+    const seq=++ticket.current, context=readContextVersion();
+    const current=()=>seq===ticket.current && context===readContextVersion();
+    running.current=true;setBusy(true);setError('');
+    try {
+      const row = await api.missionDocument(doc.workspace_id,doc.mission_id,doc.id);
+      if(!current())return;
+      if(row.workspace_id!==doc.workspace_id || row.mission_id!==doc.mission_id || row.task_id!==doc.task_id ||
+         row.availability!=='available' || row.artifact_id!==doc.artifact_id || identity(row)!==identity(doc))
+        throw new Error('This document changed. Refresh before downloading.');
+      const response = await fetch(`/api/workspaces/${encodeURIComponent(doc.workspace_id)}/artifacts/${encodeURIComponent(doc.artifact_id)}/content`,
+        {credentials:'same-origin',redirect:'error',cache:'no-store'});
+      if(!current())return;
+      if(!response.ok)throw new Error('Download unavailable. Refresh to check current access.');
+      const bytes=await response.arrayBuffer();
+      if(bytes.byteLength!==doc.size_bytes || await sha256(bytes)!==doc.content_sha256)
+        throw new Error('Download does not match the recorded revision.');
+      if(!current())return;
+      const link=window.document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+      link.download=doc.filename;
+      try{link.click();}finally{window.setTimeout(()=>URL.revokeObjectURL(link.href),1000);}
+    }catch(cause){
+      if(current()){
+        setPreview(null);setReviews(null);setMustRefresh(true);
+        setError(cause instanceof Error?cause.message:'Download unavailable. Refresh documents.');
+      }
+    }finally{if(seq===ticket.current){running.current=false;setBusy(false);}}
+  }
   async function readPreview(){
     if(!available||running.current)return;
     const seq=++ticket.current,context=readContextVersion(),current=()=>seq===ticket.current&&context===readContextVersion();
@@ -154,7 +196,7 @@ function DocumentDetail({document:doc,onRefresh,onRecorded}:{document:MissionDoc
   }
   async function review(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
-    if(!available||!access?.review||!choice||preview===null||running.current||
+    if(!available||!supported||invalidRequest||!access?.review||!choice||preview===null||running.current||
         (doc.created_by_current_user&&access.mode!=='local'&&choice==='accepted'))return;
     const payload={expected_revision:doc.revision,expected_sha256:doc.content_sha256,
       expected_review_version:doc.review_version,decision:choice,feedback:feedback.trim()};
@@ -177,28 +219,38 @@ function DocumentDetail({document:doc,onRefresh,onRecorded}:{document:MissionDoc
       <UiBadge domain="review" tone={doc.availability==='available'&&doc.latest_review?.decision==='accepted'?'success':'neutral'}>
         {doc.availability==='unavailable'?'Unavailable':doc.latest_review?label[doc.latest_review.decision]:'Awaiting review'}
       </UiBadge></header>
-    {doc.task_id&&<p><a href={taskPath(doc.workspace_id,doc.mission_id,doc.task_id)}>Open related Task</a></p>}
-    <dl><div><dt>File</dt><dd dir="auto">{doc.filename}</dd></div><div><dt>SHA-256</dt><dd><code dir="ltr">{doc.content_sha256}</code></dd></div>
+    <p><a href={exact.pathname+exact.search+exact.hash}>Open revision {doc.revision} directly</a>
+      {doc.task_id&&<> · <a href={taskPath(doc.workspace_id,doc.mission_id,doc.task_id)+'?document='+encodeURIComponent(doc.id)+'#documents-'+doc.task_id}>Open related Task</a></>}</p>
+    {available&&!supported&&<p role="status">No inline preview for {doc.media_type}. Review requires a supported preview.</p>}
+    <details><summary>File, source and verification details</summary><dl><div><dt>File</dt><dd dir="auto">{doc.filename}</dd></div><div><dt>SHA-256</dt><dd><code dir="ltr">{doc.content_sha256}</code></dd></div>
       <div><dt>Review generation</dt><dd>{doc.review_version}</dd></div>
       <div><dt>Visibility</dt><dd>{doc.visibility} · {doc.created_by_current_user?'Created by you':'Shared by another member'}</dd></div>
-      {doc.source_manifest_sha256&&<div><dt>Recorded source manifest</dt><dd><code dir="ltr">{doc.source_manifest_sha256}</code></dd></div>}</dl>
+      {available&&doc.artifact_id&&<div><dt>Artifact</dt><dd><code dir="ltr">{doc.artifact_id}</code></dd></div>}
+      {available&&doc.turn_id&&<div><dt>Source turn</dt><dd><code dir="ltr">{doc.turn_id}</code></dd></div>}
+      {doc.source_manifest_sha256&&<div><dt>Recorded source manifest</dt><dd><code dir="ltr">{doc.source_manifest_sha256}</code></dd></div>}</dl></details>
     {doc.availability==='unavailable'&&<p role="status">Content is unavailable: {doc.unavailable_reason?.replaceAll('_',' ')??'current source or access changed'}. No old bytes are substituted.</p>}
     {available&&<div className="document-actions">
-      <UiButton disabled={busy} onClick={()=>void readPreview()}>{preview===null?'Inspect exact content':'Recheck exact content'}</UiButton>
+      {supported&&<UiButton disabled={busy} onClick={()=>void readPreview()}>{preview===null?'Inspect exact content':'Recheck exact content'}</UiButton>}
       <UiButton disabled={busy} onClick={()=>void readReviews()}>Read review history</UiButton>
-      {doc.artifact_id&&<a href={`/api/workspaces/${encodeURIComponent(doc.workspace_id)}/artifacts/${encodeURIComponent(doc.artifact_id)}/content`} download={doc.filename}>Download exact file</a>}
+      {doc.artifact_id&&<UiButton disabled={busy} onClick={()=>void download()}>Download exact file · revision {doc.revision} · {doc.media_type}</UiButton>}
     </div>}
     {preview!==null&&available&&<div className="document-content" dir="auto" tabIndex={0} aria-label="Verified document content">{preview}</div>}
     {reviews&&available&&<ol className="document-history">{reviews.map(row=><li key={row.id}><strong>{label[row.decision]} · review v{row.review_version}</strong> · <time dateTime={row.created_at}>{new Date(row.created_at).toLocaleString()}</time><p dir="auto">{row.feedback||'No feedback recorded.'}</p></li>)}</ol>}
-    {doc.latest_review&&available&&<p dir="auto"><strong>Latest decision:</strong> {label[doc.latest_review.decision]}{doc.latest_review.feedback?' · '+doc.latest_review.feedback:''}</p>}
-    {access?.review&&available&&<ActionForm permission="review" className="document-form" onSubmit={review}>
-      <p>Review applies to this immutable document only. It never approves other Task evidence, functional QA, or publication. Inspect its content first.</p>
+    {available&&rework&&<section aria-label="Requested changes">
+      <h5>Outstanding criteria · revision {rework.revision}</h5>
+      <p>Requested by <bdi>{rework.reviewer}</bdi> · review {rework.review_version}</p>
+      <ol>{rework.unresolved_criteria.map((criterion,index)=><li key={index} dir="auto">{criterion}</li>)}</ol>
+    </section>}
+    {doc.latest_review&&available&&!rework&&<p dir="auto"><strong>Latest decision:</strong> {label[doc.latest_review.decision]}{doc.latest_review.feedback?' · '+doc.latest_review.feedback:''}</p>}
+    {access?.review&&available&&supported&&<ActionForm permission="review" className="document-form" onSubmit={review}>
+      <p>Revision {doc.revision} · <code dir="ltr">{doc.content_sha256.slice(0,12)}</code>. Review applies to this immutable document only. It never approves other Task evidence, functional QA, or publication. Inspect its content first.</p>
       <label>Decision<select disabled={busy||preview===null} value={choice} onChange={event=>setChoice(event.target.value as DocumentDecision|'')}>
         <option value="">Select a decision</option>
         <option value="accepted" disabled={doc.created_by_current_user&&access.mode!=='local'}>Accept this document revision</option>
         <option value="request_changes">Request changes</option><option value="rejected">Reject this revision</option></select></label>
-      <label>Review feedback<textarea disabled={busy} rows={3} maxLength={1800} dir="auto" value={feedback} onChange={event=>setFeedback(event.target.value)}/></label>
-      <ActionButton permission="review" disabled={busy||!choice||preview===null}>Record exact decision</ActionButton>
+      <label>Review feedback<textarea required={choice==='request_changes'} disabled={busy} rows={3} maxLength={1800} dir="auto" value={feedback} onChange={event=>setFeedback(event.target.value)}/></label>
+      {choice==='request_changes'&&<small role="status">List 1 to 12 outstanding criteria, one per line. Entered {criteria.length}.</small>}
+      <ActionButton permission="review" disabled={busy||!choice||invalidRequest||preview===null}>Record exact decision</ActionButton>
     </ActionForm>}
     {busy&&<p role="status">Reading or recording evidence…</p>}
     {error&&<p role="alert">{error}</p>}

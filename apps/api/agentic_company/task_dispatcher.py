@@ -39,11 +39,11 @@ LOG = logging.getLogger("agentic_company.task_dispatcher")
 SETTLED_DISPATCH_RUNS = ("completed", "blocked", "failed", "invalid", "cancelled")
 
 
-def active_dispatches(wid, mid):
+def active_dispatches(wid, mid, *, task_ids=False):
     intent = aliased(TaskDispatchRow)
     link = aliased(MissionTaskConsultationRow)
     run = aliased(CollaborationRunRow)
-    return (select(func.count()).select_from(intent)
+    return (select(intent.task_id if task_ids else func.count()).select_from(intent)
             .outerjoin(link, (link.id == intent.consultation_id) &
                        (link.workspace_id == intent.workspace_id) &
                        (link.mission_id == intent.mission_id) & (link.task_id == intent.task_id))

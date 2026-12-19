@@ -261,7 +261,10 @@ export type RunInspection = {id:string;state:string;turn_state:string;blocked_re
 export type WorkbenchTarget = {capability:'terminal.inspect'|'browser.screenshot';artifact_id:string;source_sha256:string;image_id:string};
 export type WorkbenchJob = {id:string;state:string;run_id?:string;capability?:WorkbenchTarget['capability'];manifest_sha256?:string;source_sha256?:string;receipt_sha256?:string|null;receipt?:{error_code:string|null;artifact:{name:string;sha256:string;size_bytes:number}|null}|null;model_tool_invocation:false};
 export type WorkbenchJobList = {run_id:string;items:WorkbenchJob[];truncated:boolean;eligible_grants:{id:string;version:number;target:WorkbenchTarget;remaining_calls:number}[];blocker:string|null};
-export type RunHistoryAttempt = {id:string;version:number;state:string;created_at:string;resume_from_run_id:string|null;resume_checkpoint_sha256:string|null;configuration_sha256:string;price_revision_id:string|null;capacity_revision_id:string|null;input_tokens_used:number|null;output_tokens_used:number|null;model_calls:ModelCallEvidence[];reservation:RunInspection["reservation"];historical_only:true;replay_available:false;reproduction_available:false};
+export type RunHistoryAttempt = {recording?:{
+  input_sha256:string|null;output_sha256:string|null;release_pin_sha256:string|null;
+  reproduction_blockers:string[];fork_available:false;
+};id:string;version:number;state:string;created_at:string;resume_from_run_id:string|null;resume_checkpoint_sha256:string|null;configuration_sha256:string;price_revision_id:string|null;capacity_revision_id:string|null;input_tokens_used:number|null;output_tokens_used:number|null;model_calls:ModelCallEvidence[];reservation:RunInspection["reservation"];historical_only:true;replay_available:false;reproduction_available:false};
 export type RunHistory = {schema_version:1;current_run_id:string;attempts:RunHistoryAttempt[];historical_only:true;replay_available:false;reproduction_available:false};
 export type RunHistoryEventPage = {run_id:string;items:{cursor:number;run_id:string;run_version:number;state:string;reason:string|null;occurred_at:string}[];next_cursor:number|null;history_complete:boolean;historical_only:true};
 export type RunStateEvent = {id:number;run_version:number;state:string;reason:string;created_at:string};
@@ -477,7 +480,7 @@ export type Mission = {
     steps: string[];
     acceptance_criteria: string[];
     open_questions: string[];
-    tasks?: {key:string;title:string;deliverable:string;required_capabilities:string[];depends_on:string[]}[];
+    tasks?: {key:string;title:string;deliverable:string;required_capabilities:string[];depends_on:string[];exclusive_outputs?:string[]}[];
   } | null;
 };
 
@@ -915,6 +918,7 @@ export type MissionDocument = {id:string;workspace_id:string;mission_id:string;t
   artifact_id:string|null;created_by_current_user:boolean;producer_kind:'native_agent_response';visibility:'workspace'|'private';
   revision:number;title:string;filename:string;media_type:'text/markdown'|'text/plain';content_sha256:string;size_bytes:number;
   review_version:number;availability:'available'|'unavailable';unavailable_reason:string|null;source_manifest_sha256:string|null;
+  rework?:{output_id:string;revision:number;content_sha256:string;review_version:number;reviewer:string;unresolved_criteria:string[]}|null;
   latest_review:{review_version:number;decision:DocumentDecision;feedback:string;created_at:string}|null;created_at:string};
 export type DocumentPage = {items:MissionDocument[];next_cursor:string|null;partial:boolean};
 export type DocumentSource = {turn_id:string;response_sha256:string;size_bytes:number;created_at:string;preview:string;task_delivery?:boolean;task_version?:number;task_attempt?:number};

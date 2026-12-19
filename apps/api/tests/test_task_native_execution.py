@@ -50,11 +50,28 @@ def native_task(tmp_path, master_key, monkeypatch, request):
                 ])
             with factory.begin() as session:
                 session.get(MissionRow, mid).proposal_json = plan.model_dump_json()
+        if scenario == "output-claims":
+            plan = PlanDraft(summary="Serialize competing deliverable revisions.",
+                steps=["Draft, review and check the report"], acceptance_criteria=["Only one writer per output"],
+                tasks=[PlanTask(key=key, title="Prepare " + key, deliverable="Produce the approved report.",
+                                exclusive_outputs=resources)
+                       for key, resources in [("native-execution", ["summary", "report"]),
+                                              ("second-leaf", ["report", "appendix"]),
+                                              ("third-leaf", ["figures"])]] + [
+                    PlanTask(key="final-report", title="Synthesize two reviewed results",
+                             deliverable="Use the reviewed report and figures.",
+                             depends_on=["native-execution", "third-leaf"],
+                             dependency_evidence=[PlanDependencyEvidence(prerequisite_key=key,
+                                                  kind="reviewed_document")
+                                                  for key in ("native-execution", "third-leaf")])
+                ])
+            with factory.begin() as session:
+                session.get(MissionRow, mid).proposal_json = plan.model_dump_json()
         approve(client, tasks)
         specialist = agent(client, org, "Task specialist")
         delegated = scenario is True
         lead = agent(client, org, "Lead") if delegated else specialist
-        if typed:
+        if typed or scenario == "output-claims":
             materialized = client.post(tasks + "/from-plan", json={"confirm": True})
             assert materialized.status_code == 201, materialized.text
             task = next(item for item in materialized.json() if item["task_key"] == "native-execution")

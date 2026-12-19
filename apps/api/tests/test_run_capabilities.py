@@ -348,6 +348,10 @@ def test_resume_preserves_tool_receipt_and_historical_parent(bundle, monkeypatch
     lineage = bundle["client"].get(path + "/history")
     assert lineage.status_code == 200, lineage.text
     assert parent in lineage.text and child in lineage.text
+    latest, previous = lineage.json()["attempts"]
+    assert latest["id"] == child and previous["id"] == parent
+    assert previous["recording"]["output_sha256"] is None
+    assert not latest["reproduction_available"] and not previous["reproduction_available"]
 
 
 def test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant(bundle):
@@ -424,6 +428,11 @@ def test_resume_denies_revoked_or_indeterminate_parent(bundle, failure):
         assert root.state == ("unknown" if failure == "unknown" else "paused")
         assert session.query(ModelRunRow).filter_by(resume_from_run_id=parent).count() == 0
         assert session.query(ToolInvocationRow).filter_by(run_id=parent).count() == 1
+    history = bundle["client"].get(bundle["path"] + "/run/history")
+    assert history.status_code == 200 and not history.json()["reproduction_available"]
+    recording = history.json()["attempts"][0]["recording"]
+    reason = "provider_outcome_uncertain" if failure == "unknown" else "authority_unavailable"
+    assert reason in recording["reproduction_blockers"] and not recording["fork_available"]
     assert len(sent) == 2 and dispatch(bundle, parent, interrupted).state == "not_claimed"
 
 

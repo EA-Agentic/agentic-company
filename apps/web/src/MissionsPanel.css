@@ -117,3 +117,20 @@
   .agentic-company-ui .mission-detail-list .mission-card-top { align-items: start; }
   .agentic-company-ui .mission-detail-list .mission-evidence { padding: 16px; }
 }
+.mission-ownership {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ux-space-2) var(--ux-space-4);
+  padding-block: var(--ux-space-3);
+  border-bottom: 1px solid var(--ux-line);
+  font-size: var(--ux-type-meta);
+  color: var(--ux-muted);
+}
+.mission-ownership > *, .mission-blocker, .mission-detail-list .mission-proposal li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mission-ownership strong, .mission-ownership a { color: var(--ux-text); }
+.mission-ownership a { text-underline-offset: .2em; }
+.mission-blocker code { white-space: normal; }

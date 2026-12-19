@@ -171,8 +171,9 @@ export default function ManualTasks({workspaceId, taskId, navigate, showList=tru
   if (!access) return <p role="status">{!taskId && !showList ? 'Checking workspace access…' : 'Confirm workspace access to load this task.'}</p>;
   return <section className="manual-tasks" aria-label="Standalone tasks">
     {taskId ? <a className="manual-task-back" href={back} onClick={event=>{if(event.button===0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey){event.preventDefault();dismiss();}}}>← Back to work</a> : <>
-    <ActionForm noValidate className="manual-task-form manual-task-create" permission="edit" onSubmit={event => {event.preventDefault(); void submit();}}>
+    <ActionForm noValidate className="manual-task-form manual-task-create creation-form" permission="edit" onSubmit={event => {event.preventDefault(); void submit();}}>
        <ActionReadiness workspaceId={workspaceId} action="save_task" title="Manual task readiness"/>
+      <small>Task title and expected result are required. Owner, priority and due date are optional.</small>
       {validationSummary}
       <label className="manual-task-main-field">Task title <input id={fieldId + '-title'} aria-invalid={!!titleError}
         aria-describedby={titleError ? fieldId + '-title-error' : undefined} dir="auto" required minLength={3} maxLength={400} value={title} disabled={attempted} placeholder="What needs to be done?"

@@ -9,7 +9,15 @@ import hashlib
 import re
 
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import func, select
+
+from agentic_company.chat_tool_grant import require_active_chat_grant
+from agentic_company.conversation_turns import view as turn_view
+from agentic_company.model_runs import ModelRunError
+from agentic_company.native_work_policy import checked_native_work_policy
+from agentic_company.run_capabilities import validate_pinned_capabilities
+from agentic_company.config_run_pins import inspect_admission_pin
+from agentic_company.context_manifest import admitted_context_manifest
 
 from agentic_company.db import ConversationTurnRow, ModelBudgetReservationRow, ModelRunRow
 from agentic_company.model_budgets import reservation_amounts
@@ -89,7 +97,49 @@ def authorized_lineage(session, conversation, turn, current, actor):
                    **({"project_id": project.project_id} if project else {})}
 
 
-def attempt_view(session, run):
+def _recording(session, run, turn, actor, calls):
+    """Only hashes of currently authorized inputs and the exact attached output.
+
+    A historical parent no longer owns the Turn. Never attach a successor's
+    context or response to it, even if they have matching configuration.
+    """
+    blockers = ["new_authorization_required"]
+    current = turn.run_id == run.id
+    context = admitted_context_manifest(session, run.workspace_id, turn, run, actor) if current else {}
+    try:
+        policy = checked_native_work_policy(run, require_current=True)
+        if policy:
+            validate_pinned_capabilities(session, run, policy.manifest, lock=False)
+        elif run.tool_grant_id:
+            require_active_chat_grant(session, run.workspace_id, run.agent_id, run.tool_grant_id)
+    except (ModelRunError, ProjectScopeError):
+        context = {}
+        blockers.append("authority_unavailable")
+    if context.get("state") != "current":
+        blockers.append("inputs_unavailable")
+    if run.state == "unknown" or any(call.state in ("started", "unknown") for call in calls):
+        blockers.append("provider_outcome_uncertain")
+    try:
+        pin = inspect_admission_pin(session, run)
+    except HTTPException as error:
+        if error.status_code != 409:
+            raise
+        pin = None
+    if not pin:
+        blockers.append("release_pin_unavailable")
+    completed = (current and run.state == "completed" and turn.state == "completed" and
+                 "authority_unavailable" not in blockers and
+                 turn_view(turn, session=session, actor=actor)["response_available"])
+    return {
+        "input_sha256": run.context_sha256 if context.get("state") == "current" else None,
+        "output_sha256": hashlib.sha256(turn.response_text.encode()).hexdigest()
+        if completed and turn.response_text is not None else None,
+        "release_pin_sha256": pin["sha256"] if pin else None,
+        "reproduction_blockers": blockers, "fork_available": False,
+    }
+
+
+def attempt_view(session, run, turn, actor):
     reservation = session.scalar(select(ModelBudgetReservationRow).where(
         ModelBudgetReservationRow.workspace_id == run.workspace_id,
         ModelBudgetReservationRow.run_id == run.id))
@@ -105,6 +155,7 @@ def attempt_view(session, run):
         "price_revision_id": run.price_revision_id, "capacity_revision_id": run.capacity_revision_id,
         "input_tokens_used": run.input_tokens_used, "output_tokens_used": run.output_tokens_used,
         "model_calls": call_evidence(run, calls),
+        "recording": _recording(session, run, turn, actor, calls),
         "reservation": None if reservation is None else {
             "state": reservation.state, **reservation_amounts(reservation),
             "source": closure_source(close) if close else "administrator_declared_price",
@@ -113,15 +164,29 @@ def attempt_view(session, run):
     }
 
 
+def check_cursor(session, run, after):
+    if after and (after > 2**63 - 1 or session.scalar(select(ModelRunStateEventRow.id).where(
+            ModelRunStateEventRow.workspace_id == run.workspace_id,
+            ModelRunStateEventRow.run_id == run.id,
+            ModelRunStateEventRow.id == after)) is None):
+        raise HTTPException(409, "Run event cursor changed; reload history")
+
+
 def attempt_events(session, run, scope, after, limit):
+    check_cursor(session, run, after)
     rows = list(session.scalars(select(ModelRunStateEventRow).where(
         ModelRunStateEventRow.workspace_id == run.workspace_id,
         ModelRunStateEventRow.run_id == run.id,
         ModelRunStateEventRow.id > after).order_by(ModelRunStateEventRow.id).limit(limit + 1)))
-    first = session.scalar(select(ModelRunStateEventRow).where(
-        ModelRunStateEventRow.workspace_id == run.workspace_id,
-        ModelRunStateEventRow.run_id == run.id).order_by(ModelRunStateEventRow.id).limit(1))
+    events = ModelRunStateEventRow
+    count, highest = session.execute(select(func.count(events.id), func.max(events.run_version)).where(
+        events.workspace_id == run.workspace_id, events.run_id == run.id)).one()
+    first = session.scalar(select(events).where(events.workspace_id == run.workspace_id,
+        events.run_id == run.id).order_by(events.id).limit(1))
+    # Versions are positive and unique within a Run. A gap must never be
+    # presented as a complete replay, even when the first event survived.
+    complete = bool(first and first.run_version == 1 and first.state == "queued"
+                    and count == highest == run.version)
     return {"run_id": run.id, "items": model_state_events(run.workspace_id, run.id, scope, rows[:limit]),
             "next_cursor": rows[limit - 1].id if len(rows) > limit else None,
-            "history_complete": bool(first and first.run_version == 1 and first.state == "queued"),
-            "historical_only": True}
+            "history_complete": complete, "historical_only": True}

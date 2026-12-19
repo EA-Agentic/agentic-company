@@ -83,6 +83,7 @@ def test_dispatch_and_delivery_follow_exact_source_inventory(native_task, damage
     assert changed.status_code == 201, changed.text
     pin = {"expected_contract_sha256": changed.json()["contract_sha256"]}
     assert api.post(contracts + "/2/coverage", json={**pin, "items": first["coverage"]}).status_code == 200
+    pin["expected_coverage_sha256"] = first["coverage_sha256"]
     assert api.post(contracts + "/2/approve", json=pin).status_code == 200
     path = task_url + "/native-run"
     _, admission = start_task(api, db, wid, path, api.get(task_url).json())
@@ -273,6 +274,7 @@ def test_concurrent_contract_change_and_stale_admission_cannot_expand_active_sco
     pin = {"expected_contract_sha256": saved["contract_sha256"]}
     assert api.get(task_url).json() == before
     assert api.post(contracts + "/2/coverage", json={**pin, "items": first["coverage"]}).status_code == 200
+    pin["expected_coverage_sha256"] = first["coverage_sha256"]
     assert api.post(contracts + "/2/approve", json=pin).status_code == 200
     assert api.post(path, json=stale_confirmation).status_code == 409
     updated = api.get(task_url).json()
@@ -293,6 +295,7 @@ def test_concurrent_contract_change_and_stale_admission_cannot_expand_active_sco
     assert (
         api.post(contracts + "/3/coverage", json={**final_pin, "items": first["coverage"]}).status_code == 200
     )
+    final_pin["expected_coverage_sha256"] = first["coverage_sha256"]
     assert api.post(contracts + "/3/approve", json=final_pin).status_code == 409
     assert api.get(task_url).json() == active
     snapshots = api.get(contracts).json()["items"]
@@ -301,3 +304,38 @@ def test_concurrent_contract_change_and_stale_admission_cannot_expand_active_sco
     outcome = dispatch_reserved_chat_run(worker, SecuritySettings(), wid, run["run_id"],
                                          send=lambda *args, **kwargs: answer(model))
     assert outcome.state == "completed"
+
+
+@pytest.mark.parametrize("native_task", ["native-wave"], indirect=True)
+def test_amendment_review_pins_exact_task_mapping(native_task):
+    from uuid import uuid4
+
+    api, _, _, _, task_url, task, _, _ = native_task
+    contracts = task_url.rsplit("/tasks/", 1)[0] + "/contracts"
+    first = api.get(contracts).json()["items"][0]
+    draft = api.post(contracts, json={
+        "request_id": str(uuid4()), "expected_revision": 1, "parent_revision": 1,
+        "source_plan_sha256": first["source_plan_sha256"],
+        "change_summary": "Limit the proposed change to one task.",
+        "contract": {**first["contract"], "constraints": ["Keep the delivery offline."]},
+    })
+    assert draft.status_code == 201, draft.text
+    pin = {"expected_contract_sha256": draft.json()["contract_sha256"]}
+    narrow = [{**item, "task_ids": [task["id"]]} for item in first["coverage"]]
+    endpoint = contracts + "/2/coverage"
+    saved = api.post(endpoint, json={**pin, "items": narrow})
+    assert saved.status_code == 200, saved.text
+    reviewed = saved.json()["coverage_sha256"]
+    assert api.get(contracts).json()["items"][1]["coverage_sha256"] == reviewed
+    changed = api.post(endpoint, json={**pin, "items": first["coverage"]})
+    assert changed.status_code == 200, changed.text
+    current = changed.json()["coverage_sha256"]
+    assert current != reviewed
+    for stale in (pin, {**pin, "expected_coverage_sha256": reviewed}):
+        result = api.post(contracts + "/2/approve", json=stale)
+        assert result.status_code == 409 and "coverage changed" in result.json()["detail"], result.text
+        assert api.get(task_url).json()["contract_revision"] == 1
+        assert [row["state"] for row in api.get(contracts).json()["items"]] == ["approved", "draft"]
+    approved = api.post(contracts + "/2/approve", json={**pin, "expected_coverage_sha256": current})
+    assert approved.status_code == 200, approved.text
+    assert api.get(task_url).json()["contract_revision"] == 2

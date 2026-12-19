@@ -554,7 +554,7 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
                                           contract, payload.items)
             row.coverage_json = _canonical(coverage).decode("utf-8")
             return {"revision": row.revision, "contract_sha256": row.contract_sha256,
-                    "coverage": coverage, "state": "draft"}
+                    "coverage": coverage, "coverage_sha256": _hash(row.coverage_json.encode()), "state": "draft"}
 
     @app.post(base + "/{revision}/request-changes")
     def request_contract_changes(workspace_id: str, mission_id: str, revision: int,
@@ -620,7 +620,12 @@ def register_mission_contract_routes(app: FastAPI, factory: sessionmaker) -> Non
                 raise HTTPException(403, "A separate reviewer must approve the Mission contract")
             if row.source_plan_sha256 != plan_sha or row.contract_sha256 != expected or not row.coverage_json:
                 raise HTTPException(409, "Contract, coverage or approved plan changed")
-            if "expected_coverage_sha256" in payload and payload["expected_coverage_sha256"] != _hash(row.coverage_json.encode()):
+            # Editing a draft mapping does not change the contract digest. Bind
+            # amendments and independent reviews to both under the same lock.
+            # Only initial single-operator setup supports a contract-only pin.
+            if (request.app.state.security.enabled or row.parent_revision is not None
+                    or "expected_coverage_sha256" in payload) and (
+                    payload.get("expected_coverage_sha256") != _hash(row.coverage_json.encode())):
                 raise HTTPException(409, "Task coverage changed; review the current mapping")
             contract = _contract(row)
             try:
