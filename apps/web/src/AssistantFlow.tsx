@@ -269,6 +269,10 @@ export function AssistantActions({workspaceId,turnId,archived,refreshKey,onWorkP
         return ()=>{current=false;window.clearInterval(timer);};
     },[workspaceId,turnId,revision,queued,refreshKey,onWorkPlan]);
 
+    useEffect(()=>{
+        if (error && needsReview.current) refreshButton.current?.focus();
+    },[error]);
+
     async function apply(item:AssistantAction, projectId?:string) {
         if (writing.current || needsReview.current || archived || (item.target_id && item.kind!=='create_repair_mission')) return;
         writing.current=true;
@@ -292,7 +296,6 @@ export function AssistantActions({workspaceId,turnId,archived,refreshKey,onWorkP
                 setError(cause.status===409
                     ? 'This proposal could not be applied. Refresh actions and review the current proposal.'
                     : 'This action is unavailable. Refresh actions to check access.');
-                requestAnimationFrame(()=>refreshButton.current?.focus());
             } else {
                 setError(cause instanceof Error ? cause.message : 'Could not apply this action.');
             }
