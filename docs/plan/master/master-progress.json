@@ -34,7 +34,7 @@
       "progress_authority": "../program.json + ../backlog.json + ../progress.json + ../program-progress.json",
       "activation_record": null,
       "blockers": [],
-      "notes": "GATE-01 verification is in progress. See FINAL_COMPLETION_REPORT.md for the integrated source review and the original ledgers for acceptance. No phase transition."
+      "notes": "M1 passed on the reviewed integration tree. M2 remains active. See FINAL_COMPLETION_REPORT.md for the integrated source review and the original ledgers for acceptance. No phase transition."
     },
     {
       "id": "MASTER-P01",

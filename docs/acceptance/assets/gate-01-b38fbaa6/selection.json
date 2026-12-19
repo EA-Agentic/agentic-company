@@ -1,0 +1,1424 @@
+[
+  {
+    "schema_version": 1,
+    "id": "gate-01-b38fbaa6-web",
+    "gate": "web",
+    "status": "PASS",
+    "evidence_class": "unit_fixture",
+    "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+    "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50462468235"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "web",
+      "roles": [
+        "not_applicable"
+      ]
+    },
+    "selected_checks": [
+      "unit-suite",
+      "production-build"
+    ],
+    "checks": [
+      {
+        "id": "unit-suite",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/web/package.json"
+        ]
+      },
+      {
+        "id": "production-build",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/web/package.json"
+        ]
+      }
+    ],
+    "executed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50462468235",
+    "command": "cd apps/web && npm test && npm run build"
+  },
+  {
+    "schema_version": 1,
+    "id": "gate-01-b38fbaa6-plan",
+    "gate": "plan",
+    "status": "PASS",
+    "evidence_class": "unit_fixture",
+    "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+    "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50462468235"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "plan",
+      "roles": [
+        "not_applicable"
+      ]
+    },
+    "selected_checks": [
+      "test_all_skipped_or_unexecuted_pass_does_not_complete",
+      "test_created_proposed_file_is_valid_after_task_has_started",
+      "test_done_needs_commit_pr_or_local_reason_and_every_gate",
+      "test_done_requires_completed_predecessors_and_traceable_evidence",
+      "test_duplicate_ids_and_invalid_enums_contracts_gates_are_rejected",
+      "test_duplicate_json_object_keys_fail_instead_of_overwriting_progress",
+      "test_latest_gate_evidence_controls_completion_and_commit_must_match",
+      "test_missing_dependency_and_cycles_are_diagnosed",
+      "test_proposed_new_and_existing_paths_are_distinct_and_safe",
+      "test_ready_selection_honors_dependencies_and_both_active_and_batch_locks",
+      "test_render_is_deterministic_complete_and_does_not_edit_json",
+      "test_required_arrays_and_locks_reject_malformed_values_without_crashing",
+      "test_show_limits_prompt_to_selected_card_and_supports_json",
+      "test_source_index_option_works_before_or_after_validate",
+      "test_source_index_supplements_real_files_but_does_not_hide_bad_paths",
+      "test_unknown_progress_task_and_status_are_rejected",
+      "test_valid_card_and_unrecorded_tasks_are_not_done",
+      "test_a_failed_independent_review_cannot_be_hidden_by_passing_fixture_checks",
+      "test_actual_case_outcomes_control_counts_and_overall_status",
+      "test_applicable_source_can_bind_explicit_changes_between_real_checkouts",
+      "test_browser_evidence_binds_the_exact_screenshot_and_context",
+      "test_browser_requires_artifact_coverage_and_matching_environment",
+      "test_duplicate_receipt_ids_cannot_hide_a_contradictory_observation",
+      "test_exact_commit_and_pr_merge_tree_identity_are_not_interchangeable",
+      "test_human_review_is_distinct_and_references_the_capture_actually_reviewed",
+      "test_live_model_cannot_be_replaced_by_fixture_or_connectivity_metadata",
+      "test_malformed_nested_evidence_and_non_json_counts_fail_without_crashing",
+      "test_missing_selected_case_and_duplicate_case_status_are_rejected",
+      "test_mixed_partial_and_blocked_receipts_remain_truthful_but_not_done",
+      "test_partial_mirror_uses_verified_files_without_a_fictional_checkout",
+      "test_published_schema_and_example_receipts_match_runtime_contract",
+      "test_real_service_gates_require_the_real_service_and_role_context",
+      "test_shared_artifact_reference_cannot_claim_two_capture_identities",
+      "test_unit_or_source_evidence_cannot_be_promoted_to_other_gate_classes",
+      "test_unsafe_public_references_are_rejected_without_opening_them"
+    ],
+    "checks": [
+      {
+        "id": "test_all_skipped_or_unexecuted_pass_does_not_complete",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_created_proposed_file_is_valid_after_task_has_started",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_done_needs_commit_pr_or_local_reason_and_every_gate",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_done_requires_completed_predecessors_and_traceable_evidence",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_duplicate_ids_and_invalid_enums_contracts_gates_are_rejected",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_duplicate_json_object_keys_fail_instead_of_overwriting_progress",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_latest_gate_evidence_controls_completion_and_commit_must_match",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_missing_dependency_and_cycles_are_diagnosed",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_proposed_new_and_existing_paths_are_distinct_and_safe",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_ready_selection_honors_dependencies_and_both_active_and_batch_locks",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_render_is_deterministic_complete_and_does_not_edit_json",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_required_arrays_and_locks_reject_malformed_values_without_crashing",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_show_limits_prompt_to_selected_card_and_supports_json",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_source_index_option_works_before_or_after_validate",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_source_index_supplements_real_files_but_does_not_hide_bad_paths",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_unknown_progress_task_and_status_are_rejected",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_valid_card_and_unrecorded_tasks_are_not_done",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_a_failed_independent_review_cannot_be_hidden_by_passing_fixture_checks",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_actual_case_outcomes_control_counts_and_overall_status",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_applicable_source_can_bind_explicit_changes_between_real_checkouts",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_browser_evidence_binds_the_exact_screenshot_and_context",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_browser_requires_artifact_coverage_and_matching_environment",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_duplicate_receipt_ids_cannot_hide_a_contradictory_observation",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_exact_commit_and_pr_merge_tree_identity_are_not_interchangeable",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_human_review_is_distinct_and_references_the_capture_actually_reviewed",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_live_model_cannot_be_replaced_by_fixture_or_connectivity_metadata",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_malformed_nested_evidence_and_non_json_counts_fail_without_crashing",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_missing_selected_case_and_duplicate_case_status_are_rejected",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_mixed_partial_and_blocked_receipts_remain_truthful_but_not_done",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_partial_mirror_uses_verified_files_without_a_fictional_checkout",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_published_schema_and_example_receipts_match_runtime_contract",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_real_service_gates_require_the_real_service_and_role_context",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_shared_artifact_reference_cannot_claim_two_capture_identities",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_unit_or_source_evidence_cannot_be_promoted_to_other_gate_classes",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      },
+      {
+        "id": "test_unsafe_public_references_are_rejected_without_opening_them",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/tests/test_implementation_plan.py"
+        ]
+      }
+    ],
+    "executed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50462468235",
+    "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q scripts/tests/test_implementation_plan.py"
+  },
+  {
+    "schema_version": 1,
+    "id": "gate-01-b38fbaa6-readiness",
+    "gate": "api-unit",
+    "status": "PASS",
+    "evidence_class": "unit_fixture",
+    "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+    "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50462468235"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "readiness",
+      "roles": [
+        "not_applicable"
+      ]
+    },
+    "selected_checks": [
+      "test_manual_task_is_ready_without_model_and_archiving_blocks_actual_save",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query0]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query1]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query2]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query3]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query4]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query5]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query6]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query7]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query8]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query9]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query10]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query11]",
+      "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query12]",
+      "test_role_denial_is_not_a_configuration_disclosure",
+      "test_private_conversation_and_workspace_boundaries",
+      "test_editor_can_read_own_ready_action_without_administrator_details",
+      "test_foreign_agent_mission_turn_and_grant_are_not_readiness_targets",
+      "test_assistant_setup_does_not_create_a_request_and_uses_saved_agent",
+      "test_model_setup_reasons_are_safe_and_distinct[capacity-CAPACITY_NOT_CONFIGURED]",
+      "test_model_setup_reasons_are_safe_and_distinct[price-PRICE_NOT_CONFIGURED]",
+      "test_model_setup_reasons_are_safe_and_distinct[budget-BUDGET_NOT_CONFIGURED]",
+      "test_model_setup_reasons_are_safe_and_distinct[exhausted-BUDGET_EXCEEDED]",
+      "test_saved_turn_unknown_and_unresolved_history_never_looks_ready",
+      "test_project_membership_is_rechecked_for_query_scope_and_real_start",
+      "test_assistant_background_project_does_not_become_execution_scope",
+      "test_readiness_never_authorizes_a_stale_start[model]",
+      "test_readiness_never_authorizes_a_stale_start[price]",
+      "test_readiness_never_authorizes_a_stale_start[grant]",
+      "test_reads_never_write_rows_reserve_or_invoke_execution",
+      "test_mission_selection_eligibility_and_existing_quote_stay_authoritative",
+      "test_mission_project_access_and_unknown_model_outcome_are_not_replanned",
+      "test_task_families_dependencies_and_consultation_unknown_are_truthful",
+      "test_task_families_do_not_inherit_other_families_admission_rules",
+      "test_active_prompt_skill_failures_are_detected_before_chat_and_plan[integrity]",
+      "test_active_prompt_skill_failures_are_detected_before_chat_and_plan[capacity]",
+      "test_document_review_remains_explicitly_unsupported",
+      "test_unrecognized_internal_failure_never_becomes_ready_or_raw_text"
+    ],
+    "checks": [
+      {
+        "id": "test_manual_task_is_ready_without_model_and_archiving_blocks_actual_save",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query0]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query1]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query2]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query3]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query4]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query5]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query6]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query7]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query8]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query9]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query10]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query11]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_scope_is_finite_and_does_not_reflect_invalid_inputs[query12]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_role_denial_is_not_a_configuration_disclosure",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_private_conversation_and_workspace_boundaries",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_editor_can_read_own_ready_action_without_administrator_details",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_foreign_agent_mission_turn_and_grant_are_not_readiness_targets",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_assistant_setup_does_not_create_a_request_and_uses_saved_agent",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_model_setup_reasons_are_safe_and_distinct[capacity-CAPACITY_NOT_CONFIGURED]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_model_setup_reasons_are_safe_and_distinct[price-PRICE_NOT_CONFIGURED]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_model_setup_reasons_are_safe_and_distinct[budget-BUDGET_NOT_CONFIGURED]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_model_setup_reasons_are_safe_and_distinct[exhausted-BUDGET_EXCEEDED]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_saved_turn_unknown_and_unresolved_history_never_looks_ready",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_project_membership_is_rechecked_for_query_scope_and_real_start",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_assistant_background_project_does_not_become_execution_scope",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_readiness_never_authorizes_a_stale_start[model]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_readiness_never_authorizes_a_stale_start[price]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_readiness_never_authorizes_a_stale_start[grant]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_reads_never_write_rows_reserve_or_invoke_execution",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_mission_selection_eligibility_and_existing_quote_stay_authoritative",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_mission_project_access_and_unknown_model_outcome_are_not_replanned",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_task_families_dependencies_and_consultation_unknown_are_truthful",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_task_families_do_not_inherit_other_families_admission_rules",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_active_prompt_skill_failures_are_detected_before_chat_and_plan[integrity]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_active_prompt_skill_failures_are_detected_before_chat_and_plan[capacity]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_document_review_remains_explicitly_unsupported",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      },
+      {
+        "id": "test_unrecognized_internal_failure_never_becomes_ready_or_raw_text",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_action_readiness.py"
+        ]
+      }
+    ],
+    "executed": 38,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50462468235",
+    "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q apps/api/tests/test_action_readiness.py"
+  },
+  {
+    "schema_version": 1,
+    "id": "gate-01-b38fbaa6-scope",
+    "gate": "api-scope",
+    "status": "PASS",
+    "evidence_class": "unit_fixture",
+    "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+    "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50462468235"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "scope",
+      "roles": [
+        "not_applicable"
+      ]
+    },
+    "selected_checks": [
+      "test_overview_counts_only_visible_resources_and_rechecks_revoke",
+      "test_overview_project_preview_keeps_many_to_many_links_in_workspace",
+      "test_site_map_reports_active_registry_links_and_recorded_owners"
+    ],
+    "checks": [
+      {
+        "id": "test_overview_counts_only_visible_resources_and_rechecks_revoke",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_workspace_overview.py"
+        ]
+      },
+      {
+        "id": "test_overview_project_preview_keeps_many_to_many_links_in_workspace",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_workspace_overview.py"
+        ]
+      },
+      {
+        "id": "test_site_map_reports_active_registry_links_and_recorded_owners",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/api/tests/test_workspace_overview.py"
+        ]
+      }
+    ],
+    "executed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50462468235",
+    "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q apps/api/tests/test_workspace_overview.py"
+  },
+  {
+    "schema_version": 1,
+    "id": "gate-01-b38fbaa6-entry-1024",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+    "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50462468235"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workshop-blocked",
+      "roles": [
+        "local operator"
+      ]
+    },
+    "selected_checks": [
+      "test_gate01_entry[False-1024-768-dark]"
+    ],
+    "checks": [
+      {
+        "id": "test_gate01_entry[False-1024-768-dark]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "docs/acceptance/assets/manual-task-recovery/test_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50462468235",
+    "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q docs/acceptance/assets/manual-task-recovery/test_browser.py",
+    "browser": {
+      "fixture_id": "workshop-blocked",
+      "role": "local operator",
+      "route": "/workspaces/ccac8780-7045-4735-b4c3-762b198d9bc4/assistant/0501e730-c724-5c89-a497-4ef06855ce14",
+      "entry_route": "/workspaces/ccac8780-7045-4735-b4c3-762b198d9bc4/overview",
+      "theme": "dark",
+      "mode": "seeded",
+      "viewport": {
+        "width": 1024,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "entry-1024",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/gate-01-b38fbaa6/entry-1024.png",
+        "sha256": "d28d6ac7f20af6ac0c36c2de17fe1d241f312b97d56bf931727fb65e061802fb",
+        "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+        "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+        "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "source_binding_sha256": "5174a967fd3e93a155256361f36f25cbf2ed071c14884f8b6f8b5c7ba39f2eed",
+        "check_ids": [
+          "test_gate01_entry[False-1024-768-dark]"
+        ],
+        "browser": {
+          "fixture_id": "workshop-blocked",
+          "role": "local operator",
+          "route": "/workspaces/ccac8780-7045-4735-b4c3-762b198d9bc4/assistant/0501e730-c724-5c89-a497-4ef06855ce14",
+          "entry_route": "/workspaces/ccac8780-7045-4735-b4c3-762b198d9bc4/overview",
+          "theme": "dark",
+          "mode": "seeded",
+          "viewport": {
+            "width": 1024,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "gate-01-b38fbaa6-entry-1366",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+    "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50462468235"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workshop-ready",
+      "roles": [
+        "local operator"
+      ]
+    },
+    "selected_checks": [
+      "test_gate01_entry[True-1366-768-dark]"
+    ],
+    "checks": [
+      {
+        "id": "test_gate01_entry[True-1366-768-dark]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "docs/acceptance/assets/manual-task-recovery/test_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50462468235",
+    "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q docs/acceptance/assets/manual-task-recovery/test_browser.py",
+    "browser": {
+      "fixture_id": "workshop-ready",
+      "role": "local operator",
+      "route": "/workspaces/500cd5b8-e9fc-427f-b528-83baa837f6a1/assistant/240d8936-d093-5474-b441-59e042096ca7",
+      "entry_route": "/workspaces/500cd5b8-e9fc-427f-b528-83baa837f6a1/overview",
+      "theme": "dark",
+      "mode": "seeded",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "entry-1366",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/gate-01-b38fbaa6/entry-1366.png",
+        "sha256": "475fb23c0f77fba604172db49aa106bd895753a72ed5ff025adddc5279f66d84",
+        "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+        "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+        "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "source_binding_sha256": "5174a967fd3e93a155256361f36f25cbf2ed071c14884f8b6f8b5c7ba39f2eed",
+        "check_ids": [
+          "test_gate01_entry[True-1366-768-dark]"
+        ],
+        "browser": {
+          "fixture_id": "workshop-ready",
+          "role": "local operator",
+          "route": "/workspaces/500cd5b8-e9fc-427f-b528-83baa837f6a1/assistant/240d8936-d093-5474-b441-59e042096ca7",
+          "entry_route": "/workspaces/500cd5b8-e9fc-427f-b528-83baa837f6a1/overview",
+          "theme": "dark",
+          "mode": "seeded",
+          "viewport": {
+            "width": 1366,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "gate-01-b38fbaa6-entry-320",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+    "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50462468235"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workshop-ready",
+      "roles": [
+        "local operator"
+      ]
+    },
+    "selected_checks": [
+      "test_gate01_entry[True-320-740-light]"
+    ],
+    "checks": [
+      {
+        "id": "test_gate01_entry[True-320-740-light]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "docs/acceptance/assets/manual-task-recovery/test_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50462468235",
+    "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q docs/acceptance/assets/manual-task-recovery/test_browser.py",
+    "browser": {
+      "fixture_id": "workshop-ready",
+      "role": "local operator",
+      "route": "/workspaces/24f447bc-6324-49a7-8995-194b87999f22/assistant/f0911dc3-be12-5926-9e4c-a70772096b4f",
+      "entry_route": "/workspaces/24f447bc-6324-49a7-8995-194b87999f22/overview",
+      "theme": "light",
+      "mode": "seeded",
+      "viewport": {
+        "width": 320,
+        "height": 740,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "entry-320",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/gate-01-b38fbaa6/entry-320.png",
+        "sha256": "df1b40c3953468ea524a9c4b9eb26f271b937e778ab843b594fe2838cf860b4a",
+        "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+        "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+        "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "source_binding_sha256": "5174a967fd3e93a155256361f36f25cbf2ed071c14884f8b6f8b5c7ba39f2eed",
+        "check_ids": [
+          "test_gate01_entry[True-320-740-light]"
+        ],
+        "browser": {
+          "fixture_id": "workshop-ready",
+          "role": "local operator",
+          "route": "/workspaces/24f447bc-6324-49a7-8995-194b87999f22/assistant/f0911dc3-be12-5926-9e4c-a70772096b4f",
+          "entry_route": "/workspaces/24f447bc-6324-49a7-8995-194b87999f22/overview",
+          "theme": "light",
+          "mode": "seeded",
+          "viewport": {
+            "width": 320,
+            "height": 740,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "gate-01-b38fbaa6-entry-390",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+    "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50462468235"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workshop-blocked",
+      "roles": [
+        "local operator"
+      ]
+    },
+    "selected_checks": [
+      "test_gate01_entry[False-390-844-light]"
+    ],
+    "checks": [
+      {
+        "id": "test_gate01_entry[False-390-844-light]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "docs/acceptance/assets/manual-task-recovery/test_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50462468235",
+    "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q docs/acceptance/assets/manual-task-recovery/test_browser.py",
+    "browser": {
+      "fixture_id": "workshop-blocked",
+      "role": "local operator",
+      "route": "/workspaces/7bb365b3-ac81-4fee-b9ef-40408e718284/assistant/4ddf8e10-7299-56af-b3c5-8042b0bf936c",
+      "entry_route": "/workspaces/7bb365b3-ac81-4fee-b9ef-40408e718284/overview",
+      "theme": "light",
+      "mode": "seeded",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "entry-390",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/gate-01-b38fbaa6/entry-390.png",
+        "sha256": "0eb5d9ee1b0d3d35c0b1b1e01f990a926846ac32fa726de4845040e7f2aa0411",
+        "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+        "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+        "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "source_binding_sha256": "5174a967fd3e93a155256361f36f25cbf2ed071c14884f8b6f8b5c7ba39f2eed",
+        "check_ids": [
+          "test_gate01_entry[False-390-844-light]"
+        ],
+        "browser": {
+          "fixture_id": "workshop-blocked",
+          "role": "local operator",
+          "route": "/workspaces/7bb365b3-ac81-4fee-b9ef-40408e718284/assistant/4ddf8e10-7299-56af-b3c5-8042b0bf936c",
+          "entry_route": "/workspaces/7bb365b3-ac81-4fee-b9ef-40408e718284/overview",
+          "theme": "light",
+          "mode": "seeded",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "gate-01-b38fbaa6-dependency-1366",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+    "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50462468235"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workshop",
+      "roles": [
+        "local operator"
+      ]
+    },
+    "selected_checks": [
+      "test_keyless_workshop_unlocks_only_after_report[1366-768-dark]"
+    ],
+    "checks": [
+      {
+        "id": "test_keyless_workshop_unlocks_only_after_report[1366-768-dark]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "docs/acceptance/assets/manual-task-recovery/test_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50462468235",
+    "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q docs/acceptance/assets/manual-task-recovery/test_browser.py",
+    "browser": {
+      "fixture_id": "workshop",
+      "role": "local operator",
+      "route": "/workspaces/f40f3ebf-a1ab-47b4-8ea5-20b95709bc41/tasks/91e1246f-d12e-4c60-92fb-a459ef35424b",
+      "entry_route": "/workspaces/f40f3ebf-a1ab-47b4-8ea5-20b95709bc41/tasks",
+      "theme": "dark",
+      "mode": "seeded",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "dependency-1366",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/gate-01-b38fbaa6/dependency-1366.png",
+        "sha256": "c342081ecba32a6e42f8fffe793e67a927a01cc386939cdfddafd01e78f60964",
+        "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+        "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+        "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "source_binding_sha256": "5174a967fd3e93a155256361f36f25cbf2ed071c14884f8b6f8b5c7ba39f2eed",
+        "check_ids": [
+          "test_keyless_workshop_unlocks_only_after_report[1366-768-dark]"
+        ],
+        "browser": {
+          "fixture_id": "workshop",
+          "role": "local operator",
+          "route": "/workspaces/f40f3ebf-a1ab-47b4-8ea5-20b95709bc41/tasks/91e1246f-d12e-4c60-92fb-a459ef35424b",
+          "entry_route": "/workspaces/f40f3ebf-a1ab-47b4-8ea5-20b95709bc41/tasks",
+          "theme": "dark",
+          "mode": "seeded",
+          "viewport": {
+            "width": 1366,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "gate-01-b38fbaa6-dependency-320",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+    "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50462468235"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workshop",
+      "roles": [
+        "local operator"
+      ]
+    },
+    "selected_checks": [
+      "test_keyless_workshop_unlocks_only_after_report[320-740-dark]"
+    ],
+    "checks": [
+      {
+        "id": "test_keyless_workshop_unlocks_only_after_report[320-740-dark]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "docs/acceptance/assets/manual-task-recovery/test_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50462468235",
+    "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q docs/acceptance/assets/manual-task-recovery/test_browser.py",
+    "browser": {
+      "fixture_id": "workshop",
+      "role": "local operator",
+      "route": "/workspaces/cdf32343-dc44-45a9-bbec-562a33aab9b7/tasks/b29f72c8-571b-4604-bb23-4e75f0159bfe",
+      "entry_route": "/workspaces/cdf32343-dc44-45a9-bbec-562a33aab9b7/tasks",
+      "theme": "dark",
+      "mode": "seeded",
+      "viewport": {
+        "width": 320,
+        "height": 740,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "dependency-320",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/gate-01-b38fbaa6/dependency-320.png",
+        "sha256": "d95ebae183e8804e5a2851838acca13867a2dfbd5c5bb93ac405c84beaed580c",
+        "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+        "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+        "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "source_binding_sha256": "5174a967fd3e93a155256361f36f25cbf2ed071c14884f8b6f8b5c7ba39f2eed",
+        "check_ids": [
+          "test_keyless_workshop_unlocks_only_after_report[320-740-dark]"
+        ],
+        "browser": {
+          "fixture_id": "workshop",
+          "role": "local operator",
+          "route": "/workspaces/cdf32343-dc44-45a9-bbec-562a33aab9b7/tasks/b29f72c8-571b-4604-bb23-4e75f0159bfe",
+          "entry_route": "/workspaces/cdf32343-dc44-45a9-bbec-562a33aab9b7/tasks",
+          "theme": "dark",
+          "mode": "seeded",
+          "viewport": {
+            "width": 320,
+            "height": 740,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "gate-01-b38fbaa6-dependency-390",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+    "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+    "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50462468235"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workshop",
+      "roles": [
+        "local operator"
+      ]
+    },
+    "selected_checks": [
+      "test_keyless_workshop_unlocks_only_after_report[390-844-light]"
+    ],
+    "checks": [
+      {
+        "id": "test_keyless_workshop_unlocks_only_after_report[390-844-light]",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "docs/acceptance/assets/manual-task-recovery/test_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50462468235",
+    "command": "PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q docs/acceptance/assets/manual-task-recovery/test_browser.py",
+    "browser": {
+      "fixture_id": "workshop",
+      "role": "local operator",
+      "route": "/workspaces/d824c66a-9438-4aa6-afe1-c27ba36d08b7/tasks/72194d5c-8712-4656-a7de-d99a83fe6ed0",
+      "entry_route": "/workspaces/d824c66a-9438-4aa6-afe1-c27ba36d08b7/tasks",
+      "theme": "light",
+      "mode": "seeded",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "dependency-390",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/gate-01-b38fbaa6/dependency-390.png",
+        "sha256": "b2d26c3ff9673e29354a7604577528ddf88689591eddd8a234a3c235b79d45b9",
+        "commit": "b38fbaa61a81521514334e1e633f0d4b7b1aff35",
+        "source_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "tested_commit": "c6dd39b9df7c63566e4afa327d91a9e6639c6d66",
+        "tested_tree": "dabdffc9c3cb5c94737199eb79f0c265f9290171",
+        "source_binding_sha256": "5174a967fd3e93a155256361f36f25cbf2ed071c14884f8b6f8b5c7ba39f2eed",
+        "check_ids": [
+          "test_keyless_workshop_unlocks_only_after_report[390-844-light]"
+        ],
+        "browser": {
+          "fixture_id": "workshop",
+          "role": "local operator",
+          "route": "/workspaces/d824c66a-9438-4aa6-afe1-c27ba36d08b7/tasks/72194d5c-8712-4656-a7de-d99a83fe6ed0",
+          "entry_route": "/workspaces/d824c66a-9438-4aa6-afe1-c27ba36d08b7/tasks",
+          "theme": "light",
+          "mode": "seeded",
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  }
+]
