@@ -1,0 +1,320 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "light",
+    "offsets": [
+      0,
+      100,
+      100,
+      100,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "intercepted": [
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 4,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 5,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "proposal_id": "proposal-1",
+        "expected_proposal_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "confirm": true
+      },
+      {
+        "decision": "accepted",
+        "note": "Please cite the source for each result.",
+        "execution_id": "exec-2",
+        "expected_control_version": 9,
+        "expected_evidence_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "forwarded_writes": 0
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "theme": "dark",
+    "offsets": [
+      0,
+      100,
+      100,
+      100,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "intercepted": [
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 4,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 5,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "proposal_id": "proposal-1",
+        "expected_proposal_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "confirm": true
+      },
+      {
+        "decision": "accepted",
+        "note": "Please cite the source for each result.",
+        "execution_id": "exec-2",
+        "expected_control_version": 9,
+        "expected_evidence_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "forwarded_writes": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "offsets": [
+      0,
+      100,
+      100,
+      100,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "intercepted": [
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 4,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 5,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "proposal_id": "proposal-1",
+        "expected_proposal_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "confirm": true
+      },
+      {
+        "decision": "accepted",
+        "note": "Please cite the source for each result.",
+        "execution_id": "exec-2",
+        "expected_control_version": 9,
+        "expected_evidence_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "forwarded_writes": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "offsets": [
+      0,
+      100,
+      100,
+      100,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "intercepted": [
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 4,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 5,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "proposal_id": "proposal-1",
+        "expected_proposal_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "confirm": true
+      },
+      {
+        "decision": "accepted",
+        "note": "Please cite the source for each result.",
+        "execution_id": "exec-2",
+        "expected_control_version": 9,
+        "expected_evidence_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "forwarded_writes": 0
+  },
+  {
+    "width": 320,
+    "height": 740,
+    "theme": "light",
+    "offsets": [
+      0,
+      100,
+      100,
+      100,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "intercepted": [
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 4,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 5,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "proposal_id": "proposal-1",
+        "expected_proposal_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "confirm": true
+      },
+      {
+        "decision": "accepted",
+        "note": "Please cite the source for each result.",
+        "execution_id": "exec-2",
+        "expected_control_version": 9,
+        "expected_evidence_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "forwarded_writes": 0
+  },
+  {
+    "width": 320,
+    "height": 740,
+    "theme": "dark",
+    "offsets": [
+      0,
+      100,
+      100,
+      100,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "intercepted": [
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 3,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 4,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "expected_version": 5,
+        "decision": "changes_required",
+        "note": "Please cite the source for each result."
+      },
+      {
+        "proposal_id": "proposal-1",
+        "expected_proposal_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "confirm": true
+      },
+      {
+        "decision": "accepted",
+        "note": "Please cite the source for each result.",
+        "execution_id": "exec-2",
+        "expected_control_version": 9,
+        "expected_evidence_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "forwarded_writes": 0
+  }
+]

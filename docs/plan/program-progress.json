@@ -3734,10 +3734,10 @@
       "notes": "Implemented mandatory requirement, decision and criterion coverage validation against exact same-Mission Tasks from the current approved plan, with stable check IDs and fail-closed missing coverage. Codex plan/API evidence remains pending.\nVerified exact check and Task coverage refusal in both database engines. Contradictions and cycle admission remain open. See docs/acceptance/source-lock-reflow-20261207.md (PR #141).\nCycle rejection is atomic on both databases. The first approval binds a Task despite mutually exclusive mandatory counts without clarification (#145). See docs/acceptance/compact-thread-20261207.md (PR #144).\nSupported explicit cardinality predicates passed independently. Integrated approval and atomic rejection remain blocked by #150. Arbitrary semantic contradictions remain outside the bounded detector. See docs/acceptance/task-continuation-20261207.md (PR #151).\nExplicit count conflicts and cycle rejection pass on both engines. Exclusive PDF-only and CSV-only requirements still approve and bind the Task on both engines, so broader contradiction acceptance remains open. See docs/acceptance/assets/continuation-rerun-20261213/results.json.\nA-04 accepted on the bounded deterministic format and count grammar plus explicit independent reviewer clarification/change workflow for other identified conflicts (#145). Invalid coverage, stale review, cyclic graph and unresolved conflict preserve the exact prior state and Task pins. The PostgreSQL, migration, browser and narrower gate measurements are documented in docs/acceptance/assets/contract-clarification/README.md."
     },
     "A-05": {
-      "status": "in_progress",
-      "branch": "codex/mission-execution-cap",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/185",
-      "commit": "8ba6cbae8b26c72bffea19d036f8c3b2d89a429e",
+      "status": "done",
+      "branch": "feat/m2-ux13-through-rework-20261219",
+      "pr": "https://github.com/EA-Agentic/company/pull/257",
+      "commit": "f8df078a25adb20bbeb402938414e50f88729360",
       "local_reason": null,
       "evidence": [
         {
@@ -4228,9 +4228,791 @@
             "role_context": "restricted_database_roles",
             "schema_revision": "0146_native_document_proofs"
           }
+        },
+        {
+          "schema_version": 1,
+          "id": "a-05-f8df078a-api-unit",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-unit",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_mission_contract_clarification.py::test_clarify_and_replace_a_conflicting_contract",
+            "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[USD]",
+            "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[codex_credit]",
+            "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[USD]",
+            "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[codex_credit]",
+            "apps/api/tests/test_mission_contract_approval.py::test_approved_contract_binds_exact_current_task"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_mission_contract_clarification.py::test_clarify_and_replace_a_conflicting_contract",
+              "source_paths": [
+                "apps/api/tests/test_mission_contract_clarification.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[USD]",
+              "source_paths": [
+                "apps/api/tests/test_contract_execution_cap.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[codex_credit]",
+              "source_paths": [
+                "apps/api/tests/test_contract_execution_cap.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[USD]",
+              "source_paths": [
+                "apps/api/tests/test_contract_execution_cap.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[codex_credit]",
+              "source_paths": [
+                "apps/api/tests/test_contract_execution_cap.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_mission_contract_approval.py::test_approved_contract_binds_exact_current_task",
+              "source_paths": [
+                "apps/api/tests/test_mission_contract_approval.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api python -m pytest -q apps/api/tests/test_contract_execution_cap.py apps/api/tests/test_mission_contract_approval.py apps/api/tests/test_mission_contract_clarification.py",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/tests.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "a-05-f8df078a-api-scope",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-scope",
+            "roles": [
+              "workspace_actor"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_contract_drift.py::test_withdrawn_contract_input_blocks_admitted_task_dispatch[declared-input]",
+            "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-none]",
+            "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-skill-deactivated]",
+            "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-knowledge-replaced]",
+            "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-send]",
+            "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-delivery]",
+            "apps/api/tests/test_contract_drift.py::test_quote_for_a_document_reference_reports_its_worker_boundary",
+            "apps/api/tests/test_contract_drift.py::test_concurrent_contract_change_and_stale_admission_cannot_expand_active_scope",
+            "apps/api/tests/test_contract_drift.py::test_amendment_review_pins_exact_task_mapping[native-wave]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-none-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-before-send-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-project-bound-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-origin-removed-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[private-none-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-before-send-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-while-paused-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-after-send-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[knowledge-none-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[knowledge-decision-integrity-declared-input]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_withdrawn_contract_input_blocks_admitted_task_dispatch[declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-none]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-skill-deactivated]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-knowledge-replaced]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-send]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-delivery]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_quote_for_a_document_reference_reports_its_worker_boundary",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_concurrent_contract_change_and_stale_admission_cannot_expand_active_scope",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_amendment_review_pins_exact_task_mapping[native-wave]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-none-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-before-send-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-project-bound-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-origin-removed-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[private-none-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-before-send-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-while-paused-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-after-send-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[knowledge-none-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[knowledge-decision-integrity-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api python -m pytest -q apps/api/tests/test_contract_drift.py apps/api/tests/test_native_document_input.py",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/tests.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "a-05-f8df078a-postgres",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "postgres",
+            "roles": [
+              "restricted_database_roles"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_contract_drift.py::test_withdrawn_contract_input_blocks_admitted_task_dispatch[declared-input]",
+            "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-none]",
+            "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-skill-deactivated]",
+            "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-knowledge-replaced]",
+            "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-send]",
+            "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-delivery]",
+            "apps/api/tests/test_contract_drift.py::test_quote_for_a_document_reference_reports_its_worker_boundary",
+            "apps/api/tests/test_contract_drift.py::test_restricted_source_predicate_only_reveals_exact_run_eligibility",
+            "apps/api/tests/test_contract_drift.py::test_concurrent_contract_change_and_stale_admission_cannot_expand_active_scope",
+            "apps/api/tests/test_contract_drift.py::test_amendment_review_pins_exact_task_mapping[native-wave]",
+            "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[USD]",
+            "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[codex_credit]",
+            "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[USD]",
+            "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[codex_credit]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[digest]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[revision]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[foreign]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[replaced]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[repository]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[decision]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[backing-revoked]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[inactive-skill]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[invalid-manifest]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[private-oidc]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[archived-mission]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[replace-race]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[replace-race-repeat]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[approval-first]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[replacement-first]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[source-revoke-race]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[artifact-revoke-race]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[skill-deactivate-race]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[evaluate-race]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[reindex-race]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[apply-race]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[revert-race]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[publication-race]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[source-revoke-mutation_first]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[artifact-revoke-mutation_first]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[skill-deactivate-mutation_first]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[publication-mutation_first]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[apply-mutation_first]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[revert-mutation_first]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_source_revocation_serializes_with_native_admission[race-declared-input]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_source_revocation_serializes_with_native_admission[revoke-first-declared-input]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_revoked_contract_input_prevents_native_quote_without_spending[declared-input]",
+            "apps/api/tests/test_contract_source_acceptance.py::test_shared_contract_excludes_project_document_after_project_binding",
+            "apps/api/tests/test_contract_source_acceptance.py::test_archived_sources_remain_revocable_only_by_authorized_members",
+            "apps/api/tests/test_contract_source_acceptance.py::test_other_workspace_progresses_while_source_workspace_is_locked",
+            "apps/api/tests/test_mission_contract_clarification.py::test_clarify_and_replace_a_conflicting_contract"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_withdrawn_contract_input_blocks_admitted_task_dispatch[declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-none]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-skill-deactivated]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-knowledge-replaced]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-send]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_dispatch_and_delivery_follow_exact_source_inventory[declared-input-after-delivery]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_quote_for_a_document_reference_reports_its_worker_boundary",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_restricted_source_predicate_only_reveals_exact_run_eligibility",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_concurrent_contract_change_and_stale_admission_cannot_expand_active_scope",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_drift.py::test_amendment_review_pins_exact_task_mapping[native-wave]",
+              "source_paths": [
+                "apps/api/tests/test_contract_drift.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[USD]",
+              "source_paths": [
+                "apps/api/tests/test_contract_execution_cap.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_execution_cap.py::test_policy_is_typed_and_never_grants_tools[codex_credit]",
+              "source_paths": [
+                "apps/api/tests/test_contract_execution_cap.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[USD]",
+              "source_paths": [
+                "apps/api/tests/test_contract_execution_cap.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_execution_cap.py::test_change_budget_limit_requires_new_exact_approved_revision[codex_credit]",
+              "source_paths": [
+                "apps/api/tests/test_contract_execution_cap.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[digest]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[revision]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[foreign]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[replaced]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[repository]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[decision]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[backing-revoked]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[inactive-skill]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[invalid-manifest]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[private-oidc]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[archived-mission]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[replace-race]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[replace-race-repeat]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[approval-first]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[replacement-first]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[source-revoke-race]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[artifact-revoke-race]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[skill-deactivate-race]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[evaluate-race]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[reindex-race]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[apply-race]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[revert-race]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[publication-race]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[source-revoke-mutation_first]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[artifact-revoke-mutation_first]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[skill-deactivate-mutation_first]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[publication-mutation_first]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[apply-mutation_first]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_invalid_successor_preserves_approved_contract_and_task[revert-mutation_first]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_source_revocation_serializes_with_native_admission[race-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_source_revocation_serializes_with_native_admission[revoke-first-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_revoked_contract_input_prevents_native_quote_without_spending[declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_shared_contract_excludes_project_document_after_project_binding",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_archived_sources_remain_revocable_only_by_authorized_members",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_contract_source_acceptance.py::test_other_workspace_progresses_while_source_workspace_is_locked",
+              "source_paths": [
+                "apps/api/tests/test_contract_source_acceptance.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_mission_contract_clarification.py::test_clarify_and_replace_a_conflicting_contract",
+              "source_paths": [
+                "apps/api/tests/test_mission_contract_clarification.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 50,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api:scripts:apps/api/tests python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py results.xml apps/api/tests/test_contract_drift.py apps/api/tests/test_contract_execution_cap.py apps/api/tests/test_contract_source_acceptance.py apps/api/tests/test_mission_contract_clarification.py",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/tests.json",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "disposable-loopback-postgres-17-12",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0148_native_dependency_inputs",
+            "configuration_sha256": "243072da3d13ca803110eeabbf48b00fb6413ae294e9083751b5fbde8ecca9af"
+          }
         }
       ],
-      "notes": "Implemented append-only contract change revisions with exact parent-approved revision and source-plan digest. Mission Task materialization and advisory dispatch now persist the approved contract revision/digest; task start, assignment, consultation, review, dependency mutation and dispatch revalidate the pin. Pending undispatched Tasks can be rebound only before any attempt/work evidence; started or dispatched work requires a new approved plan. Codex stale/concurrency/API/PostgreSQL evidence remains pending. PRs #169 and #177 add live source checks and document-origin proofs at native Task quote, dispatch, continuation and publication. See docs/acceptance/assets/contract-drift and docs/acceptance/assets/native-document-inputs for exact SQLite and restricted PostgreSQL runs, including competing amendments and revoked sources. General document provenance classes and the full contract change acceptance gates remain open. PR #185 binds an optional per-native-Task reservation cap to each revised contract and enforces the existing tool-free policy. See native-reservation-policy/integrated.json for both currency lifecycles, restricted roles, scoped review and actual browser checks. These gates concern the native Task profile. Other Mission execution profiles and more complex document sources are outside this result."
+      "notes": "Authenticated approvals and amendments pin coverage as well as contract. Scope expansion and stale source or grant fail under current authority. Initial single-operator Local compatibility remains. See docs/acceptance/m2-delivery.md."
     },
     "A-08": {
       "status": "done",
@@ -4768,19 +5550,671 @@
       "notes": "Partial: criterion evidence requires approved check identity, mapped Task coverage and current contract generation; current trusted functional QA and viewer access are rechecked, and replay/revision bindings tightened. Full lifecycle and revocation evidence pending. PR #197 establishes current requirement-to-criterion-to-Task traceability. Independent reviewed output and an exact operator-pinned functional test revision can establish a pass. An unavailable or withdrawn receipt, report, static check or local self-review cannot establish verified completion."
     },
     "A-10": {
-      "status": "in_progress",
-      "branch": "feat/m2-evidence-integrity",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/55",
-      "commit": "bc8f537e3ec460c2f04a47e67e0785cfeda6719b",
+      "status": "done",
+      "branch": "feat/m2-ux13-through-rework-20261219",
+      "pr": "https://github.com/EA-Agentic/company/pull/257",
+      "commit": "f8df078a25adb20bbeb402938414e50f88729360",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Partial: exact document review evidence now rechecks latest content hash, revision and independent reviewer, plus current contract and criterion mapping. Existing immutable history preserved; full independent rework and cross-surface review acceptance pending."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "a-10-f8df078a-api-unit",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-unit",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_optional_checks_cannot_implicitly_verify_mandatory_work",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[False-declared-input]",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[True-declared-input]",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_workspace_view_does_not_disclose_another_actors_private_evidence",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_completed_run_report_belongs_to_one_task[native-wave]",
+            "apps/api/tests/test_criterion_evidence_boundary.py::test_mandatory_functional_check_requires_the_reviewed_contract_test_revision"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_reviewed_document_revisions.py::test_new_document_revision_preserves_reviewed_bytes",
+              "source_paths": [
+                "apps/api/tests/test_reviewed_document_revisions.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_optional_checks_cannot_implicitly_verify_mandatory_work",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[False-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_reviewed_evidence_requires_a_current_independent_receipt[True-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_workspace_view_does_not_disclose_another_actors_private_evidence",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_completed_run_report_belongs_to_one_task[native-wave]",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_criterion_evidence_boundary.py::test_mandatory_functional_check_requires_the_reviewed_contract_test_revision",
+              "source_paths": [
+                "apps/api/tests/test_criterion_evidence_boundary.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api python -m pytest -q apps/api/tests/test_criterion_evidence_boundary.py apps/api/tests/test_reviewed_document_revisions.py",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/tests.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "a-10-f8df078a-api-scope",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-scope",
+            "roles": [
+              "workspace_actor"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_reviewed_document_source_lifecycle.py::test_exact_document_replay_conflict_and_source_withdrawal[declared-input]",
+            "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_reviewed_document_source_lifecycle.py::test_exact_document_replay_conflict_and_source_withdrawal[declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_reviewed_document_source_lifecycle.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_document_review_races.py::test_review_races_bind_exact_revision_and_actor",
+              "source_paths": [
+                "apps/api/tests/test_document_review_races.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api python -m pytest -q apps/api/tests/test_document_review_races.py apps/api/tests/test_reviewed_document_source_lifecycle.py",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/tests.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "a-10-f8df078a-review-1366-dark",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "review-1366-dark",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "review-1366-dark"
+          ],
+          "checks": [
+            {
+              "id": "review-1366-dark",
+              "source_paths": [
+                "scripts/smoke_mission_delivery_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_mission_delivery_browser.py --dist apps/web/dist --chrome /tmp/chromium --output /tmp/m2browser/mission",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/review-1366-dark.png",
+          "browser": {
+            "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+            "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+            "fixture_id": "review-1366-dark",
+            "role": "local-operator",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "review-1366-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/review-1366-dark.png",
+              "sha256": "370be01a054e0409d724bfff5ae5ea3165b8c0bf90ee1f8b5adbb210bfb4a344",
+              "source_binding_sha256": "8e371c83a8fb11240990d865655dfa671a13ae9660533bd5a895b3799a325d3f",
+              "check_ids": [
+                "review-1366-dark"
+              ],
+              "browser": {
+                "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+                "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+                "fixture_id": "review-1366-dark",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-10-f8df078a-review-1366-light",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "review-1366-light",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "review-1366-light"
+          ],
+          "checks": [
+            {
+              "id": "review-1366-light",
+              "source_paths": [
+                "scripts/smoke_mission_delivery_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_mission_delivery_browser.py --dist apps/web/dist --chrome /tmp/chromium --output /tmp/m2browser/mission",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/review-1366-light.png",
+          "browser": {
+            "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+            "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+            "fixture_id": "review-1366-light",
+            "role": "local-operator",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "review-1366-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/review-1366-light.png",
+              "sha256": "ca4659b503d19dd6952200c0cd1fdcc3685e052b719aed68f85ff4122be25216",
+              "source_binding_sha256": "8e371c83a8fb11240990d865655dfa671a13ae9660533bd5a895b3799a325d3f",
+              "check_ids": [
+                "review-1366-light"
+              ],
+              "browser": {
+                "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+                "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+                "fixture_id": "review-1366-light",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-10-f8df078a-review-390-dark",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "review-390-dark",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "review-390-dark"
+          ],
+          "checks": [
+            {
+              "id": "review-390-dark",
+              "source_paths": [
+                "scripts/smoke_mission_delivery_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_mission_delivery_browser.py --dist apps/web/dist --chrome /tmp/chromium --output /tmp/m2browser/mission",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/review-390-dark.png",
+          "browser": {
+            "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+            "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+            "fixture_id": "review-390-dark",
+            "role": "local-operator",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "review-390-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/review-390-dark.png",
+              "sha256": "2b8cd16ea33166759eaaf42b4d3c477402fc8027ca6fdc2eb8f4dc8d8fd87240",
+              "source_binding_sha256": "8e371c83a8fb11240990d865655dfa671a13ae9660533bd5a895b3799a325d3f",
+              "check_ids": [
+                "review-390-dark"
+              ],
+              "browser": {
+                "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+                "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+                "fixture_id": "review-390-dark",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-10-f8df078a-review-390-light",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "review-390-light",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "review-390-light"
+          ],
+          "checks": [
+            {
+              "id": "review-390-light",
+              "source_paths": [
+                "scripts/smoke_mission_delivery_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_mission_delivery_browser.py --dist apps/web/dist --chrome /tmp/chromium --output /tmp/m2browser/mission",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/review-390-light.png",
+          "browser": {
+            "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+            "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+            "fixture_id": "review-390-light",
+            "role": "local-operator",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "review-390-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/review-390-light.png",
+              "sha256": "1531b9675d583a0baed262c5d2244362d2cd8253e24902d0fd67fde99c0c4576",
+              "source_binding_sha256": "8e371c83a8fb11240990d865655dfa671a13ae9660533bd5a895b3799a325d3f",
+              "check_ids": [
+                "review-390-light"
+              ],
+              "browser": {
+                "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+                "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+                "fixture_id": "review-390-light",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-10-f8df078a-review-320-dark",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "review-320-dark",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "review-320-dark"
+          ],
+          "checks": [
+            {
+              "id": "review-320-dark",
+              "source_paths": [
+                "scripts/smoke_mission_delivery_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_mission_delivery_browser.py --dist apps/web/dist --chrome /tmp/chromium --output /tmp/m2browser/mission",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/review-320-dark.png",
+          "browser": {
+            "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+            "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+            "fixture_id": "review-320-dark",
+            "role": "local-operator",
+            "viewport": {
+              "width": 320,
+              "height": 740,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "review-320-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/review-320-dark.png",
+              "sha256": "8060a7559b4a478681271c5aab9d01a9c16f362fae56f1023a58023c8e4a2a86",
+              "source_binding_sha256": "8e371c83a8fb11240990d865655dfa671a13ae9660533bd5a895b3799a325d3f",
+              "check_ids": [
+                "review-320-dark"
+              ],
+              "browser": {
+                "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+                "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+                "fixture_id": "review-320-dark",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 320,
+                  "height": 740,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-10-f8df078a-review-320-light",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "review-320-light",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "review-320-light"
+          ],
+          "checks": [
+            {
+              "id": "review-320-light",
+              "source_paths": [
+                "scripts/smoke_mission_delivery_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_mission_delivery_browser.py --dist apps/web/dist --chrome /tmp/chromium --output /tmp/m2browser/mission",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/review-320-light.png",
+          "browser": {
+            "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+            "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+            "fixture_id": "review-320-light",
+            "role": "local-operator",
+            "viewport": {
+              "width": 320,
+              "height": 740,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "review-320-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/review-320-light.png",
+              "sha256": "504d5a79d91b6cbec48f50d1f2942c5da85330f910cc5f212e37c2c389a95068",
+              "source_binding_sha256": "8e371c83a8fb11240990d865655dfa671a13ae9660533bd5a895b3799a325d3f",
+              "check_ids": [
+                "review-320-light"
+              ],
+              "browser": {
+                "route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions/00000000-0000-4000-8000-000000005103",
+                "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/missions",
+                "fixture_id": "review-320-light",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 320,
+                  "height": 740,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        }
+      ],
+      "notes": "Independent review binds explicit unresolved criteria to the exact candidate. A later revision starts without an inherited decision. Human and advisory evidence remain distinct. See docs/acceptance/m2-delivery.md."
     },
     "A-06": {
-      "status": "in_progress",
-      "branch": "codex/task-context-handoff",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/193",
-      "commit": "8655f638a721b1aa1d8962c2c2929795752bc124",
+      "status": "done",
+      "branch": "feat/m2-ux13-through-rework-20261219",
+      "pr": "https://github.com/EA-Agentic/company/pull/257",
+      "commit": "f8df078a25adb20bbeb402938414e50f88729360",
       "local_reason": null,
       "evidence": [
         {
@@ -4895,27 +6329,1360 @@
           "not_run": 0,
           "artifact": "docs/acceptance/assets/native-leaf-packet/results.json",
           "reason": "OIDC downgraded editor cannot send, withdrawn sources block dispatch and suppress publication under the same attempt."
+        },
+        {
+          "schema_version": 1,
+          "id": "a-06-f8df078a-api-unit",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-unit",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-False-declared-input]",
+            "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[True-False-declared-input]",
+            "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-True-declared-input]",
+            "apps/api/tests/test_task_packet_handoff.py::test_replacement_worker_cannot_send_after_editor_revocation",
+            "apps/api/tests/test_task_packet_handoff.py::test_reviewed_dependency_packet_rechecks_producer[False-typed_evidence]",
+            "apps/api/tests/test_task_packet_handoff.py::test_reviewed_dependency_packet_rechecks_producer[True-typed_evidence]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-none-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-before-send-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-project-bound-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-origin-removed-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[private-none-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-before-send-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-while-paused-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-after-send-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[knowledge-none-declared-input]",
+            "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[knowledge-decision-integrity-declared-input]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-False-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[True-False-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-True-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_replacement_worker_cannot_send_after_editor_revocation",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_reviewed_dependency_packet_rechecks_producer[False-typed_evidence]",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_reviewed_dependency_packet_rechecks_producer[True-typed_evidence]",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-none-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-before-send-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-project-bound-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[plain-origin-removed-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[private-none-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-before-send-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-while-paused-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[inline-after-send-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[knowledge-none-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_document_input.py::test_cross_mission_document_input_keeps_its_live_origin[knowledge-decision-integrity-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_native_document_input.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 16,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api python -m pytest -q apps/api/tests/test_native_document_input.py apps/api/tests/test_task_packet_handoff.py",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/tests.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "a-06-f8df078a-api-scope",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-scope",
+            "roles": [
+              "workspace_actor"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-False-declared-input]",
+            "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[True-False-declared-input]",
+            "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-True-declared-input]",
+            "apps/api/tests/test_task_packet_handoff.py::test_replacement_worker_cannot_send_after_editor_revocation",
+            "apps/api/tests/test_task_packet_handoff.py::test_reviewed_dependency_packet_rechecks_producer[False-typed_evidence]",
+            "apps/api/tests/test_task_packet_handoff.py::test_reviewed_dependency_packet_rechecks_producer[True-typed_evidence]",
+            "apps/api/tests/test_native_scope_matrix.py::test_workspace_routes_enforce_registered_denials_for_every_member_role",
+            "apps/api/tests/test_native_scope_matrix.py::test_native_run_surfaces_reauthorize_owner_project_and_reconnect_cursor",
+            "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-False-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[True-False-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_new_worker_recovers_exact_native_packet[False-True-declared-input]",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_replacement_worker_cannot_send_after_editor_revocation",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_reviewed_dependency_packet_rechecks_producer[False-typed_evidence]",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_packet_handoff.py::test_reviewed_dependency_packet_rechecks_producer[True-typed_evidence]",
+              "source_paths": [
+                "apps/api/tests/test_task_packet_handoff.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_scope_matrix.py::test_workspace_routes_enforce_registered_denials_for_every_member_role",
+              "source_paths": [
+                "apps/api/tests/test_native_scope_matrix.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_scope_matrix.py::test_native_run_surfaces_reauthorize_owner_project_and_reconnect_cursor",
+              "source_paths": [
+                "apps/api/tests/test_native_scope_matrix.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export",
+              "source_paths": [
+                "apps/api/tests/test_native_scope_matrix.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api python -m pytest -q apps/api/tests/test_native_scope_matrix.py apps/api/tests/test_task_packet_handoff.py",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/tests.json"
         }
       ],
-      "notes": "Partial: versioned bounded advisory Task context packet (0118), approved plan/contract/Project and prerequisite proof hashes, canonical handoff digest, reconstruction at inspection/recovery and revalidation at SQLite and PostgreSQL claim boundaries. Typed document/QA source attachment and broader native execution packets remain open; no acceptance. PR #193 makes the native leaf source inventory and restart boundary explicit. A separately spawned worker recovered the exact approved packet using current authority. Both database engines and the OIDC scope cases passed. Typed prerequisite ingestion beyond supported leaf and advisory profiles remains open. See docs/acceptance/assets/native-leaf-packet."
+      "notes": "A replacement worker rechecks packet, authority and pinned dependencies before dispatch. The packet retains both original and approved objectives. See docs/acceptance/m2-delivery.md."
     },
     "A-07": {
-      "status": "in_progress",
-      "branch": "feat/m2-run-04-native-decisions",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/54",
-      "commit": "7824dae3dd1c43c8944bfe55d59f83ea57a59651",
-      "local_reason": "Integration source is tracked by this Git tree; exact remote commit is recorded by the integration ref.",
-      "evidence": [],
-      "notes": "Partial: bounded advisory dispatch wave with graph-lock recheck; unknown outcomes retain slots. Reviewed native waves, resource locks, durable recovery and Codex acceptance remain open.\nPR #113: explicit Local-only atomic bounded advisory ready-wave admission under exact approved plan/contract and Task versions; existing dispatcher claims with capability routing, active ceiling, SQLite serialization, archive and Project fences, column-limited Project-link metadata. Native/typed/OIDC waves, successor scheduling, resource locks, recovery and acceptance remain open.\nSource provenance: PR #113 implemented the documented bounded advisory wave in 7824dae3dd1c43c8944bfe55d59f83ea57a59651. This identifies the partial source and preserves the historical PR #54 reference and acceptance state."
+      "status": "done",
+      "branch": "feat/m2-ux13-through-rework-20261219",
+      "pr": "https://github.com/EA-Agentic/company/pull/257",
+      "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+      "local_reason": null,
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "a-07-f8df078a-api-unit",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-unit",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+            "apps/api/tests/test_task_native_wave.py::test_exclusive_outputs_follow_unsettled_native_generations[False-output-claims]",
+            "apps/api/tests/test_task_native_wave.py::test_exclusive_outputs_follow_unsettled_native_generations[True-output-claims]",
+            "apps/api/tests/test_task_native_wave.py::test_successor_waits_for_both_reviewed_wave_inputs[output-claims]",
+            "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[none-typed_evidence]",
+            "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[before-send-typed_evidence]",
+            "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[after-send-typed_evidence]",
+            "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once[True]",
+            "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once[False]",
+            "apps/api/tests/test_task_dispatcher.py::test_opt_in_dispatch_runs_real_advisory_and_requires_review",
+            "apps/api/tests/test_task_dispatcher.py::test_missing_capability_blocks_without_started_task",
+            "apps/api/tests/test_task_dispatcher.py::test_dispatch_refuses_unapproved_stale_or_dependency_blocked_tasks",
+            "apps/api/tests/test_task_dispatcher.py::test_dispatch_missing_model_does_not_forge_review",
+            "apps/api/tests/test_task_dispatcher.py::test_dispatch_worker_rotates_ready_workspaces_and_preserves_local_fifo"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_exclusive_outputs_follow_unsettled_native_generations[False-output-claims]",
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_exclusive_outputs_follow_unsettled_native_generations[True-output-claims]",
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_successor_waits_for_both_reviewed_wave_inputs[output-claims]",
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[none-typed_evidence]",
+              "source_paths": [
+                "apps/api/tests/test_native_dependent_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[before-send-typed_evidence]",
+              "source_paths": [
+                "apps/api/tests/test_native_dependent_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[after-send-typed_evidence]",
+              "source_paths": [
+                "apps/api/tests/test_native_dependent_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once[True]",
+              "source_paths": [
+                "apps/api/tests/test_reviewed_dispatch_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once[False]",
+              "source_paths": [
+                "apps/api/tests/test_reviewed_dispatch_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_dispatcher.py::test_opt_in_dispatch_runs_real_advisory_and_requires_review",
+              "source_paths": [
+                "apps/api/tests/test_task_dispatcher.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_dispatcher.py::test_missing_capability_blocks_without_started_task",
+              "source_paths": [
+                "apps/api/tests/test_task_dispatcher.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_dispatcher.py::test_dispatch_refuses_unapproved_stale_or_dependency_blocked_tasks",
+              "source_paths": [
+                "apps/api/tests/test_task_dispatcher.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_dispatcher.py::test_dispatch_missing_model_does_not_forge_review",
+              "source_paths": [
+                "apps/api/tests/test_task_dispatcher.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_dispatcher.py::test_dispatch_worker_rotates_ready_workspaces_and_preserves_local_fifo",
+              "source_paths": [
+                "apps/api/tests/test_task_dispatcher.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api python -m pytest -q apps/api/tests/test_native_dependent_wave.py apps/api/tests/test_reviewed_dispatch_wave.py apps/api/tests/test_task_dispatcher.py apps/api/tests/test_task_native_wave.py",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/tests.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "a-07-f8df078a-postgres",
+          "gate": "postgres",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "postgres",
+            "roles": [
+              "restricted_database_roles"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+            "apps/api/tests/test_task_native_wave.py::test_exclusive_outputs_follow_unsettled_native_generations[False-output-claims]",
+            "apps/api/tests/test_task_native_wave.py::test_exclusive_outputs_follow_unsettled_native_generations[True-output-claims]",
+            "apps/api/tests/test_task_native_wave.py::test_successor_waits_for_both_reviewed_wave_inputs[output-claims]",
+            "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[none-typed_evidence]",
+            "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[before-send-typed_evidence]",
+            "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[after-send-typed_evidence]",
+            "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once[True]",
+            "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once[False]"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_oidc_wave_atomic_bound_and_revocation[native-wave]",
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_exclusive_outputs_follow_unsettled_native_generations[False-output-claims]",
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_exclusive_outputs_follow_unsettled_native_generations[True-output-claims]",
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_task_native_wave.py::test_successor_waits_for_both_reviewed_wave_inputs[output-claims]",
+              "source_paths": [
+                "apps/api/tests/test_task_native_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[none-typed_evidence]",
+              "source_paths": [
+                "apps/api/tests/test_native_dependent_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[before-send-typed_evidence]",
+              "source_paths": [
+                "apps/api/tests/test_native_dependent_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_dependent_wave.py::test_synthesis_consumes_only_current_reviewed_native_document[after-send-typed_evidence]",
+              "source_paths": [
+                "apps/api/tests/test_native_dependent_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once[True]",
+              "source_paths": [
+                "apps/api/tests/test_reviewed_dispatch_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_reviewed_dispatch_wave.py::test_advisory_wave_rechecks_scope_and_dispatches_once[False]",
+              "source_paths": [
+                "apps/api/tests/test_reviewed_dispatch_wave.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api:scripts:apps/api/tests python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py results.xml apps/api/tests/test_native_dependent_wave.py apps/api/tests/test_reviewed_dispatch_wave.py apps/api/tests/test_task_native_wave.py",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/tests.json",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "disposable-loopback-postgres-17-12",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0148_native_dependency_inputs",
+            "configuration_sha256": "243072da3d13ca803110eeabbf48b00fb6413ae294e9083751b5fbde8ecca9af"
+          }
+        }
+      ],
+      "notes": "Native and advisory admissions share the graph lock and bounded capacity. Declared logical output contention and unsettled reservations prevent conflicting admission. See docs/acceptance/m2-delivery.md."
     },
     "A-09": {
-      "status": "in_progress",
-      "branch": "feat/m2-m3-document-workflow",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/57",
-      "commit": "3b8f9d688288b9c0de700dfd3c3daf944ffcdaca",
+      "status": "done",
+      "branch": "feat/m2-ux13-through-rework-20261219",
+      "pr": "https://github.com/EA-Agentic/company/pull/257",
+      "commit": "f8df078a25adb20bbeb402938414e50f88729360",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Partial: owner- and current Project-authorized inspection of exact recorded continuation lineage, attempt cost/call data and paged state events; reject unrelated/cyclic/changed lineage. No replay, fresh fork, multi-resume or reproduction authorization; no acceptance.\nPR #57: Fix continuation history request-key binding to the current recorded attempt rather than the root. Preserve existing exact lineage, actor and Project authorization. Replay, fresh fork, multi-resume and reproduction remain open; Codex acceptance pending."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "a-09-f8df078a-api-unit",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-unit",
+            "roles": [
+              "local_operator"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_run_history.py::test_read_only_history_rejects_foreign_cursor_and_redacts_missing_context",
+            "apps/api/tests/test_run_events.py::test_state_events_commit_with_run_and_paginate_without_replay",
+            "apps/api/tests/test_run_events.py::test_run_event_migration_refuses_to_erase_history",
+            "apps/api/tests/test_run_inspection.py::test_private_run_inspection_scopes_owner_and_redacts_tool_data"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_run_history.py::test_read_only_history_rejects_foreign_cursor_and_redacts_missing_context",
+              "source_paths": [
+                "apps/api/tests/test_run_history.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_events.py::test_state_events_commit_with_run_and_paginate_without_replay",
+              "source_paths": [
+                "apps/api/tests/test_run_events.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_events.py::test_run_event_migration_refuses_to_erase_history",
+              "source_paths": [
+                "apps/api/tests/test_run_events.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_inspection.py::test_private_run_inspection_scopes_owner_and_redacts_tool_data",
+              "source_paths": [
+                "apps/api/tests/test_run_inspection.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api python -m pytest -q apps/api/tests/test_run_events.py apps/api/tests/test_run_history.py apps/api/tests/test_run_inspection.py",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/tests.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "a-09-f8df078a-api-scope",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/f8df078a25adb20bbeb402938414e50f88729360"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-scope",
+            "roles": [
+              "workspace_actor"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_run_capabilities.py::test_quote_is_ordered_finite_and_scope_checked",
+            "apps/api/tests/test_run_capabilities.py::test_worker_binds_both_results_to_the_exact_continuation_payload",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-proven-unsent]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-after-completed-read]",
+            "apps/api/tests/test_run_capabilities.py::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant",
+            "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[revoked]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[unknown]",
+            "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+            "apps/api/tests/test_native_scope_matrix.py::test_workspace_routes_enforce_registered_denials_for_every_member_role",
+            "apps/api/tests/test_native_scope_matrix.py::test_native_run_surfaces_reauthorize_owner_project_and_reconnect_cursor",
+            "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_quote_is_ordered_finite_and_scope_checked",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_worker_binds_both_results_to_the_exact_continuation_payload",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-proven-unsent]",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[both-usd-after-completed-read]",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-proven-unsent]",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-usd-after-completed-read]",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-proven-unsent]",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[text-only-usd-after-completed-read]",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-proven-unsent]",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_preserves_tool_receipt_and_historical_parent[second-codex_credit-after-completed-read]",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_parallel_bundle_runs_cannot_double_spend_the_remaining_grant",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[revoked]",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_denies_revoked_or_indeterminate_parent[unknown]",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_run_capabilities.py::test_resume_counts_a_pending_proposal_without_charging_a_read",
+              "source_paths": [
+                "apps/api/tests/test_run_capabilities.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_scope_matrix.py::test_workspace_routes_enforce_registered_denials_for_every_member_role",
+              "source_paths": [
+                "apps/api/tests/test_native_scope_matrix.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_scope_matrix.py::test_native_run_surfaces_reauthorize_owner_project_and_reconnect_cursor",
+              "source_paths": [
+                "apps/api/tests/test_native_scope_matrix.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_native_scope_matrix.py::test_shared_artifact_revocation_invalidates_current_citation_download_and_export",
+              "source_paths": [
+                "apps/api/tests/test_native_scope_matrix.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 17,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api python -m pytest -q apps/api/tests/test_native_scope_matrix.py apps/api/tests/test_run_capabilities.py",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/tests.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "a-09-f8df078a-replay-1366-light",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "same_tree",
+            "reference": "https://github.com/EA-Agentic/company/actions/runs/50475731267"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "replay-1366-light",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "replay-1366-light"
+          ],
+          "checks": [
+            {
+              "id": "replay-1366-light",
+              "source_paths": [
+                "scripts/smoke_workspace_journeys_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_workspace_journeys_browser.py --output \"$LOCAL_JOURNEY_EVIDENCE_DIR\"",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/replay-1366-light.png",
+          "browser": {
+            "route": "/workspaces/b95ff199-70ff-42ed-9a71-4ce005b00b9f/assistant/fbcb6b1d-6af9-53bb-bb4e-934e067e54fe",
+            "entry_route": "/workspaces/b95ff199-70ff-42ed-9a71-4ce005b00b9f/assistant",
+            "fixture_id": "replay-1366-light",
+            "role": "local-operator",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "replay-1366-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/replay-1366-light.png",
+              "sha256": "03ac79aa5770b1cede7f789b8524e6454e140a9eaecf8251a9e2e45f72bb7cc8",
+              "source_binding_sha256": "04b5d3362525ba35aa11f7ed242d0f002aa48dbf3a0e76160272bcd8e528dbae",
+              "check_ids": [
+                "replay-1366-light"
+              ],
+              "browser": {
+                "route": "/workspaces/b95ff199-70ff-42ed-9a71-4ce005b00b9f/assistant/fbcb6b1d-6af9-53bb-bb4e-934e067e54fe",
+                "entry_route": "/workspaces/b95ff199-70ff-42ed-9a71-4ce005b00b9f/assistant",
+                "fixture_id": "replay-1366-light",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-09-f8df078a-replay-1366-dark",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "same_tree",
+            "reference": "https://github.com/EA-Agentic/company/actions/runs/50475731267"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "replay-1366-dark",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "replay-1366-dark"
+          ],
+          "checks": [
+            {
+              "id": "replay-1366-dark",
+              "source_paths": [
+                "scripts/smoke_workspace_journeys_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_workspace_journeys_browser.py --output \"$LOCAL_JOURNEY_EVIDENCE_DIR\"",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/replay-1366-dark.png",
+          "browser": {
+            "route": "/workspaces/b95ff199-70ff-42ed-9a71-4ce005b00b9f/assistant/fbcb6b1d-6af9-53bb-bb4e-934e067e54fe",
+            "entry_route": "/workspaces/b95ff199-70ff-42ed-9a71-4ce005b00b9f/assistant",
+            "fixture_id": "replay-1366-dark",
+            "role": "local-operator",
+            "viewport": {
+              "width": 1366,
+              "height": 768,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "replay-1366-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/replay-1366-dark.png",
+              "sha256": "edb747fa7327b6bc148f49b96e02f90a37930311480213fb788ad229a1f15ef7",
+              "source_binding_sha256": "04b5d3362525ba35aa11f7ed242d0f002aa48dbf3a0e76160272bcd8e528dbae",
+              "check_ids": [
+                "replay-1366-dark"
+              ],
+              "browser": {
+                "route": "/workspaces/b95ff199-70ff-42ed-9a71-4ce005b00b9f/assistant/fbcb6b1d-6af9-53bb-bb4e-934e067e54fe",
+                "entry_route": "/workspaces/b95ff199-70ff-42ed-9a71-4ce005b00b9f/assistant",
+                "fixture_id": "replay-1366-dark",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 1366,
+                  "height": 768,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-09-f8df078a-replay-390-light",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "same_tree",
+            "reference": "https://github.com/EA-Agentic/company/actions/runs/50475731267"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "replay-390-light",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "replay-390-light"
+          ],
+          "checks": [
+            {
+              "id": "replay-390-light",
+              "source_paths": [
+                "scripts/smoke_workspace_journeys_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_workspace_journeys_browser.py --output \"$LOCAL_JOURNEY_EVIDENCE_DIR\"",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/replay-390-light.png",
+          "browser": {
+            "route": "/workspaces/1d4eab49-8dd8-4b33-9cee-1b282c9d3e9e/assistant/d225b16d-3818-53d6-b0e6-8844f2334909",
+            "entry_route": "/workspaces/1d4eab49-8dd8-4b33-9cee-1b282c9d3e9e/assistant",
+            "fixture_id": "replay-390-light",
+            "role": "local-operator",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "replay-390-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/replay-390-light.png",
+              "sha256": "e48e8ca38da6fc625a8582c3da09da95e77349adeadaf458727c7d88f84194fc",
+              "source_binding_sha256": "04b5d3362525ba35aa11f7ed242d0f002aa48dbf3a0e76160272bcd8e528dbae",
+              "check_ids": [
+                "replay-390-light"
+              ],
+              "browser": {
+                "route": "/workspaces/1d4eab49-8dd8-4b33-9cee-1b282c9d3e9e/assistant/d225b16d-3818-53d6-b0e6-8844f2334909",
+                "entry_route": "/workspaces/1d4eab49-8dd8-4b33-9cee-1b282c9d3e9e/assistant",
+                "fixture_id": "replay-390-light",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-09-f8df078a-replay-390-dark",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "same_tree",
+            "reference": "https://github.com/EA-Agentic/company/actions/runs/50475731267"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "replay-390-dark",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "replay-390-dark"
+          ],
+          "checks": [
+            {
+              "id": "replay-390-dark",
+              "source_paths": [
+                "scripts/smoke_workspace_journeys_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_workspace_journeys_browser.py --output \"$LOCAL_JOURNEY_EVIDENCE_DIR\"",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/replay-390-dark.png",
+          "browser": {
+            "route": "/workspaces/1d4eab49-8dd8-4b33-9cee-1b282c9d3e9e/assistant/d225b16d-3818-53d6-b0e6-8844f2334909",
+            "entry_route": "/workspaces/1d4eab49-8dd8-4b33-9cee-1b282c9d3e9e/assistant",
+            "fixture_id": "replay-390-dark",
+            "role": "local-operator",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "replay-390-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/replay-390-dark.png",
+              "sha256": "0e35795abaaa516bae0141e302b701488daa77b6db9889c6b3d9078b16251047",
+              "source_binding_sha256": "04b5d3362525ba35aa11f7ed242d0f002aa48dbf3a0e76160272bcd8e528dbae",
+              "check_ids": [
+                "replay-390-dark"
+              ],
+              "browser": {
+                "route": "/workspaces/1d4eab49-8dd8-4b33-9cee-1b282c9d3e9e/assistant/d225b16d-3818-53d6-b0e6-8844f2334909",
+                "entry_route": "/workspaces/1d4eab49-8dd8-4b33-9cee-1b282c9d3e9e/assistant",
+                "fixture_id": "replay-390-dark",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 390,
+                  "height": 844,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-09-f8df078a-replay-320-light",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "same_tree",
+            "reference": "https://github.com/EA-Agentic/company/actions/runs/50475731267"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "replay-320-light",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "replay-320-light"
+          ],
+          "checks": [
+            {
+              "id": "replay-320-light",
+              "source_paths": [
+                "scripts/smoke_workspace_journeys_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_workspace_journeys_browser.py --output \"$LOCAL_JOURNEY_EVIDENCE_DIR\"",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/replay-320-light.png",
+          "browser": {
+            "route": "/workspaces/22ceaba2-f231-4c33-af2a-fdbc3ba43325/assistant/3e4beec4-0348-5e6f-88c9-c20cbc59ede3",
+            "entry_route": "/workspaces/22ceaba2-f231-4c33-af2a-fdbc3ba43325/assistant",
+            "fixture_id": "replay-320-light",
+            "role": "local-operator",
+            "viewport": {
+              "width": 320,
+              "height": 740,
+              "device_scale_factor": 1
+            },
+            "theme": "light",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "replay-320-light",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/replay-320-light.png",
+              "sha256": "71d718ceba16130dcc76eda7c752ec8322670d9dca7af4099cde0dd7204fe943",
+              "source_binding_sha256": "04b5d3362525ba35aa11f7ed242d0f002aa48dbf3a0e76160272bcd8e528dbae",
+              "check_ids": [
+                "replay-320-light"
+              ],
+              "browser": {
+                "route": "/workspaces/22ceaba2-f231-4c33-af2a-fdbc3ba43325/assistant/3e4beec4-0348-5e6f-88c9-c20cbc59ede3",
+                "entry_route": "/workspaces/22ceaba2-f231-4c33-af2a-fdbc3ba43325/assistant",
+                "fixture_id": "replay-320-light",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 320,
+                  "height": 740,
+                  "device_scale_factor": 1
+                },
+                "theme": "light",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        },
+        {
+          "schema_version": 1,
+          "id": "a-09-f8df078a-replay-320-dark",
+          "gate": "browser",
+          "status": "PASS",
+          "evidence_class": "browser_fixture",
+          "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+          "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+          "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+          "source_binding": {
+            "kind": "same_tree",
+            "reference": "https://github.com/EA-Agentic/company/actions/runs/50475731267"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "replay-320-dark",
+            "roles": [
+              "local-operator"
+            ]
+          },
+          "selected_checks": [
+            "replay-320-dark"
+          ],
+          "checks": [
+            {
+              "id": "replay-320-dark",
+              "source_paths": [
+                "scripts/smoke_workspace_journeys_browser.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "python scripts/smoke_workspace_journeys_browser.py --output \"$LOCAL_JOURNEY_EVIDENCE_DIR\"",
+          "artifact": "docs/acceptance/assets/m2-f8df078a/replay-320-dark.png",
+          "browser": {
+            "route": "/workspaces/22ceaba2-f231-4c33-af2a-fdbc3ba43325/assistant/3e4beec4-0348-5e6f-88c9-c20cbc59ede3",
+            "entry_route": "/workspaces/22ceaba2-f231-4c33-af2a-fdbc3ba43325/assistant",
+            "fixture_id": "replay-320-dark",
+            "role": "local-operator",
+            "viewport": {
+              "width": 320,
+              "height": 740,
+              "device_scale_factor": 1
+            },
+            "theme": "dark",
+            "mode": "intercepted"
+          },
+          "artifacts": [
+            {
+              "id": "replay-320-dark",
+              "kind": "screenshot",
+              "reference": "docs/acceptance/assets/m2-f8df078a/replay-320-dark.png",
+              "sha256": "4d237ec4eece14bc2142629506de4c7cf8fcde1e80dc0a0d74b4b499af45ff39",
+              "source_binding_sha256": "04b5d3362525ba35aa11f7ed242d0f002aa48dbf3a0e76160272bcd8e528dbae",
+              "check_ids": [
+                "replay-320-dark"
+              ],
+              "browser": {
+                "route": "/workspaces/22ceaba2-f231-4c33-af2a-fdbc3ba43325/assistant/3e4beec4-0348-5e6f-88c9-c20cbc59ede3",
+                "entry_route": "/workspaces/22ceaba2-f231-4c33-af2a-fdbc3ba43325/assistant",
+                "fixture_id": "replay-320-dark",
+                "role": "local-operator",
+                "viewport": {
+                  "width": 320,
+                  "height": 740,
+                  "device_scale_factor": 1
+                },
+                "theme": "dark",
+                "mode": "intercepted"
+              },
+              "commit": "f8df078a25adb20bbeb402938414e50f88729360",
+              "source_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94",
+              "tested_commit": "87d00417e193b8bd278d442a3c87110d3718e076",
+              "tested_tree": "d9f28b8a756bb92336dc67ece4b8a6d5621efe94"
+            }
+          ]
+        }
+      ],
+      "notes": "Read-only replay follows authorized historical attempts. Unknown or revoked inputs give blockers. No recovery inspection can start a fork, issue a call or reproduce an effect. See docs/acceptance/m2-delivery.md."
     },
     "A-11": {
       "status": "done",
