@@ -56,6 +56,14 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
     const filterPanelId = useId();
     const searchId = useId();
     const searchInput = useRef<HTMLInputElement>(null);
+    const workspaceSearchId = useId();
+    const workspaceToggle = useRef<HTMLButtonElement>(null);
+    const [searchScope, setSearchScope] = useState<WorkReadScope | null>(null);
+    const searchOpen = workReadScopeMatches(searchScope, readScope);
+    function closeSearch() {
+        setSearchScope(null);
+        workspaceToggle.current?.focus();
+    }
     const filterToggle = useRef<HTMLButtonElement>(null);
     const allTasksButton = useRef<HTMLButtonElement>(null);
     const [workSnapshot, setWorkSnapshot] = useState<WorkSnapshot<{items: WorkInboxItem[]; cursor: string | null; summary: WorkInboxSummary | null}> | null>(null);
@@ -415,11 +423,18 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
     {readError&&<p role="alert">{readError}</p>}
     <div className="work-inbox-header"><h2>{attentionOnly ? 'Work needing attention' : 'Work queue'}</h2>
       <div className="work-inbox-actions">
-        <UiButton variant="quiet" disabled={loading} onClick={() => void load(undefined, loadedPages.current || 1)}><Icon name="refresh" size={15}/>Refresh</UiButton>
+        {!attentionOnly && <UiButton variant="quiet" ref={workspaceToggle} className="work-search-toggle"
+          aria-controls={workspaceSearchId} aria-expanded={searchOpen}
+          aria-label="Search work, knowledge and documents" title="Search work, knowledge and documents"
+          onClick={() => searchOpen ? closeSearch() : setSearchScope(readScope)}>
+          <Icon name="search" size={16}/><span>Search workspace</span>
+        </UiButton>}
+        <UiButton variant="quiet" aria-label="Refresh" title="Refresh" disabled={loading} onClick={() => void load(undefined, loadedPages.current || 1)}><Icon name="refresh" size={15}/><span className={attentionOnly ? undefined : 'work-refresh-label'}>Refresh</span></UiButton>
         {!attentionOnly && canCreate && <ActionButton permission="edit" type="button" className="ux-button ux-button-primary work-inbox-new" onClick={() => navigate(newManualTaskPath(workspaceId))}><Icon name="add" size={16}/>New task</ActionButton>}
       </div>
     </div>
-    {!attentionOnly && <WorkSearch key={cacheKey} workspaceId={workspaceId} identityId={identityId}/>}
+    {!attentionOnly && <WorkSearch key={cacheKey} workspaceId={workspaceId} identityId={identityId}
+      panelId={workspaceSearchId} open={searchOpen} onDismiss={closeSearch}/>}
     {!attentionOnly && <form className="work-inbox-filters" onSubmit={event => {
       event.preventDefault();
       const applied = normalizeWorkFilters(draft);
@@ -500,7 +515,7 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
       {!filtered && canCreate && <div className="work-inbox-empty-actions"><ActionButton permission="edit" type="button" className="ux-button ux-button-primary work-inbox-new" onClick={() => navigate(newManualTaskPath(workspaceId))}>Create a task</ActionButton><a href={workspacePath(workspaceId, 'missions', 'new')} onClick={open(workspacePath(workspaceId, 'missions', 'new'))}>Start a mission →</a></div>}
     </div>}
     {resultState === 'partial' && <div className="work-inbox-notice" role="status"><div><strong>No matches in the tasks checked so far.</strong><p>More tasks are available to check. Load more to continue.</p></div></div>}
-    {!!items.length && !loading && <p className="work-inbox-loaded" role="status">{items.length} {items.length === 1 ? 'task' : 'tasks'} loaded{cursor ? ' · More available' : ''}</p>}
+    {!!items.length && !loading && <p className={summary?.complete && !cursor && !error && summary.total === items.length ? "visually-hidden" : "work-inbox-loaded"} role="status">{items.length} {items.length === 1 ? 'task' : 'tasks'} loaded{cursor ? ' · More available' : ''}</p>}
     {!!items.length && (view === 'list' ?
       <div className="work-inbox-table">
         <div className="work-inbox-columns" aria-hidden="true"><span>Task</span><span>Owner</span><span>Status</span></div>
