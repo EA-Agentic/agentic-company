@@ -44,7 +44,7 @@ python3 scripts/ux1_acceptance_suite.py \
   --report ".local/ux-audit/$candidate/regression.json"
 ```
 
-Review the [runtime report](../../scripts/ux1_local_evidence.py) separately. A Web match alone cannot confirm the API and worker revisions. The fixture batch separates omitted cases from scheduled cases that never ran. A RUNNING snapshot after interruption is incomplete. Keep raw logs private and attach reviewed, redacted artifacts only.
+Review the [runtime report](https://github.com/EA-Agentic/company/blob/7618e4e565f1768dae7504115897793375c7948c/scripts/ux1_local_evidence.py) separately. A Web match alone cannot confirm the API and worker revisions. The fixture batch separates omitted cases from scheduled cases that never ran. A RUNNING snapshot after interruption is incomplete. Keep raw logs private and attach reviewed, redacted artifacts only.
 
 ## Integrated review checklist
 
