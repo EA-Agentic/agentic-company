@@ -4,7 +4,7 @@ import { api, ApiError, type WorkDiscussionComment, type WorkDiscussionPage } fr
 import { readContextVersion } from './pendingReads';
 import './TaskDiscussion.css';
 
-type Draft = { body: string; artifactId: string; editId?: string; version?: number };
+type Draft = { body: string; artifactId: string; editId?: string; version?: number; originalArtifact?: string; stale?: boolean; attempt?: {payload: string; id: string} };
 const blank = (): Draft => ({ body: '', artifactId: '' });
 // Tab-memory drafts only; do not use localStorage, URLs or a server draft store.
 const drafts = new Map<string, Draft>();
@@ -25,12 +25,15 @@ export default function TaskDiscussion({ workspaceId, taskId, artifacts = [] }: 
   const [page, setPage] = useState<WorkDiscussionPage | null>(null);
   const [cursors, setCursors] = useState<(string | undefined)[]>([undefined]);
   const cursor = cursors[cursors.length - 1];
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [removeId, setRemoveId] = useState<string | null>(null);
   const [denied, setDenied] = useState(false);
+  const target = draft.editId ? page?.items.find(item => item.id === draft.editId) : undefined;
+  const stale = draft.stale || (target && (target.tombstone || target.version !== draft.version || !target.author_is_current_user));
+  const writable = canEdit && !denied && !!page && !loading && !error;
   const sequence = useRef(0);
   const inFlight = useRef(false);
   const mounted = useRef(false);
@@ -47,6 +50,14 @@ export default function TaskDiscussion({ workspaceId, taskId, artifacts = [] }: 
     }
   }
 
+  useEffect(() => {
+    // Drop a reference prefilled from an earlier read as soon as the server withdraws it.
+    if (target?.reference_unavailable && draft.originalArtifact && draft.artifactId === draft.originalArtifact) {
+      changeDraft({ ...draft, artifactId: '', originalArtifact: undefined, attempt: undefined });
+      submission.current = null;
+    }
+  }, [target?.reference_unavailable, draft]);
+
   const refresh = useCallback(async (showLoading = false) => {
     const ticket = ++sequence.current;
     if (!access) {
@@ -62,7 +73,10 @@ export default function TaskDiscussion({ workspaceId, taskId, artifacts = [] }: 
       setPage(null);
       const lostAccess = cause instanceof ApiError && [401, 403, 404].includes(cause.status);
       setDenied(lostAccess);
-      if (lostAccess) { drafts.delete(draftKey); setDraft(blank()); }
+      if (lostAccess) {
+        drafts.delete(draftKey); submission.current = null;
+        setDraft(blank()); setNotice(''); setRemoveId(null);
+      }
       setError(cause instanceof ApiError && cause.status === 404
         ? 'Discussion is unavailable for this task.'
         : cause instanceof Error ? cause.message : 'Discussion unavailable.');
@@ -80,6 +94,7 @@ export default function TaskDiscussion({ workspaceId, taskId, artifacts = [] }: 
     submission.current = null;
   }, [draftKey]);
   useEffect(() => {
+    if (access && !access.edit) { setDraft(blank()); drafts.delete(draftKey); submission.current = null; }
     if (!access) { setPage(null); setDraft(blank()); drafts.delete(draftKey); }
     void refresh(true);
     const recheck = () => { if (!document.hidden && !inFlight.current) void refresh(); };
@@ -103,16 +118,20 @@ export default function TaskDiscussion({ workspaceId, taskId, artifacts = [] }: 
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!canEdit || denied || inFlight.current || !draft.body.trim() || !validId(draft.artifactId.trim())) return;
+    if (!writable || stale || inFlight.current || !draft.body.trim() || !validId(draft.artifactId.trim())) return;
     const payload = { body: draft.body.trim(), artifact_id: draft.artifactId.trim() || null };
     await save(draft.editId, draft.version, payload);
   }
 
   async function save(id: string | undefined, version: number | undefined,
                       payload: { body: string; artifact_id: string | null; tombstone?: boolean }) {
-    if (!canEdit || denied || inFlight.current) return;
+    if (!writable || inFlight.current) return;
     const signature = JSON.stringify([workspaceId, taskId, id, version, payload]);
+    // If the inspector closes before a response arrives, a retry of the same
+    // draft must still use the server's original idempotency key.
+    if (!payload.tombstone && draft.attempt?.payload === signature) submission.current = draft.attempt;
     if (submission.current?.payload !== signature) submission.current = { payload: signature, id: crypto.randomUUID() };
+    if (!payload.tombstone) changeDraft({ ...draft, attempt: submission.current });
     const requestId = submission.current.id;
     const context = readContextVersion();
     inFlight.current = true;
@@ -135,6 +154,12 @@ export default function TaskDiscussion({ workspaceId, taskId, artifacts = [] }: 
       if (!mounted.current || context !== readContextVersion()) return;
       if (cause instanceof ApiError && [401, 403].includes(cause.status)) {
         setPage(null); setDenied(true); changeDraft(blank());
+      } else if (cause instanceof ApiError && cause.status === 409 && id) {
+        setRemoveId(null);
+        if (!payload.tombstone) changeDraft({ ...draft, stale: true });
+        await refresh();
+        if (!mounted.current || context !== readContextVersion()) return;
+        input.current?.focus();
       } else if (cause instanceof ApiError && cause.status === 404) {
         // An unavailable attachment or comment does not imply lost Task access.
         await refresh();
@@ -149,7 +174,7 @@ export default function TaskDiscussion({ workspaceId, taskId, artifacts = [] }: 
   }
 
   function beginEdit(item: WorkDiscussionComment) {
-    changeDraft({ body: item.body ?? '', artifactId: item.artifact?.id ?? '', editId: item.id, version: item.version });
+    changeDraft({ body: item.body ?? '', artifactId: item.reference_unavailable ? '' : item.artifact?.id ?? '', originalArtifact: item.artifact?.id, editId: item.id, version: item.version });
     setRemoveId(null); setNotice(item.reference_unavailable ? 'The unavailable attachment will not be carried into this revision.' : '');
     input.current?.focus();
   }
@@ -170,12 +195,12 @@ export default function TaskDiscussion({ workspaceId, taskId, artifacts = [] }: 
           </div>
           {item.tombstone ? <p>Comment removed.</p> : <>
             <p className="work-discussion-body" dir="auto">{item.body}</p>
-            {item.artifact && <a dir="auto" download={item.artifact.filename}
+            {item.artifact && !item.reference_unavailable && <a dir="auto" download={item.artifact.filename}
               href={'/api/workspaces/' + encodeURIComponent(workspaceId) + '/artifacts/' + encodeURIComponent(item.artifact.id) + '/content'}>
               {item.artifact.filename}</a>}
             {item.reference_unavailable && <small>Linked artifact no longer available.</small>}
             {canEdit && item.author_is_current_user && <div className="work-discussion-actions">
-              <button type="button" disabled={busy || item.version >= 50} onClick={() => beginEdit(item)}>Edit</button>
+              <button type="button" disabled={busy || item.version >= 50 || !!draft.editId || !!draft.body || !!draft.artifactId} onClick={() => beginEdit(item)}>Edit</button>
               {removeId === item.id ? <>
                 <span>Remove this comment from the shared discussion?</span>
                 <button type="button" disabled={busy} onClick={() => void save(item.id, item.version,
@@ -191,6 +216,7 @@ export default function TaskDiscussion({ workspaceId, taskId, artifacts = [] }: 
       {page.next_cursor && <button type="button" disabled={busy} onClick={() => setCursors(old => [...old, page.next_cursor!])}>Older comments</button>}
     </div>}
     {canEdit && !denied && <form onSubmit={submit} className="work-discussion-form">
+      {stale && <p role="alert">This comment changed. Your draft is retained. Compare it with the current discussion, then cancel this edit and reopen the saved comment.</p>}
       <label>{draft.editId ? 'Edit your comment (revision ' + draft.version + ')' : 'Add a human comment'}
         <textarea ref={input} dir="auto" rows={4} maxLength={4000} required disabled={busy}
           value={draft.body} onChange={event => changeDraft({ ...draft, body: event.target.value })}/></label>
@@ -206,8 +232,11 @@ export default function TaskDiscussion({ workspaceId, taskId, artifacts = [] }: 
         </select></label>}
       <p>Only current, workspace-shared artifacts can be linked; private files are never shared by a comment.</p>
       <div className="work-discussion-actions">
-        <button type="submit" disabled={busy || !draft.body.trim() || !validId(draft.artifactId.trim())}>
+        <button type="submit" disabled={!writable || stale || busy || !draft.body.trim() || !validId(draft.artifactId.trim())}>
           {busy ? 'Saving…' : draft.editId ? 'Save revision' : 'Post comment'}</button>
+        {!draft.editId && (draft.body || draft.artifactId) && <button type="button" disabled={busy} onClick={() => {
+          changeDraft(blank()); submission.current = null; setNotice(''); input.current?.focus();
+        }}>Discard draft</button>}
         {draft.editId && <button type="button" disabled={busy} onClick={() => { changeDraft(blank()); heading.current?.focus(); }}>Cancel edit</button>}
       </div>
     </form>}
