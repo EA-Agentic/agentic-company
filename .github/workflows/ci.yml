@@ -37,7 +37,10 @@ jobs:
           image=$(sed -n 's/^ARG PYTHON_IMAGE=//p' apps/api/Dockerfile)
           docker pull "$image" || { sleep 5 && docker pull "$image"; }
           docker build -q --target terminal -f docker/workbench/Dockerfile --build-arg BASE_IMAGE="$image" -t m2-workbench-test:local .
-          M2_WORKBENCH_TEST_IMAGE="$(docker image inspect --format '{{.Id}}' m2-workbench-test:local)" python -m pytest -q apps/api/tests/test_workbench_jobs.py -k offline_transfer
+          export M2_WORKBENCH_TEST_IMAGE="$(docker image inspect --format '{{.Id}}' m2-workbench-test:local)"
+          test -n "$M2_WORKBENCH_TEST_IMAGE"
+          echo "Terminal image $M2_WORKBENCH_TEST_IMAGE"
+          python -m pytest -q apps/api/tests/test_workbench_jobs.py -k offline_transfer
   postgres-roles:
     name: Isolated PostgreSQL process roles
     runs-on: ubuntu-24.04

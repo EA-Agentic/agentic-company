@@ -38,7 +38,7 @@ def run(browser, url, width, height, theme, output):
     data[MISSION_KEY+"/tasks/"+TASK+"/interactions"] = []
     data["work-inbox/"+TASK+"/tags"] = {"tags": []}
     item = dict(id=DOC, workspace_id=WORKSPACE, mission_id=MISSION, task_id=TASK, turn_id=TURN,
-                filename="results.md", title="Mixed direction · " + "مستند" * 22, revision=1,
+                filename="results.md", title="Mixed direction · " + "\u0645\u0633\u062a\u0646\u062f" * 22, revision=1,
                 artifact_id=ARTIFACT, content_sha256=DIGEST, size_bytes=SIZE, media_type="text/markdown",
                 availability="available", review_version=0, visibility="workspace", latest_review=None)
     other = dict(item, id=OTHER, revision=2, media_type="application/octet-stream",
