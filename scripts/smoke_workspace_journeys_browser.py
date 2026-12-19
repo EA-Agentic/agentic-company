@@ -577,6 +577,16 @@ def assistant_recovery(browser, expect, output, api, origin, guard, width, heigh
         expect(proposal.get_by_role('button', name='Create task')).to_have_count(0)
         expect(draft).to_be_disabled()
         capture('archived')
+        projected[run_path] = {'id': api.read(run_path)['id'], 'state': 'queued', 'turn_state': 'queued',
+                               'usage_steps': [], 'tool_calls': [], 'blocked_reason': '',
+                               'can_pause': True, 'can_cancel': True}
+        projected[run_path + '/events'] = {'items': [], 'next_cursor': None, 'history_complete': False}
+        archived_panel = page.locator('.run-inspection')
+        archived_panel.locator('summary').press('Enter')
+        expect(archived_panel).to_contain_text('Waiting for the worker')
+        expect(archived_panel.get_by_role('button', name='Cancel queued run')).to_have_count(0)
+        expect(archived_panel.get_by_role('button', name='Pause queued run')).to_have_count(0)
+        capture('archived-controls')
         projected.pop('/api/workspaces')
         projected[actions]['items'][0]['target_id'] = guard.task_id
         page.reload(wait_until='networkidle')
@@ -599,7 +609,12 @@ def assistant_recovery(browser, expect, output, api, origin, guard, width, heigh
         projected[run_path] = {'id': baseline['id'], 'state': 'queued', 'turn_state': 'queued',
                                'usage_steps': [], 'tool_calls': [], 'blocked_reason': ''}
         details = page.locator('.run-inspection')
+        queued_snapshot = projected[run_path]
+        projected[run_path] = None
         details.locator('summary').press('Enter')
+        expect(details.get_by_role('alert')).to_contain_text('503')
+        projected[run_path] = queued_snapshot
+        details.get_by_role('button', name='Refresh run details').press('Enter')
         refresh_run = details.get_by_role('button', name='Refresh run details')
         cancel = details.get_by_role('button', name='Cancel queued run')
         expect(details).to_contain_text('Waiting for the worker')

@@ -587,6 +587,18 @@ def test_inspector_return_and_conflict(tmp_path, width, height, theme):
         assert len(dialogs) == 3 and writes == [("PUT", task)] * 2
         assert client.get(task).json()["title"] == original["title"]
         capture("restored")
+        if width >= 1120:
+            row.press("Enter")
+            expect(page).to_have_url(detail)
+            search.fill("no-results-in-this-workshop")
+            search.press("Enter")
+            expect(page.get_by_role("heading", name="No matching tasks", exact=True)).to_be_visible()
+            expect(page.get_by_role("heading", name=second["title"], exact=True)).to_be_visible()
+            page.get_by_role("link", name="Back to work", exact=False).press("Enter")
+            expect(page).to_have_url(home)
+            expect(search).to_have_value("no-results-in-this-workshop")
+            expect(row).to_have_count(0)
+            capture("changed-filter")
         page.goto(detail, wait_until="networkidle")
         expect(page.get_by_role("heading", name=second["title"], exact=True)).to_be_visible()
         page.goto(home + "/" + str(uuid4()), wait_until="networkidle")
