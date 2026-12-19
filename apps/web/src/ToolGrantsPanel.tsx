@@ -22,7 +22,9 @@ export function readToolLabel(grant:ToolGrant) {
   return readTools.find(tool=>tool.key===grant.tool_key)?.label ?? grant.tool_key;
 }
 
-export default function ToolGrantsPanel({workspaceId,agents,onChange}:{workspaceId:string;agents:OrgAgent[];onChange?:()=>void}){
+export default function ToolGrantsPanel({workspaceId,agents,onChange,onDraft}:{
+  workspaceId:string;agents:OrgAgent[];onDraft?:()=>void;onChange?:(items:ToolGrant[]|null,created:boolean)=>void
+}){
   const [agentId,setAgentId]=useState('');
   const [catalog,setCatalog]=useState<ToolSpec[]>([]);
   const [grants,setGrants]=useState<ToolGrant[]>([]);
@@ -51,6 +53,8 @@ export default function ToolGrantsPanel({workspaceId,agents,onChange}:{workspace
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
   const requestId=useRef(crypto.randomUUID());
+  const mounted=useRef(false);
+  useEffect(()=>{mounted.current=true;return ()=>{mounted.current=false;};},[]);
   const current=agentId||agents.find(agent=>agent.enabled)?.id||'';
   const readsKnowledge=toolKey==='knowledge.search'||toolKey==='knowledge.artifact_excerpt';
   const readsCatalog=toolKey==='woocommerce.catalog_read';
@@ -109,8 +113,11 @@ export default function ToolGrantsPanel({workspaceId,agents,onChange}:{workspace
   }
 
   useEffect(()=>{let active=true;if(!current){setGrants([]);return;}
+    setGrants([]);
     Promise.all([api.toolCatalog(workspaceId),api.toolGrants(workspaceId,current)])
-      .then(([tools,result])=>{if(active){setCatalog(tools.items);setGrants(result.items);setError('');}})
+      .then(([tools,result])=>{if(!active)return;
+        if(!result.items.every(grant=>grant.agent_id===current))throw new Error('Grant scope changed');
+        setCatalog(tools.items);setGrants(result.items);setError('');})
       .catch(()=>{if(active)setError('Tool grants could not be loaded.');});
     return()=>{active=false;};
   },[workspaceId,current]);
@@ -144,7 +151,13 @@ export default function ToolGrantsPanel({workspaceId,agents,onChange}:{workspace
     setProjectId(id);setCatalogSites([]);setCatalogSiteCursor(null);setStagingId('');setStagingError('');reviseScope();
   }
 
-  async function refresh(){if(!current)return;setGrants((await api.toolGrants(workspaceId,current)).items);}
+  async function refresh(created:boolean){
+    const result=await api.toolGrants(workspaceId,current).catch(()=>null);
+    const items=result?.items.every(grant=>grant.agent_id===current)?result.items:null;
+    setGrants(items??[]);
+    if(!items)setError('Grant changed. Refresh configuration to verify current access.');
+    if(mounted.current)onChange?.(items,created);
+  }
   async function create(){if(!current||!confirmed||busy||!knowledgeScopeValid||(readsCatalog&&!catalogTarget))return;setBusy(true);setError('');
     try{await api.createToolGrant(workspaceId,current,{request_id:requestId.current,
       tool_key:toolKey,max_calls:maxCalls,expires_in_minutes:minutes,
@@ -154,12 +167,12 @@ export default function ToolGrantsPanel({workspaceId,agents,onChange}:{workspace
       expected_checkout_sha:toolKey==='repository.inspect'?selectedCheckout?.revision_sha??undefined:undefined,
       knowledge_scope:readsKnowledge&&!allKnowledge?{source_ids:sourceIds,project_id:projectId||undefined}:undefined,
       catalog_target:readsCatalog?catalogTarget:undefined});
-      await refresh();requestId.current=crypto.randomUUID();setConfirmed(false);onChange?.();
+      await refresh(true);requestId.current=crypto.randomUUID();setConfirmed(false);
     }catch(cause){setError(cause instanceof Error?cause.message:'Grant could not be created.');}
     finally{setBusy(false);}
   }
   async function revoke(grant:ToolGrant){if(busy)return;setBusy(true);setError('');
-    try{await api.revokeToolGrant(workspaceId,current,grant.id,grant.version);await refresh();onChange?.();}
+    try{await api.revokeToolGrant(workspaceId,current,grant.id,grant.version);await refresh(false);}
     catch(cause){setError(cause instanceof Error?cause.message:'Grant could not be revoked.');}
     finally{setBusy(false);}
   }
@@ -168,7 +181,7 @@ export default function ToolGrantsPanel({workspaceId,agents,onChange}:{workspace
     <h3>Internal tool access</h3>
     <p className="organization-note">Each read grant expires and has a call limit.</p>
     {error&&<p role="alert">{error}</p>}
-    <ActionForm permission="manage" onSubmit={event=>{event.preventDefault();void create();}} className="organization-form">
+    <ActionForm permission="manage" onChange={onDraft} onSubmit={event=>{event.preventDefault();void create();}} className="organization-form">
       <label>Agent <select value={current} disabled={busy||loadingStaging||loadingScope&&(!allKnowledge&&readsKnowledge||readsCatalog)} onChange={event=>{setAgentId(event.target.value);setSourceIds([]);chooseProject('');setAllKnowledge(false);}}>
         {agents.filter(agent=>agent.enabled).map(agent=><option key={agent.id} value={agent.id}>{agent.name}</option>)}
       </select></label>
@@ -203,7 +216,7 @@ export default function ToolGrantsPanel({workspaceId,agents,onChange}:{workspace
           {knowledgeCursor&&<button type="button" disabled={busy||loadingScope} onClick={()=>void loadMore('sources')}>Load more sources</button>}
           {sourceIds.length>0&&<ul aria-label="Selected sources">{sourceIds.map(id=><li key={id}>
             <bdi>{knowledgeChoices.find(source=>source.id===id)?.title??id}</bdi>
-            <button type="button" disabled={busy} onClick={()=>{setSourceIds(sourceIds.filter(source=>source!==id));reviseScope();}}>Remove</button>
+            <button type="button" disabled={busy} onClick={()=>{setSourceIds(sourceIds.filter(source=>source!==id));onDraft?.();reviseScope();}}>Remove</button>
           </li>)}</ul>}
         </>}
       </>}

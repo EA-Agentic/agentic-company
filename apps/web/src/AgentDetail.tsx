@@ -1,8 +1,8 @@
-import {useEffect,useState,type MouseEvent} from 'react';
+import {useCallback,useEffect,useState,type MouseEvent} from 'react';
 import {api,ApiError,type AgentModelBinding,type OrgAgent,type OrgRelation,type OrgTeam,type SkillSummary,type ToolGrant} from './api';
-import AgentConfiguration, {modelStatus} from './AgentConfiguration';
+import AgentConfiguration, {modelStatus, type StudioSection} from './AgentConfiguration';
 import ResourceHistory from './ResourceHistory';
-import {newAgentConversationPath,parseRoute,taskPath,workspacePath} from './routes';
+import {agentConfigurationPath,agentPath,newAgentConversationPath,parseRoute,taskPath,workspacePath} from './routes';
 import {relationshipLabel} from './relationshipMap';
 import {Icon} from './ui/Icon';
 import {UiBadge,UiPanel,UiSectionState} from './ui/Primitives';
@@ -18,10 +18,38 @@ export default function AgentDetail({workspaceId,agentId,initialView,navigate}:{
   const canManage=access?.manage===true;
   const [data,setData]=useState<Data>(emptyData);
   const [loading,setLoading]=useState(true);
+  const [drafts,setDrafts]=useState<StudioSection[]>([]);
+  const markDraft=useCallback((section:StudioSection, changed:boolean)=>{
+    setDrafts(previous => previous.includes(section) === changed ? previous :
+      changed ? [...previous,section] : previous.filter(item=>item!==section));
+  },[]);
+  useEffect(()=>{
+    if (!drafts.length) return;
+    const leave=(event:Event)=>{
+      if (!window.confirm('Discard unsaved Agent configuration changes and leave?')) event.preventDefault();
+    };
+    const unload=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue=true;};
+    window.addEventListener('agentic_company:before-route-change',leave);
+    window.addEventListener('beforeunload',unload);
+    return ()=>{
+      window.removeEventListener('agentic_company:before-route-change',leave);
+      window.removeEventListener('beforeunload',unload);
+    };
+  },[drafts.length]);
   const [revision,setRevision]=useState(0);
   const [view,setView]=useState<'overview'|'configuration'|'relationships'|'history'>(initialView ?? 'overview');
-  useEffect(() => {setView(initialView ?? 'overview');}, [initialView]);
-  useEffect(()=>{let active=true;setLoading(true);setData(emptyData);
+  useEffect(() => {
+    setView(current=>initialView ?? (current==='configuration'?'overview':current));
+  }, [initialView]);
+  function selectView(next:typeof view){
+    // Local tabs keep the editor mounted while work is in progress.
+    if(!drafts.length && (next==='configuration') !== (initialView==='configuration')){
+      const path=next==='configuration'?agentConfigurationPath(workspaceId,agentId):agentPath(workspaceId,agentId);
+      navigate(path+window.location.search);
+    }
+    setView(next);
+  }
+  useEffect(()=>{let active=true;setLoading(true);setData(emptyData);setDrafts([]);
     Promise.allSettled([api.orgAgents(workspaceId),api.orgTeams(workspaceId),api.orgRelations(workspaceId),
       canManage?api.agentModelBinding(workspaceId,agentId,true):Promise.resolve(null),
       canManage?api.toolGrants(workspaceId,agentId):Promise.resolve(null),api.skills(workspaceId)]).then(([agents,teams,relations,binding,grants,skills])=>{
@@ -56,7 +84,11 @@ export default function AgentDetail({workspaceId,agentId,initialView,navigate}:{
         <p role="status">{modelStatus(agent.enabled,canManage,data.binding)}</p>
         {agent.enabled&&access?.edit&&<a className="ux-agent-chat" href={newAgentConversationPath(workspaceId,agent.id)} onClick={open(newAgentConversationPath(workspaceId,agent.id))}><Icon name="chat"/> Start a conversation</a>}
       </UiPanel>
-      <nav className="ux-agent-views" aria-label="Agent profile sections">{(['overview','configuration','relationships','history'] as const).map(item=><button key={item} type="button" aria-pressed={view===item} onClick={()=>setView(item)}>{item[0].toUpperCase()+item.slice(1)}</button>)}</nav>
+      <nav className="ux-agent-views" aria-label="Agent profile sections">{(['overview','configuration','relationships','history'] as const).map(item=><button key={item} type="button" aria-pressed={view===item} onClick={()=>selectView(item)}>{item[0].toUpperCase()+item.slice(1)}</button>)}</nav>
+      {drafts.length>0&&<p role="status" className="ux-studio-draft">
+        Unsaved changes in {drafts.join(', ')}. {view!=='configuration'&&
+          <button type="button" onClick={()=>setView('configuration')}>Return to draft</button>}
+      </p>}
       {view==='overview'&&<div className="ux-agent-detail-grid"><UiPanel><h3>Membership</h3>{data.teams===null?<p>Team data unavailable.</p>:teams?.length?<ul>{teams.map(team=><li key={team.id}>{team.name}</li>)}</ul>:<p>No team assignment recorded.</p>}
         <h3>Capabilities</h3><p>{agent.capabilities.length?agent.capabilities.join(' · '):'None recorded.'}</p></UiPanel>
       <UiPanel><h3>Related work</h3><p>Tasks keep their own accountable owner. Open the scoped Work inbox to find this Agent’s assigned work.</p><a href={workspacePath(workspaceId,'tasks')} onClick={open(workspacePath(workspaceId,'tasks'))}>Open Work inbox</a></UiPanel></div>}
@@ -67,8 +99,14 @@ export default function AgentDetail({workspaceId,agentId,initialView,navigate}:{
           <strong>{other?.name??'Unavailable profile'}</strong></li>;
       })}</ul>:<p>No configured relationships.</p>}</UiPanel><UiPanel><h3>Recorded collaboration</h3><p>Configured edges do not prove that a consultation or delegation happened. Open related Tasks for recorded interactions and evidence.</p><a href={workspacePath(workspaceId,'tasks')} onClick={open(workspacePath(workspaceId,'tasks'))}>Open Work inbox</a></UiPanel></div>}
       {view==='history'&&<ResourceHistory key={workspaceId+':'+agentId} workspaceId={workspaceId} resourceId={agentId} kind="agent"/>}
-      {view==='configuration'&&<AgentConfiguration workspaceId={workspaceId} agent={agent}
+      {(view==='configuration'||drafts.length>0)&&<div hidden={view!=='configuration'}><AgentConfiguration workspaceId={workspaceId} agent={agent}
         binding={canManage?data.binding:null} skills={data.skills} grants={canManage?data.grants:null} canManage={canManage}
-        onRefresh={()=>setRevision(value=>value+1)}/>}</>}
+        drafts={drafts} markDraft={markDraft}
+        onModel={binding=>setData(previous=>({...previous,binding:binding?.agent_id===agentId?binding:null}))}
+        onTools={grants=>setData(previous=>({...previous,grants:grants?.every(item=>item.agent_id===agentId)?grants:null}))}
+        onRefresh={()=>{
+          if (!drafts.length||window.confirm('Discard unsaved changes and reload the saved Agent configuration?'))
+            setRevision(value=>value+1);
+        }}/></div>}</>}
   </section>;
 }
