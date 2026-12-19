@@ -2,6 +2,14 @@
 
 **In progress.** [Individual prerequisite evidence](m2-delivery.md) covers the other 35 M2 cards. The final gate requires a separate integrated decision.
 
+## Integrated browser follow-up on 93b90ea
+
+[PR #261](https://github.com/EA-Agentic/company/pull/261) integrated the original evidence with [PR #259](https://github.com/EA-Agentic/company/pull/259). The application already restores focus after the React commit. The alternative implementation in #260 was closed without merging. The unchanged keyboard assertion passed for all six viewport and theme combinations after a simulated 409. See [320 px light](assets/gate-02-93b90ea/320-light.png), [320 px dark](assets/gate-02-93b90ea/320-dark.png) and the [sanitized local receipt](assets/gate-02-93b90ea/browser.json).
+
+The clean checkout was `93b90ea2e712d00551e5a06bd5cc123afcaef3d5`, tree `c3d623bfba0db4f758bdfc35d773d894197e7cba`. One pass of the [eight browser selections](assets/gate-02-eaf7385/README.md#production-web-and-browser) yielded 253 passes and two launch failures. The count includes six Assistant recovery profiles separately from the 21 seeded checks. The previous report counted repeated attempts. The manual suite passed 20 of 22 locally. Both extension-based zoom cases requested the missing Playwright Chromium channel before their assertions. Use the hosted manual Task step with full Chromium for these two cases. Keep that checkout identity separate.
+
+The local build used npm, Chromium 141 and loopback-only Python static serving with SPA fallback. The seeded Local journey used a loopback proxy to its disposable API in place of Vite preview. The provider was deterministic. No real model calls or human decisions occurred. No old ledger receipt has been replaced. [Local Codex instructions](../plan/GATE_02_LOCAL_CODEX.md) cover the outstanding integrated run.
+
 ## Verification on eaf7385
 
 [Exact candidate evidence](assets/gate-02-eaf7385/README.md) records 28 of 28 direct prerequisites and M2 at 35 of 36 accepted. The tested tree is `97fb10d790fdb3b4508bdd5e859addfc2745ca5e`. Plan, API unit and scope, restricted PostgreSQL, isolated Docker and Web checks passed for their recorded selections. The three dedicated PostgreSQL process exits passed again, preserving unknown reservations and settled results without resending.

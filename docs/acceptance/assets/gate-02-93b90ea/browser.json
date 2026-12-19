@@ -1,0 +1,112 @@
+{
+  "commit": "93b90ea2e712d00551e5a06bd5cc123afcaef3d5",
+  "source_tree": "c3d623bfba0db4f758bdfc35d773d894197e7cba",
+  "browser": "Chromium 141.0.7390.0",
+  "live_calls": 0,
+  "status": "PARTIAL",
+  "profiles": [
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "mode": "intercepted",
+      "conflicts": 1,
+      "forwarded_writes": 0
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "mode": "intercepted",
+      "conflicts": 1,
+      "forwarded_writes": 0
+    },
+    {
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "dark",
+      "mode": "intercepted",
+      "conflicts": 1,
+      "forwarded_writes": 0,
+      "image": "320-dark.png",
+      "sha256": "64646621da0d3d2213305b218b594ab90445669e9f03639fd92039497a1992ac"
+    },
+    {
+      "viewport": [
+        320,
+        740
+      ],
+      "theme": "light",
+      "mode": "intercepted",
+      "conflicts": 1,
+      "forwarded_writes": 0,
+      "image": "320-light.png",
+      "sha256": "4b11b2502120cfbbcc7bd45c68f14afc4169c4b8122e03d7dc6afedaedabd310"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "dark",
+      "mode": "intercepted",
+      "conflicts": 1,
+      "forwarded_writes": 0
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "mode": "intercepted",
+      "conflicts": 1,
+      "forwarded_writes": 0
+    }
+  ],
+  "passed_by_selection": {
+    "recovery": 160,
+    "forms": 26,
+    "delivery": 6,
+    "decisions": 6,
+    "seeded_forms": 4,
+    "local_journeys": 21,
+    "assistant_recovery": 6,
+    "manual": 20,
+    "configuration": 4
+  },
+  "passed": 253,
+  "failed_at_browser_launch": [
+    "test_gate01_chromium_zoom[light]",
+    "test_gate01_chromium_zoom[dark]"
+  ],
+  "local_journey_ids": [
+    "1366x768-dark-directory",
+    "1366x768-dark-workspace-home",
+    "1366x768-dark-keyless-task",
+    "1366x768-dark-task-restart",
+    "1366x768-dark-assistant-saved",
+    "1366x768-dark-native-reply",
+    "1366x768-dark-conversation-restart",
+    "390x844-light-directory",
+    "390x844-light-workspace-home",
+    "390x844-light-keyless-task",
+    "390x844-light-task-restart",
+    "390x844-light-assistant-saved",
+    "390x844-light-native-reply",
+    "390x844-light-conversation-restart",
+    "320x740-dark-directory",
+    "320x740-dark-workspace-home",
+    "320x740-dark-keyless-task",
+    "320x740-dark-task-restart",
+    "320x740-dark-assistant-saved",
+    "320x740-dark-native-reply",
+    "320x740-dark-conversation-restart"
+  ]
+}
