@@ -1,3 +1,4 @@
+import { CreationActions, useCreation } from './CreationActions';
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import { ActionButton, ActionForm } from './Access';
 import { api, type Mission, type Project, type ProjectWork, type WorkInboxItem } from './api';
@@ -8,8 +9,8 @@ import ProjectSites from './ProjectSites';
 import ProjectExecutionSetup from './ProjectExecutionSetup';
 import ProjectExternalOperations from './ProjectExternalOperations';
 import './ProjectsPanel.css';
-export default function ProjectsPanel({ workspaceId, projectId, missions, navigate }: {
-    workspaceId: string;
+export default function ProjectsPanel({archived,  workspaceId, projectId, missions, navigate }: {
+    archived?: boolean; workspaceId: string;
     projectId?: string;
     missions: Mission[];
     navigate: (path: string) => void;
@@ -100,26 +101,34 @@ export default function ProjectsPanel({ workspaceId, projectId, missions, naviga
         }
     }
     useEffect(() => { setProject(null); setWork(null); setWorkView('list'); setEditing(false); setLinking(false); void loadDetail(); return () => { detailTicket.current++; }; }, [workspaceId, projectId]);
+    const creation = useCreation();
+    function cancelCreation() {
+        if (busy) return;
+        setShowCreate(false);
+        requestAnimationFrame(() => document.getElementById('new-project')?.focus());
+    }
     async function create(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        if (busy || name.trim().length < 2)
-            return;
+        if (busy || !creation.begin()) return;
         setBusy(true);
         setActionError('');
         try {
             const saved = await api.createProject(workspaceId, { request_id: requestId, name: name.trim(), description: description.trim() });
+            if (!creation.live()) return;
+            creation.reset();
             setName('');
             setDescription('');
             setRequestId(crypto.randomUUID());
             setShowCreate(false);
             void loadProjects();
             navigate(projectPath(workspaceId, saved.id));
-        }
-        catch (cause) {
-            setActionError((cause instanceof Error ? cause.message : 'Project could not be created.') + ' Refresh the list before changing or retrying this request.');
-        }
-        finally {
-            setBusy(false);
+        } catch (cause) {
+            if (!creation.live()) return;
+            creation.failed(cause);
+            setActionError(cause instanceof Error ? cause.message : 'Project could not be created.');
+        } finally {
+            creation.finish();
+            if (creation.mounted.current) setBusy(false);
         }
     }
     async function save(status: Project['status']) {
@@ -197,12 +206,19 @@ export default function ProjectsPanel({ workspaceId, projectId, missions, naviga
     if (!projectId)
         return <section className="projects-panel" aria-label="Workspace projects">
     <div className="projects-intro"><p>Group related tasks and missions around a shared outcome.</p>
-      <ActionButton permission="edit" type="button" className="primary-button" onClick={() => setShowCreate(value => !value)}>{showCreate ? 'Cancel' : '＋ New project'}</ActionButton></div>
-    {showCreate && <ActionForm className="project-create" onSubmit={event => { void create(event); }}><h3>Name the project</h3>
-      <label>Project name<input required minLength={2} maxLength={120} value={name} onChange={event => setName(event.target.value)} placeholder="e.g. Store catalog"/></label>
-      <label>Description <span>(optional)</span><textarea maxLength={500} rows={3} value={description} onChange={event => setDescription(event.target.value)} placeholder="What work belongs here?"/></label>
-      <button type="submit" disabled={busy || name.trim().length < 2}>{busy ? 'Saving…' : 'Create project'}</button></ActionForm>}
-    {actionError && <p role="alert" className="project-alert">{actionError}</p>}
+      {!archived && <ActionButton id="new-project" permission="edit" type="button" className="primary-button"
+        aria-expanded={showCreate} disabled={busy} onClick={() => showCreate ? cancelCreation() : setShowCreate(true)}>＋ New project</ActionButton>}</div>
+    {!archived && showCreate && <ActionForm className="creation-form project-create" onSubmit={event => { void create(event); }}><h3>Name the project</h3>
+      <small>All fields are required unless marked optional.</small>
+      <label>Project name<input disabled={busy || creation.uncertain} dir="auto" autoFocus required pattern=".*\S.*\S.*" minLength={2} maxLength={120} value={name} onChange={event => setName(event.target.value)} placeholder="e.g. Store catalog"/></label>
+      <details><summary>Optional description</summary><label>Description <span>(optional)</span><textarea disabled={busy || creation.uncertain} dir="auto" maxLength={500} rows={3} value={description} onChange={event => setDescription(event.target.value)} placeholder="What work belongs here?"/></label></details>
+      <CreationActions busy={busy} uncertain={creation.uncertain} error={actionError}
+        label="Create project" cancel={cancelCreation} restart={() => {
+          creation.reset();
+          setRequestId(crypto.randomUUID());
+          setActionError('');
+        }}/></ActionForm>}
+    {!showCreate && actionError && <p role="alert" className="project-alert">{actionError}</p>}
     <div className="projects-list-toolbar"><label><input type="checkbox" checked={showArchived} onChange={event => setShowArchived(event.target.checked)}/> Show archived</label>
       <button type="button" disabled={listLoading} onClick={() => void loadProjects()}>Refresh</button></div>
     {listError && <p role="alert" className="project-alert">Projects could not be loaded: {listError}</p>}
