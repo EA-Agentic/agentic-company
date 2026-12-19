@@ -198,3 +198,79 @@ def test_access_refresh_while_save_is_in_flight(tmp_path):
             assert len(requests) == 2 and requests[0] == requests[1]
             saved = client.get(f"/api/workspaces/{wid}/manual-tasks").json()["items"]
             assert len(saved) == 1
+
+
+@pytest.mark.parametrize("width,height,theme", [(1366, 768, "dark"), (390, 844, "light"), (320, 740, "dark")])
+def test_keyless_workshop_unlocks_only_after_report(tmp_path, width, height, theme):
+    """Drive the shipped sample and read back durable state from the Local API."""
+    import json
+    from demo_workspace import SAMPLES, request, seed_example
+
+    app = create_app(f"sqlite:///{tmp_path}/workshop.db")
+    evidence = Path(os.environ.get("LOCAL_JOURNEY_EVIDENCE_DIR", tmp_path)) / "workshop" / f"{width}-{theme}"
+    evidence.mkdir(parents=True, exist_ok=True)
+    with TestClient(app), serve(app, DIST) as origin, sync_playwright() as pw, pw.chromium.launch(
+        headless=True, executable_path=CHROME
+    ) as browser:
+        api = origin + "/api"
+        seeded = seed_example(api)
+        wid, project_id, source_id = seeded
+        scope = f"/workspaces/{wid}"
+        tasks = scope + "/manual-tasks"
+        sample = SAMPLES["workshop"]
+        items = request(api, tasks)["items"]
+        assert len(items) == 2
+        by_title = {item["title"]: item["id"] for item in items}
+        review, final = by_title[sample.review[0]], by_title[sample.follow_up[0]]
+        page = browser.new_page(viewport={"width": width, "height": height}, color_scheme=theme,
+                                service_workers="block")
+        page.set_default_timeout(12000)
+        errors = []
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
+        writes = []
+        page.on("request", lambda req: writes.append((req.method, req.url)) if req.method != "GET" else None)
+        page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/")
+                   else route.abort("blockedbyclient"))
+        start = page.get_by_role("button", name="Start manual work", exact=True)
+        snapshots = []
+
+        def observe(label, expected, remaining):
+            states = [request(api, tasks + "/" + key) for key in (review, final)]
+            assert [item["state"] for item in states] == [expected, "pending"]
+            assert states[1]["unfinished_prerequisites"] == remaining
+            assert not errors, errors
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            page.screenshot(path=evidence / (label + ".png"), full_page=True)
+            snapshots.append({"step": label, "path": page.url.removeprefix(origin),
+                              "review": expected, "waiting_on": remaining, "final": "pending"})
+
+        page.goto(origin + scope + "/tasks", wait_until="networkidle")
+        page.locator(f'[data-task-id="{final}"]').click()
+        expect(start).to_be_disabled()
+        observe("blocked", "pending", 1)
+        page.goto(origin + scope + "/tasks", wait_until="networkidle")
+        page.locator(f'[data-task-id="{review}"]').press("Enter")
+        expect(start).to_be_enabled()
+        start.press("Enter")
+        report = page.get_by_role("button", name="Report completion", exact=True)
+        expect(report).to_be_enabled()
+        observe("started", "human_in_progress", 1)
+        report.press("Enter")
+        note = "Agenda 15/30/15 minutes. Confirm date, time zone and access instructions."
+        page.get_by_label("What was completed?").fill(note)
+        page.get_by_role("button", name="Save completion report").press("Enter")
+        expect(page.get_by_role("button", name="Reopen work", exact=True)).to_be_visible()
+        assert seed_example(api) == (wid, project_id, source_id)
+        page.goto(origin + scope + "/tasks/" + final, wait_until="networkidle")
+        page.reload(wait_until="networkidle")
+        expect(start).to_be_enabled()
+        observe("unlocked-after-reload", "human_reported_done", 0)
+        history = request(api, tasks + "/" + review + "/progress")["items"]
+        assert [row["note"] for row in history if row["action"] == "report_done"] == [note]
+        assert len(request(api, tasks)["items"]) == 2
+        assert writes == [("POST", api + tasks + "/" + review + "/progress")] * 2
+        (evidence / "receipt.json").write_text(json.dumps({
+            "source": os.getenv("GITHUB_SHA"), "fixture": "workshop", "role": "local operator",
+            "viewport": [width, height], "color_scheme": theme, "observations": snapshots,
+            "progress_posts": len(writes), "live_model": "NOT_RUN",
+        }, indent=2) + "\n", encoding="utf-8")
