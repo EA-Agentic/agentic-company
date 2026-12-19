@@ -26,7 +26,7 @@ REPORT = '00000000-0000-4000-8000-000000005124'
 PLAN = 'a' * 64
 VIEWPORTS = ((1366, 768), (1440, 900), (1024, 768), (390, 900), (320, 900))
 APPEARANCES = ('dark', 'light')
-CHECKS = ('component-sheet', 'navigation', 'home', 'home-partial-failure', 'home-empty', 'command-menu', 'handoff', 'work-filter', 'work-empty-search', 'work-pagination', 'work', 'work-board', 'mission-results', 'mission', 'access-failure')
+CHECKS = ('component-sheet', 'navigation', 'home', 'home-partial-failure', 'home-empty', 'command-menu', 'handoff', 'work-filter', 'work-empty-search', 'work-pagination', 'work', 'work-board', 'work-recovery', 'mission-results', 'mission', 'access-failure')
 FIXTURE_ID = 'workspace-recovery-v3'
 REPOSITORY = Path(__file__).resolve().parents[1]
 NOT_RUN = ['Persisted manual task creation', 'Configured native conversation', 'Live API mutations',
@@ -149,6 +149,11 @@ def guard_route(route, base_url, records, unexpected):
     except ValueError as cause:
         reject_route(route, unexpected, str(cause))
         return
+    if kind == 'api' and records.get('_archived') and urlparse(route.request.url).path == '/api/workspaces':
+        route.fulfill(json=[{'id': WORKSPACE, 'name': 'Sample studio', 'description': 'Archived fixture',
+                             'blueprint_id': 'fixture-company', 'created_at': '2026-01-01T00:00:00Z',
+                             'archived_at': '2026-01-02T00:00:00Z'}])
+        return
     if kind == 'work-inbox':
         query = parse_qs(urlparse(route.request.url).query)
         values = records['work-inbox']['items']
@@ -159,6 +164,9 @@ def guard_route(route, base_url, records, unexpected):
         if term:
             values = [item for item in values if term in item['title'].casefold()]
         offset = 1 if 'after' in query else 0
+        if offset and records.pop('_fail_next_page', False):
+            route.fulfill(status=503, json={'detail': 'Synthetic temporary page failure'})
+            return
         more = term == 'notes' and not offset and len(values) > 1
         payload = {'items': values[:1] if more else values[offset:],
                    'next_cursor': 'notes-page-two' if more else None}
@@ -629,7 +637,15 @@ def run(args):
                             expect(work_summary).to_contain_text('2 matching tasks in this view')
                             page.get_by_role('button', name='Board', exact=True).press('Enter')
                             expect(page.locator('.work-board')).to_contain_text('Review the source notes')
+                            records['_fail_next_page'] = True
                             more.press('Enter')
+                            retry_page = page.get_by_role('button', name='Retry next page')
+                            expect(retry_page).to_be_visible()
+                            expect(search).to_have_value('notes')
+                            expect(page.locator('.work-board .work-inbox-row')).to_have_count(1)
+                            expect(work_summary).to_contain_text('2 matching tasks in this view')
+                            capture('work-page-error')
+                            retry_page.press('Enter')
                             expect(page.locator('.work-board .work-inbox-row')).to_have_count(2)
                             expect(more).to_have_count(0)
                             expect(work_summary).to_contain_text('2 matching tasks in this view')
@@ -653,6 +669,41 @@ def run(args):
                             expect(page.locator('.work-board-column')).to_have_count(5)
                             expect(page.locator('.work-board')).to_contain_text('Recorded outcomes')
                             capture('work-board')
+                            report.passed()
+
+                            report.begin(width, height, appearance, 'work-recovery')
+                            http_errors['projects'] = 503
+                            manual = records['work-inbox']['items'][-1]
+                            original = manual['state']
+                            manual['state'] = 'future_state'
+                            page.reload(wait_until='networkidle')
+                            expect(page.locator('.work-inbox-row')).to_have_count(3)
+                            expect(page.locator('.work-inbox-state[data-state=future_state]')).to_contain_text('Status needs inspection')
+                            toggle.press('Enter')
+                            retry_projects = page.get_by_role('button', name='Retry projects')
+                            expect(retry_projects).to_be_visible()
+                            capture('work-project-failure')
+                            http_errors.pop('projects')
+                            retry_projects.press('Enter')
+                            expect(retry_projects).to_have_count(0)
+                            expect(page.locator('.work-inbox-filter-fields')).to_contain_text('Preview service release')
+                            toggle.press('Enter')
+                            manual['state'] = original
+                            previous = records['capabilities']
+                            records['capabilities'] = dict(previous, role='viewer', edit=False, review=False)
+                            page.evaluate("window.dispatchEvent(new Event('agentic_company:permissions-refresh'))")
+                            expect(page.locator('.work-inbox-new')).to_have_count(0)
+                            expect(page.locator('.work-inbox-row')).to_have_count(3)
+                            capture('work-viewer')
+                            records['capabilities'] = previous
+                            page.evaluate("window.dispatchEvent(new Event('agentic_company:permissions-refresh'))")
+                            expect(page.locator('.work-inbox-new')).to_be_visible()
+                            records['_archived'] = True
+                            page.reload(wait_until='networkidle')
+                            expect(page.locator('.work-inbox-row')).to_have_count(3)
+                            expect(page.locator('.work-inbox-new')).to_have_count(0)
+                            capture('work-archived')
+                            records.pop('_archived')
                             report.passed()
 
                             report.begin(width, height, appearance, 'mission-results')

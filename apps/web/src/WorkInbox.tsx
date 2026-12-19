@@ -91,6 +91,8 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
     });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [failedPage, setFailedPage] = useState<string | null>(null);
+    const retryPage = failedPage !== null && failedPage === cursor && !!items.length;
     const [forbidden, setForbidden] = useState(false);
     const generation = useRef(0);
     const projectGeneration = useRef(0);
@@ -135,6 +137,7 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
         const ticket = ++generation.current;
         const current = () => ticket === generation.current && scopeIsCurrent(scope);
         setLoading(true);
+        setFailedPage(null);
         setError('');
         setForbidden(false);
         try {
@@ -167,6 +170,9 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
                     return;
                 }
                 setWorkSnapshot(previous => !current() || retainWorkAfterFailure(cause instanceof ApiError ? cause.status : undefined, previous?.scope ?? null, scope) ? previous : null);
+                if (after && (!(cause instanceof ApiError) || cause.status >= 500 || cause.status === 429)) {
+                    setFailedPage(after);
+                }
                 setError(cause instanceof Error ? cause.message : 'Unable to load work.');
             }
         }
@@ -502,11 +508,13 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
       <WorkSummaryBody summary={summary}/>
     </details>}
     {error && <div className="work-inbox-notice work-inbox-error" role="alert">
-      <div><strong>Tasks could not be refreshed.</strong>
+      <div><strong>{retryPage ? 'The next page could not be loaded.' : 'Tasks could not be refreshed.'}</strong>
         <p>{error}</p>
         {!!items.length && <p>Showing previously loaded tasks.</p>}
       </div>
-      <UiButton onClick={() => void load(undefined, Math.min(MAX_RETURN_PAGES, returning && returnPosition ? returnPosition.pages : loadedPages.current || 1))}>Retry</UiButton>
+      {retryPage && cursor
+        ? <UiButton onClick={() => void load(cursor)}>Retry next page</UiButton>
+        : <UiButton onClick={() => void load(undefined, Math.min(MAX_RETURN_PAGES, returning && returnPosition ? returnPosition.pages : loadedPages.current || 1))}>Retry</UiButton>}
     </div>}
     {loading && <p className="work-inbox-loaded" role="status">{items.length ? 'Refreshing tasks…' : 'Loading tasks…'}</p>}
     {resultState === 'empty' && <div className="work-inbox-empty"><span className="work-inbox-empty-icon" aria-hidden="true"><Icon name="tasks"/></span><h3>{attentionOnly ? 'No work needs attention' : filtered ? 'No matching tasks' : 'No tasks yet'}</h3>
