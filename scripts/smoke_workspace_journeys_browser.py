@@ -27,15 +27,17 @@ from unittest.mock import patch
 
 from smoke_workspace_recovery_browser import REPOSITORY, preview_origin, source_provenance
 
-SCENARIOS = ((1366, 768, 'dark'), (390, 844, 'light'))
+SCENARIOS = ((1366, 768, 'dark'), (390, 844, 'light'), (320, 740, 'dark'))
 CHECKS = ('directory', 'workspace-home', 'keyless-task', 'task-restart',
           'assistant-saved', 'native-reply', 'conversation-restart')
-FIXTURE_ID = 'workspace-local-journeys-v1'
+FIXTURE_ID = 'workspace-local-journeys-v2'
 WORKSPACE_NAME = 'Synthetic journey studio'
 TASK_TITLE = 'Prepare the preview release notes'
 TASK_RESULT = 'Record the verified scope and the remaining questions for the team.'
 PROMPT = 'Summarize the preview checks and list what still needs review.'
-REPLY = '## Preview review\n\nThis deterministic test reply lists the next review step. Confirm the recorded scope before sharing the brief.'
+REPLY = ('## Preview review\n\nThis deterministic test reply lists the next review step.\n\n'
+         + '\n\n'.join(f'{index}. Confirm scope and timestamp for preview build {index}.' for index in range(1, 9))
+         + '\n\nReference ' + ('r' * 84) + '\n\nReview complete: \u0628\u0631\u0631\u0633\u06cc 42.')
 PROVIDER_URL = 'https://journey-provider.example/v1'
 MODEL_ID = 'fixture/native-journey'
 SYNTHETIC_CREDENTIAL = 'synthetic-journey-credential-not-a-real-key'
@@ -595,6 +597,28 @@ def browser_scenario(browser, expect, report, api, origin, width, height, theme)
         assert api.read(base + '/missions') == []
         assert len(api.read(base + '/manual-tasks')['items']) == 1
         capture('native-worker-reply')
+        composer = page.get_by_role('textbox', name='Message the Assistant', exact=True)
+        draft = 'Keep this unsent question while reading the reply.'
+        composer.fill(draft)
+        latest = page.get_by_role('button', name='View latest reply')
+        response = page.locator('.conversation-agent-response')
+        latest.press('Enter')
+        expect(response).to_be_focused()
+        expect(response).to_contain_text('Review complete:')
+        response.press('Escape')
+        expect(composer).to_be_focused()
+        expect(composer).to_have_value(draft)
+        latest.press('Enter')
+        back = page.get_by_role('button', name='Back to message', exact=True)
+        back.scroll_into_view_if_needed()
+        expect(back).to_be_in_viewport()
+        capture('end-of-reply')
+        back.press('Enter')
+        expect(composer).to_be_focused()
+        expect(composer).to_be_in_viewport()
+        expect(composer).to_have_value(draft)
+        composer.fill('')
+        assert provider.calls == 1
         report.passed()
 
         report.begin(width, height, theme, 'conversation-restart')

@@ -325,6 +325,7 @@
 }
 .assistant-toolbar .new-conversation-short { display: none; }
 .assistant-message-label { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.assistant-desk .assistant-return-to-draft,
 .assistant-desk .assistant-message-label button {
   color: var(--accent);
   min-height: 24px;
@@ -414,4 +415,14 @@
 }
 .app-shell[data-compact-assistant-short] .assistant-desk .assistant-composer :is(textarea,button) {
   scroll-margin-block: 4px;
+}
+
+.assistant-desk .assistant-return-to-draft {
+  min-height: 36px;
+  margin-block-start: 4px;
+  font-size: 14px;
+}
+.assistant-desk .conversation-agent-response:focus-visible {
+  outline: 2px solid var(--ux-focus);
+  outline-offset: -2px;
 }
