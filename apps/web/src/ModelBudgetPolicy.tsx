@@ -16,17 +16,23 @@ export default function ModelBudgetPolicy({workspaceId}: {workspaceId: string}) 
     try {
       const result = await api.modelBudget(workspaceId, currency);
       if (ticket !== generation.current) return;
-      const limit = result.limit_microcredits ?? result.limit_microusd;
+      if (result.currency !== currency) throw new Error('The budget currency changed. Load this budget again.');
+      const limit = currency === 'codex_credit' ? result.limit_microcredits : result.limit_microusd;
       setPolicy(result); setValue(limit == null ? '' : formatBudgetUsd(limit)); setError('');
-    } catch (cause) {if (ticket === generation.current) setError(cause instanceof Error ? cause.message : 'Unable to load budget');}
+    } catch (cause) {if (ticket === generation.current) {
+      setPolicy(null); setValue(''); setError(cause instanceof Error ? cause.message : 'Unable to load budget');
+    }}
   }
   useEffect(() => {setPolicy(null); void load(); return () => {generation.current++;};}, [workspaceId, currency]);
   const amount = parseBudgetUsd(value);
   const label = currency === 'USD' ? 'USD' : 'Codex credits';
   async function save() {
-    if (!policy || policy.currency !== currency || amount === null || busy) return;
+    if (!policy || policy.currency !== currency || amount === null || busy || error) return;
     setBusy(true); setError('');
-    try {const result = await api.setModelBudget(workspaceId, amount, policy.version, currency); setPolicy(result); setValue(formatBudgetUsd(result.limit_microcredits ?? result.limit_microusd ?? 0));}
+    try {const result = await api.setModelBudget(workspaceId, amount, policy.version, currency); if(result.currency!==currency)throw new Error('Unexpected budget currency.');
+      setPolicy(result);
+      const saved=currency==='codex_credit'?result.limit_microcredits:result.limit_microusd;
+      setValue(saved==null?'':formatBudgetUsd(saved));}
     catch (cause) {setError((cause instanceof Error ? cause.message : 'Unable to save budget') + ' Reload before retrying.');}
     finally {setBusy(false);}
   }
@@ -38,10 +44,11 @@ export default function ModelBudgetPolicy({workspaceId}: {workspaceId: string}) 
     </select></label>
     {error && <p role="alert">{error} <button type="button" onClick={() => void load()}>Reload budget</button></p>}
     {!policy || policy.currency !== currency ? <p role="status">Budget information is unavailable or loading.</p> : <>
-      <p>{policy.configured ? `Limit ${formatModelAmount(policy.limit_microcredits ?? policy.limit_microusd, currency)} · Reserved ${formatModelAmount(policy.reserved_microcredits ?? policy.reserved_microusd, currency)} · Recorded ${formatModelAmount(policy.spent_microcredits ?? policy.spent_microusd, currency)}` : 'No budget configured.'}</p>
+      <p>{label} · Budget revision {policy.version}</p>
+      <p>{policy.configured ? `Limit ${formatModelAmount(currency === 'codex_credit' ? policy.limit_microcredits : policy.limit_microusd, currency)} · Reserved ${formatModelAmount(currency === 'codex_credit' ? policy.reserved_microcredits : policy.reserved_microusd, currency)} · Recorded ${formatModelAmount(currency === 'codex_credit' ? policy.spent_microcredits : policy.spent_microusd, currency)}` : 'No budget configured.'}</p>
       <ActionForm permission="manage" onSubmit={event => {event.preventDefault(); void save();}}>
         <label>Fixed limit in {label} <input inputMode="decimal" value={value} maxLength={15} onChange={event => setValue(event.target.value)} placeholder="e.g. 25.00"/></label>
-        <ActionButton permission="manage" type="submit" disabled={busy || amount === null}>{busy ? 'Saving…' : 'Save budget limit'}</ActionButton>
+        <ActionButton permission="manage" type="submit" disabled={busy || !!error || amount === null}>{busy ? 'Saving…' : 'Save budget limit'}</ActionButton>
         {value && amount === null && <p>Enter an amount from 0 to 1,000,000 with up to six decimal places.</p>}
       </ActionForm>
     </>}
