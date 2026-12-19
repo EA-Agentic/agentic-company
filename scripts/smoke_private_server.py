@@ -346,8 +346,13 @@ def watch_recovery(deployment, directory):
             deployment.compose("up", "-d", "--no-build", "--wait", "api")
         assert deployment.watch()
     events = [json.loads(line) for line in output.getvalue().splitlines()]
-    assert [item["event"] for item in events] == ["AGENTIC_COMPANY_RUNTIME_ALERT", "AGENTIC_COMPANY_RUNTIME_RECOVERED"]
-    assert "http_and_anonymous_denial" in events[0]["blocked_checks"]
+    # Retain the exact transition contract. Report only event and check names
+    # so a changed blocked set is distinguishable from a duplicate alert.
+    transitions = [(item["event"], item.get("blocked_checks", [])) for item in events]
+    assert [item["event"] for item in events] == [
+        "AGENTIC_COMPANY_RUNTIME_ALERT", "AGENTIC_COMPANY_RUNTIME_RECOVERED"
+    ], transitions
+    assert "http_and_anonymous_denial" in events[0]["blocked_checks"], transitions
     write_private(directory / "watch-events.json", json.dumps(events, indent=2) + "\n")
 
 
