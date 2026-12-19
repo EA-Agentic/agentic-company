@@ -2,6 +2,14 @@
 
 > The active alpha source now lives at [EA-Agentic/company](https://github.com/EA-Agentic/company). The companion products remain at the concept stage. The ownership and namespace change supplies no new runtime acceptance.
 
+## Current status on 2026-12-19
+
+Company runs as a local alpha. All [eight public guides](INTEGRATION_RECORD.md#roadmap-publication-on-2026-12-19) have published the updated roadmaps. The platform describes proposed interfaces. Gateway, Security Fabric, Context Engine and Model Engine remain proposals. Company Bootstrap preserves history.
+
+The [latest checked ledger counts](../PRODUCT_READINESS_P0.md#product-readiness-canonical-p00) show 63 accepted cards out of 171. Run `python3 scripts/program_plan.py next` to select the next eligible unstarted card. Integrated Workspace verification is still open.
+
+## Initial inspection on 2026-12-14
+
 Verified via GitHub MCP at initial develop [bc8696271cee72afe88219d89fbaac3df9ffc14d](https://github.com/ehsanasadi72/agentic-company/commit/bc8696271cee72afe88219d89fbaac3df9ffc14d) on 2026-12-14. Main: [ac719914](https://github.com/ehsanasadi72/agentic-company/commit/ac719914a37e647af734660aeca2ff419c0f407a). PRs #205–209 merged. Six Organization repos were empty; .github absent from accessible installation inventory. No transfer or migration performed.
 
 | Metric | Recorded at inspected source |
@@ -40,6 +48,6 @@ Native ownership transfer of source repository ID `1476040642` to [EA-Agentic/ag
 
 The canonical application and the six public documentation destinations are synchronized. See [publication verification](INTEGRATION_RECORD.md#canonical-readme-publication-receipts). Product readiness and acceptance are reported by their existing ledgers.
 
-## Current canonical identity and status — 2026-12-16
+## Historical canonical identity and status — 2026-12-16
 
 The transfer is complete: [EA-Agentic/company](https://github.com/EA-Agentic/company) is the original repository ID 1476040642. The preceding namespace/pending-name statements are historical observations, not current blockers. [Company Bootstrap](https://github.com/EA-Agentic/company-bootstrap) is archival; four companion products remain concepts and the platform/profile are coordination documentation. All seven companion destinations have published the updated source-pinned packet ([receipts](BRANDING_PUBLICATION_20261215.json)); the unresolved Company public-main README is a separate mirror. Live product source and acceptance are on develop; see the [dated P0 readiness snapshot](../PRODUCT_READINESS_P0.md). No new license or adoption claim is made.

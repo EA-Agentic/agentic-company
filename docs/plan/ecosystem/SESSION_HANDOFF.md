@@ -1,4 +1,15 @@
-# Session handoff — 2026-12-14
+# Session handoff
+
+## 2026-12-19
+
+The repository transfer is complete. Use [EA-Agentic/company](https://github.com/EA-Agentic/company) on develop. The [publication record](INTEGRATION_RECORD.md#roadmap-publication-on-2026-12-19) supersedes the older name, bootstrap and pending-publication notes below.
+
+1. Recheck the [P00 status](../PRODUCT_READINESS_P0.md#product-readiness-canonical-p00) against the current checkout. The next unstarted card at review was GATE-01. [PR #241](https://github.com/EA-Agentic/company/pull/241) covers report completeness and the review checklist. A green fixture run alone does not close this gate.
+2. Check the UX-08 and UX-11 production journeys with long content, keyboard navigation, narrow layouts and scope changes. The existing Assistant viewport sizing and Work filter persistence cover part of the requirements. [#114](https://github.com/EA-Agentic/company/issues/114) remains a separate visual review.
+3. [PR #242](https://github.com/EA-Agentic/company/pull/242) isolates the project-link regression from [draft #117](https://github.com/EA-Agentic/company/pull/117). Its eight proposed acceptance entries already read done at the reviewed revision. Preserve the earlier evidence. Do not copy the old ledgers.
+4. Verify [#145](https://github.com/EA-Agentic/company/issues/145) independently against the current approval path. Keep external applications and new service deployment outside this review.
+
+## Historical handoff on 2026-12-14
 
 > Use [EA-Agentic/company](https://github.com/EA-Agentic/company) for new development. Validate current permissions and any future package or Pages publication against the final organization scope.
 
