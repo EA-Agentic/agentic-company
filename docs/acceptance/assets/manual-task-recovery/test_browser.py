@@ -241,6 +241,11 @@ def test_keyless_workshop_unlocks_only_after_report(tmp_path, width, height, the
             assert states[1].get("unfinished_prerequisites", 0) == remaining
             links = request(api, tasks + "/" + final + "/relationships")["prerequisites"]
             assert [(link["id"], link["reported_done"]) for link in links] == [(review, remaining == 0)]
+            # The sample links project tasks without granting discussion access.
+            discussion = page.get_by_role("region", name="Human task discussion")
+            expect(discussion.get_by_role("alert")).to_have_text("Discussion is unavailable for this task.")
+            expect(discussion.locator("form")).to_have_count(0)
+            expect(page.get_by_text("Task not found", exact=False)).to_have_count(0)
             assert not errors, errors
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
             page.screenshot(path=evidence / (label + ".png"), full_page=True)

@@ -1,5 +1,7 @@
 # Development closure and independent review
 
+[19 December verification checkpoint](master/FINAL_COMPLETION_REPORT.md) · GATE-01 in progress · 63 of 171 accepted.
+
 Status: reconciliation in progress. This report records the integration baseline. A release candidate has not been qualified.
 
 > For the later milestone counts, see the [P00 readiness table](PRODUCT_READINESS_P0.md#product-readiness-canonical-p00). Run `python3 scripts/program_plan.py status` for the checkout you are reviewing. The following counts describe the pinned baseline.

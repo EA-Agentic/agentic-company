@@ -6,7 +6,7 @@ Inspected develop [b20741919581](https://github.com/EA-Agentic/company/commit/b2
 
 ## Follow-up on 2026-12-19
 
-Rechecked [develop at 7618e4e565f1](https://github.com/EA-Agentic/company/commit/7618e4e565f1768dae7504115897793375c7948c). The program validator, status and next commands confirmed the table below and selected GATE-01. All twelve direct prerequisites have recorded acceptance. The 108 outstanding cards include 93 in progress, 12 explicitly unstarted and three without ledger entries (E-GATE-02 through E-GATE-04). The planner treats those three as unstarted for scheduling. Preserve the existing evidence and denominator.
+[GATE-01 verification](master/FINAL_COMPLETION_REPORT.md) is underway. All twelve direct prerequisites have recorded acceptance. The 108 outstanding cards include 94 in progress, 11 explicitly unstarted and three without ledger entries (E-GATE-02 through E-GATE-04). The planner treats those three as unstarted for scheduling.
 
 The [eight published architecture revisions](ecosystem/INTEGRATION_RECORD.md#architecture-publication-verified-on-2026-12-19) supersede earlier publication references. PR #218 closed. [Draft #117 comparison](https://github.com/EA-Agentic/company/compare/7618e4e565f1768dae7504115897793375c7948c...ecc7d517fae08892eb20c6d812348a8fea236da0) shows eight draft-only and 535 develop-only commits. Review its test fixture and evidence independently before disposition. Issues #114 and #145 remain open.
 
@@ -42,14 +42,14 @@ BRAND-01/02/03/04/08 source deliverables and seven companion publications exist 
 
 ## Product readiness (canonical P00)
 
-<img src="../assets/core-acceptance.svg" width="100%" alt="63 — Accepted — Each has a recorded acceptance decision. 93 — In progress — These still need an acceptance decision. 15 — Without a recorded start — 12 unstarted and 3 without entries." />
+<img src="../assets/core-acceptance.svg" width="100%" alt="63 — Accepted — Each has a recorded acceptance decision. 94 — In progress — These still need an acceptance decision. 14 — Without a recorded start — 11 unstarted and 3 without entries." />
 
-The two canonical task maps, [core](progress.json) and [program](program-progress.json), were read together with [program mapping](program.json). No ledger values were modified; source starts are not completed development. **63/171 accepted (36.8%); 156/171 started or accepted (91.2%); 108 not yet accepted.** Source-bearing starts are 154/154 under the existing definition; this is not proof of implementation completion.
+The two canonical task maps, [core](progress.json) and [program](program-progress.json), were read together with [program mapping](program.json). The additional start records verification work. **63/171 accepted (36.8%); 157/171 started or accepted (91.8%); 108 not yet accepted.** Source-bearing starts are 154/154 under the existing definition; this is not proof of implementation completion.
 
 | Milestone | Started or accepted | Accepted | Remaining |
 | --- | ---: | ---: | ---: |
 | M0 | 14/14 | 14/14 (100.0%) | 0 |
-| M1 | 10/11 | 10/11 (90.9%) | 1 |
+| M1 | 11/11 | 10/11 (90.9%) | 1 |
 | M2 | 35/36 | 20/36 (55.6%) | 16 |
 | M3 | 17/19 | 8/19 (42.1%) | 11 |
 | M4 | 13/15 | 0/15 (0.0%) | 15 |
@@ -65,7 +65,7 @@ This table is a dependency readback from the original backlog, not a new task li
 
 | Task | Existing deliverable | Unaccepted prerequisite IDs | Existing gates |
 | --- | --- | --- | --- |
-| GATE-01 | Verify usability of current native capabilities | Ready for scoped verification/source review | plan, api-unit, api-scope, web, browser |
+| GATE-01 | Verify usability of current native capabilities | Verification in progress | plan, api-unit, api-scope, web, browser |
 | GATE-02 | Verify native request output review and recovery | `GATE-01`, `UX-08`, `UX-10`, `UX-11`, `UX-12`, `UX-13`, `UX-14`, `UX-15`, `UX-16`, `DEL-04`, `TOOL-02` | plan, api-unit, api-scope, postgres, docker, web, browser, live-model |
 | UX-08 | Recompose native Assistant conversation surface | Ready for scoped verification/source review | web, browser |
 | UX-10 | Explain native run progress and recovery | `UX-08` | web, browser, api-unit |

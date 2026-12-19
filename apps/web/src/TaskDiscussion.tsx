@@ -63,7 +63,9 @@ export default function TaskDiscussion({ workspaceId, taskId, artifacts = [] }: 
       const lostAccess = cause instanceof ApiError && [401, 403, 404].includes(cause.status);
       setDenied(lostAccess);
       if (lostAccess) { drafts.delete(draftKey); setDraft(blank()); }
-      setError(cause instanceof Error ? cause.message : 'Discussion unavailable.');
+      setError(cause instanceof ApiError && cause.status === 404
+        ? 'Discussion is unavailable for this task.'
+        : cause instanceof Error ? cause.message : 'Discussion unavailable.');
     } finally {
       if (ticket === sequence.current) setLoading(false);
     }

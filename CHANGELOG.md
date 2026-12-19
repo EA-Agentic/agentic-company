@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19 — Work and Assistant
+
+- Open workspace search from the Work toolbar. Closing Filters discards unapplied changes. An unavailable discussion now leaves the task visible with a message specific to comments.
+- Return from an Assistant reply to the unsent draft with Back to message or Escape when the reply itself has focus. Save request has higher contrast in dark mode.
+
 ## 2026-12-14 — Mission criterion evidence
 
 - Bind model reports to their originating Task, match functional checks to the reviewed test revision and recheck source access when displaying effective completion. [Verification results](docs/acceptance/assets/criterion-evidence-boundary/README.md).
