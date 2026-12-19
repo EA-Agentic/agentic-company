@@ -2,8 +2,8 @@ import ReviewInbox from './ReviewInbox';
 import SkillImprovements from './SkillImprovements';
 import ProcessImprovements from './ProcessImprovements';
 import SetupGuide from './SetupGuide';
-import { ActionButton, useAccess, useWorkspaceAccessDenied } from './Access';
-import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { ActionButton, ReadOnlyWorkspaceBoundary, useAccess, useWorkspaceAccessDenied } from './Access';
+import { Fragment, lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { Blueprint, ProjectContext, Workspace } from './api';
 import type { Route, WorkspaceTab } from './routes';
 import { conversationPath, inboxAttentionPath, manualTaskPath, taskAssistantPath, workspaceAssistantPath, workspacePath } from './routes';
@@ -44,6 +44,7 @@ export default function WorkspaceView({ workspace, blueprint, identityId, route,
     navigate: (path: string) => void;
     onWorkspaceChange: (workspace: Workspace) => void;
 }) {
+    const ArchiveBoundary = workspace.archived_at ? ReadOnlyWorkspaceBoundary : Fragment;
     const access = useAccess();
     const workspaceAccessDenied = useWorkspaceAccessDenied();
     const store = useMissions(workspace.id);
@@ -130,7 +131,7 @@ export default function WorkspaceView({ workspace, blueprint, identityId, route,
       onOpenConversation={id => navigate(route.tab === 'assistant' ? workspaceAssistantPath(workspace.id, id) : conversationPath(workspace.id, id))}
       onCreated={id => navigate(route.tab === 'assistant' ? workspaceAssistantPath(workspace.id, id) : route.taskAssistant ? taskAssistantPath(workspace.id, id) : conversationPath(workspace.id, id))}
       onOpenTaskAssistant={() => navigate(workspaceAssistantPath(workspace.id))}/>}
-    {route.tab === 'knowledge' && <KnowledgePanel key={workspace.id} workspaceId={workspace.id} sourceId={route.sourceId} revision={route.sourceRevision} navigate={navigate}/>}
+    {route.tab === 'knowledge' && <ArchiveBoundary><KnowledgePanel key={workspace.id} workspaceId={workspace.id} sourceId={route.sourceId} revision={route.sourceRevision} navigate={navigate}/></ArchiveBoundary>}
     {route.tab === 'reviews' && <>
         {!route.improvementId && <nav className="inbox-views" aria-label="Inbox views">
           <a href={workspacePath(workspace.id,'reviews')} onClick={open(workspacePath(workspace.id,'reviews'))}
@@ -156,13 +157,13 @@ export default function WorkspaceView({ workspace, blueprint, identityId, route,
     </> : <div className={`workspace-task-layout${route.taskId ? ' has-task-detail' : ''}`}>
       <WorkInbox archived={!!workspace.archived_at} key={`${identityId}:${workspace.id}`} workspaceId={workspace.id} identityId={identityId}
         selectedTaskId={route.taskId} refreshKey={taskListVersion} navigate={navigate} position={workPosition}/>
-      {route.taskId && <ManualTasks key={workspace.id + route.taskId} workspaceId={workspace.id} taskId={route.taskId}
-        navigate={navigate} returnPath={workReturn} onChanged={() => setTaskListVersion(version => version + 1)}/>}
+      {route.taskId && <ArchiveBoundary><ManualTasks key={workspace.id + route.taskId} workspaceId={workspace.id} taskId={route.taskId}
+        navigate={navigate} returnPath={workReturn} onChanged={() => setTaskListVersion(version => version + 1)}/></ArchiveBoundary>}
     </div>)}
     {route.tab === 'projects' && <ProjectsPanel archived={!!workspace.archived_at} key={workspace.id} workspaceId={workspace.id} projectId={route.projectId} missions={store.missions} navigate={navigate}/>}
     {route.tab === 'goals' && <><GoalsPanel archived={!!workspace.archived_at} key={workspace.id} workspaceId={workspace.id} goalId={route.goalId} navigate={navigate}
       missions={store.missions} onMissionChange={store.remember}/>{!route.goalId&&<RoutinePanel key={workspace.id+':'+identityId} workspaceId={workspace.id} archived={!!workspace.archived_at}/>}</>}
-    {route.tab === 'team' && (route.agentId ? <AgentDetail key={`${workspace.id}:${route.agentId}`} workspaceId={workspace.id} agentId={route.agentId} initialView={route.agentView} navigate={navigate}/> : <OrganizationPanel workspaceId={workspace.id} navigate={navigate}/>)}
+    {route.tab === 'team' && <ArchiveBoundary>{route.agentId ? <AgentDetail key={`${workspace.id}:${route.agentId}`} workspaceId={workspace.id} agentId={route.agentId} initialView={route.agentView} navigate={navigate}/> : <OrganizationPanel workspaceId={workspace.id} navigate={navigate}/>}</ArchiveBoundary>}
     {route.tab === 'settings' && <>
       <p className="settings-intro">Configure providers and optional workspace resources. Changes here affect only this workspace.</p>
       <nav className="settings-purpose-links" aria-label="Settings areas"><a href="#model-settings">Models and spending</a> · <a href="#identity-operations">Members, identity and operations</a> · <a href="#tool-connections">Tool connections</a> · <a href="#repository-setup">Repositories</a> · <a href="#version-control">Configuration versions</a> · <a href="#workspace-lifecycle">Workspace</a></nav>

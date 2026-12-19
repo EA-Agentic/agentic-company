@@ -20,3 +20,7 @@
 .ux-agent-model-assignment fieldset { display: grid; gap: 8px; min-width: 0; }
 .ux-agent-model-assignment p { margin: 0; }
 .ux-agent-model-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+.ux-agent-jump { grid-column: 1 / -1; }
+.ux-agent-detail-grid h3:focus { outline: 2px solid currentColor; outline-offset: 3px; }
+.ux-agent-profile-main > div { min-width: 0; overflow-wrap: anywhere; }

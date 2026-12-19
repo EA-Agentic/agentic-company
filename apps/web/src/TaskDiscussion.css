@@ -11,3 +11,7 @@
 .work-discussion button{min-height:36px;border-radius:7px;border:1px solid var(--line-strong);padding:6px 12px;background:var(--paper);color:inherit;cursor:pointer}
 .work-discussion button:disabled{opacity:.55;cursor:not-allowed}
 .work-discussion :focus-visible{outline:2px solid var(--ux-accent,var(--accent));outline-offset:2px}
+.work-discussion,.work-discussion li,.work-discussion-form,.work-discussion-form label{grid-template-columns:minmax(0,1fr)}
+.work-discussion-actions > *,.work-discussion-meta > *{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.work-discussion h3,.work-discussion textarea{scroll-margin-block-start:9rem}
+.work-discussion [role=alert]{color:var(--ux-text);border-inline-start:3px solid var(--ux-control);padding-inline-start:10px}

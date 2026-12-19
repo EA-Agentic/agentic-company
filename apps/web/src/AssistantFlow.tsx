@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ActionButton, useAccess } from './Access';
 import { api, ApiError, type AssistantAction, type ConversationReadiness, type ConversationTurn, type Project } from './api';
 import { formatModelAmount } from './budgetAmounts';
@@ -240,6 +240,10 @@ export function AssistantActions({workspaceId,turnId,archived,refreshKey,onWorkP
     const needsReview = useRef(false);
     const readVersion = useRef(0);
     const refreshButton = useRef<HTMLButtonElement>(null);
+    useLayoutEffect(()=>{
+        // A frame scheduled from the rejected request can precede the DOM commit.
+        if (error && needsReview.current) refreshButton.current?.focus();
+    }, [error]);
     const queued = repairPending || taskPending || (items?.some(item=>item.consultation?.state==='queued') ?? false);
     useEffect(()=>{
         let current=true;
@@ -292,7 +296,6 @@ export function AssistantActions({workspaceId,turnId,archived,refreshKey,onWorkP
                 setError(cause.status===409
                     ? 'This proposal could not be applied. Refresh actions and review the current proposal.'
                     : 'This action is unavailable. Refresh actions to check access.');
-                requestAnimationFrame(()=>refreshButton.current?.focus());
             } else {
                 setError(cause instanceof Error ? cause.message : 'Could not apply this action.');
             }

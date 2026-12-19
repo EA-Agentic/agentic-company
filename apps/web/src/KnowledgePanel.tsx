@@ -81,6 +81,36 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
   const reviseKey=useRef(crypto.randomUUID());
   const listTicket=useRef(0);
   const detailTicket=useRef(0);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const searchField = useRef<HTMLInputElement>(null);
+  const origin = useRef<HTMLButtonElement | null>(null);
+  const [conflict, setConflict] = useState(false);
+
+  function clearResults() {
+    searchTicket.current++; previewTicket.current++;
+    setSearching(false); setHits(null); setPreview(null);
+  }
+  function forgetPrivateData() {
+    clearResults(); clearSource();
+    listTicket.current++; importTicket.current++;
+    setItems([]); setCursor(null); setLoading(false);
+    setImportJobs([]); setImportLoading(false);
+    resetImportDraft(); setEditorMode('none');
+    setListError('Refresh to check which sources are still available.');
+  }
+  useEffect(() => {
+    if (!selected && (sourceId || !origin.current)) return;
+    // The workspace heading also focuses on route changes. Restore after it.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+      const node = selected ? heading.current : origin.current?.isConnected ? origin.current : searchField.current;
+      node?.focus({preventScroll:true});
+      node?.scrollIntoView({block:'center'});
+      if (!selected) origin.current = null;
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [selected, sourceId]);
 
   function resetImportDraft() {
     setReplacement(null);setUploadFile(null);setUploadVisibility('private');setConfirmUploadShare(false);
@@ -98,12 +128,13 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
     try {
       const page=await api.knowledgeSources(workspaceId,after);
       if(ticket!==listTicket.current)return;
-      setItems(rows=>after?[...rows,...page.items.filter(item=>!rows.some(row=>row.id===item.id))]:page.items);
+      const readable = page.items.filter(item => item.workspace_id === workspaceId && item.status !== 'revoked');
+      setItems(rows=>after?[...rows,...readable.filter(item=>!rows.some(row=>row.id===item.id))]:readable);
       setCursor(page.next_cursor);setListError('');
     } catch(cause) {
       if(ticket===listTicket.current) {
         setItems([]);setCursor(null);setHits(null);setPreview(null);
-        if(cause instanceof ApiError && [401,403].includes(cause.status)) clearSource();
+        if(cause instanceof ApiError && [401,403].includes(cause.status)) forgetPrivateData();
         setListError(cause instanceof ApiError && [401,403].includes(cause.status)
           ? 'Your current access does not allow reading sources.' : 'Sources could not be loaded.');
       }
@@ -117,15 +148,23 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
     try {
       const result=await api.knowledgeSource(workspaceId,id,selectedRevision);
       if(ticket!==detailTicket.current)return false;
-      const revisionKey = selectedRevision ?? result.content_revision;
+      const revisionKey = selectedRevision ?? result.current_revision;
+      if (result.workspace_id !== workspaceId || result.id !== id || result.status === 'revoked' ||
+          result.content_revision !== revisionKey || !Number.isSafeInteger(revisionKey) || revisionKey < 1 ||
+          revisionKey > result.current_revision || typeof result.content !== 'string') {
+        forgetPrivateData();
+        setSourceError('The response did not match the requested source and revision. Refresh before continuing.');
+        return false;
+      }
+      setConflict(false);
       detailScope.current=id + ':' + (updateLink ? revisionKey : selectedRevision ?? '');
       setSelected(result);setError('');
       if(updateLink) navigate(knowledgeSourcePath(workspaceId, id, revisionKey));
       return true;
     } catch(cause) {
       if(ticket===detailTicket.current){
-        const unavailable = cause instanceof ApiError && [401,403,404].includes(cause.status);
-        clearSource(!unavailable);
+        const unavailable = cause instanceof ApiError && [401,403,404,410].includes(cause.status);
+        if (unavailable) forgetPrivateData(); else clearSource(true);
         setSourceError(unavailable
           ? 'This source or revision is unavailable with your current access.' : 'The source could not be opened.');
       }
@@ -134,7 +173,7 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
   }
   useEffect(()=>{
     resetImportDraft();setEditorMode('none');setHits(null);setPreview(null);setQuery('');void load();
-    const reset=()=>{importMutationTicket.current++;setBusy(false);clearSource();resetImportDraft();setEditorMode('none');setTitle('');setContent('');setVisibility('private');searchTicket.current++;previewTicket.current++;importTicket.current++;setHits(null);setPreview(null);setImportJobs([]);
+    const reset=()=>{origin.current=null;setQuery('');setSearchError('');setSearching(false);setImportErrorText('');setImportLoading(false);setError('');setItems([]);setCursor(null);importMutationTicket.current++;setBusy(false);clearSource();resetImportDraft();setEditorMode('none');setTitle('');setContent('');setVisibility('private');searchTicket.current++;previewTicket.current++;importTicket.current++;setHits(null);setPreview(null);setImportJobs([]);
       setAccessRevision(value=>value+1);void load();};
     window.addEventListener('agentic_company:permissions-refresh',reset);
     window.addEventListener('agentic_company:session-expired',reset);
@@ -160,7 +199,11 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
       for(const job of completed)completedImports.current.add(job.id);
       if(completed.length)void load();
     } catch(cause) {
-      if(ticket===importTicket.current)setImportErrorText(cause instanceof Error?cause.message:'Could not load imports');
+      if(ticket===importTicket.current) {
+        setImportJobs([]);
+        if(cause instanceof ApiError && [401,403,404,410].includes(cause.status)) forgetPrivateData();
+        setImportErrorText(cause instanceof Error?cause.message:'Could not load imports');
+      }
     } finally {
       if(ticket===importTicket.current)setImportLoading(false);
     }
@@ -180,16 +223,36 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
     finally {if(ticket===searchTicket.current)setSearching(false);}
   }
   async function openHit(hit:Awaited<ReturnType<typeof api.searchKnowledge>>['items'][number]) {
-    const ticket=++detailTicket.current;
-    setSearchError('');
-    try {await api.verifyKnowledgeCitation(workspaceId,hit);if(ticket===detailTicket.current)await open(hit.source_id,hit.revision);}
-    catch {if(ticket===detailTicket.current){clearSource();setPreview(null);setSearchError('This source or quote changed. Search again for a current citation.');setHits(null);}}
+    const ticket=++detailTicket.current, search=searchTicket.current;
+    previewTicket.current++; setPreview(null); setSearchError('');
+    try {
+      const verified=await api.verifyKnowledgeCitation(workspaceId,hit);
+      if(ticket!==detailTicket.current || search!==searchTicket.current)return;
+      if(!verified.verified || verified.source_id!==hit.source_id || verified.revision!==hit.revision ||
+         verified.quote!==hit.quote) throw new Error('Unmatched citation');
+      await open(hit.source_id,hit.revision);
+    } catch {
+      if(ticket===detailTicket.current && search===searchTicket.current) {
+        forgetPrivateData(); setSearchError('This source or quote changed. Search again for a current citation.');
+      }
+    }
   }
   async function previewHit(hit:Awaited<ReturnType<typeof api.searchKnowledge>>['items'][number]) {
     const ticket=++previewTicket.current;
     setPreview(null);setSearchError('');
-    try {const result=await api.previewReferences(workspaceId,[hit],[]);if(ticket===previewTicket.current)setPreview(result);}
-    catch {if(ticket===previewTicket.current){setHits(null);setSearchError('This reference changed or is no longer readable. Search again.');}}
+    try {
+      const result=await api.previewReferences(workspaceId,[hit],[]);
+      if(ticket!==previewTicket.current)return;
+      const item=result.items[0];
+      if(result.items.length!==1 || item.kind!=='knowledge_quote' || item.source_id!==hit.source_id ||
+         item.revision!==hit.revision || item.content_sha256!==hit.content_sha256 || item.text!==hit.quote)
+        throw new Error('Unmatched reference');
+      setPreview(result);
+    } catch {
+      if(ticket===previewTicket.current) {
+        forgetPrivateData(); setSearchError('This reference changed or is no longer readable. Search again.');
+      }
+    }
   }
   async function create() {
     if(busy)return;
@@ -273,7 +336,7 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
     }
   }
   async function revise() {
-    if(!selected||busy||selected.current_revision!==sourceDraft?.revision||selected.content_revision!==sourceDraft.revision)return;
+    if(!selected||busy||conflict||selected.current_revision!==sourceDraft?.revision||selected.content_revision!==sourceDraft.revision)return;
     const ticket=detailTicket.current;
     setBusy(true);setError('');
     try {
@@ -281,7 +344,15 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
       if(ticket!==detailTicket.current) {void load();return;}
       reviseKey.current=crypto.randomUUID();setDraft(null);searchTicket.current++;previewTicket.current++;setSearching(false);setHits(null);setPreview(null);
       void load();await open(result.id);
-    } catch(cause) {if(ticket===detailTicket.current)setError(cause instanceof Error?cause.message:'Could not save revision');}
+    } catch(cause) {
+      if(ticket!==detailTicket.current)return;
+      if(cause instanceof ApiError && cause.status===409) {
+        setConflict(true); clearResults();
+      } else {
+        if(cause instanceof ApiError && [401,403,404,410].includes(cause.status)) forgetPrivateData();
+        setError(cause instanceof Error?cause.message:'Could not save revision');
+      }
+    }
     finally {setBusy(false);}
   }
   async function revoke() {
@@ -302,20 +373,20 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
   }
   const visibleSourceTicket = detailTicket.current;
   return <section className="knowledge-panel" aria-label="Workspace knowledge">
-    <p className="knowledge-intro">Search saved sources in this workspace. Open a result to inspect its current revision.</p>
+    <p className="knowledge-intro">Search saved sources in this workspace. Open a result to inspect the exact revision behind the quote.</p>
     <form className="knowledge-search" onSubmit={event=>{event.preventDefault();void search();}}>
-      <label>Search knowledge<input required maxLength={120} value={query} onChange={event=>setQuery(event.target.value)} placeholder="Find a phrase in your sources" dir="auto"/></label>
+      <label>Search knowledge<input ref={searchField} required maxLength={120} value={query} onChange={event=>{clearResults();setSearchError('');setQuery(event.target.value);}} placeholder="Find a phrase in your sources" dir="auto"/></label>
       <button type="submit" disabled={searching||!query.trim()}>Search</button>
     </form>
     {searching&&<p role="status">Searching…</p>}{searchError&&<p role="alert">{searchError}</p>}
-    {hits&&(hits.length===0?<p>No matching sources found.</p>:<ul className="knowledge-search-results">{hits.map(hit=><li key={hit.source_id}><button type="button" onClick={()=>void openHit(hit)}>{hit.source_title} · revision {hit.revision}</button><button type="button" onClick={()=>void previewHit(hit)}>Preview reference</button><p>{hit.snippet}</p><p>Quote: {hit.quote}</p></li>)}</ul>)}
+    {hits&&(hits.length===0?<p>No matching sources found.</p>:<ul className="knowledge-search-results">{hits.map(hit=><li key={hit.source_id}><button type="button" onClick={event=>{origin.current=event.currentTarget;void openHit(hit);}} dir="auto">{hit.source_title} · revision {hit.revision}</button><button type="button" onClick={()=>void previewHit(hit)}>Preview reference</button><p>{hit.snippet}</p><p>Quote: {hit.quote}</p></li>)}</ul>)}
     {preview&&<div role="status" className="knowledge-preview"><p>Reference preview only. This text was not sent to a model.</p><pre className="knowledge-source-text">{preview.items[0].text}</pre></div>}
     {error && <p role="alert" className="knowledge-error">{error} Refresh the list before repeating an uncertain request.</p>}
     <div className="knowledge-toolbar"><div><h2>Sources</h2><p>Saved documents and their revision history.</p></div><div className="knowledge-toolbar-actions">
       <ActionButton permission="edit" type="button" disabled={busy} onClick={()=>{resetImportDraft();setEditorMode(editorMode==='create'?'none':'create');}}>＋ New source</ActionButton>
       <ActionButton permission="edit" type="button" disabled={busy} onClick={()=>{resetImportDraft();setEditorMode(editorMode==='import'?'none':'import');}}>Import file</ActionButton>
       <button type="button" onClick={()=>{
-        void load();
+        clearResults();void load();
         if(sourceId) void open(sourceId,revision,false);
       }} disabled={loading || busy}>Refresh</button>
     </div></div>
@@ -362,13 +433,23 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
       </>}
     </details>
     <div className={`knowledge-layout ${!selected&&!items.length?'knowledge-layout-empty':''}`}><aside><h3>Saved sources</h3>
-      {loading?<p role="status">Loading sources…</p>:listError?<p role="alert">{listError}</p>:items.length===0?<p>No sources yet.{access?.edit?' Add text or import a file to get started.':''}</p>:<ul>{items.map(item=><li key={item.id}><button type="button" aria-pressed={selected?.id===item.id} onClick={()=>void open(item.id)}>{item.title} · v{item.current_revision} · {item.visibility}</button></li>)}</ul>}
+      {loading?<p role="status">Loading sources…</p>:listError?<p role="alert">{listError}</p>:items.length===0?<p>No sources yet.{access?.edit?' Add text or import a file to get started.':''}</p>:<ul>{items.map(item=><li key={item.id}><button type="button" aria-pressed={selected?.id===item.id} onClick={event=>{origin.current=event.currentTarget;void open(item.id);}} dir="auto">{item.title} · v{item.current_revision} · {item.visibility}</button></li>)}</ul>}
       {cursor&&<button type="button" onClick={()=>void load(cursor)}>Load more</button>}
     </aside>{(selected||items.length>0||sourceLoading||sourceError)&&<div>{selected?<>
-      <h3 dir="auto">{selected.title}</h3><p>{selected.visibility==='private'?'Only you':'Workspace members'} · Revision {selected.content_revision} of {selected.current_revision}</p>
+      <button type="button" className="knowledge-return" onClick={()=>{
+        origin.current ??= document.querySelector<HTMLButtonElement>('.knowledge-layout aside button[aria-pressed=true]');
+        navigate(workspacePath(workspaceId,'knowledge'));
+      }}>Back to sources</button>
+      <h3 ref={heading} tabIndex={-1} dir="auto">{selected.title}</h3><p>{selected.visibility==='private'?'Only you':'Workspace members'} · Revision {selected.content_revision} of {selected.current_revision}</p>
       {sourceDraft && sourceDraft.revision !== selected.current_revision && <details><summary>Unsaved draft from revision {sourceDraft.revision}</summary>
         <p>Compare this draft with the current revision before saving a new revision.</p><pre dir="auto">{sourceDraft.text}</pre>
       </details>}
+      {selected.content_revision!==selected.current_revision && <p role="status">Historical revision. You are reading the saved text for this version.</p>}
+      <details className="knowledge-origin"><summary>Source identity and origin</summary>
+        <p>Source <code dir="ltr">{selected.id}</code></p>
+        <p>{selected.artifact_id?'Managed file':'Saved text'} · {selected.format}</p>
+        {selected.content_sha256&&<p>Content SHA-256 <code dir="ltr">{selected.content_sha256}</code></p>}
+      </details>
       {selected.parser_version&&<p>Imported with {selected.parser_version}</p>}
       <div className="knowledge-revisions"><label>View revision<select value={selected.content_revision} onChange={event=>void open(selected.id,Number(event.target.value))}>
         {Array.from({length:selected.current_revision},(_,i)=>i+1).map(value=><option key={value} value={value}>{value}</option>)}
@@ -398,8 +479,11 @@ function KnowledgeSources({workspaceId, sourceId, revision, navigate}: Props) {
             }
             await load();
           }}/>}
+      {conflict && <div role="alert">This source changed. Your draft is still here.
+        <button type="button" disabled={busy} onClick={()=>void open(selected.id)}>Compare with current revision</button>
+      </div>}
       {selected.owner_is_current_user&&access?.edit&&selected.content_revision===selected.current_revision&&<><ActionForm permission="edit" onSubmit={event=>{event.preventDefault();void revise();}}><label>New revision<textarea dir="auto" required maxLength={60000} value={revisionText} onChange={event=>{reviseKey.current=crypto.randomUUID();setDraft({id:selected.id, revision:selected.current_revision, text:event.target.value});}}/></label>
-        <ActionButton permission="edit" type="submit" disabled={busy || !sourceDraft || sourceDraft.revision !== selected.current_revision || revisionText === selected.content}>Save new revision</ActionButton>
+        <ActionButton permission="edit" type="submit" disabled={busy || conflict || !sourceDraft || sourceDraft.revision !== selected.current_revision || revisionText === selected.content}>Save new revision</ActionButton>
       </ActionForm>
       <ActionButton permission="edit" type="button" disabled={busy} onClick={()=>void revoke()}>Revoke source</ActionButton></>}
     </>:sourceLoading?<p role="status">Loading source…</p>:sourceError?<p role="alert">{sourceError}</p>:<p>Choose a source to inspect its original text and revisions.</p>}</div>}</div>

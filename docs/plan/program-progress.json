@@ -9172,13 +9172,214 @@
       "notes": "Retain optional signed OIDC logout and managed Viewer leases. Recheck exact managed cookie identity, workspace role/source and current lease before response delivery and each outgoing body chunk; terminate later chunks if access changes. Active directory refresh, privileged managed roles, queued/workload revocation and observed live IdP evidence remain open. No measured SLA. PR #179 verified signed provider revocation, actual bounded lease expiry while the provider was offline, stale stream cut-off, queued write-authority checks and browser content withdrawal. Managed Viewer grants remain read-only."
     },
     "E-IDN-04": {
-      "status": "in_progress",
-      "branch": "feat/m3-team-identity",
-      "pr": "https://github.com/ehsanasadi72/agentic-company/pull/55",
-      "commit": "da9ad5da0444fbc53ae770cd0a6e02cc1b8c4f0c",
+      "status": "done",
+      "branch": "feat/m3-workspace-journeys",
+      "pr": "https://github.com/EA-Agentic/company/pull/259",
+      "commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
       "local_reason": null,
-      "evidence": [],
-      "notes": "Separate optional service audience, signed service marker and exact client/subject; 300-second max token lifetime; explicit expiring versioned read grant, replay-safe administration/revocation, resource-scoped metadata endpoints, audited reads, current issuer/audience/scope revalidation and non-issuing credential-intent authority. No downstream token minting/exchange or native Worker execution integration."
+      "evidence": [
+        {
+          "schema_version": 1,
+          "id": "e-idn-04-3917e583-api-unit",
+          "gate": "api-unit",
+          "status": "PASS",
+          "evidence_class": "unit_fixture",
+          "commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+          "source_tree": "ac3dfa448f0cf24d12558d9753b7749e01043622",
+          "tested_commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+          "tested_tree": "ac3dfa448f0cf24d12558d9753b7749e01043622",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/3917e583194d869bbbfeb9a9f874065c5ada06f0"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-unit",
+            "roles": [
+              "workspace_actor"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_service_identity.py::test_service_authentication_and_audit",
+            "apps/api/tests/test_service_identity.py::test_service_task_must_remain_in_exact_project",
+            "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[revoke]",
+            "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[expire]",
+            "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[member]",
+            "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[replay]",
+            "apps/api/tests/test_service_identity.py::test_only_one_worker_can_consume_a_delegated_read"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_service_authentication_and_audit",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_service_task_must_remain_in_exact_project",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[revoke]",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[expire]",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[member]",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[replay]",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_only_one_worker_can_consume_a_delegated_read",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api:scripts:apps/api/tests python -m pytest -q --junitxml=service.xml apps/api/tests/test_service_identity.py",
+          "artifact": "docs/acceptance/assets/m3-3917e583/tests.json"
+        },
+        {
+          "schema_version": 1,
+          "id": "e-idn-04-3917e583-api-scope",
+          "gate": "api-scope",
+          "status": "PASS",
+          "evidence_class": "real_service",
+          "commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+          "source_tree": "ac3dfa448f0cf24d12558d9753b7749e01043622",
+          "tested_commit": "3917e583194d869bbbfeb9a9f874065c5ada06f0",
+          "tested_tree": "ac3dfa448f0cf24d12558d9753b7749e01043622",
+          "source_binding": {
+            "kind": "exact_commit",
+            "reference": "https://github.com/EA-Agentic/company/commit/3917e583194d869bbbfeb9a9f874065c5ada06f0"
+          },
+          "environment": {
+            "kind": "disposable",
+            "source_mode": "checkout",
+            "fixture_id": "api-scope",
+            "roles": [
+              "restricted_database_roles"
+            ]
+          },
+          "selected_checks": [
+            "apps/api/tests/test_service_identity.py::test_service_authentication_and_audit",
+            "apps/api/tests/test_service_identity.py::test_service_task_must_remain_in_exact_project",
+            "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[revoke]",
+            "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[expire]",
+            "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[member]",
+            "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[replay]",
+            "apps/api/tests/test_service_identity.py::test_only_one_worker_can_consume_a_delegated_read"
+          ],
+          "checks": [
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_service_authentication_and_audit",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_service_task_must_remain_in_exact_project",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[revoke]",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[expire]",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[member]",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_delegation_fences_queued_read[replay]",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            },
+            {
+              "id": "apps/api/tests/test_service_identity.py::test_only_one_worker_can_consume_a_delegated_read",
+              "source_paths": [
+                "apps/api/tests/test_service_identity.py"
+              ],
+              "executed": true,
+              "status": "PASS"
+            }
+          ],
+          "executed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "not_run": 0,
+          "command": "PYTHONPATH=apps/api:scripts:apps/api/tests python docs/acceptance/assets/contract-input-20261207/rehearse_postgres.py pg.xml apps/api/tests/test_work_discussions.py apps/api/tests/test_service_identity.py",
+          "artifact": "docs/acceptance/assets/m3-3917e583/tests.json",
+          "service": {
+            "kind": "postgres",
+            "transport": "real_service",
+            "instance_id": "disposable-loopback-postgres-17-12",
+            "role_context": "restricted_database_roles",
+            "schema_revision": "0148_native_dependency_inputs",
+            "configuration_sha256": "243072da3d13ca803110eeabbf48b00fb6413ae294e9083751b5fbde8ecca9af"
+          }
+        }
+      ],
+      "notes": "Single-use native metadata delegation with exact audience, operation, project and live grant checks. Synthetic signed OIDC, no external token exchange. See docs/acceptance/m3-workspace.md."
     },
     "E-VER-01": {
       "status": "done",

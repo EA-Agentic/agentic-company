@@ -1,14 +1,15 @@
 """Audience-separated, short-lived service authentication and exact read grants.
 
 Service principals never enter the human role registry. A delegated operation
-must be narrower than its active grant. No worker execution, approval or
-credential issuance is enabled by these metadata routes.
+must be contained in its active grant. Metadata workers use an in-process,
+single-use capability. They never receive or forward a bearer token.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
+from threading import Lock
 import time
 from typing import Literal, Protocol
 from uuid import UUID, uuid4
@@ -134,7 +135,8 @@ def authenticate_service_request(security, request: Request) -> ServicePrincipal
         origins = request.headers.getlist("origin")
         if origins and origins != [security.settings.public_url]:
             raise HTTPException(403, "MCP Origin unavailable")
-    if request.cookies.get("__Host-agentic_company_session"):
+    if ("__Host-agentic_company_session" in request.cookies or
+            len(request.headers.getlist("authorization")) != 1):
         raise HTTPException(401, "Service access requires a service bearer token only")
     scheme, separator, token = request.headers.get("authorization", "").partition(" ")
     if scheme.lower() != "bearer" or not separator or not token:
@@ -206,14 +208,23 @@ def current_service_intent(session, who, wid, grant_id, operation, *, project_id
 
 
 def revalidate_credential_intent(session, intent: CredentialIntent, settings):
-    """Reusable pre-dispatch fence; issuing actual downstream credentials is separate."""
+    """Recheck the issuing identity, live role separation and exact current scope."""
+    from agentic_company.security import principal_id
+    from agentic_company.security_models import WorkspaceMemberRow
+
     now = int(time.time())
     row = session.get(ServiceGrantRow, intent.grant_id, populate_existing=True)
     workspace = session.get(WorkspaceRow, intent.scope.workspace_id, populate_existing=True)
     if (settings.mode != "oidc" or not settings.service_audience or
             not row or row.issuer != settings.issuer or row.audience != settings.service_audience or
             not workspace or workspace.archived_at is not None or not row.enabled or
-            row.version != intent.grant_version or row.service_principal_id != intent.service_principal_id):
+            type(intent.grant_version) is not int or row.version != intent.grant_version or
+            row.service_principal_id != intent.service_principal_id or
+            row.service_principal_id != service_principal_id(row.issuer, row.client_id, row.subject) or
+            row.client_id in {settings.audience, settings.client_id, settings.service_audience} or
+            row.subject in settings.admin_subjects or
+            session.get(WorkspaceMemberRow, (row.workspace_id, principal_id(row.issuer, row.subject)),
+                        populate_existing=True) is not None):
         raise HTTPException(403, "Service grant revoked or changed")
     parent = DelegationScope(row.workspace_id, frozenset({row.operation}), row.audience,
         row.expires_at, row.project_id, task_id=row.task_id)
@@ -227,7 +238,7 @@ def revalidate_credential_intent(session, intent: CredentialIntent, settings):
 
 
 class DatabaseCredentialAuthority:
-    """No secret retrieval or minting; this is the current durable scope check."""
+    """Issue only one-use local reads. No bearer exchange or external credential store."""
     def __init__(self, factory, settings):
         self.factory = factory
         self.settings = settings
@@ -235,6 +246,39 @@ class DatabaseCredentialAuthority:
     def authorize_intent(self, intent: CredentialIntent) -> None:
         with self.factory() as session:
             revalidate_credential_intent(session, intent, self.settings)
+
+    def issue_read(self, who: ServicePrincipal, wid: str, grant_id: str, operation: Operation,
+                   *, project_id=None, task_id=None):
+        """Delegate a verified principal's exact read to one native metadata worker."""
+        with self.factory() as session:
+            intent = current_service_intent(session, who, wid, grant_id, operation,
+                                            project_id=project_id, task_id=task_id)
+            revalidate_credential_intent(session, intent, self.settings)
+        audience = {"workspace.metadata.read": "native.workspace.metadata",
+                    "project.task.read": "native.project.task"}[operation]
+        # Never retain the HTTP request, access token or a caller-provided
+        # operation callback. The closure is process-local and cannot be serialized.
+        intent = replace(intent, scope=replace(intent.scope,
+                         expires_at=min(intent.scope.expires_at, int(time.time()) + 30)))
+        lock = Lock()
+        used = False
+
+        def redeem(session, receiver: str):
+            nonlocal used
+            with lock:
+                if used or receiver != audience:
+                    raise HTTPException(403, "Service read unavailable")
+                used = True
+            # Revoke/archive and direct member changes use the same lock.
+            # Serialize the decision and projection before returning any values.
+            workspace = lock_membership_workspace(session, wid, active=False, read=True)
+            revalidate_credential_intent(session, intent, self.settings)
+            if operation == "workspace.metadata.read":
+                return intent, {"id": workspace.id, "version": workspace.version, "status": "active"}
+            task = _task_scope(session, wid, project_id, task_id)
+            return intent, {"id": task.id, "project_id": project_id, "state": task.state, "version": task.version}
+
+        return redeem
 
 
 def _view(row):
@@ -332,25 +376,24 @@ def register_service_identity_routes(app: FastAPI, security):
     @app.get(SERVICE + "/workspace")
     def service_workspace(workspace_id: str, grant_id: UUID, request: Request, response: Response):
         response.headers["Cache-Control"] = "no-store"
+        read = DatabaseCredentialAuthority(security.factory, security.settings).issue_read(
+            request.state.service_principal, workspace_id, str(grant_id), "workspace.metadata.read")
         with security.factory.begin() as session:
-            intent = current_service_intent(session, request.state.service_principal, workspace_id, str(grant_id),
-                                            "workspace.metadata.read")
-            revalidate_credential_intent(session, intent, security.settings)
+            intent, result = read(session, "native.workspace.metadata")
             _audit(session, request, workspace_id, "identity_service_read", intent.service_principal_id,
                    {"grant_id": intent.grant_id, "version": intent.grant_version, "operation": "workspace.metadata.read"})
-            row = session.get(WorkspaceRow, workspace_id, populate_existing=True)
-            return {"id": row.id, "version": row.version, "status": "active"}
+            return result
 
     @app.get(SERVICE + "/projects/{project_id}/tasks/{task_id}")
     def service_task(workspace_id: str, grant_id: UUID, project_id: UUID, task_id: UUID,
                      request: Request, response: Response):
         response.headers["Cache-Control"] = "no-store"
+        read = DatabaseCredentialAuthority(security.factory, security.settings).issue_read(
+            request.state.service_principal, workspace_id, str(grant_id), "project.task.read",
+            project_id=str(project_id), task_id=str(task_id))
         with security.factory.begin() as session:
-            intent = current_service_intent(session, request.state.service_principal, workspace_id, str(grant_id),
-                "project.task.read", project_id=str(project_id), task_id=str(task_id))
-            revalidate_credential_intent(session, intent, security.settings)
+            intent, result = read(session, "native.project.task")
             _audit(session, request, workspace_id, "identity_service_read", intent.service_principal_id,
                    {"grant_id": intent.grant_id, "version": intent.grant_version, "operation": "project.task.read",
                     "project_id": str(project_id), "task_id": str(task_id)})
-            task = _task_scope(session, workspace_id, str(project_id), str(task_id))
-            return {"id": task.id, "project_id": str(project_id), "state": task.state, "version": task.version}
+            return result

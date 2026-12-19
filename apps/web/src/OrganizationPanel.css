@@ -73,3 +73,11 @@
 .organization-agent-actions details[open]{flex-basis:100%;margin-left:0;border-top:1px solid var(--line);padding-top:10px}
 .organization-agent-card dd{color:var(--ink)}
 .agentic-company-ui .ux-team-directory-toggle{display:block;width:100%;margin:16px 0;padding:11px 14px;border:1px solid var(--ux-line);border-radius:9px;background:var(--ux-surface);color:var(--ux-text);text-align:left;min-height:42px}.agentic-company-ui .ux-team-directory-toggle:hover{border-color:var(--ux-control)}
+.team-filter { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin-block:14px; }
+.team-filter label { display:grid; gap:6px; flex:1 1 18rem; max-width:32rem; min-width:0; color:var(--ink); font-size:.875rem; }
+.team-filter input { min-width:0; width:100%; min-height:42px; padding:8px 12px; font:inherit; border:1px solid var(--line-strong); border-radius:9px; background:var(--field); color:var(--ink); }
+.team-filter span { color:var(--muted); font-size:.8125rem; padding-block:10px; }
+.team-result { padding:14px; background:var(--paper-muted); border-inline-start:3px solid var(--accent-action); border-radius:8px; overflow-wrap:anywhere; }
+.team-digest { margin-block:10px; font-size:.875rem; }
+.team-digest summary { cursor:pointer; }
+.team-digest code, .organization-section li, .organization-templates button { overflow-wrap:anywhere; min-width:0; }
