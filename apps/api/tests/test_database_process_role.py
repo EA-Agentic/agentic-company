@@ -434,3 +434,19 @@ def test_synthesis_functions_require_exact_process_privileges(role, option, sign
     cursor = PrivilegeCursor(role, **{option: {(signature, "EXECUTE")}})
     with pytest.raises(RuntimeError, match="native synthesis policy"):
         check_process_role_privileges(cursor, role)
+
+
+@pytest.mark.parametrize("role", [
+    "agentic_company_dispatcher", "agentic_company_interactions", "agentic_company_advisory_worker",
+])
+@pytest.mark.parametrize(("table", "identifier"), [
+    ("project_mission_links", "mission_id"), ("project_task_links", "task_id"),
+])
+def test_delegation_roles_require_only_project_link_identity_columns(role, table, identifier):
+    check_process_role_privileges(PrivilegeCursor(role), role)
+    for column in ("workspace_id", identifier, "project_id"):
+        with pytest.raises(RuntimeError, match="privileges"):
+            check_process_role_privileges(PrivilegeCursor(role, denied={(table, column)}), role)
+    for grant in ("SELECT", "INSERT", "UPDATE", "DELETE", "created_at"):
+        with pytest.raises(RuntimeError, match="privileges"):
+            check_process_role_privileges(PrivilegeCursor(role, extra={(table, grant)}), role)
