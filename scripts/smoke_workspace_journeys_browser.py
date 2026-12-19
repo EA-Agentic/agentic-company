@@ -479,6 +479,128 @@ def assert_task(api, guard):
     return task
 
 
+def assistant_recovery(browser, expect, output, api, origin, guard, width, height, theme):
+    """Intercept failure projections separately from the already verified real worker journey."""
+    base = f'/api/workspaces/{guard.workspace_id}'
+    thread = base + '/conversations/' + guard.conversation_id
+    actions = base + '/assistant/turns/' + guard.turn_id + '/actions'
+    url = origin + f'/workspaces/{guard.workspace_id}/assistant/{guard.conversation_id}'
+    root = output / 'assistant-recovery' / f'{width}-{theme}'
+    root.mkdir(exist_ok=True, parents=True)
+    context = browser.new_context(viewport={'width': width, 'height': height}, color_scheme=theme,
+                                  service_workers='block')
+    page = context.new_page()
+    page.set_default_timeout(10000)
+    projected, errors, attempts, shots = {}, [], [], []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    context.route_web_socket('**/*', lambda ws: (errors.append('Unexpected websocket'), ws.close()))
+    context.route('**/*', lambda r: (errors.append('Unexpected popup'), r.abort('blockedbyclient')))
+
+    def serve(route):
+        req = route.request
+        if req.method == 'POST' and req.url == origin + actions + '/0':
+            attempts.append(req.post_data_json)
+            return route.fulfill(status=409, json={'detail': 'Proposal changed'})
+        if req.method != 'GET':
+            errors.append('Unexpected write')
+            return route.abort('blockedbyclient')
+        if req.url == origin + thread + '/messages?after=1':
+            return route.fulfill(json={'items': [], 'next_cursor': None})
+        for path, data in projected.items():
+            if req.url == origin + path:
+                return route.fulfill(json=data)
+        guard.route(route)
+
+    page.route('**/*', serve)
+
+    def capture(label):
+        assert not errors and not guard.violations, (errors, guard.violations)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        page.screenshot(path=root / (label + '.png'), animations='disabled')
+        shots.append({'id': label, 'route': page.url.removeprefix(origin)})
+
+    try:
+        projected[base + '/organization/agents'] = []
+        projected[base + '/assistant/settings'] = {'agent_id': None, 'version': 0}
+        projected[base + '/conversations?assistant=true'] = {'items': [], 'next_cursor': None}
+        page.goto(origin + f'/workspaces/{guard.workspace_id}/assistant', wait_until='networkidle')
+        draft = page.get_by_role('textbox', name='Message the Assistant', exact=True)
+        draft.fill('Keep this draft until an agent is available.')
+        expect(page.get_by_role('button', name='Save request', exact=True)).to_be_disabled()
+        expect(page.locator('.assistant-composer')).to_contain_text('Enable an agent')
+        capture('missing-agent')
+        projected.clear()
+        messages = api.read(thread + '/messages')
+        projected[thread + '/messages'] = dict(messages, next_cursor=1)
+        projected[actions] = {'items': [{'kind': 'create_task', 'index': 0, 'proposal_hash': 'a' * 64,
+            'title': 'First proposal', 'expected_result': 'Initial version', 'target_id': None,
+            'consultation': None, 'agent': None}]}
+        page.goto(url, wait_until='networkidle')
+        latest = page.get_by_role('button', name='View latest reply', exact=False)
+        expect(page.get_by_text('Only part of this conversation', exact=False)).to_be_visible()
+        expect(latest).to_have_count(0)
+        more = page.get_by_role('button', name='Load more messages')
+        more.scroll_into_view_if_needed()
+        capture('partial')
+        more.press('Enter')
+        expect(latest).to_be_visible()
+        projected.pop(thread + '/messages')
+        proposal = page.locator('.assistant-proposals')
+        expect(proposal).to_contain_text('Creating this task will assign it to you')
+        expect(proposal.get_by_role('link', name='Open saved task')).to_have_count(0)
+        draft.fill('Retain this note while refreshing actions.')
+        proposal.get_by_role('button', name='Create task', exact=True).press('Enter')
+        refresh = proposal.get_by_role('button', name='Refresh actions')
+        expect(refresh).to_be_focused()
+        expect(proposal).not_to_contain_text('First proposal')
+        expect(proposal.get_by_role('button', name='Create task', exact=True)).to_have_count(0)
+        capture('conflict')
+        projected[actions]['items'][0].update(title='Updated proposal', proposal_hash='b' * 64)
+        refresh.press('Enter')
+        expect(proposal).to_contain_text('Updated proposal')
+        expect(draft).to_have_value('Retain this note while refreshing actions.')
+        proposal.scroll_into_view_if_needed()
+        capture('refreshed')
+        projected['/api/workspaces'] = [dict(item, archived_at='2026-01-01T00:00:00Z')
+                                        for item in api.read('/api/workspaces')]
+        page.reload(wait_until='networkidle')
+        expect(proposal).to_contain_text('Updated proposal')
+        expect(proposal.get_by_role('button', name='Create task')).to_have_count(0)
+        expect(draft).to_be_disabled()
+        capture('archived')
+        projected.pop('/api/workspaces')
+        projected[actions]['items'][0]['target_id'] = guard.task_id
+        page.reload(wait_until='networkidle')
+        saved = proposal.get_by_role('link', name='Open saved task')
+        expect(saved).to_have_attribute('href', f'/workspaces/{guard.workspace_id}/tasks/{guard.task_id}')
+        saved.scroll_into_view_if_needed()
+        capture('saved-link')
+        turns = api.read(thread + '/turns')
+        turns['items'][0].update(response_available=False, response_text=None, blocked_reason='REFERENCE_INVALID')
+        projected[thread + '/turns'] = turns
+        page.reload(wait_until='networkidle')
+        expect(page.locator('.conversation-transcript')).to_contain_text('the reply was withheld')
+        expect(page.locator('.conversation-response-text')).to_have_count(0)
+        expect(latest).to_have_count(0)
+        expect(proposal).to_have_count(0)
+        capture('unavailable')
+        projected[base + '/capabilities'] = dict(api.read(base + '/capabilities'), role='viewer',
+                                                edit=False, manage=False, review=False, operations=[])
+        page.reload(wait_until='networkidle')
+        expect(page.get_by_text('Editor access is required to send a request.')).to_be_visible()
+        expect(page.locator('.assistant-send')).to_have_count(0)
+        capture('viewer')
+        assert attempts == [{'proposal_hash': 'a' * 64}], attempts
+        (root / 'result.json').write_text(json.dumps({'mode': 'intercepted', 'captures': shots,
+            'viewport': [width, height], 'theme': theme, 'forwarded_writes': 0, 'conflicts': 1}))
+    except Exception:
+        if not page.is_closed():
+            page.screenshot(path=root / 'failure.png')
+        raise
+    finally:
+        context.close()
+
+
 def browser_scenario(browser, expect, report, api, origin, width, height, theme):
     guard, errors, responses = JourneyGuard(origin), [], []
     context = browser.new_context(viewport={'width': width, 'height': height}, device_scale_factor=1,
@@ -671,6 +793,9 @@ def browser_scenario(browser, expect, report, api, origin, width, height, theme)
         context.close()
         healthy()
         report.passed()
+        for appearance in ('light', 'dark'):
+            assistant_recovery(browser, expect, report.output, api, origin, guard, width, height, appearance)
+        healthy()
     except Exception:
         if not page.is_closed() and report.current:
             try:

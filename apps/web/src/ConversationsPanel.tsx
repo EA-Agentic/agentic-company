@@ -772,7 +772,8 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
     const awaitingWrite = busy || pendingCreate || pendingMessage || !!pendingTurn || !!assistantDesk?.archived;
     const attachmentPicker = mayAttach && <ConversationAttachments attachments={activeAttachments} disabled={busy || pendingMessage}
       notice={sharedFiles?.notice ?? attachmentNotice} onSelect={addAttachments} onRemove={removeAttachment}/>;
-    const latestMessage = selected && !startNew && !messageCursor ? messages.at(-1) : undefined;
+    const partialHistory = !!assistantDesk && !!(messageCursor || turnCursor);
+    const latestMessage = selected && !startNew && !messageCursor && !partialHistory ? messages.at(-1) : undefined;
     const latestTurn = latestMessage && turns.find(turn => turn.message_id === latestMessage.id);
     const taskNativeTarget = turns.find(turn => turn.conversation_id === selected?.id && turn.task_native_target)?.task_native_target;
     const linkedTurn = turns.find(turn => window.location.hash === '#assistant-turn-' + turn.id);
@@ -970,12 +971,13 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
                         <ActionButton permission="edit" type="button" className="conversation-request-button" disabled={busy || turnLoading || !!turnCursor || pendingCreate || pendingMessage || (!!pendingTurn && pendingTurn !== item.id)} onClick={() => void requestResponse(item)}>{pendingTurn === item.id ? 'Retry same response request' : 'Prepare Agent response'}</ActionButton>}
         </article>;
             }) : <div className="conversation-no-messages"><span aria-hidden="true"><Icon name="chat"/></span><h3>{selected.agent_id ? 'Start with a message' : 'Start with a note'}</h3><p>{messageLoading ? 'Loading messages…' : selected.agent_id ? 'Write what you need help with. You can request a model response after the message is saved.' : 'Choose an Agent when you start a new chat to get replies.'}</p></div>}</div>
-      {messageCursor && <button type="button" onClick={() => void loadMessages(selected, messageCursor)}>Load more messages</button>}
+      {partialHistory && <p role="status">Only part of this conversation is loaded. Load the remaining history to find the latest reply.</p>}
+      {messageCursor && <button type="button" disabled={messageLoading} onClick={() => void loadMessages(selected, messageCursor)}>Load more messages</button>}
       {!assistantDesk && !selected.project_id && !!messages.length && <details key={`summary:${selected.id}`}>
         <summary>Save a private summary</summary>
         <ConversationSummary workspaceId={workspaceId} conversationId={selected.id} messages={messages}/>
       </details>}
-      {turnCursor && <button type="button" onClick={() => void loadTurns(selected, turnCursor)}>Load more response requests</button>}
+      {turnCursor && <button type="button" disabled={turnLoading} onClick={() => void loadTurns(selected, turnCursor)}>Load more response requests</button>}
       {pendingTurn && !busy && <p>Refresh response requests before starting a new request. <button type="button" onClick={() => void loadTurns(selected)}>Refresh requests</button> <button type="button" onClick={() => { turnId.current = crypto.randomUUID(); setPendingTurn(null); }}>Start a new request</button></p>}
       </div>
       {taskNativeTarget ? <p role="status">This Run belongs to a Task. Open its <a href={taskPath(workspaceId, taskNativeTarget.mission_id, taskNativeTarget.task_id)}>Task detail</a> for further work.</p> : assistantDesk ? assistantComposer : <ActionForm permission="edit" className="conversation-form conversation-composer" onPaste={pasteAttachments} onSubmit={event => { event.preventDefault(); void send(); }}>
