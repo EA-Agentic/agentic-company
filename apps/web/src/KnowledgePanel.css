@@ -53,3 +53,17 @@
 .knowledge-source-text { overflow-wrap: anywhere; white-space: pre-wrap; }
 .knowledge-layout > * { min-width: 0; }
 .knowledge-revisions select { min-height: 36px; }
+
+.knowledge-return { color:var(--accent); background:none; border:0; cursor:pointer; padding:0; min-height:44px; font-weight:650; }
+.knowledge-panel :is(button,li,details,p,summary,pre,code),.knowledge-layout > div { overflow-wrap:anywhere; min-width:0; }
+.knowledge-layout pre { white-space:pre-wrap; }
+.knowledge-layout h3:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.knowledge-layout .knowledge-source-text { line-height:1.65; max-width:76ch; }
+.knowledge-origin summary { cursor:pointer; font-size:14px; padding:8px 0; }
+.knowledge-search-results { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+.knowledge-search-results button { max-width:100%; min-height:40px; }
+@media(max-width:800px){
+  .knowledge-layout > div { grid-row:1; }
+  .knowledge-search label { min-width:0; }
+  .knowledge-search { grid-template-columns:minmax(0,1fr); }
+}
