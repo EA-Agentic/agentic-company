@@ -28,6 +28,12 @@ def run(base_url, workspace_id, chrome, keyboard=False):
                         activate(page, target)
                     else:
                         target.click()
+                def open_other_thread():
+                    toggle = page.get_by_role('button', name='Conversations', exact=True)
+                    if toggle.is_visible() and toggle.get_attribute('aria-expanded') == 'false':
+                        interact(toggle)
+                    interact(page.get_by_role('button', name='Another private thread', exact=False))
+                    page.locator('.conversation-thread-header').get_by_text('Another private thread', exact=True).wait_for()
                 unavailable = [False]
                 delayed, held = [scenario == 'delayed'], []
                 page.on('pageerror', lambda error: errors.append(str(error)))
@@ -46,7 +52,7 @@ def run(base_url, workspace_id, chrome, keyboard=False):
                 page.route(root + '/capabilities', lambda route: reply(route, {
                     'mode': 'local', 'role': 'operator', 'edit': True, 'review': True, 'manage': True,
                     'operations': [{'method': 'POST', 'route': '/api/workspaces/{workspace_id}/knowledge/citations/verify'}]}))
-                page.route(root + '/conversations', lambda route: reply(route, {'items': threads, 'next_cursor': None}))
+                page.route(root + '/conversations?assistant=false', lambda route: reply(route, {'items': threads, 'next_cursor': None}))
                 page.route(root + f'/conversations/{A}', lambda route: reply(route, threads[0]))
                 page.route(root + f'/conversations/{B}', lambda route: reply(route, threads[1]))
                 page.route(root + '/organization/agents', lambda route: reply(route, []))
@@ -87,7 +93,7 @@ def run(base_url, workspace_id, chrome, keyboard=False):
                 interact(page.get_by_role('button', name='Check cited revision', exact=True))
                 if scenario == 'delayed':
                     page.get_by_role('button', name='Checking reference…', exact=True).wait_for()
-                    interact(page.get_by_role('button', name='Another private thread', exact=False))
+                    open_other_thread()
                     assert held and page.locator('.response-evidence').count() == 0
                     delayed[0] = False
                     source(held.pop())
@@ -122,7 +128,7 @@ def run(base_url, workspace_id, chrome, keyboard=False):
                     assert page.locator('.response-reference blockquote').count() == 0
                 assert len(writes) == (1 if scenario == 'current' else 0), writes
                 assert all(url.endswith('/knowledge/citations/verify') for url, _ in writes)
-                interact(page.get_by_role('button', name='Another private thread', exact=False))
+                open_other_thread()
                 assert page.locator('.response-evidence').count() == 0
                 before_overview = len(reads)
                 page.goto(f'{base_url.rstrip("/")}/workspaces/{workspace_id}/overview', wait_until='networkidle')

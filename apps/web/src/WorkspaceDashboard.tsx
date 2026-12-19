@@ -8,6 +8,7 @@ import {readContextVersion} from './pendingReads';
 import {currentHomeSource, homeSourceState, homeTaskPath, projectHomeOverview, type HomeSource, type HomeSourceState, type HomeTaskPage} from './homeOverview';
 import {workItemStatus, workOwnerLabel} from './workBoard';
 import OverviewMap from './OverviewMap';
+import {readOverviewQuery} from './overviewQuery';
 import OverviewSites from './OverviewSites';
 import {Icon} from './ui/Icon';
 import AssistantProjectContext from './AssistantProjectContext';
@@ -114,6 +115,17 @@ export default function WorkspaceDashboard({heading, workspaceId, blueprintId, o
         }
     };
     const canRead = !!access && !sessionExpired;
+    useLayoutEffect(() => {
+        if (!canRead) return;
+        // A selected inspector must never open inside a collapsed disclosure.
+        const revealSelection = () => {
+            const disclosure = architectureDisclosure.current;
+            if (disclosure && readOverviewQuery(window.location.search).entityId) disclosure.open = true;
+        };
+        revealSelection();
+        window.addEventListener('popstate', revealSelection);
+        return () => window.removeEventListener('popstate', revealSelection);
+    }, [canRead, workspaceId]);
     const state = (key: keyof DashboardData) => canRead ? homeSourceState(workspaceId, data[key], context) : 'loading';
     const canStartWork = !!access?.edit && !archived && !sessionExpired;
     const canReview = !!access?.review && !sessionExpired;

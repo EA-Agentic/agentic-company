@@ -10,10 +10,11 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from ux1_responsive_fixtures import AGENT, GOAL, MISSION, PROJECT, TASK, SPECIALIST, install, sections
+import ux1_responsive_fixtures
+from ux1_responsive_fixtures import AGENT, GOAL, MISSION, PROJECT, TASK, SPECIALIST, install, records_for, sections
 
 
-AXE = Path(__file__).resolve().parents[1] / 'apps/web/node_modules/axe-core/axe.min.js'
+AXE = Path(ux1_responsive_fixtures.__file__).resolve().parents[1] / 'apps/web/node_modules/axe-core/axe.min.js'
 
 
 def contrast(foreground, background):
@@ -26,21 +27,46 @@ def contrast(foreground, background):
 
 
 def measure_palette(page):
-    tokens = page.evaluate('''() => {const s=getComputedStyle(document.documentElement);
-        return Object.fromEntries(['text','muted','page','surface','raised','action','control','focus']
-            .map(k=>[k,s.getPropertyValue('--ux-'+k).trim()]));}''')
+    # Resolve light-dark() and color-mix() in the active browser color scheme.
+    # An inline link inherits the visible background of its first painted ancestor.
     primary = page.locator('.ux-dashboard-primary')
     primary.hover()
-    hover = primary.evaluate('''e=>{const s=getComputedStyle(e);const hex=v=>'#'+v.match(/[0-9]+/g).slice(0,3)
-        .map(n=>Number(n).toString(16).padStart(2,'0')).join('');return [hex(s.color),hex(s.backgroundColor)];}''')
+    tokens, hover = primary.evaluate('''element => {
+        const probe = document.createElement('span');
+        document.body.append(probe);
+        const canvas = document.createElement('canvas').getContext('2d', {willReadFrequently:true});
+        const rgba = color => {
+            canvas.clearRect(0,0,1,1);
+            canvas.fillStyle = color;
+            canvas.fillRect(0,0,1,1);
+            return canvas.getImageData(0,0,1,1).data;
+        };
+        function hex(color) {
+            const values = rgba(color);
+            if (values[3] !== 255) throw Error('Expected an opaque color: ' + color);
+            return '#' + [...values.slice(0,3)].map(n=>n.toString(16).padStart(2,'0')).join('');
+        }
+        try {
+            const tokens = Object.fromEntries(['text','muted','page','surface','raised','action','control','focus']
+                .map(key => {
+                    const value = getComputedStyle(document.documentElement).getPropertyValue('--ux-' + key).trim();
+                    if (!value || !CSS.supports('color',value)) throw Error('Missing color: '+key);
+                    probe.style.color = value;
+                    return [key,hex(getComputedStyle(probe).color)];
+                }));
+            let bg = element;
+            while(bg && !rgba(getComputedStyle(bg).backgroundColor)[3]) bg = bg.parentElement;
+            return [tokens,[hex(getComputedStyle(element).color),hex(getComputedStyle(bg).backgroundColor)]];
+        } finally { probe.remove(); }
+    }''')
     page.mouse.move(0, 0)
     pairs = [(fg + '/' + bg, tokens[fg], tokens[bg], 4.5)
              for fg in ('text', 'muted') for bg in ('page', 'surface', 'raised')]
     pairs += [('primary', '#ffffff', tokens['action'], 4.5), ('primary-hover', hover[0], hover[1], 4.5),
               ('input-boundary', tokens['control'], tokens['page'], 3),
               ('focus', tokens['focus'], tokens['raised'], 3),
-              ('map-label', tokens['muted'], '#162237', 4.5),
-              ('map-boundary', tokens['control'], '#162237', 3)]
+              ('map-label', tokens['muted'], tokens['surface'], 4.5),
+              ('map-boundary', tokens['control'], tokens['surface'], 3)]
     values = {name: round(contrast(fg, bg), 2) for name, fg, bg, _ in pairs}
     for name, fg, bg, minimum in pairs:
         assert contrast(fg, bg) >= minimum, (name, values[name], minimum)
@@ -82,7 +108,15 @@ def audit(args):
         try:
             for width in (args.width,) if args.width else (390, 1440):
                 page = browser.new_page(viewport={'width': width, 'height': 900}, reduced_motion='reduce')
-                unexpected = install(page, args.workspace_id)
+                records = records_for(args.workspace_id)
+                records.update({
+                    'routines': {'items': [], 'next_before': None},
+                    'version-control/branches': {'items': [], 'initialized': False, 'partial': False},
+                    'version-control/changes': {'items': [], 'next_before': None},
+                    f'missions/{MISSION}/documents': {'items': [], 'next_cursor': None, 'partial': False},
+                    f'missions/{MISSION}/tasks/{TASK}/native-run': None,
+                })
+                unexpected = install(page, args.workspace_id, records=records)
                 fixture_api = f'**/api/workspaces/{args.workspace_id}'
                 for path in (f'/projects/{PROJECT}/sites', f'/goals/{GOAL}/missions', '/manual-tasks'):
                     page.route(fixture_api + path + '*', lambda route: route.fulfill(json={'items': [], 'next_cursor': None}))
@@ -109,7 +143,7 @@ def audit(args):
 
                 for section in (() if args.interactions_only else sections()):
                     page.goto(root + section, wait_until='networkidle')
-                    page.locator('.workspace-page-header h1, .workspace-header h1').wait_for()
+                    page.get_by_role('heading', level=1).first.wait_for()
                     if section == 'knowledge':
                         activate(page, page.locator('.knowledge-layout aside button').first)
                         page.locator('.knowledge-source-text').wait_for()
@@ -119,7 +153,10 @@ def audit(args):
 
                 # S1: understand the Overview, inspect a real record and find its decision.
                 page.goto(root + 'overview', wait_until='networkidle')
-                palette = measure_palette(page)
+                for scheme in ('light', 'dark'):
+                    page.emulate_media(color_scheme=scheme, reduced_motion='reduce')
+                    palette[scheme] = measure_palette(page)
+                activate(page, page.locator('summary').filter(has_text='Workspace architecture'))
                 activate(page, page.get_by_role('button', name='Structure', exact=True))
                 activate(page, page.get_by_role('button', name='List', exact=True))
                 profile = page.locator('.ux-map-agents button').first
@@ -142,7 +179,16 @@ def audit(args):
                 page.wait_for_function('document.activeElement.tagName === "H1"')
 
                 # S2: profile to private Chat, with configuration distinct from readiness.
+                # Only a manager receives the binding details. Check both projections.
                 page.goto(root + f'team/agents/{AGENT}', wait_until='networkidle')
+                assert page.get_by_text('An administrator can check model readiness.', exact=True).is_visible()
+                assert page.get_by_text('No model is assigned.', exact=True).count() == 0
+                grant_path = f'organization/agents/{AGENT}/tool-grants'
+                records[grant_path] = {'items': []}
+                records['capabilities']['manage'] = True
+                page.reload(wait_until='networkidle')
+                records['capabilities']['manage'] = False
+                records.pop(grant_path)
                 assert page.get_by_text('No model is assigned.', exact=True).is_visible()
                 activate(page, page.get_by_role('link', name='Start a conversation', exact=True))
                 page.wait_for_url(f'**/conversations/new/{AGENT}')
@@ -203,6 +249,10 @@ def audit(args):
                 assert page.locator('.knowledge-source-text code[dir="ltr"]').first.evaluate('(e)=>getComputedStyle(e).direction') == 'ltr'
 
                 # Modal trap, dismissal, return focus and reduced-motion computed state.
+                if width == 390:
+                    activate(page, page.get_by_role('button', name='Open workspace navigation'))
+                    activate(page, page.get_by_role('link', name='All workspaces', exact=True))
+                    page.wait_for_url(args.base_url.rstrip('/') + '/')
                 switcher = page.locator('.workspace-switcher-button').filter(visible=True)
                 activate(page, switcher)
                 modal = page.get_by_role('dialog', name='Switch workspace', exact=True)

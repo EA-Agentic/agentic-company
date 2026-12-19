@@ -13,7 +13,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 from ux1_fixture_catalog import CLOCK, scenario
-from ux1_responsive_fixtures import AGENT, PROJECT, MISSION, TASK, SPECIALIST, TEAM, install, records_for
+from ux1_responsive_fixtures import AGENT, PROJECT, SOURCE, MISSION, TASK, SPECIALIST, TEAM, install, records_for
 
 
 REVIEW_ROUTES = [
@@ -26,6 +26,10 @@ REVIEW_ROUTES = [
 
 def review_records(workspace_id):
     data = records_for(workspace_id)
+    data[f'missions/{MISSION}/documents'] = {'items': [], 'next_cursor': None, 'partial': False}
+    data[f'missions/{MISSION}/tasks/{TASK}/native-run'] = None
+    data[f'knowledge/sources/{SOURCE}/revisions/1'] = data[f'knowledge/sources/{SOURCE}']
+    data['knowledge/imports'] = {'items': [], 'next_cursor': None}
     agents = data['organization/agents']
     agents[0].update(name='Synthetic Catalog Lead', role='Catalog manager')
     agents[1].update(name='Synthetic Reviewer', role='Independent reviewer')
@@ -68,13 +72,14 @@ def run(args):
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, executable_path=args.chrome)
         try:
-            for width, height in ((1440, 900), (390, 844)):
+            for width, height, theme in [(w, h, t) for w, h in (
+                (1440, 900), (390, 844), (320, 740), (1366, 768)) for t in ('light', 'dark')]:
                 cases = [(name, route, review_records(args.workspace_id), {}) for name, route in REVIEW_ROUTES]
                 for name in ('blank', 'configured-no-provider', 'partial-api'):
                     case = scenario(args.workspace_id, name)
                     cases.append(('overview-' + name, case.route, case.records, case.http_errors))
                 for name, route, records, failures in cases:
-                    page = browser.new_page(viewport={'width': width, 'height': height}, reduced_motion='reduce')
+                    page = browser.new_page(viewport={'width': width, 'height': height}, reduced_motion='reduce', color_scheme=theme)
                     page.clock.set_fixed_time(CLOCK)
                     unexpected = install(page, args.workspace_id, records=records, http_errors=failures,
                                          workspace_name='Synthetic review workspace')
@@ -91,15 +96,15 @@ def run(args):
                         page.get_by_role('button', name='Recorded', exact=True).click()
                         page.locator('.ux-team-collaboration summary').last.click()
                     assert not unexpected and not writes and not errors, (name, unexpected, writes, errors)
-                    filename = f'{name}-{width}.png'
+                    filename = f'{name}-{width}-{theme}.png'
                     page.screenshot(path=str(output / filename), full_page=True)
-                    captures.append({'name': name, 'width': width, 'file': filename, 'route': route})
+                    captures.append({'name': name, 'width': width, 'height': height, 'theme': theme, 'file': filename, 'route': route})
                     page.close()
         finally:
             browser.close()
-    cards = ''.join(f'<article><h2>{html.escape(item["name"])} · {item["width"]}</h2>'
+    cards = ''.join(f'<article><h2>{html.escape(item["name"])} · {item["width"]} · {item["theme"]}</h2>'
                     f'<a href="{html.escape(item["file"])}"><img loading="lazy" src="{html.escape(item["file"])}"'
-                    f' alt="Synthetic {html.escape(item["name"])} at {item["width"]} pixels"></a></article>' for item in captures)
+                    f' alt="Synthetic {html.escape(item["name"])} at {item["width"]} pixels in {item["theme"]} mode"></a></article>' for item in captures)
     (output / 'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Agentic Company Local review</title>'
         '<style>body{background:#0b1018;color:#edf2fa;font:15px system-ui;margin:24px}main{display:grid;'

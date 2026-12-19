@@ -94,7 +94,7 @@ def run(base_url: str, workspace_id: str, chrome: str, width: int, scenario: str
                 filters.click()
             page.get_by_label("Task type").select_option("mission")
             page.locator(".work-inbox-filters select").nth(1).select_option("agent")
-            page.get_by_role("button", name="Apply", exact=True).click()
+            page.get_by_role("button", name="Apply filters", exact=True).click()
             page.get_by_role("link", name="Review catalog Task").first.click()
             page.get_by_role("button", name="Evidence", exact=True).click()
             assert page.get_by_text("Pinned revision").count() == 1

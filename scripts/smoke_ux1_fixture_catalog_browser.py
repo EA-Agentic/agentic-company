@@ -1,13 +1,14 @@
-"""Exercise all sixteen UX1 catalog v1 states with fixed time and no live API."""
+"""Exercise all sixteen UX1 catalog states with fixed time and no live API."""
 
 import argparse
+from collections import ChainMap
 import json
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 from ux1_fixture_catalog import CLOCK, STATES, VERSION, scenario
-from ux1_responsive_fixtures import TASK, install
+from ux1_responsive_fixtures import TASK, MISSION, install
 
 
 def check(page, case):
@@ -17,14 +18,20 @@ def check(page, case):
         page.keyboard.press('Escape')
         assert page.get_by_role('dialog', name='Sign in again to continue').is_visible()
         return
-    page.locator('.workspace-page-header h1,.workspace-header h1').wait_for()
+    page.get_by_role('heading', level=1).first.wait_for()
+    if name in ('blank', 'configured-no-provider', 'partial-api'):
+        page.locator('summary').filter(has_text='Workspace architecture').click()
+        page.get_by_role('button', name='Structure', exact=True).click()
     if name == 'blank':
-        assert 'Set up an Agent' in page.locator('.ux-dashboard-primary').inner_text()
+        assert page.get_by_role('link', name='Add an Agent profile', exact=True).get_attribute('href').endswith('/team')
+        assert page.get_by_role('link', name='Create a task', exact=True).get_attribute('href').endswith('/tasks/new')
         assert page.get_by_text('Your team starts here', exact=True).is_visible()
     elif name == 'configured-no-provider':
-        assert 'Open Agent setup' in page.locator('.ux-dashboard-primary').inner_text()
+        assert page.get_by_role('link', name='Explore team', exact=True).get_attribute('href').endswith('/team')
+        assert page.get_by_role('region', name='Your team').locator('a[href*="/team/agents/"]').count() == 2
         assert 'Live agents' not in page.locator('body').inner_text()
     elif name in ('company-11-2', 'peer-team', 'graph-80', 'roster-500'):
+        page.locator('summary').filter(has_text='Explore configured team structure').click()
         page.get_by_role('button', name='List', exact=True).first.click()
         roster = page.locator('.ux-team-explorer-list')
         roster.wait_for()
@@ -41,7 +48,7 @@ def check(page, case):
             expected_nodes = {'company-11-2': 13, 'peer-team': 4, 'graph-80': 80}[name]
             page.wait_for_function('(count)=>document.querySelectorAll(".ux-team-explorer .react-flow__node").length===count', arg=expected_nodes)
     elif name == 'standalone-task':
-        link = page.get_by_role('link', name='Synthetic standalone task', exact=True)
+        link = page.get_by_role('link').filter(has=page.get_by_text('Synthetic standalone task', exact=True))
         assert link.get_attribute('href').endswith(f'/tasks/{TASK}')
         assert '/missions/' not in link.get_attribute('href')
     elif name == 'mission-two-roots-child':
@@ -64,17 +71,17 @@ def check(page, case):
         assert page.get_by_text('Functional tests: not run.', exact=False).is_visible()
         assert page.get_by_role('button', name='Retry automatically', exact=False).count() == 0
     elif name == 'partial-api':
-        assert page.get_by_text('Review status is unavailable', exact=True).is_visible()
-        page.get_by_role('button', name='Structure', exact=True).click()
-        page.get_by_text('This section is unavailable for your access.', exact=True).wait_for()
+        assert page.get_by_text('Your review queue could not be confirmed.', exact=False).is_visible()
+        page.get_by_role('region', name='Workspace relationships').get_by_text('This section is unavailable for your access.', exact=True).wait_for()
         assert page.get_by_text('Your team starts here', exact=True).count() == 0
     elif name == 'viewer':
         assert page.locator('.ux-dashboard-create').count() == 0
-        assert page.get_by_role('button', name='Open Chat', exact=True).is_disabled()
+        assert page.get_by_role('button', name='Open Assistant', exact=True).count() == 0
+        assert page.get_by_text('You can inspect the current work and team with your access.', exact=True).is_visible()
     elif name in ('long-labels', 'source-revoked'):
         page.locator('.knowledge-layout aside button').first.click()
         if name == 'source-revoked':
-            page.get_by_role('alert').filter(has_text='Refresh the list').wait_for()
+            page.get_by_role('alert').filter(has_text='This source or revision is unavailable').wait_for()
             assert page.locator('.knowledge-source-text').count() == 0
         else:
             content = page.locator('.knowledge-source-text')
@@ -93,7 +100,11 @@ def run(args):
                     page = browser.new_page(viewport={'width': width, 'height': 900})
                     page.clock.set_fixed_time(CLOCK)
                     case = scenario(args.workspace_id, name)
-                    unexpected = install(page, args.workspace_id, records=case.records, http_errors=case.http_errors,
+                    records = ChainMap(case.records, {
+                        f'missions/{MISSION}/documents': {'items': [], 'next_cursor': None, 'partial': False},
+                        f'missions/{MISSION}/tasks/{TASK}/native-run': None,
+                    })
+                    unexpected = install(page, args.workspace_id, records=records, http_errors=case.http_errors,
                                          workspace_name='Synthetic UX1 — ' + name, operating_model=case.operating_model)
                     errors, writes = [], []
                     page.on('pageerror', lambda error: errors.append(str(error)))

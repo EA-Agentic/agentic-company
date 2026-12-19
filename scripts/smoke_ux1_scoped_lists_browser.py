@@ -17,8 +17,8 @@ def run(base_url: str, workspace_id: str, chrome: str, output: Path | None = Non
     scenarios = (
         ("projects", "projects?*", {"items": [{"id": "p-fixture", "name": "Private project fixture", "description": "Fixture", "status": "active"}], "next_cursor": None}, "Private project fixture", "Refresh", None),
         ("goals", "goals?*", {"items": [{"id": "g-fixture", "title": "Private goal fixture", "metric_name": "Rate", "baseline_value": "2.50", "target_value": "1.25", "metric_unit": "%", "status": "active", "horizon_on": "2027-01-01"}], "next_cursor": None}, "Private goal fixture", "Refresh", None),
-        ("knowledge", "knowledge/sources", {"items": [{"id": "k-fixture", "title": "Private source fixture", "current_revision": 1, "visibility": "private"}], "next_cursor": None}, "Private source fixture", "Refresh", None),
-        ("knowledge", "memory", {"items": [{"id": "m-fixture", "kind": "fact", "current_revision": 1, "expired": False, "visibility": "private"}], "next_cursor": None}, "fact · v1 · private", "Refresh", "Memory"),
+        ("knowledge", "knowledge/sources", {"items": [{"id": "k-fixture", "workspace_id": workspace_id, "status": "active", "format": "text", "title": "Private source fixture", "current_revision": 1, "visibility": "private"}], "next_cursor": None}, "Private source fixture", "Refresh", None),
+        ("knowledge", "memory", {"items": [{"id": "m-fixture", "workspace_id": workspace_id, "status": "active", "kind": "fact", "current_revision": 1, "expired": False, "visibility": "private"}], "next_cursor": None}, "Recorded fact · v1 · Only you", "Refresh", "Memory"),
     )
     screenshots = []
     if output is not None:

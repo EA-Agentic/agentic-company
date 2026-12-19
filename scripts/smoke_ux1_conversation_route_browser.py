@@ -36,7 +36,7 @@ def run(base_url: str, workspace_id: str, chrome: str):
                     else:
                         route.fulfill(status=404, content_type="application/json", body='{"detail":"Not found"}')
 
-                page.route(prefix, list_threads)
+                page.route(prefix + "?assistant=false", list_threads)
                 page.route(prefix + f"/{TARGET}", detail)
                 page.route(prefix + f"/{TARGET}/messages*", lambda route: route.fulfill(status=200, content_type="application/json", body='{"items":[],"next_cursor":null}'))
                 page.route(prefix + f"/{TARGET}/turns*", lambda route: route.fulfill(status=200, content_type="application/json", body='{"items":[],"next_cursor":null}'))
@@ -50,7 +50,7 @@ def run(base_url: str, workspace_id: str, chrome: str):
                 else:
                     assert page.get_by_text("Conversation unavailable", exact=True).count() == 1
                     assert "Old private thread" not in page.locator(".conversations-panel").inner_text()
-                assert detail_reads and len(list_reads) <= 4 and not writes and not errors
+                assert detail_reads and 1 <= len(list_reads) <= 4 and not writes and not errors
                 assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
                 page.close()
             print(json.dumps({"old_direct_url": "pass", "unavailable_scope": "pass",
