@@ -876,6 +876,7 @@ export default function ConversationsPanel({ workspaceId, startNew, taskAssistan
     {selected && !(taskAssistant && startNew) ? <>
       <header className="conversation-thread-header"><div><span className="conversation-private-badge">{selected.assistant_mode ? 'Workspace Assistant' : selected.agent_id ? 'Private specialist conversation' : 'Private notes'}</span><h2 ref={threadHeading} tabIndex={-1} dir="auto" lang={persianSpeechLanguage(selected.title)}>{selected.title}</h2>{!assistantDesk && selected.agent_id && <p>{agents.find(item => item.id === selected.agent_id)?.name ?? 'Agent profile unavailable'}</p>}</div>{!!selected.agent_id && <button type="button" disabled={turnLoading} onClick={() => void loadTurns(selected) } aria-label="Refresh responses" title="Refresh responses"><Icon name="refresh" size={16}/><span>Refresh responses</span></button>}</header>
       {assistantDesk && <AssistantActivityPanel key={`${workspaceId}:${selected.id}`} workspaceId={workspaceId} conversationId={selected.id}
+        visibleReply={latestTurn?.state === 'completed' && latestTurn.response_available} partialHistory={partialHistory}
         refreshKey={`${activityRevision}:${turns[0]?.id ?? ''}:${turns[0]?.state ?? ''}`}
         onRefresh={() => void loadTurns(selected)} onJump={jumpToTurn}
         onSelectRepair={canEdit && !awaitingWrite ? (id, title, revision, projectId) => {

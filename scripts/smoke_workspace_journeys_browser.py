@@ -541,6 +541,7 @@ def assistant_recovery(browser, expect, output, api, origin, guard, width, heigh
         expect(latest).to_have_count(0)
         more = page.get_by_role('button', name='Load more messages')
         more.scroll_into_view_if_needed()
+        expect(page.locator('.assistant-status-trigger')).to_contain_text('History partially loaded')
         capture('partial')
         more.press('Enter')
         expect(latest).to_be_visible()
@@ -583,6 +584,7 @@ def assistant_recovery(browser, expect, output, api, origin, guard, width, heigh
         expect(page.locator('.conversation-response-text')).to_have_count(0)
         expect(latest).to_have_count(0)
         expect(proposal).to_have_count(0)
+        expect(page.locator('.assistant-status-trigger')).to_contain_text('Check response status')
         capture('unavailable')
         projected[base + '/capabilities'] = dict(api.read(base + '/capabilities'), role='viewer',
                                                 edit=False, manage=False, review=False, operations=[])
