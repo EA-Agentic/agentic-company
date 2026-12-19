@@ -2,7 +2,16 @@
 
 **P00 remains active.** The application is on develop. Release qualification, promotion and independent visual approval remain open.
 
-M1 passed on [b38fbaa6](../../acceptance/gate-01.md) with all eleven cards accepted. M2 has 20 of 36 accepted.
+M1 passed on [b38fbaa6](../../acceptance/gate-01.md) with all eleven cards accepted. M2 has 24 of 36 accepted.
+
+## M2 verification
+
+- [UX-08](../../acceptance/ux-08.md)
+- [UX-11](../../acceptance/ux-11.md)
+- [UX-10](../../acceptance/ux-10.md)
+- [UX-12](../../acceptance/ux-12.md)
+
+The four changes were integrated at [dda9c51b1823](https://github.com/EA-Agentic/company/commit/dda9c51b1823dc9ee168ca4e4202e85a6298c4a7). The combined regression also checks an active filter change during inspection, an unavailable initial run read and archived controls. These decisions apply to the individual tested trees. GATE-02 still requires its own integrated evidence.
 
 ## Earlier checkpoint
 
@@ -32,11 +41,11 @@ No API, schema, role, SDK, execution, migration or application contract change. 
 
 ## Progress and dependencies
 
-The [core matrix](../FINAL_DEVELOPMENT_COMPLETION_REPORT.md) and [milestones](../PRODUCT_READINESS_P0.md#product-readiness-canonical-p00) retain the original card mapping. GATE-01 verification brings starts to 157/171. The 154/154 source starts do not establish implementation completion. M1 has 11/11 accepted. Of 107 outstanding cards, 93 are in progress and 14 have no recorded start. The planner currently offers no new eligible card. Continue active work.
+The [core matrix](../FINAL_DEVELOPMENT_COMPLETION_REPORT.md) and [milestones](../PRODUCT_READINESS_P0.md#product-readiness-canonical-p00) retain the original card mapping. GATE-01 verification brings starts to 157/171. The 154/154 source starts do not establish implementation completion. M1 has 11/11 accepted. Of 103 outstanding cards, 89 are in progress and 14 have no recorded start. The planner currently offers no new eligible card. Continue active work.
 
 | Phase | Scope | Source completion | Acceptance |
 | --- | --- | --- | --- |
-| P00 · Original Agentic Company Core | 154 source cards | Unverified | 64/171 (37.4%) |
+| P00 · Original Agentic Company Core | 154 source cards | Unverified | 68/171 (39.8%) |
 | P01 · Native Memory Engine | 80 cards + 14 gates | Unverified | 0/94 |
 | P02 · SuperAgent Harness | 6 planned packages | Unverified | Child scope pending |
 | P03 · Advanced Multi-Agent Orchestration | 6 planned packages | Unverified | Child scope pending |

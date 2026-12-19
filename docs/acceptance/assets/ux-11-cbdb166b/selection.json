@@ -1,0 +1,2069 @@
+[
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-web",
+    "gate": "web",
+    "status": "PASS",
+    "evidence_class": "unit_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "web",
+      "roles": [
+        "not_applicable"
+      ]
+    },
+    "selected_checks": [
+      "unit-suite",
+      "production-build"
+    ],
+    "checks": [
+      {
+        "id": "unit-suite",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/web/package.json"
+        ]
+      },
+      {
+        "id": "production-build",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "apps/web/package.json"
+        ]
+      }
+    ],
+    "executed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "cd apps/web && npm test && npm run build"
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1366-dark-work-empty-search",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1366x768/dark/work-empty-search"
+    ],
+    "checks": [
+      {
+        "id": "1366x768/dark/work-empty-search",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1366-dark-work-empty-search",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1366-dark-work-empty-search.png",
+        "sha256": "ec52f3353b556984675b20e97e15bbd84a2c4f36e5da14eecb5fd6ed20417c0a",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1366x768/dark/work-empty-search"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1366,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1366-dark-work-page-error",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1366x768/dark/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "1366x768/dark/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1366-dark-work-page-error",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1366-dark-work-page-error.png",
+        "sha256": "0c51cd583b12221b39d5a9dc9fd414343fef5520e052412b380b91392aae1963",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1366x768/dark/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1366,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1366-dark-work-pagination",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1366x768/dark/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "1366x768/dark/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1366-dark-work-pagination",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1366-dark-work-pagination.png",
+        "sha256": "9f30bbc3ad76ecedd5bdfc659d9eef3279f457013bd387783f1c26f370a0025c",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1366x768/dark/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1366,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1366-dark-work",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1366x768/dark/work"
+    ],
+    "checks": [
+      {
+        "id": "1366x768/dark/work",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1366-dark-work",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1366-dark-work.png",
+        "sha256": "076f495c5d81eca6388d026368bd65a99b4f2002263d28a97e4c21ffa3eb0041",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1366x768/dark/work"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1366,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1366-dark-work-board",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1366x768/dark/work-board"
+    ],
+    "checks": [
+      {
+        "id": "1366x768/dark/work-board",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1366-dark-work-board",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1366-dark-work-board.png",
+        "sha256": "368e908f96158230f8efc727a862fcf4dce9c677aa7fcd38ec27bc237397f293",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1366x768/dark/work-board"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1366,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1366-dark-work-project-failure",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1366x768/dark/work-recovery"
+    ],
+    "checks": [
+      {
+        "id": "1366x768/dark/work-recovery",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1366-dark-work-project-failure",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1366-dark-work-project-failure.png",
+        "sha256": "5e544f064b2ec02a3a46112bce53c34ee05f4d2997380e68b570074708130cfe",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1366x768/dark/work-recovery"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1366,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1366-dark-work-viewer",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "viewer"
+      ]
+    },
+    "selected_checks": [
+      "1366x768/dark/work-recovery"
+    ],
+    "checks": [
+      {
+        "id": "1366x768/dark/work-recovery",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "viewer",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1366-dark-work-viewer",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1366-dark-work-viewer.png",
+        "sha256": "b7353a07ca7fcbdc875ad4e539c26e2e5b4f9388e7663ef178aa9dfd4ce1857e",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1366x768/dark/work-recovery"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "viewer",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1366,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1366-dark-work-archived",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1366x768/dark/work-recovery"
+    ],
+    "checks": [
+      {
+        "id": "1366x768/dark/work-recovery",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1366-dark-work-archived",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1366-dark-work-archived.png",
+        "sha256": "31bb548ded8748082581bb1e08a344d1e32c98ee9bd635759ecc0d982f7a4eed",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1366x768/dark/work-recovery"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1366,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1366-light-work-page-error",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1366x768/light/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "1366x768/light/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1366,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1366-light-work-page-error",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1366-light-work-page-error.png",
+        "sha256": "4408c58edb0f95ab799f02e329ac211ddfc51da059102f27253d9667adbce4ce",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1366x768/light/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1366,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1440-dark-work-page-error",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1440x900/dark/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "1440x900/dark/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1440-dark-work-page-error",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1440-dark-work-page-error.png",
+        "sha256": "6d5f6be48cadac8d2ed7d0527634c7ef8e25a8f1446afe0ae9c79c26adfd94af",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1440x900/dark/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1440-light-work-page-error",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1440x900/light/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "1440x900/light/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1440-light-work-page-error",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1440-light-work-page-error.png",
+        "sha256": "a5096b1299bf567f55d1fca0115a36429c42ded8b9b629f313a53a9439230bd2",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1440x900/light/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1024-dark-work-page-error",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1024x768/dark/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "1024x768/dark/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1024,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1024-dark-work-page-error",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1024-dark-work-page-error.png",
+        "sha256": "f6708a1b1a41cdef822cdb5dd9ce6845fd96d6d0b8fa30be01933beb09038b8d",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1024x768/dark/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1024,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-1024-light-work-page-error",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "1024x768/light/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "1024x768/light/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 1024,
+        "height": 768,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "1024-light-work-page-error",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/1024-light-work-page-error.png",
+        "sha256": "f47fa0a65c473e00a16ad1c32bb85929ae59295683485bce24e83865cc456f3b",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "1024x768/light/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 1024,
+            "height": 768,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-390-dark-work-page-error",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "390x900/dark/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "390x900/dark/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "390-dark-work-page-error",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/390-dark-work-page-error.png",
+        "sha256": "9e328843757bb7671c900fc62b5583d28d33a44a5af79682bdcc389647d02d46",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "390x900/dark/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 390,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-390-light-work-empty-search",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "390x900/light/work-empty-search"
+    ],
+    "checks": [
+      {
+        "id": "390x900/light/work-empty-search",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "390-light-work-empty-search",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/390-light-work-empty-search.png",
+        "sha256": "3d229522a4e28afc6a00b0d3c81cef7994ee713c2d3581148e3d34b40af0c5da",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "390x900/light/work-empty-search"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 390,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-390-light-work-page-error",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "390x900/light/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "390x900/light/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "390-light-work-page-error",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/390-light-work-page-error.png",
+        "sha256": "c6b4813b44444024270643c9e8657886850aa296869ea417012a2a3335253a09",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "390x900/light/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 390,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-390-light-work-pagination",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "390x900/light/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "390x900/light/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "390-light-work-pagination",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/390-light-work-pagination.png",
+        "sha256": "87c6334e833b9f640ae80ccb749915eb34524ae10b4df50f72b0e4a1205df64e",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "390x900/light/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 390,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-390-light-work",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "390x900/light/work"
+    ],
+    "checks": [
+      {
+        "id": "390x900/light/work",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "390-light-work",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/390-light-work.png",
+        "sha256": "3db0b777064d9602cbc2c12aab28fe4c45b9a5d9267c1750c2c1066da24e9461",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "390x900/light/work"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 390,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-390-light-work-board",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "390x900/light/work-board"
+    ],
+    "checks": [
+      {
+        "id": "390x900/light/work-board",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "390-light-work-board",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/390-light-work-board.png",
+        "sha256": "9b17db03c4de6b60dcf871deace4d12c606a38ce93d21daebac26fffe8bea616",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "390x900/light/work-board"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 390,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-390-light-work-project-failure",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "390x900/light/work-recovery"
+    ],
+    "checks": [
+      {
+        "id": "390x900/light/work-recovery",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "390-light-work-project-failure",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/390-light-work-project-failure.png",
+        "sha256": "38d315531d7d97ad7e14707a4154c9cd06b6ee8bf417801423f8405437ed41c0",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "390x900/light/work-recovery"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 390,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-390-light-work-viewer",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "viewer"
+      ]
+    },
+    "selected_checks": [
+      "390x900/light/work-recovery"
+    ],
+    "checks": [
+      {
+        "id": "390x900/light/work-recovery",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "viewer",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "390-light-work-viewer",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/390-light-work-viewer.png",
+        "sha256": "f55170f5d0b3433b01944f5755b8b72e9892ffeccdc57ff6f09a02478d00e504",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "390x900/light/work-recovery"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "viewer",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 390,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-390-light-work-archived",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "390x900/light/work-recovery"
+    ],
+    "checks": [
+      {
+        "id": "390x900/light/work-recovery",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 390,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "390-light-work-archived",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/390-light-work-archived.png",
+        "sha256": "3957c1495b82ab46af56ad4d46e15ca584436b1a2e6e8ea1c536c32e24a5149a",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "390x900/light/work-recovery"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 390,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-320-dark-work-page-error",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "320x900/dark/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "320x900/dark/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "dark",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 320,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "320-dark-work-page-error",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/320-dark-work-page-error.png",
+        "sha256": "d628fbfb966def5ec153a97b919cb254c23626c0c1e9b03a2247034ddca48140",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "320x900/dark/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "dark",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 320,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "ux-11-cbdb166b-320-light-work-page-error",
+    "gate": "browser",
+    "status": "PASS",
+    "evidence_class": "browser_fixture",
+    "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+    "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+    "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+    "source_binding": {
+      "kind": "same_tree",
+      "reference": "https://github.com/EA-Agentic/company/actions/runs/50464941853"
+    },
+    "environment": {
+      "kind": "disposable",
+      "source_mode": "checkout",
+      "fixture_id": "workspace-recovery-v3",
+      "roles": [
+        "local-operator"
+      ]
+    },
+    "selected_checks": [
+      "320x900/light/work-pagination"
+    ],
+    "checks": [
+      {
+        "id": "320x900/light/work-pagination",
+        "status": "PASS",
+        "executed": true,
+        "source_paths": [
+          "scripts/smoke_workspace_recovery_browser.py"
+        ]
+      }
+    ],
+    "executed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "artifact": "https://github.com/EA-Agentic/company/actions/runs/50464941853",
+    "command": "python scripts/smoke_workspace_recovery_browser.py --base-url http://127.0.0.1:5173 --output \"$BROWSER_EVIDENCE_DIR\"",
+    "browser": {
+      "fixture_id": "workspace-recovery-v3",
+      "role": "local-operator",
+      "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+      "theme": "light",
+      "mode": "intercepted",
+      "viewport": {
+        "width": 320,
+        "height": 900,
+        "device_scale_factor": 1
+      }
+    },
+    "artifacts": [
+      {
+        "id": "320-light-work-page-error",
+        "kind": "screenshot",
+        "reference": "docs/acceptance/assets/ux-11-cbdb166b/320-light-work-page-error.png",
+        "sha256": "d02acef4da97e74c8c28197a61daa8f3ebe44573767d0360a180991413046c23",
+        "commit": "cbdb166be05eb2ae8e01fb8c2a9aca4d60f9e67e",
+        "source_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "tested_commit": "6835dab753de48ca6161d753b341344cd5bfc484",
+        "tested_tree": "67b9210be843f5c49aa753417fc9787d132df782",
+        "source_binding_sha256": "127061fa6091be27e89d595538855cc1be4236d5f5f3d833e165a0815e739423",
+        "check_ids": [
+          "320x900/light/work-pagination"
+        ],
+        "browser": {
+          "fixture_id": "workspace-recovery-v3",
+          "role": "local-operator",
+          "route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "entry_route": "/workspaces/12345678-1234-4123-8123-123456789abc/tasks",
+          "theme": "light",
+          "mode": "intercepted",
+          "viewport": {
+            "width": 320,
+            "height": 900,
+            "device_scale_factor": 1
+          }
+        }
+      }
+    ]
+  }
+]

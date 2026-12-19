@@ -1,6 +1,6 @@
 # Unified product roadmap
 
-[19 December verification checkpoint](master/FINAL_COMPLETION_REPORT.md) · M1 accepted · 64 of 171 accepted.
+[19 December verification checkpoint](master/FINAL_COMPLETION_REPORT.md) · M1 accepted · 68 of 171 accepted.
 
 The [development closure matrix](FINAL_DEVELOPMENT_COMPLETION_REPORT.md) maps the 171 canonical cards to implementation evidence and open checks.
 

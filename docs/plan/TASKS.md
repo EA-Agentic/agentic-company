@@ -43,10 +43,10 @@ A suggestion is not a started task. Completion requires recorded evidence for ev
 | [RUN-01](tasks-P2.md#run-01) | Expose a versioned native run event projection | P2 | P0 | done | [FND-02](tasks-P0.md#fnd-02) |
 | [RUN-02](tasks-P2.md#run-02) | Pin one reviewed native work policy to execution admission | P2 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [RUN-01](tasks-P2.md#run-01), [TOOL-01](tasks-P2.md#tool-01) |
 | [TOOL-01](tasks-P2.md#tool-01) | Resolve a bounded set of native grants for one run | P2 | P0 | done | [FND-02](tasks-P0.md#fnd-02) |
-| [UX-08](tasks-P2.md#ux-08) | Recompose native Assistant conversation surface | P2 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-07](tasks-P1.md#ux-07) |
-| [UX-10](tasks-P2.md#ux-10) | Explain native run progress and recovery | P2 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-08](tasks-P2.md#ux-08), [UX-09](tasks-P1.md#ux-09), [RUN-01](tasks-P2.md#run-01), [RUN-05](tasks-P2.md#run-05), [RUN-06](tasks-P2.md#run-06) |
-| [UX-11](tasks-P2.md#ux-11) | Simplify Work filters and preserve shared list-board state | P2 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-03](tasks-P1.md#ux-03), [UX-06](tasks-P1.md#ux-06) |
-| [UX-12](tasks-P2.md#ux-12) | Improve task inspector and return context | P2 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-11](tasks-P2.md#ux-11) |
+| [UX-08](tasks-P2.md#ux-08) | Recompose native Assistant conversation surface | P2 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [UX-07](tasks-P1.md#ux-07) |
+| [UX-10](tasks-P2.md#ux-10) | Explain native run progress and recovery | P2 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [UX-08](tasks-P2.md#ux-08), [UX-09](tasks-P1.md#ux-09), [RUN-01](tasks-P2.md#run-01), [RUN-05](tasks-P2.md#run-05), [RUN-06](tasks-P2.md#run-06) |
+| [UX-11](tasks-P2.md#ux-11) | Simplify Work filters and preserve shared list-board state | P2 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [UX-03](tasks-P1.md#ux-03), [UX-06](tasks-P1.md#ux-06) |
+| [UX-12](tasks-P2.md#ux-12) | Improve task inspector and return context | P2 | P0 | done | [FND-02](tasks-P0.md#fnd-02), [UX-11](tasks-P2.md#ux-11) |
 | [UX-14](tasks-P2.md#ux-14) | Recompose Mission around outcome and actual evidence | P2 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-09](tasks-P1.md#ux-09), [UX-12](tasks-P2.md#ux-12) |
 | [UX-15](tasks-P2.md#ux-15) | Render real immutable deliverables as primary review surface | P2 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-14](tasks-P2.md#ux-14), [DEL-01](tasks-P2.md#del-01), [DEL-02](tasks-P2.md#del-02) |
 | [UX-16](tasks-P2.md#ux-16) | Build precise Inbox review workbench | P2 | P0 | in_progress | [FND-02](tasks-P0.md#fnd-02), [UX-14](tasks-P2.md#ux-14), [UX-15](tasks-P2.md#ux-15), [API-03](tasks-P2.md#api-03) |
