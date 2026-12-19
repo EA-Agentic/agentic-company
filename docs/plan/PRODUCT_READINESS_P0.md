@@ -6,7 +6,7 @@ Inspected develop [b20741919581](https://github.com/EA-Agentic/company/commit/b2
 
 ## Follow-up on 2026-12-19
 
-[GATE-01 verification](master/FINAL_COMPLETION_REPORT.md) is underway. All twelve direct prerequisites have recorded acceptance. The 108 outstanding cards include 94 in progress, 11 explicitly unstarted and three without ledger entries (E-GATE-02 through E-GATE-04). The planner treats those three as unstarted for scheduling.
+[GATE-01](../acceptance/gate-01.md) passed on the reviewed integration tree. All twelve direct prerequisites have recorded acceptance. The 107 outstanding cards include 93 in progress, 11 explicitly unstarted and three without ledger entries (E-GATE-02 through E-GATE-04). The planner treats those three as unstarted for scheduling.
 
 The [eight published architecture revisions](ecosystem/INTEGRATION_RECORD.md#architecture-publication-verified-on-2026-12-19) supersede earlier publication references. PR #218 closed. [Draft #117 comparison](https://github.com/EA-Agentic/company/compare/7618e4e565f1768dae7504115897793375c7948c...ecc7d517fae08892eb20c6d812348a8fea236da0) shows eight draft-only and 535 develop-only commits. Review its test fixture and evidence independently before disposition. Issues #114 and #145 remain open.
 
@@ -42,14 +42,14 @@ BRAND-01/02/03/04/08 source deliverables and seven companion publications exist 
 
 ## Product readiness (canonical P00)
 
-<img src="../assets/core-acceptance.svg" width="100%" alt="63 — Accepted — Each has a recorded acceptance decision. 94 — In progress — These still need an acceptance decision. 14 — Without a recorded start — 11 unstarted and 3 without entries." />
+<img src="../assets/core-acceptance.svg" width="100%" alt="64 — Accepted — Each has a recorded acceptance decision. 93 — In progress — These still need an acceptance decision. 14 — Without a recorded start — 11 unstarted and 3 without entries." />
 
-The two canonical task maps, [core](progress.json) and [program](program-progress.json), were read together with [program mapping](program.json). The additional start records verification work. **63/171 accepted (36.8%); 157/171 started or accepted (91.8%); 108 not yet accepted.** Source-bearing starts are 154/154 under the existing definition; this is not proof of implementation completion.
+The two canonical task maps, [core](progress.json) and [program](program-progress.json), were read together with [program mapping](program.json). The additional start records verification work. **64/171 accepted (37.4%); 157/171 started or accepted (91.8%); 107 not yet accepted.** Source-bearing starts are 154/154 under the existing definition; this is not proof of implementation completion.
 
 | Milestone | Started or accepted | Accepted | Remaining |
 | --- | ---: | ---: | ---: |
 | M0 | 14/14 | 14/14 (100.0%) | 0 |
-| M1 | 11/11 | 10/11 (90.9%) | 1 |
+| M1 | 11/11 | 11/11 (100.0%) | 0 |
 | M2 | 35/36 | 20/36 (55.6%) | 16 |
 | M3 | 17/19 | 8/19 (42.1%) | 11 |
 | M4 | 13/15 | 0/15 (0.0%) | 15 |
@@ -65,8 +65,8 @@ This table is a dependency readback from the original backlog, not a new task li
 
 | Task | Existing deliverable | Unaccepted prerequisite IDs | Existing gates |
 | --- | --- | --- | --- |
-| GATE-01 | Verify usability of current native capabilities | Verification in progress | plan, api-unit, api-scope, web, browser |
-| GATE-02 | Verify native request output review and recovery | `GATE-01`, `UX-08`, `UX-10`, `UX-11`, `UX-12`, `UX-13`, `UX-14`, `UX-15`, `UX-16`, `DEL-04`, `TOOL-02` | plan, api-unit, api-scope, postgres, docker, web, browser, live-model |
+| GATE-01 | Verify usability of current native capabilities | [Accepted](../acceptance/gate-01.md) | plan, api-unit, api-scope, web, browser |
+| GATE-02 | Verify native request output review and recovery | `UX-08`, `UX-10`, `UX-11`, `UX-12`, `UX-13`, `UX-14`, `UX-15`, `UX-16`, `DEL-04`, `TOOL-02` | plan, api-unit, api-scope, postgres, docker, web, browser, live-model |
 | UX-08 | Recompose native Assistant conversation surface | Ready for scoped verification/source review | web, browser |
 | UX-10 | Explain native run progress and recovery | `UX-08` | web, browser, api-unit |
 | UX-11 | Simplify Work filters and preserve shared list-board state | Ready for scoped verification/source review | web, browser |
@@ -94,7 +94,7 @@ This table is a dependency readback from the original backlog, not a new task li
 
 ### Next verification packets
 
-1. Close GATE-01 on a fresh synthetic Local workspace, exact current candidate and normal browser entry points. Cover narrow and keyboard journeys, failure and stale state, and current scope denial. Preserve independently scoped evidence; no blanket product-wide visual approval.
+1. Keep the [M1 checks](../acceptance/gate-01.md) green as M2 changes Assistant and Work.
 2. Review UX-08 and UX-11 against existing contracts: current source has a measured visual viewport and scoped filter/list-board persistence; run the exact journeys and remediate concrete gaps before following the dependent UX cards. Revisit issue #114 under recorded owner visual direction.
 3. Review OPS-01/02/04, QA-06/07 on disposable SQLite and restricted PostgreSQL/service environments as their cards require. Use exact current source; legacy fixture schemas must not rely on newer models. Verify reservation coverage, rotation/failure, supported migrations and scoped recovery without touching live secrets. Compare the main failures only in an explicitly authorized old-branch maintenance packet.
 4. Work through actual dependency graph for M2–M9, including assurance, GitOps, protocol, memory/evaluation, release and operator requirements. [Candidate inspector](../acceptance/release-candidate.md) is authoritative for integrated qualification. Preserve all prior evidence; no extra acceptance based on a general CI pass.

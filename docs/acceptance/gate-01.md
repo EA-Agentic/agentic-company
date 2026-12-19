@@ -1,6 +1,34 @@
 # GATE-01 · Workspace usability
 
-**Verification in progress.** See the [integration checkpoint](../plan/master/FINAL_COMPLETION_REPORT.md). The [core ledger](../plan/progress.json) at [7618e4e565f1](https://github.com/EA-Agentic/company/commit/7618e4e565f1768dae7504115897793375c7948c) records all twelve prerequisites as done. The [card](../plan/backlog.json) requires fresh integrated evidence. The following references establish eligibility to start review.
+**Accepted for M1 on 19 December 2026.** The twelve prerequisites below have matching accepted ledger revisions. This decision covers the ordinary Local entry paths, scoped API behavior and the built frontend. Product-wide owner review, live inference, deployment and release qualification remain separate.
+
+[Integrated source](https://github.com/EA-Agentic/company/commit/b38fbaa61a81521514334e1e633f0d4b7b1aff35) · [Test change #250](https://github.com/EA-Agentic/company/pull/250) · [CI run](https://github.com/EA-Agentic/company/actions/runs/50462468235) · [Named receipts](assets/gate-01-b38fbaa6/selection.json)
+
+The tested merge preview `c6dd39b9df7c63566e4afa327d91a9e6639c6d66` and integration commit `b38fbaa61a81521514334e1e633f0d4b7b1aff35` share tree `dabdffc9c3cb5c94737199eb79f0c265f9290171`. The Local receipt and intercepted browser report independently identify the checkout. The hosted jobs used Ubuntu 24.04, Python 3.12 and Node 24. The production web build ran against disposable SQLite services and separate read-only fixtures.
+
+## Required checks
+
+| Gate | Executed | Failed | Skipped | Reviewed result |
+| --- | ---: | ---: | ---: | --- |
+| Plan | 35 named tests | 0 | 0 | Four nested subtests bring the JUnit suite total to 39. The checkout also passed `make check`. |
+| API unit | 38 | 0 | 0 | Action readiness, stale start, permission denial, foreign scope, missing configuration, unknown state and read-only behavior. |
+| API scope | 3 | 0 | 0 | Overview counts respect actor visibility, revocation, project links and workspace boundaries. |
+| Web | 142 tests + 1 build | 0 | 0 | `npm test` and `npm run build` in apps/web. The ledger records two command outcomes. |
+| Browser | 7 named Local paths + 2 native zoom cases | 0 | 0 | Four setup journeys and three workshop journeys have individual ledger records. The zoom cases are supplemental measurements. |
+
+The browser job passed 16 pytest cases including the scoped suite wrapper. Separate batches passed 150/150 intercepted checks and 21/21 Local journeys. Do not add the nested selections to the job totals. [Local artifacts](https://github.com/EA-Agentic/company/actions/runs/50462468235/artifacts/17299517322) and [fixture artifacts](https://github.com/EA-Agentic/company/actions/runs/50462468235/artifacts/17299965743) are time-limited. The selected screenshots and receipts below are tracked. Broader API and script suites had 1360 passed, 185 skipped and 317 passed, 1 skipped. Their skips carry no acceptance credit.
+
+## Observations and failure cases
+
+- **Manual entry without a key.** The browser created a workspace and task, reopened it after API restart and separately exercised the shipped workshop. Starting a review kept its dependent task blocked. Exactly two progress writes, one completion report and two surviving tasks after reseed and reload rule out premature unlock or duplicate creation. [Unlocked task](assets/gate-01-b38fbaa6/dependency-390.png)
+- **Lost request during setup.** Keyboard entry from Home preserved the text, selected project and synthetic agenda through [Setup](assets/gate-01-b38fbaa6/setup.png) and [return](assets/gate-01-b38fbaa6/return.png). No upload or write occurred during that round trip. A separate text-only save checked the configured quote without confirming it.
+- **False readiness or totals.** The rendered Home summary matched two scoped items. A saved request showed [blocked](assets/gate-01-b38fbaa6/entry-390.png) without a binding and [ready](assets/gate-01-b38fbaa6/entry-1366.png) with one. Both matched the API directly. Only the ready case enabled confirmation. Intercepted checks covered empty and failed review counts. The scoped tests covered stale authorization and cross-workspace reads.
+- **Narrow screens and keyboard.** Enter opened the context controls and continued the draft. Chromium reported a native zoom factor of 2 and a change from 1440 to 720 CSS pixels in both themes without document overflow. [Dark Home](assets/gate-01-b38fbaa6/zoom-dark-home.png) · [Light Assistant](assets/gate-01-b38fbaa6/zoom-light-assistant.png). Secondary shortcuts can scroll within their strip.
+- **Production versus prototype.** Compared the built [desktop](assets/gate-01-b38fbaa6/work-light-1366x768.png) and [mobile](assets/gate-01-b38fbaa6/work-light-390x900.png) routes to the [FND-05 reference](../plan/VISUAL_TARGET.md#december-6-work-comparison). The desktop rail, task tabs, search and stacked mobile rows remain recognizable. Production shows three scoped tasks with owners and states instead of six illustrative rows. [Home](assets/gate-01-b38fbaa6/home-dark-390x900.png) leads with a request and review count. [Mission](assets/gate-01-b38fbaa6/mission-dark-390x900.png) separates approved plan, next action and recorded results. This is a technical review of screenshots. No new human approval is recorded.
+
+The reviewed diff adds browser checks only. It leaves API contracts, permissions and migrations unchanged. Reverting the test change removes coverage without changing stored data. The separate Local worker used a deterministic response. No paid provider was used.
+
+## Prerequisite records
 
 | Card | Prerequisite | Recorded commit |
 | --- | --- | --- |
@@ -17,7 +45,7 @@
 | API-01 | Project action-specific readiness from existing preflight services | [41c433d5](https://github.com/EA-Agentic/company/commit/41c433d5f9c86812b159272464562001a994b2c1) |
 | API-02 | Return truthful scoped Agent and work summaries | [cd3e80ff](https://github.com/EA-Agentic/company/commit/cd3e80ff3414bb4e16de6ac54d161efab9bc1912) |
 
-## Run on a clean disposable checkout
+## Optional full-stack reproduction
 
 Record the clean integration SHA, image revisions and database version. Use a fresh loopback Local stack with synthetic data. Follow [deployment](../DEPLOYMENT.md) and [validation](../plan/VALIDATION.md) for dependencies. Stop if checkout and runtime disagree.
 
@@ -46,18 +74,3 @@ python3 scripts/ux1_acceptance_suite.py \
 
 Review the [runtime report](https://github.com/EA-Agentic/company/blob/7618e4e565f1768dae7504115897793375c7948c/scripts/ux1_local_evidence.py) separately. A Web match alone cannot confirm the API and worker revisions. The fixture batch separates omitted cases from scheduled cases that never ran. A RUNNING snapshot after interruption is incomplete. Keep raw logs private and attach reviewed, redacted artifacts only.
 
-## Integrated review checklist
-
-| Required observation | Failure that keeps the gate open | Evidence still needed |
-| --- | --- | --- |
-| Start at Home and compare readiness and queue counts to the same scoped API data. | Stale counts or a false Ready badge after a scope change. | API unit and scope results plus populated, empty and denied screens. |
-| Follow the [workshop](../WORKSPACE.md) without a model key. Complete the manual review, check the dependent task, then reload. | Model setup blocks manual work or the dependent task starts early. | Before and after state on the real Local service. |
-| Enter a draft and synthetic attachment, inspect configured model readiness and return from setup. Stop before dispatch. | Lost text, project, attachment or missing explanation of a blocker. | Evidence for both configured and unavailable states. Keep intercepted fixtures separate. |
-| Start and return by keyboard on laptop and narrow screens, including a failed action. | Focus loss, unreachable controls or page overflow. | Production-route captures at 1366×768, 1440, 1024, 390 and 320 CSS pixels, zoom and theme checks per [UX spec](../plan/UX_SPEC.md). |
-| Compare the actual result to FND-05. | Prototype-only screenshots or missing revision, role, viewport or fixture provenance. | Independent review with remaining differences including [#114](https://github.com/EA-Agentic/company/issues/114). |
-
-For each of plan, api-unit, api-scope, web and browser record the exact revision, command, executed, passed, failed and skipped counts and artifact paths. Include diff, compatibility, scope, recovery and migration impact. Keep acceptance open until every required outcome is reviewed. Provider calls and product-wide visual approval are separate decisions.
-
-## Workshop dependency regression
-
-Run the production browser CI job or use its built frontend and API environment with `PYTHONPATH=apps/api:apps/api/tests:scripts python -m pytest -q docs/acceptance/assets/manual-task-recovery/test_browser.py -k keyless_workshop`. The Local test uses a new SQLite database for each viewport. It checks the dependency before and after the first task starts, saves a completion report, seeds the sample again and reloads the dependent task. The Local journey artifact includes screenshots and a receipt under `workshop/`. Inspect the actual run before citing results. This check covers manual reporting only.
