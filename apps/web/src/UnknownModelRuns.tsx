@@ -14,6 +14,7 @@ export default function UnknownModelRuns({workspaceId,onClosed}:{workspaceId:str
   const requestId=useRef(crypto.randomUUID());
   const generation=useRef(0);
   async function load(after?:string){const ticket=++generation.current;setLoading(true);
+    setConfirmed(false);setSelected('');
     try{const page=await api.unknownModelRuns(workspaceId,after);
       if(ticket!==generation.current)return;
       setRows(old=>after?[...old,...page.items]:page.items);setCursor(page.next_cursor);setError('');}
@@ -27,11 +28,12 @@ export default function UnknownModelRuns({workspaceId,onClosed}:{workspaceId:str
       setSelected('');setConfirmed(false);requestId.current=crypto.randomUUID();await Promise.all([load(),onClosed()]);}
     catch(cause){setError(cause instanceof Error?cause.message:'The reservation could not be closed. Refresh before retrying.');}
     finally{setBusy(false);}}
-  return <section aria-label="Unknown model reservations">
+  return <section id="unknown-model-runs" tabIndex={-1} aria-label="Unknown model reservations">
     <h4>Unknown model requests</h4>
+    <p>These requests may include other budget currencies. Check the provider receipt before charging a reservation. Refreshing does not retry the request.</p>
     {error&&<p role="alert">{error} <button type="button" onClick={()=>void load()}>Refresh</button></p>}
     {loading?<p role="status">Loading unresolved requests…</p>:error?null:rows.length===0?<p>No unknown requests found.</p>:<ul>{rows.map(row=><li key={row.run_id}>
-      <code>{row.run_id}</code> · {new Date(row.created_at).toLocaleString()} · {row.reservation_state} ·
+      <code>{row.run_id}</code> · Run revision {row.run_version} · {new Date(row.created_at).toLocaleString()} · {row.reservation_state} ·
       {' '}{formatModelAmount(row.reserved_microcredits ?? row.reserved_microusd, row.currency)} declared maximum
       {row.first_usage_recorded&&' · first model usage recorded'}
       <details>

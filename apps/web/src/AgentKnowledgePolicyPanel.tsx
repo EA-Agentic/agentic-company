@@ -1,8 +1,10 @@
 import {useEffect,useState} from 'react';
 import {ActionButton} from './Access';
-import {api,type AgentKnowledgePolicyView,type KnowledgeSource,type Project} from './api';
+import {api, ApiError,type AgentKnowledgePolicyView,type KnowledgeSource,type Project} from './api';
 
-export default function AgentKnowledgePolicyPanel({workspaceId,agentId}:{workspaceId:string;agentId:string}){
+export default function AgentKnowledgePolicyPanel({workspaceId,agentId,markDraft}:{
+  workspaceId:string;agentId:string;markDraft:(section:'Knowledge',dirty:boolean)=>void
+}){
   const [project,setProject]=useState('');
   const [sources,setSources]=useState<KnowledgeSource[]>([]);
   const [projects,setProjects]=useState<Project[]>([]);
@@ -15,6 +17,17 @@ export default function AgentKnowledgePolicyPanel({workspaceId,agentId}:{workspa
   const [notice,setNotice]=useState('');
   const [error,setError]=useState('');
   const [reload,setReload]=useState(0);
+  const [stale,setStale]=useState(false);
+  const [latest,setLatest]=useState<AgentKnowledgePolicyView|null>(null);
+  const saved=view?.policy?.source_ids??[];
+  const dirty=!!view && (sourceIds.length!==saved.length || sourceIds.some(id=>!saved.includes(id))
+    || (sourceIds.length>0&&suggest)!==(view.policy?.suggest_references??false));
+  useEffect(()=>{markDraft('Knowledge',dirty);},[markDraft,dirty]);
+  function reloadPolicy(nextProject:string){
+    if(dirty&&!window.confirm('Discard the unsaved Knowledge policy and load saved settings?'))return;
+    setView(null);setError('');setNotice('');setLatest(null);setStale(false);
+    setProject(nextProject);setReload(value=>value+1);
+  }
 
   useEffect(()=>{
     let current=true;
@@ -28,6 +41,7 @@ export default function AgentKnowledgePolicyPanel({workspaceId,agentId}:{workspa
   },[workspaceId]);
 
   function show(next:AgentKnowledgePolicyView){
+    if(!Number.isSafeInteger(next.revision)||next.revision<0)throw new Error('Invalid policy revision. Reload to check the saved policy.');
     setView(next);setSourceIds(next.policy?.source_ids??[]);setSuggest(next.policy?.suggest_references??false);
   }
 
@@ -55,28 +69,43 @@ export default function AgentKnowledgePolicyPanel({workspaceId,agentId}:{workspa
   }
 
   async function save(){
-    if(!view||busy)return;
+    if(!view||busy||stale)return;
     setBusy(true);setError('');setNotice('');
     try{
       show(await api.saveAgentKnowledgePolicy(workspaceId,agentId,project,{
         source_ids:sourceIds,suggest_references:suggest&&sourceIds.length>0,expected_revision:view.revision,
       }));
       setNotice('Knowledge policy saved.');
-    }catch(cause){setError(cause instanceof Error?cause.message:'Could not save policy.');}
+    }catch(cause){
+      if(cause instanceof ApiError && [0,409].includes(cause.status)){
+        setStale(true);
+        setError('Save not confirmed. Your draft is retained. Compare the saved policy before reloading.');
+        setLatest(await api.agentKnowledgePolicy(workspaceId,agentId,project).catch(()=>null));
+      }else setError(cause instanceof Error?cause.message:'Could not save policy.');
+    }
     finally{setBusy(false);}
   }
 
   return <div className="organization-form">
     <label>Apply policy to <select value={project} disabled={busy} onChange={event=>{
-      setView(null);setError('');setNotice('');setProject(event.target.value);
+      reloadPolicy(event.target.value);
     }}>
       <option value="">Entire Workspace</option>
       {projects.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}
     </select></label>
     {projectCursor&&<button type="button" disabled={busy} onClick={()=>void loadMore('project')}>Load more projects</button>}
     {error&&<p role="alert">{error}</p>}
-    {notice&&<p role="status">{notice}</p>}
+    {notice&&!dirty&&<p role="status">{notice}</p>}
+    {latest&&<details>
+      <summary>Compare saved policy v{latest.revision}</summary>
+      {!latest.policy ? <p>No separate policy saved.</p> : <>
+        <p>Excerpt suggestions {latest.policy.suggest_references?'enabled':'disabled'}</p>
+        <p>{latest.policy.source_ids.length} saved sources</p>
+        <ul>{latest.policy.source_ids.map(id=><li key={id}><bdi>{sources.find(source=>source.id===id)?.title??id}</bdi></li>)}</ul>
+      </>}
+    </details>}
     {view&&<>
+      <p>Policy v{view.revision} · {dirty?"Unsaved changes":"Saved state"}</p>
       <p>{view.policy ? `${view.policy.source_ids.length} approved sources in this policy.` : 'No separate source policy has been saved for this scope.'}
         {project&&' Project access also follows the Workspace policy when one exists.'}</p>
       <label>Add source <select disabled={busy||sourceIds.length>=32} value="" onChange={event=>{
@@ -92,8 +121,8 @@ export default function AgentKnowledgePolicyPanel({workspaceId,agentId}:{workspa
       </li>)}</ul> : <p>Saving an empty policy blocks Knowledge references in this scope.</p>}
       <label><input type="checkbox" checked={suggest&&sourceIds.length>0} disabled={busy||!sourceIds.length}
         onChange={event=>setSuggest(event.target.checked)}/> Suggest matching excerpts when preparing replies</label>
-      <ActionButton permission="manage" type="button" disabled={busy} onClick={()=>void save()}>Save Knowledge policy</ActionButton>
+      <ActionButton permission="manage" type="button" disabled={busy||stale} onClick={()=>void save()}>Save Knowledge policy</ActionButton>
     </>}
-    {error&&<button type="button" disabled={busy} onClick={()=>{setError('');setView(null);setReload(value=>value+1);}}>Reload policy</button>}
+    {(error||dirty)&&<button type="button" disabled={busy} onClick={()=>reloadPolicy(project)}>Reload policy</button>}
   </div>;
 }

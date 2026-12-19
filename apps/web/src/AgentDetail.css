@@ -24,3 +24,28 @@
 .ux-agent-jump { grid-column: 1 / -1; }
 .ux-agent-detail-grid h3:focus { outline: 2px solid currentColor; outline-offset: 3px; }
 .ux-agent-profile-main > div { min-width: 0; overflow-wrap: anywhere; }
+.ux-studio-draft {
+  margin: 0;
+  padding: 10px 12px;
+  border-inline-start: 3px solid currentColor;
+  background: var(--ux-raised);
+  overflow-wrap: anywhere;
+}
+.ux-agent-detail-grid .organization-form :is(select, input:not([type="checkbox"])) { max-width: 100%; min-width: 0; }
+.ux-agent-detail-grid :is(bdi, .organization-form label) { overflow-wrap: anywhere; min-width: 0; }
+.ux-agent-detail [aria-label="Synthetic Agent test"] button {
+  min-height:44px;
+  max-width:100%;
+  border:1px solid var(--ux-control);
+  border-radius:9px;
+  padding:10px 14px;
+  background:var(--ux-raised);
+  color:var(--ux-text);
+  font:inherit;
+  font-weight:600;
+}
+.ux-agent-detail [aria-label="Synthetic Agent test"] button:enabled:hover {
+  border-color:var(--ux-accent);
+  cursor:pointer;
+}
+.ux-agent-detail [aria-label="Synthetic Agent test"] button:disabled { color:var(--ux-muted); }

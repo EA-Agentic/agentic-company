@@ -48,6 +48,11 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
     const [agentWorkLoading, setAgentWorkLoading] = useState(true);
     const [loaded, setLoaded] = useState(false);
     const [agentSkill, setAgentSkill] = useState('');
+    const [skillsOpen, setSkillsOpen] = useState(()=>window.location.hash==='#skills');
+    const skillLibrary = useRef<HTMLDivElement>(null);
+    useEffect(()=>{
+        if(skillsOpen)skillLibrary.current?.focus();
+    }, [skillsOpen]);
     const [advanced, setAdvanced] = useState(false);
     const [showDirectory, setShowDirectory] = useState(true);
     const [busy, setBusy] = useState(false);
@@ -215,8 +220,12 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
         </div>
         <div className="organization-actions">
           <button type="button" disabled={busy} onClick={() => { setResult(''); void refresh(); }}>Refresh activity</button>
+          <button type="button" aria-expanded={skillsOpen} aria-controls="skills" onClick={()=>setSkillsOpen(open=>!open)}>Skills</button>
           <button type="button" aria-expanded={advanced} onClick={() => { setAdvanced(v => !v); }}>{advanced ? 'Hide options' : 'Customize'}</button>
         </div>
+      </div>
+      <div hidden={!skillsOpen} ref={skillLibrary} tabIndex={-1} id="skills">
+        {skillsOpen&&<SkillBuilderPanel key={workspaceId+':'+access?.role} workspaceId={workspaceId} onSkillsChange={setAvailableSkills}/>}
       </div>
       {result && <p className="team-result" tabIndex={-1} ref={notice} role="status">{result}</p>}
       {error && <p role="alert" className="organization-error">{error}</p>}
@@ -421,9 +430,7 @@ export default function OrganizationPanel({ workspaceId, navigate }: {
                     : api.orgCreateCollaboration(workspaceId, fromId, toId, collabKind, collabPurpose.trim(), collabExpected.trim(), collabKind === 'handoff' ? currentMission : null))}>Create request</ActionButton>
           </div>
         </div></details>}
-        <details className="organization-settings-group"><summary>Skills</summary><div className="organization-section">
-          <SkillBuilderPanel workspaceId={workspaceId} onSkillsChange={() => { void api.skills(workspaceId).then(setAvailableSkills); }}/>
-        </div></details></div>
+        </div>
       </>}
       {false}
     </section>);

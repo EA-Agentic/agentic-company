@@ -1,7 +1,9 @@
 import {useEffect, useRef, useState} from 'react';
 import {ActionButton, useAccess} from './Access';
-import {api, type MemberRole, type OperationsSnapshot, type WorkspaceAudit, type WorkspaceMember} from './api';
+import {readContextVersion} from './pendingReads';
+import {api, ApiError, type MemberRole, type OperationsSnapshot, type WorkspaceAudit, type WorkspaceMember} from './api';
 import './WorkspaceAdministration.css';
+import SetupGuide from './SetupGuide';
 import WorkspaceInvitations from './WorkspaceInvitations';
 import IdentityMappingPreview from './IdentityMappingPreview';
 import ServiceIdentityPanel from './ServiceIdentityPanel';
@@ -32,13 +34,17 @@ export default function WorkspaceAdministration({workspaceId,identityId}:{worksp
   const access = useAccess();
   const [open,setOpen] = useState(false);
   if (!access?.manage) return null;
-  return <details className="settings-disclosure" onToggle={event=>setOpen(event.currentTarget.open)}>
-    <summary>Members, identity, audit and operations</summary>
-    {open && <Administration workspaceId={workspaceId} identityId={identityId} currentRole={access.role} oidc={access.mode==='oidc'}/>}
+  return <details id="identity-operations" className="settings-disclosure" onToggle={event=>setOpen(event.currentTarget.open)}>
+    <summary id="workspace-members">Members, identity, audit and operations</summary>
+    {open && <Administration key={workspaceId+":"+identityId} workspaceId={workspaceId} identityId={identityId} currentRole={access.role} oidc={access.mode==='oidc'}/>}
   </details>;
 }
 
 function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:string;identityId:string;oidc:boolean;currentRole:string}) {
+  const access=useAccess();
+  const writing=useRef(false);
+  const feedback=useRef<HTMLParagraphElement>(null);
+  const [memberRevision,setMemberRevision]=useState(0);
   const [members,setMembers] = useState<WorkspaceMember[]|null>(null);
   const [audit,setAudit] = useState<WorkspaceAudit[]|null>(null);
   const [auditAction,setAuditAction] = useState('');
@@ -49,7 +55,6 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
   const [exporting,setExporting] = useState(false);
   const [exportNotice,setExportNotice] = useState('');
   const [exportError,setExportError] = useState('');
-  const [operations,setOperations] = useState<OperationsSnapshot|null>(null);
   const [errors,setErrors] = useState<string[]>([]);
   const [loading,setLoading] = useState(true);
   const [saving,setSaving] = useState(false);
@@ -63,22 +68,25 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
   const exportGeneration = useRef(0);
   const subjectField = useRef<HTMLInputElement>(null);
 
+  useEffect(()=>{
+    if(message||errors.length)feedback.current?.focus();
+  },[message,errors]);
+
   async function refresh(){
     const token=++generation.current;
+    setMessage('');setRemoving('');
     setLoading(true);
     setErrors([]);
-    const [memberResult,operationsResult] = await Promise.allSettled([
+    const [memberResult] = await Promise.allSettled([
       oidc?api.workspaceMembers(workspaceId):Promise.resolve([]),
-      api.operationsSnapshot(workspaceId),
     ]);
     if(token!==generation.current)return;
     setMembers(memberResult.status==='fulfilled'?memberResult.value:null);
-    setOperations(operationsResult.status==='fulfilled'?operationsResult.value:null);
     setErrors([
       ...(memberResult.status==='rejected'?['Member access could not be loaded.']:[]),
-      ...(operationsResult.status==='rejected'?['Operations could not be loaded.']:[]),
     ]);
     setLoading(false);
+    return memberResult.status==='fulfilled'?memberResult.value:null;
   }
 
   async function loadAudit(action: string, after?: string) {
@@ -104,7 +112,8 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
   }
 
   async function refreshAll() {
-    await Promise.all([refresh(), oidc ? loadAudit(auditAction) : undefined]);
+    const [rows]=await Promise.all([refresh(), oidc ? loadAudit(auditAction) : undefined]);
+    return rows;
   }
 
   useEffect(()=>{
@@ -145,13 +154,39 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
     }
   }
 
-  async function update(change:()=>Promise<unknown>,success:string){
-    if(saving)return;
+  async function update(remove?: WorkspaceMember){
+    if(writing.current||!access?.manage||!oidc||loading||!members)return;
+    if(remove?removing!==remove.principal_id:!subject||subject!==subject.trim())return;
+    writing.current=true;
+    const context=readContextVersion();
+    const ticket=generation.current;
+    const current=()=>context===readContextVersion()&&ticket===generation.current;
     setSaving(true);setErrors([]);setMessage('');
+    const target=remove?.subject??subject;
     try{
-      await change();setSubject('');setRemoving('');setMessage(success);await refreshAll();
-    }catch(error){setErrors([error instanceof Error?error.message:'Access could not be changed.']);}
-    finally{setSaving(false);}
+      const result=remove?await api.removeWorkspaceMember(workspaceId,remove.principal_id)
+        :await api.setWorkspaceMember(workspaceId,target,role);
+      if(!current())return;
+      setSubject('');setRole('viewer');setRemoving('');
+      setMemberRevision(n=>n+1);
+      if((remove?.principal_id??result?.principal_id)===identityId){
+        window.dispatchEvent(new Event('agentic_company:permissions-refresh'));
+        return;
+      }
+      const rows=await refreshAll();
+      if(!rows||context!==readContextVersion()||generation.current!==ticket+1)return;
+      const member=rows.find(row=>row.subject===target);
+      if(remove&&!member)setMessage('Member access removed.');
+      else if(result&&member?.principal_id===result.principal_id&&member.role===result.role&&member.role===role){
+        setMessage('Member access saved. Current role is '+roles.find(item=>item.value===member.role)?.label+'.');
+      }else setErrors(['Member access changed during the update. Review the current list before making another change.']);
+    }catch(cause){
+      if(!current())return;
+      setRemoving('');setMembers(null);setMemberRevision(n=>n+1);
+      setErrors([cause instanceof ApiError&&cause.status===409?
+        'Member access changed. Refresh and review the current role before submitting again.':
+        'Member change unconfirmed. Refresh and inspect current access before trying again.']);
+    }finally{writing.current=false;setSaving(false);}
   }
 
   const memberSubjects=new Map(members?.map(member=>[member.principal_id,member.subject]));
@@ -162,50 +197,44 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
   return <div className="workspace-administration">
     <div className="workspace-admin-toolbar"><button type="button" disabled={loading||saving||auditLoading} onClick={()=>void refreshAll()}>Refresh</button></div>
     {loading&&<p role="status">Loading workspace administration…</p>}
-    {message&&<p role="status">{message}</p>}
-    {errors.length>0&&<p role="alert">{errors.join(' ')}</p>}
-    <section aria-labelledby="workspace-operations-heading"><h3 id="workspace-operations-heading">Operations</h3>
-      {operations&&<><dl className="workspace-operation-metrics">
-        <div><dt>Queued</dt><dd>{operations.active.queued??0}</dd></div>
-        <div><dt>Dispatching</dt><dd>{operations.active.dispatching??0}</dd></div>
-        <div><dt>Unknown outcomes</dt><dd>{operations.active.unknown??0}</dd></div>
-        <div><dt>Completed runs created in the last 24 hours</dt><dd>{operations.recent.completed??0}</dd></div>
-      </dl>
-      {operations.oldest_queued_at&&<p>Oldest queued run <time dateTime={operations.oldest_queued_at}>{new Date(operations.oldest_queued_at).toLocaleString()}</time>. Check recorded worker observations if the queue stops moving.</p>}
-      {(operations.active.unknown??0)>0&&<p>Check provider receipts before submitting another request.
-        {' '}<a href="#model-budget">Review unresolved model requests</a></p>}
-      <p className="quiet">Observed <time dateTime={operations.observed_at}>{new Date(operations.observed_at).toLocaleString()}</time></p>
-      {operations.failures.length>0&&<div><h4>Run diagnostics in the last 24 hours</h4><ul>{operations.failures.map(item=><li key={item.reason}><code>{item.reason}</code> · {item.count}</li>)}</ul></div>}</>}
-    </section>
+
+    <a href="#operations">Review worker observations and run outcomes</a>
     {oidc?<>
-      <IdentityMappingPreview workspaceId={workspaceId}/>
-      <ServiceIdentityPanel workspaceId={workspaceId}/>
       <section aria-labelledby="workspace-members-heading"><h3 id="workspace-members-heading">Workspace members</h3>
-        <p>Your effective role is <strong>{roles.find(option=>option.value===currentRole)?.label??currentRole}</strong>.</p>
+        <p>Your effective role is <strong>{roles.find(option=>option.value===currentRole)?.label??currentRole}</strong>
+          {access?.role_source==='manual'?' from a direct grant':access?.role_source==='platform'?' from platform access':access?.role_source==='managed'?' from managed identity':''}.</p>
+        <p>These permissions apply to people. Configure Agent profiles in Team.</p>
+        <p className="quiet">Save access grants the exact subject immediate access and cancels their pending invitations. To require acceptance, <a href="#workspace-invitations-heading">invite a person</a>.</p>
+        {message&&<p ref={feedback} tabIndex={-1} role="status">{message}</p>}
+        {errors.length>0&&<p ref={feedback} tabIndex={-1} role="alert">{errors.join(' ')}</p>}
         <form className="workspace-member-form" onSubmit={event=>{
-          event.preventDefault();if(subject.trim())void update(()=>api.setWorkspaceMember(workspaceId,subject.trim(),role),'Member access saved.');
+          event.preventDefault();void update();
         }}>
-          <label>Identity provider subject <input ref={subjectField} required maxLength={255} value={subject} onChange={event=>setSubject(event.target.value)}/></label>
+          <label>Identity provider subject <input ref={subjectField} disabled={saving||!members} autoComplete="off" required maxLength={255} value={subject} onChange={event=>setSubject(event.target.value)}/></label>
           <div className="workspace-role-field">
             <label htmlFor="workspace-member-role">Role</label>
-            <select id="workspace-member-role" value={role} aria-describedby="workspace-role-description" onChange={event=>setRole(event.target.value as MemberRole)}>
+            <select disabled={saving||!members} id="workspace-member-role" value={role} aria-describedby="workspace-role-description" onChange={event=>setRole(event.target.value as MemberRole)}>
               {roles.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
             </select>
           </div>
-          <button type="submit" disabled={saving}>Save access</button>
+          <button type="submit" disabled={saving||loading||!members||!subject||subject!==subject.trim()}>Save access</button>
         </form>
+        {subject!==subject.trim()&&<p role="alert">Remove leading or trailing spaces from the exact subject.</p>}
         <p id="workspace-role-description" className="quiet">{roles.find(option=>option.value===role)?.access} Workspace access changes take effect for subsequent requests.</p>
         {members?.length===0&&<p>No workspace-specific grants.</p>}
         {!!members?.length&&<ul className="workspace-member-list">{members.map(member=><li key={member.principal_id}>
           <div><strong><bdi>{member.subject}</bdi>{member.principal_id===identityId?' (you)':''}</strong><small>{roles.find(item=>item.value===member.role)?.label}</small></div>
           {removing===member.principal_id?<div className="workspace-member-actions">
-            <button type="button" disabled={saving} onClick={()=>void update(()=>api.removeWorkspaceMember(workspaceId,member.principal_id),'Member access removed.')}>Confirm removal</button>
+            <p>Remove <bdi>{member.subject}</bdi> from this workspace and invalidate their pending invitations?</p>
+            <button type="button" disabled={saving||loading} onClick={()=>void update(member)}>Confirm removal</button>
             <button type="button" disabled={saving} onClick={()=>setRemoving('')}>Cancel</button></div>:
-            <div className="workspace-member-actions"><button type="button" onClick={()=>{setSubject(member.subject);setRole(member.role);subjectField.current?.focus();}}>Edit access</button>
-              <button type="button" disabled={saving} onClick={()=>setRemoving(member.principal_id)}>Remove access</button></div>}
+            <div className="workspace-member-actions"><button type="button" disabled={saving||loading} onClick={()=>{setRemoving('');setSubject(member.subject);setRole(member.role);subjectField.current?.focus();}}>Edit access</button>
+              <button type="button" disabled={saving||loading} onClick={()=>setRemoving(member.principal_id)}>Remove access</button></div>}
         </li>)}</ul>}
       </section>
-      <WorkspaceInvitations key={workspaceId+":"+identityId} workspaceId={workspaceId} roles={roles} onChanged={()=>void refreshAll()}/>
+      {members&&<WorkspaceInvitations key={memberRevision} workspaceId={workspaceId} roles={roles} onChanged={()=>void loadAudit(auditAction)}/>}
+      <IdentityMappingPreview workspaceId={workspaceId}/>
+      <ServiceIdentityPanel workspaceId={workspaceId}/>
       <section aria-labelledby="workspace-audit-heading"><h3 id="workspace-audit-heading">Security audit</h3>
         <div className="workspace-audit-filters">
           <label>Filter by action <select value={auditAction} disabled={exporting} onChange={event=>{
@@ -243,6 +272,50 @@ function Administration({workspaceId,identityId,oidc,currentRole}:{workspaceId:s
         </li>)}</ul>}
         {auditCursor&&<button type="button" disabled={auditLoading} onClick={()=>void loadAudit(auditAction,auditCursor)}>Load older events</button>}
       </section>
-    </>:<p className="quiet">Workspace member roles and the security audit are available in OIDC mode.</p>}
+    </>:<p className="quiet">Local mode uses one trusted operator. Workspace member roles, invitations and the security audit require OIDC mode.</p>}
+  </div>;
+}
+
+export function WorkspaceOperations({workspaceId}:{workspaceId:string}) {
+  const [open,setOpen]=useState(false);
+  return <details id="operations" className="settings-disclosure" onToggle={event=>setOpen(event.currentTarget.open)}>
+    <summary>Operations and recovery</summary>
+    {open && <Snapshot workspaceId={workspaceId}/>}
+  </details>;
+}
+
+function Snapshot({workspaceId}:{workspaceId:string}) {
+  const [operations,setOperations]=useState<OperationsSnapshot|null>(null);
+  const [error,setError]=useState(false);
+  const [revision,setRevision]=useState(0);
+  useEffect(()=>{
+    let current=true;
+    setOperations(null);
+    setError(false);
+    api.operationsSnapshot(workspaceId).then(value=>{
+      if(current)setOperations(value);
+    }).catch(()=>{if(current)setError(true);});
+    return ()=>{current=false;};
+  },[workspaceId,revision]);
+  return <div className="workspace-administration">
+    <div className="workspace-admin-toolbar">
+      <button type="button" disabled={!operations&&!error} onClick={()=>setRevision(n=>n+1)}>Refresh operations</button>
+    </div>
+    {error ? <p role="alert">Operations could not be loaded. Refresh operations to check access.</p>
+      : !operations && <p role="status">Loading operations…</p>}
+    <section aria-labelledby="workspace-operations-heading"><h3 id="workspace-operations-heading">Operations</h3>
+      {operations&&<><dl className="workspace-operation-metrics">
+        <div><dt>Queued</dt><dd>{operations.active.queued??0}</dd></div>
+        <div><dt>Dispatching</dt><dd>{operations.active.dispatching??0}</dd></div>
+        <div><dt>Unknown outcomes</dt><dd>{operations.active.unknown??0}</dd></div>
+        <div><dt>Completed runs created in the last 24 hours</dt><dd>{operations.recent.completed??0}</dd></div>
+      </dl>
+      {operations.oldest_queued_at&&<p>Oldest queued run <time dateTime={operations.oldest_queued_at}>{new Date(operations.oldest_queued_at).toLocaleString()}</time>. Check recorded worker observations if the queue stops moving.</p>}
+      {(operations.active.unknown??0)>0&&<p>Check provider receipts before submitting another request.
+        {' '}<a href="#unknown-model-runs">Review unresolved model requests</a></p>}
+      <p className="quiet">Observed <time dateTime={operations.observed_at}>{new Date(operations.observed_at).toLocaleString()}</time></p>
+      {operations.failures.length>0&&<div><h4>Run diagnostics in the last 24 hours</h4><ul>{operations.failures.map(item=><li key={item.reason}><code>{item.reason}</code> · {item.count}</li>)}</ul></div>}</>}
+    </section>
+    <SetupGuide workspaceId={workspaceId}/>
   </div>;
 }

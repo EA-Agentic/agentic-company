@@ -1,13 +1,11 @@
 import ReviewInbox from './ReviewInbox';
 import SkillImprovements from './SkillImprovements';
 import ProcessImprovements from './ProcessImprovements';
-import SetupGuide from './SetupGuide';
 import { ActionButton, ReadOnlyWorkspaceBoundary, useAccess, useWorkspaceAccessDenied } from './Access';
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { Blueprint, ProjectContext, Workspace } from './api';
 import type { Route, WorkspaceTab } from './routes';
 import { conversationPath, inboxAttentionPath, manualTaskPath, taskAssistantPath, workspaceAssistantPath, workspacePath } from './routes';
-import {useLinkedSection} from './useLinkedSection';
 import { useMissions } from './useMissions';
 import { hasSpaNavigation } from './useRoute';
 import DirectorPanel from './DirectorPanel';
@@ -24,6 +22,7 @@ const OrganizationPanel = lazy(() => import('./OrganizationPanel'));
 const AgentDetail = lazy(() => import('./AgentDetail'));
 const SourcesPanel = lazy(() => import('./SourcesPanel'));
 const ModelConnections = lazy(() => import('./ModelConnections'));
+const WorkspaceOperations = lazy(() => import('./WorkspaceAdministration').then(module => ({default: module.WorkspaceOperations})));
 const WorkspaceAdministration = lazy(() => import('./WorkspaceAdministration'));
 const WorkspaceVersionControl = lazy(() => import('./WorkspaceVersionControl'));
 const McpServers = lazy(() => import('./McpServers'));
@@ -59,7 +58,6 @@ export default function WorkspaceView({ workspace, blueprint, identityId, route,
     const workReturn=returned && returned.context===readContextVersion() && returned.id===route.taskId && (returned.scope===identityId+':'+workspace.id || returned.scope===identityId+':'+workspace.id+':attention') ? returned.returnPath : undefined;
     const routeKey = [workspace.id, route.tab, route.newTask, route.newConversation, route.taskAssistant, route.missionId, route.taskId, route.projectId, route.goalId, route.agentId, route.agentView, route.sourceId, route.sourceRevision, route.improvementId, route.inboxView].join(':');
     const previousRoute = useRef(routeKey);
-    useLinkedSection('repository-setup', route.tab === 'settings', workspace.id);
     useEffect(() => {
         const changed = previousRoute.current !== routeKey;
         previousRoute.current = routeKey;
@@ -164,20 +162,92 @@ export default function WorkspaceView({ workspace, blueprint, identityId, route,
     {route.tab === 'goals' && <><GoalsPanel archived={!!workspace.archived_at} key={workspace.id} workspaceId={workspace.id} goalId={route.goalId} navigate={navigate}
       missions={store.missions} onMissionChange={store.remember}/>{!route.goalId&&<RoutinePanel key={workspace.id+':'+identityId} workspaceId={workspace.id} archived={!!workspace.archived_at}/>}</>}
     {route.tab === 'team' && <ArchiveBoundary>{route.agentId ? <AgentDetail key={`${workspace.id}:${route.agentId}`} workspaceId={workspace.id} agentId={route.agentId} initialView={route.agentView} navigate={navigate}/> : <OrganizationPanel workspaceId={workspace.id} navigate={navigate}/>}</ArchiveBoundary>}
-    {route.tab === 'settings' && <>
-      <p className="settings-intro">Configure providers and optional workspace resources. Changes here affect only this workspace.</p>
-      <nav className="settings-purpose-links" aria-label="Settings areas"><a href="#model-settings">Models and spending</a> · <a href="#identity-operations">Members, identity and operations</a> · <a href="#tool-connections">Tool connections</a> · <a href="#repository-setup">Repositories</a> · <a href="#version-control">Configuration versions</a> · <a href="#workspace-lifecycle">Workspace</a></nav>
-      <div className="workspace-settings-stack">
-        <section id="identity-operations" tabIndex={-1}><WorkspaceAdministration key={workspace.id} workspaceId={workspace.id} identityId={identityId}/></section>
-        {!workspace.archived_at && <section id="tool-connections" tabIndex={-1}><p>Registered MCP connections support approved catalog discovery; discovery does not authorize tool execution.</p><McpServers key={workspace.id} workspaceId={workspace.id}/></section>}
-        <SetupGuide workspaceId={workspace.id}/>
-        <ModelConnections key={workspace.id} workspaceId={workspace.id}/>
-        <details className="settings-disclosure" id="repository-setup" tabIndex={-1}><summary>Repositories and code sources</summary><SourcesPanel workspaceId={workspace.id}/></details>
-        <details className="settings-disclosure" id="version-control" tabIndex={-1}><summary>Native configuration version control</summary><WorkspaceVersionControl key={workspace.id} workspaceId={workspace.id} archived={!!workspace.archived_at}/></details>
-        <section id="workspace-lifecycle" tabIndex={-1}><WorkspaceLifecycle key={workspace.id} workspace={workspace} onChange={onWorkspaceChange}/></section>
-      </div>
-    </>}
+    {route.tab === 'settings' && access && <SettingsHub key={JSON.stringify([workspace.id,identityId,access.mode,access.role,access.manage,workspace.archived_at])}
+      workspace={workspace} identityId={identityId} onWorkspaceChange={onWorkspaceChange}/>}
     </Suspense>
     </ChunkBoundary>
+  </>;
+}
+
+function SettingsHub({workspace,identityId,onWorkspaceChange}:{
+  workspace:Workspace;identityId:string;onWorkspaceChange:(workspace:Workspace)=>void;
+}) {
+  const access=useAccess();
+  const configure=access?.manage && !workspace.archived_at;
+  const [repositories,setRepositories]=useState(false);
+  const stack=useRef<HTMLDivElement>(null);
+  const picker=useRef<HTMLElement>(null);
+
+  function followHash(){
+    const id=window.location.hash.slice(1);
+    const target=id && document.getElementById(id);
+    const group=target && target.closest('.workspace-settings-stack > *');
+    if(!stack.current)return;
+    for(const child of stack.current.children) {
+      child.toggleAttribute('data-current-setting',child===group);
+    }
+    if(!target||!group)return;
+    const panel=target.closest('details') ?? target.querySelector(':scope > details');
+    if(panel instanceof HTMLDetailsElement)panel.open=true;
+    const focus=(panel===target && id!=='model-budget') || (target.tabIndex===-1 && !target.hasAttribute('tabindex'))
+      ? panel?.querySelector('summary') ?? target : target;
+    if(focus instanceof HTMLElement){
+      focus.focus({preventScroll:true});
+      focus.scrollIntoView({block:'start'});
+    }
+  }
+
+  useEffect(()=>{
+    // This component mounts inside the lazy panel boundary, after deep-link targets exist.
+    let frame=requestAnimationFrame(followHash);
+    const changed=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(followHash);};
+    window.addEventListener('hashchange',changed);
+    return ()=>{cancelAnimationFrame(frame);window.removeEventListener('hashchange',changed);};
+  },[]);
+  return <>
+    <p className="settings-intro">{workspace.archived_at
+      ? 'This workspace is archived. Configuration changes require an administrator to reopen it.'
+      : configure ? 'Manage this workspace. Opening a setting does not start a run.'
+      : 'Ask a workspace administrator to manage connections, spending, access or operations.'}</p>
+    <nav ref={picker} tabIndex={-1} className="settings-purpose-links" aria-label="Settings areas"
+      onClick={event=>{
+        const link=event.target instanceof Element && event.target.closest('a');
+        if(link && link.hash===window.location.hash)followHash();
+      }}>
+      {configure && <>
+        <a href="#model-settings">Models and spending</a>
+        <a href="#workspace-members">Members and access</a>
+        <a href="#tool-connections">Tools and connections</a>
+        <a href="#operations">Operations and recovery</a>
+      </>}
+      <a href="#repository-setup">Repositories</a>
+      <a href="#version-control">Configuration versions</a>
+      {access?.manage && workspace.version!==undefined && <a href="#workspace-lifecycle">Workspace</a>}
+    </nav>
+    <div ref={stack} className="workspace-settings-stack">
+      {configure && <>
+        <WorkspaceAdministration workspaceId={workspace.id} identityId={identityId}/>
+        <section id="tool-connections"><McpServers workspaceId={workspace.id}/></section>
+        <WorkspaceOperations workspaceId={workspace.id}/>
+      </>}
+      <details className="settings-disclosure" id="repository-setup" tabIndex={-1}
+        onToggle={event=>setRepositories(event.currentTarget.open)}>
+        <summary>Repositories and code sources</summary>
+        {repositories && <Suspense fallback={<p role="status">Loading repositories…</p>}>
+          {workspace.archived_at
+            ? <ReadOnlyWorkspaceBoundary><SourcesPanel workspaceId={workspace.id}/></ReadOnlyWorkspaceBoundary>
+            : <SourcesPanel workspaceId={workspace.id}/>}
+        </Suspense>}
+      </details>
+      <details className="settings-disclosure" id="version-control" tabIndex={-1}>
+        <summary>Native configuration version control</summary>
+        <WorkspaceVersionControl workspaceId={workspace.id} archived={!!workspace.archived_at}/>
+      </details>
+      {access?.manage && workspace.version!==undefined && <section id="workspace-lifecycle">
+        <WorkspaceLifecycle workspace={workspace} onChange={onWorkspaceChange}/>
+      </section>}
+      {configure && <ModelConnections workspaceId={workspace.id}/>}
+      <button className="settings-return" type="button" onClick={()=>picker.current?.focus()}>Back to settings areas</button>
+    </div>
   </>;
 }

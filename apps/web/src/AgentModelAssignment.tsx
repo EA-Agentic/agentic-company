@@ -2,8 +2,8 @@ import {useEffect, useRef, useState} from 'react';
 import {ActionButton, ActionForm} from './Access';
 import {api, ApiError, type AgentModelBinding, type ModelConnection, type ModelProfile} from './api';
 
-export default function AgentModelAssignment({workspaceId, binding, onCancel, onRefresh}: {
-  workspaceId: string; binding: AgentModelBinding; onCancel: () => void; onRefresh: () => void;
+export default function AgentModelAssignment({workspaceId, binding, onCancel, onSaved, onDraft}: {
+  workspaceId: string; binding: AgentModelBinding; onCancel: () => void; onSaved: (binding:AgentModelBinding|null) => void; onDraft: (dirty:boolean) => void;
 }) {
   const [connections, setConnections] = useState<ModelConnection[] | null>(null);
   const [connectionId, setConnectionId] = useState('');
@@ -11,6 +11,9 @@ export default function AgentModelAssignment({workspaceId, binding, onCancel, on
   const [saveError, setSaveError] = useState('');
   const [needsRefresh, setNeedsRefresh] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [comparison,setComparison]=useState<AgentModelBinding|null>(null);
+  const mounted=useRef(false);
+  useEffect(()=>{mounted.current=true;return ()=>{mounted.current=false;};},[]);
   const inFlight = useRef(false);
   const connection = connections?.find(item => item.id === connectionId);
 
@@ -35,10 +38,15 @@ export default function AgentModelAssignment({workspaceId, binding, onCancel, on
         model_id: model?.id ?? null,
         ...(model && {expected_model_version: model.version, expected_connection_version: model.connection_version}),
       });
-      onRefresh();
+      const saved = await api.agentModelBinding(workspaceId, binding.agent_id, true).catch(()=>null);
+      if(mounted.current)onSaved(saved);
     } catch (cause) {
       const stale = cause instanceof ApiError && [0, 404, 409].includes(cause.status);
       setNeedsRefresh(stale);
+      if(stale && mounted.current){
+        const current=await api.agentModelBinding(workspaceId,binding.agent_id,true).catch(()=>null);
+        if(current?.agent_id===binding.agent_id)setComparison(current);
+      }
       setSaveError(stale ? 'Refresh configuration to check the saved assignment before trying again.' :
         cause instanceof ApiError ? cause.message : 'Could not save the model assignment.');
     } finally {
@@ -50,13 +58,15 @@ export default function AgentModelAssignment({workspaceId, binding, onCancel, on
   return <div className="ux-agent-model-assignment">
     {connectionError ? <p role="alert">{connectionError}</p> : connections === null ? <p role="status">Loading model connections…</p> :
       connections.length ? <label>Provider connection <select value={connectionId} disabled={saving || needsRefresh}
-        onChange={event => {setConnectionId(event.target.value); setSaveError('');}}>
+        onChange={event => {setConnectionId(event.target.value); onDraft(!!event.target.value); setSaveError('');}}>
         <option value="">Choose a connection</option>
         {connections.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
       </select></label> : <p>No enabled model connections with saved credentials.</p>}
     {connection && <ModelPicker key={connection.id} workspaceId={workspaceId} connection={connection}
       currentModelId={binding.model_profile_id} disabled={saving || needsRefresh} onSave={model => void save(model)}/>}
     {saveError && <p role="alert">{saveError}</p>}
+    {comparison && <p role="status">Saved assignment v{comparison.version} · {comparison.model_id ??
+      (comparison.model_profile_id?'Model details unavailable':'No model assigned')}</p>}
     <div className="ux-agent-model-actions">
       {binding.model_profile_id && <ActionButton permission="manage" type="button" disabled={saving || needsRefresh}
         onClick={() => void save(null)}>Remove model</ActionButton>}

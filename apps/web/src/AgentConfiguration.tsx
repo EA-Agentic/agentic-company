@@ -30,12 +30,20 @@ function skillStatus(skill: SkillSummary | undefined) {
   return `v${skill.latest_version} · Inactive`;
 }
 
-export default function AgentConfiguration({workspaceId, agent, binding, skills, grants, canManage, onRefresh}: {
+export type StudioSection = 'Model' | 'Knowledge' | 'Tools';
+
+export default function AgentConfiguration({workspaceId, agent, binding, skills, grants, canManage, onRefresh,
+  drafts, markDraft, onModel, onTools}: {
+  drafts: StudioSection[];
+  markDraft: (section: StudioSection, changed: boolean) => void;
+  onModel: (binding: AgentModelBinding|null) => void;
+  onTools: (grants: ToolGrant[]|null) => void;
   workspaceId: string; agent: OrgAgent; binding: AgentModelBinding | null;
   skills: SkillSummary[] | null; grants: ToolGrant[] | null; canManage: boolean; onRefresh: () => void;
 }) {
   const prefix = useId();
   const editable = useAccess()?.edit === true;
+  const [toolRevision,setToolRevision]=useState(0);
   const [editingModel, setEditingModel] = useState(false);
   const settings = workspacePath(workspaceId, 'settings');
   const readiness = binding?.consultation_readiness;
@@ -52,6 +60,7 @@ export default function AgentConfiguration({workspaceId, agent, binding, skills,
     <UiPanel><h3 id={prefix+"Role"} tabIndex={-1}>Role and capability</h3><p dir="auto">{agent.role}</p><p>Saved profile v{agent.version} · {agent.enabled?"Enabled":"Disabled"}</p><p dir="auto">{agent.capabilities.join(" · ") || "No capabilities declared"}</p><p>Profile capability labels are not execution permissions.</p></UiPanel>
     <UiPanel>
       <h3 id={prefix+"Model"} tabIndex={-1}>Model</h3>
+      {binding && <p>Saved assignment v{binding.version}</p>}
       {binding?.model_id && <p><code dir="ltr">{binding.model_id}</code></p>}
       <p>{modelStatus(agent.enabled, canManage, binding)}</p>
       {agent.enabled && editable && <ActionReadiness workspaceId={workspaceId} action="assistant_reply" scope={{agent_id: agent.id}} title="New assistant reply readiness"/>}
@@ -64,7 +73,9 @@ export default function AgentConfiguration({workspaceId, agent, binding, skills,
           Open model settings</a>
       </div>}
       {canManage && binding && editingModel && <AgentModelAssignment key={agent.id} workspaceId={workspaceId}
-        binding={binding} onCancel={() => setEditingModel(false)} onRefresh={onRefresh}/>}
+        binding={binding} onDraft={dirty=>markDraft('Model',dirty)}
+        onCancel={() => {setEditingModel(false);markDraft('Model',false);}}
+        onSaved={next=>{setEditingModel(false);markDraft('Model',false);onModel(next);}}/>}
     </UiPanel>
     <UiPanel>
       <h3 id={prefix+"Skills"} tabIndex={-1}>Advisory skills</h3>
@@ -76,13 +87,13 @@ export default function AgentConfiguration({workspaceId, agent, binding, skills,
             {skill?.active_sha256 && <small><code dir="ltr">{skill.active_sha256}</code></small>}
           </li>;
         })}</ul>}
-      <a href={workspacePath(workspaceId, 'team')}>Open Team settings</a>
+      <a href={workspacePath(workspaceId, 'team')+'#skills'}>Open Skill library</a>
     </UiPanel>
     <UiPanel>
       <h3 id={prefix+"Knowledge"} tabIndex={-1}>Knowledge</h3>
       <p>Set which sources this Agent may use in conversations.</p>
       <a href={workspacePath(workspaceId, 'knowledge')}>Open Knowledge</a>
-      {canManage&&<AgentKnowledgePolicyPanel key={agent.id} workspaceId={workspaceId} agentId={agent.id}/>}
+      {canManage&&<AgentKnowledgePolicyPanel key={agent.id} workspaceId={workspaceId} agentId={agent.id} markDraft={markDraft}/>}
     </UiPanel>
     <UiPanel>
       <h3 id={prefix+"Tools"} tabIndex={-1}>Tool access</h3>
@@ -92,12 +103,17 @@ export default function AgentConfiguration({workspaceId, agent, binding, skills,
             <span>{grant.status} · {grant.used_calls}/{grant.max_calls} calls used</span></li>)}</ul>}
       {canManage && agent.enabled && <details>
         <summary>Manage this agent’s tool grants</summary>
-        <ToolGrantsPanel workspaceId={workspaceId} agents={[agent]} onChange={onRefresh}/>
+        <ToolGrantsPanel key={toolRevision} workspaceId={workspaceId} agents={[agent]}
+          onDraft={()=>markDraft('Tools',true)}
+          onChange={(items,created)=>{
+            onTools(items);
+            if(created){markDraft('Tools',false);setToolRevision(value=>value+1);}
+          }}/>
       </details>}
     </UiPanel>
     <UiPanel><h3 id={prefix+"Test"} tabIndex={-1}>Test session</h3>{!agent.enabled ? <p>Enable this profile before requesting a test.</p>
       : !editable ? <p>Testing requires edit access in an active workspace.</p>
-      : <AgentTestSession workspaceId={workspaceId} agent={agent}/>}</UiPanel>
+      : <AgentTestSession workspaceId={workspaceId} agent={agent} editing={drafts.length>0}/>}</UiPanel>
     <button className="ux-agent-config-refresh" type="button" onClick={onRefresh}>Refresh configuration</button>
   </div>;
 }

@@ -16,3 +16,10 @@
 .skill-builder-history strong,.skill-builder-history small{display:block}
 .skill-builder-history ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
 .skill-builder-history li{display:grid;gap:3px;color:var(--muted);font-size:12px}
+.skill-builder,.skill-builder-actions,.skill-builder-review,.skill-builder label,.skill-builder select,.skill-builder-actions>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.skill-builder-review pre{white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.skill-builder-review dd{margin-inline-start:0;padding:8px 0}
+.skill-propose{margin-top:16px}
+.skill-builder summary{cursor:pointer;min-height:40px;padding-block:8px}
+.skill-builder button{min-height:40px;max-width:100%;overflow-wrap:anywhere}
+.skill-builder p:focus{outline:2px solid currentColor;outline-offset:3px}
