@@ -56,6 +56,7 @@ def run(base_url: str, workspace_id: str, chrome: str):
 
             page.route("**/api/**", respond)
             page.goto(f"{base_url.rstrip('/')}/workspaces/{workspace_id}/team", wait_until="networkidle")
+            page.get_by_text("Explore configured team structure", exact=True).press("Enter")
             page.get_by_role("button", name="Map", exact=True).first.click()
             page.locator(".ux-team-explorer .react-flow__node").first.wait_for()
             count = page.locator(".ux-team-explorer .react-flow__node").count()

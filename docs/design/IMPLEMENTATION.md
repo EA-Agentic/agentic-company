@@ -1,5 +1,7 @@
 # Redesign implementation record
 
+The [M3 Studio review](../acceptance/m3-studio.md) covers scoped drafts, memory, skills, settings, invitations and bounded Agent tests. UX-22 includes browser history, keyboard navigation and a two-theme review packet. Human review and live delivery remain open.
+
 > Historical implementation/evidence record. The [2026-12-07 design program](next/README.md) separately tracks future redesign work and does not change any acceptance recorded below.
 
 **Current integration status:** the workspace recovery and M0/M1 implementation batches are integrated into develop. The implementation branch is not an active base. The M0/M1 code-completion pass now closes the remaining project-scoped Work summary, session-safe draft, archived command-action and readiness-remediation gaps. The same-fixture visual review and evidence required by FND-05 remain open; source integration does not close that gate.

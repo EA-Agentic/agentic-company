@@ -431,7 +431,7 @@ export default function WorkInbox({ workspaceId, identityId, selectedTaskId, ref
       <div className="work-inbox-actions">
         {!attentionOnly && <UiButton variant="quiet" ref={workspaceToggle} className="work-search-toggle"
           aria-controls={workspaceSearchId} aria-expanded={searchOpen}
-          aria-label="Search work, knowledge and documents" title="Search work, knowledge and documents"
+          aria-label="Search workspace for work, knowledge and documents" title="Search workspace for work, knowledge and documents"
           onClick={() => searchOpen ? closeSearch() : setSearchScope(readScope)}>
           <Icon name="search" size={16}/><span>Search workspace</span>
         </UiButton>}

@@ -20,6 +20,8 @@ def run(base_url: str, workspace_id: str, chrome: str) -> None:
                 page.goto(f"{base_url.rstrip('/')}/workspaces/{workspace_id}/overview", wait_until="networkidle")
                 assert page.evaluate("document.documentElement.classList.contains('agentic-company-ui')"), "Agentic Company UI styles are not active"
                 assert page.evaluate("document.activeElement.tagName") == "BODY", "Initial load moved focus unexpectedly"
+                page.get_by_text("Workspace architecture", exact=True).press("Enter")
+                page.get_by_role("button", name="Structure", exact=True).click()
                 page.get_by_role("button", name="Map", exact=True).click()
                 page.locator(".ux-graph").wait_for()
                 nodes = page.locator(".react-flow__node").count()
@@ -43,6 +45,9 @@ def run(base_url: str, workspace_id: str, chrome: str) -> None:
                 assert page.locator(".ux-agent-profile h2").count() == 1
                 page.go_back(wait_until="networkidle")
                 assert urlparse(page.url).path.endswith("/overview")
+                page.locator("#workspace-architecture[open]").wait_for()
+                page.get_by_role("link", name="Open Agent profile").wait_for()
+                assert page.get_by_role("link", name="Open Agent profile").get_attribute("href") == agent_path
                 if width == 390:
                     page.get_by_role("dialog", name="Selected Agent details").wait_for()
                     page.get_by_role("button", name="Close details").click()
@@ -53,20 +58,14 @@ def run(base_url: str, workspace_id: str, chrome: str) -> None:
                     assert more.get_attribute("aria-expanded") == "false"
                     assert page.evaluate("document.activeElement.getAttribute('aria-label')") == "Open workspace navigation"
                 draft = "Fixture draft for UX1 preview; do not send."
-                page.get_by_role("textbox", name="What would you like to work on?").fill(draft)
-                page.get_by_role("button", name="Open Chat").click()
-                page.wait_for_url("**/conversations")
+                page.get_by_role("textbox", name="Ask the Assistant").fill(draft)
+                page.get_by_role("button", name="Continue in Assistant").click()
+                page.wait_for_url("**/assistant")
                 page.wait_for_load_state("networkidle")
                 assert page.evaluate("document.activeElement.tagName") == "H1", "Route change did not focus the page heading"
-                page.wait_for_function(
-                    "draft => document.querySelector('#conversation-message-input')?.value === draft || document.body.innerText.includes('Your message draft is ready')",
-                    arg=draft,
-                )
-                composer = page.get_by_role("textbox", name="Your message")
-                if composer.count():
-                    assert composer.input_value() == draft
-                else:
-                    assert page.get_by_text("Your message draft is ready").count() == 1
+                composer = page.get_by_role("textbox", name="Message the Assistant")
+                composer.wait_for()
+                assert composer.input_value() == draft
                 overflow = page.evaluate("document.documentElement.scrollWidth > innerWidth")
                 assert not overflow and not errors and not writes, {"overflow": overflow, "errors": errors, "writes": writes}
                 results.append({"width": width, "nodes": nodes, "draft_preserved": True, "writes": 0, "pageerrors": 0, "overflow": False})
@@ -74,9 +73,10 @@ def run(base_url: str, workspace_id: str, chrome: str) -> None:
             partial = browser.new_page(viewport={"width": 390, "height": 844})
             partial.route("**/api/workspaces/*/reviews*", lambda route: route.fulfill(status=503, content_type="application/json", body='{"detail":"Fixture unavailable"}'))
             partial.goto(f"{base_url.rstrip('/')}/workspaces/{workspace_id}/overview", wait_until="networkidle")
-            partial.locator('.overview-activity > summary').click()
-            assert partial.locator(".ux-dashboard-attention").get_by_text("Review status is unavailable", exact=True).count() == 1
-            assert partial.get_by_role("button", name="List", exact=True).count() == 1
+            partial.get_by_text("Workspace architecture", exact=True).press("Enter")
+            partial.locator(".overview-activity > summary").click()
+            assert partial.locator(".ux-dashboard-attention").get_by_text("Review status is unavailable", exact=True).is_visible()
+            assert partial.get_by_role("button", name="List", exact=True).is_visible()
             results.append({"scenario": "review read unavailable", "map_remains": True})
             partial.close()
         finally:

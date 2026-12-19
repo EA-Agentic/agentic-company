@@ -267,13 +267,13 @@ export default function ProjectsPanel({archived,  workspaceId, projectId, missio
       {work && workView === 'map' && true && <ProjectWorkMap workspaceId={workspaceId} project={project} work={work} navigate={navigate} onList={() => setWorkView('list')}/>}
       {work && (workView === 'list') && <div className="project-work-grid"><section><h4>Missions <span>{work.missions.length}{work.next_mission_cursor ? '+' : ''}</span></h4>
         {work.missions.length ? <ul>{work.missions.map(item => <li key={item.id}><a href={workspacePath(workspaceId, 'missions', item.id)} onClick={open(workspacePath(workspaceId, 'missions', item.id))}><strong dir="auto">{item.objective}</strong><small>{item.state.replaceAll('_', ' ')}</small></a>
-          <ActionButton permission="edit" type="button" disabled={busy} onClick={() => void changeLink('mission', item.id, false)} aria-label={`Unlink ${item.objective} from ${project.name}`}>Unlink from project</ActionButton></li>)}</ul> : <p>No linked missions.</p>}
+          <ActionButton permission="edit" type="button" disabled={busy} onClick={() => void changeLink('mission', item.id, false)} aria-label={`Unlink from project — ${item.objective} in ${project.name}`}>Unlink from project</ActionButton></li>)}</ul> : <p>No linked missions.</p>}
         {work.next_mission_cursor && <button type="button" disabled={busy} onClick={() => void loadMoreWork('mission')}>Load more missions</button>}</section>
         <section><h4>Tasks <span>{work.tasks.length}{work.next_task_cursor ? '+' : ''}</span></h4>
           {work.tasks.length ? <ul>{work.tasks.map(item => {
                         const path = item.mission_id ? taskPath(workspaceId, item.mission_id, item.id) : manualTaskPath(workspaceId, item.id);
                         return <li key={item.id}><a href={path} onClick={open(path)}><strong dir="auto">{item.title}</strong><small>{item.state.replaceAll('_', ' ')}</small></a>
-            <ActionButton permission="edit" type="button" disabled={busy} onClick={() => void changeLink('task', item.id, false)} aria-label={`Unlink ${item.title} from ${project.name}`}>Unlink from project</ActionButton></li>;
+            <ActionButton permission="edit" type="button" disabled={busy} onClick={() => void changeLink('task', item.id, false)} aria-label={`Unlink from project — ${item.title} in ${project.name}`}>Unlink from project</ActionButton></li>;
                     })}</ul> : <p>No linked tasks.</p>}
           {work.next_task_cursor && <button type="button" disabled={busy} onClick={() => void loadMoreWork('task')}>Load more tasks</button>}</section></div>}
       <details className="settings-disclosure"><summary>Execution and external operations</summary>

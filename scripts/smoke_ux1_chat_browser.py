@@ -158,10 +158,10 @@ def run(base_url: str, workspace_id: str, chrome: str):
             assert len(writes) == 2
             page.get_by_text("Run details", exact=True).click()
             page.get_by_text("Last received:", exact=False).wait_for()
-            assert page.get_by_text("Earlier transitions were not recorded for this Run.").count() == 1
+            assert page.get_by_text("The recorded history is incomplete. Earlier transitions may be missing.").count() == 1
             page.get_by_role("button", name="Load more events").click()
             page.get_by_text("dispatching", exact=False).wait_for()
-            assert page.get_by_text("Earlier transitions were not recorded for this Run.").count() == 0
+            assert page.get_by_text("The recorded history is incomplete. Earlier transitions may be missing.").count() == 0
             newest_event[0] = 3
             page.get_by_role("button", name="Refresh run details").click()
             page.locator(".ux-run-event-enter").wait_for()

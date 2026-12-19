@@ -30,6 +30,7 @@ def run(base_url, workspace_id, chrome):
                             'expected_sha256': 'a' * 64, 'replacement_sha256': 'b' * 64,
                             'state': ('reviewed' if scenario == 'accepted' else 'changes_required') if changed[0] and scenario in ('changes', 'accepted') else 'review_ready',
                             'error_code': None, 'attempts': 1,
+                            'control_version': 2, 'evidence_sha256': 'd' * 64,
                             'evidence': {'before_sha256': 'a' * 64, 'after_sha256': ('c' if scenario == 'mismatch' else 'b') * 64,
                                          'file_path': 'src/example.py', 'recovered_prior_write': False,
                                          **({'human_review': posts[0]} if changed[0] and scenario in ('changes', 'accepted') else {})}}
@@ -49,6 +50,9 @@ def run(base_url, workspace_id, chrome):
 
                 def review(route):
                     posts.append(route.request.post_data_json)
+                    assert posts[-1]['execution_id'] == 'fixture-execution-1'
+                    assert posts[-1]['expected_control_version'] == 2
+                    assert posts[-1]['expected_evidence_sha256'] == 'd' * 64
                     changed[0] = True
                     reply(route, {'detail': 'Execution evidence changed'} if scenario == 'conflict' else {'detail': 'Forbidden'} if scenario == 'forbidden' else execution(),
                           409 if scenario == 'conflict' else 403 if scenario == 'forbidden' else 200)
